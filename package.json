@@ -2,11 +2,22 @@
   "name": "please-wait",
   "private": true,
   "type": "module",
+  "engines": { "node": ">=24" },
   "scripts": {
-    "fetch:fixtures": "node tools/fetch_fixture.mjs",
-    "test:roundtrip": "sh tests/roundtrip.sh"
+    "fixtures": "node tools/fetch-fixtures.ts",
+    "pretest": "node tools/fetch-fixtures.ts",
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "typecheck": "tsc",
+    "inspect": "node plugins/xfa/cli/inspect.ts",
+    "fill": "node plugins/xfa/cli/fill.ts",
+    "verify": "node plugins/xfa/cli/verify.ts"
   },
   "dependencies": {
+    "@xmldom/xmldom": "0.9.12",
     "pdfjs-dist": "4.10.38"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "typescript": "5.9.3"
   }
 }

@@ -8,10 +8,16 @@ Government forms built on **XFA**, a dead Adobe PDF technology removed from PDF 
 
 Not affiliated with IRCC or any government. Not legal or immigration advice.
 
-## Try the round-trip test
+## Try it
+
+Requires Node.js 24+ (runs the TypeScript sources directly, no build step).
 
 ```sh
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 npm install
-npm run test:roundtrip   # downloads the official blank form, fills it with synthetic data, verifies three ways
+npm test          # downloads the official blank IMM 5257 (SHA-256 pinned), fills it with synthetic data, verifies
+npm run inspect -- fixtures/imm5257/imm5257e.pdf out/inspect
+npm run fill -- fixtures/imm5257/imm5257e.pdf fixtures/imm5257/synthetic_values.json out/filled.pdf
+npm run verify -- fixtures/imm5257/imm5257e.pdf out/filled.pdf fixtures/imm5257/synthetic_values.json
 ```
+
+The PDF code uses only APIs browsers also have (WebCrypto, CompressionStream), so the same write-back can run on the applicant’s device. Official forms are downloaded, never committed. All test data is fictional.

@@ -1,8 +1,10 @@
-// Downloads the official blank IMM 5257 form and checks its SHA-256, so every
-// test runs against the exact bytes the spike was proven on. canada.ca resets
-// curl connections, so this uses Node's fetch with a browser User-Agent.
+// Downloads official blank forms used as test fixtures and checks their
+// SHA-256, so every test runs against the exact bytes the spike was proven on.
+// Official forms are never committed. canada.ca resets curl connections, so
+// this uses fetch with a browser User-Agent. Existing verified files are kept.
 import { createHash } from "node:crypto";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 
 const FIXTURES = [
   {
@@ -12,13 +14,19 @@ const FIXTURES = [
   },
 ];
 
+const sha256 = (b: Uint8Array) => createHash("sha256").update(b).digest("hex");
+
 for (const f of FIXTURES) {
+  if (existsSync(f.out) && sha256(readFileSync(f.out)) === f.sha256) {
+    console.log(`ok ${f.out} (cached)`);
+    continue;
+  }
   const res = await fetch(f.url, { headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" } });
   if (!res.ok) throw new Error(`${f.url}: HTTP ${res.status}`);
-  const buf = Buffer.from(await res.arrayBuffer());
-  const got = createHash("sha256").update(buf).digest("hex");
+  const buf = new Uint8Array(await res.arrayBuffer());
+  const got = sha256(buf);
   if (got !== f.sha256) throw new Error(`${f.out}: SHA-256 ${got} does not match pinned ${f.sha256} (IRCC may have published a new version)`);
-  mkdirSync(f.out.replace(/\/[^/]+$/, ""), { recursive: true });
+  mkdirSync(dirname(f.out), { recursive: true });
   writeFileSync(f.out, buf);
   console.log(`ok ${f.out} (${buf.length} bytes)`);
 }
