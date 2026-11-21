@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Guardian",
+  "description": "Runs the test suite whenever a TypeScript file in plugins/ or core/ is saved. Failures are shown in the IDE; a passing run stays quiet. (Requirement 10)",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["plugins/**/*.ts", "core/**/*.ts"]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "npm test"
+  }
+}

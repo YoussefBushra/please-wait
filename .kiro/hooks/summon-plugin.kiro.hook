@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Summon a plugin",
+  "description": "Scaffolds plugins/<name>/ for a new dead format: inspect/map/verify/prepare stubs, CLI stubs, a failing test and package.json scripts. (Requirement 11)",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Summon a new Necropolis Kit plugin.\n\n1. Ask the user for the plugin name in kebab-case (for example `lotus-forms`). Do not guess one.\n2. Run exactly: `node tools/summon-plugin.ts <name>` from the repository root.\n3. If it exits with code 2, the name is invalid or `plugins/<name>/` already exists. Tell the user the message it printed and stop. Do not create, move or overwrite anything yourself.\n4. If it exits with code 0, list the files it created and the package.json scripts it added, and say that `tests/<name>.test.ts` fails on purpose until the plugin's inspect verb is implemented.\n\nDo not edit the generated stubs in this step, and do not implement the plugin."
+  }
+}
