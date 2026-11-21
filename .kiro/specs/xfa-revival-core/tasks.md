@@ -3,8 +3,14 @@
 Design: [design.md](./design.md) · Requirements: [requirements.md](./requirements.md)
 
 Every task is test-first: write the failing test named in the task, run `npm test` to see it fail,
-implement until it passes, then `npm run typecheck`. Each task ends green and is one commit.
-The guardian hook runs the suite on every save in `plugins/**` and `core/**`.
+implement until it passes, then `npm run typecheck`. Each task ends green and is committed with:
+
+```
+Kiro-Task: xfa-revival-core#<id>
+Kiro-Mode: spec
+```
+
+Add `Reviewed-by: <tool>` only when a review actually changed committed content.
 
 **Ordering principle:** the first milestone is an *honest* end-to-end phone demo of IMM 5257 page 1.
 It maps fields, enforces only the static required checks, and lists every other page-1 rule as
@@ -14,148 +20,386 @@ without changing the flow. If time runs out, what ships is still truthful.
 | Milestone | Dates (2026) | Exit criterion |
 |---|---|---|
 | **M1 Phone demo** | Sat 11-21 → Mon 11-23 | fill page 1 on a phone → download the official PDF → desktop Adobe Reader shows the values, UR3 intact |
-| **M2 Deterministic rules** | Tue 11-24 → Wed 11-25 | page-1 library calls, pictures, dates translated; **cut decision for the second app on 11-25** (cut unless M2 is done) |
-| **M3 Cross-field + proof** | Thu 11-26 → Sat 11-28 | enable/require logic, provenance UI, property tests, differential tests, coverage ≥ 80 % |
-| **M4 Freeze** | Sun 11-29 → **Mon 11-30 feature freeze** | final Adobe check recorded, docs, no open red tests |
-| Post-freeze | 12-01 → **Fri 12-04 submission** | bug fixes only, demo video, submission |
+| **M2 Deterministic rules + MCP** | Tue 11-24 → Wed 11-25 | page-1 library calls, pictures, dates translated; MCP server operational; **cut decision for second app 11-25** |
+| **M3 Cross-field + proof** | Thu 11-26 → Sat 11-28 | enable/require logic, provenance UI, property tests, differential tests, coverage ≥ 80% |
+| **M4 Freeze** | Sun 11-29 → **Mon 11-30** | final Adobe check recorded, docs, no open red tests |
+| Post-freeze | 12-01 → **Fri 12-04** | bug fixes only, demo video, submission |
 
 ---
 
 ## M0: Workspace and hooks
 
-- [x] 0.1 Guardian hook: `.kiro/hooks/guardian.kiro.hook` (fileEdited `plugins/**/*.ts`, `core/**/*.ts` → `npm test`)
+- [x] **0.1** Guardian hook: `.kiro/hooks/guardian.kiro.hook` (fileEdited `plugins/**/*.ts`,
+  `core/**/*.ts` → `npm test`)
   - _Requirements: 10.1, 10.2, 10.3, 10.4_
-- [x] 0.2 Summon-plugin hook plus `tools/summon-plugin.ts`, tested by `tests/summon-plugin.test.ts` (temp dir, exit code 2 on existing dir, stubs, failing test, package scripts)
+  - _Design: §9_
+  - _Test: manual verification in Kiro IDE_
+
+- [x] **0.2** Summon-plugin hook plus `tools/summon-plugin.ts`, tested by `tests/summon-plugin.test.ts`
+  (temp dir, exit code 2 on existing dir, stubs, failing test, package scripts)
   - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, P11.1_
-- [ ] 0.3 Add `core` and `apps` to `tsconfig.json` `include`; add `"workspaces": ["apps/*"]` to the root `package.json`; `npm run typecheck` green
+  - _Design: §9_
+  - _Test: `tests/summon-plugin.test.ts`_
+
+- [ ] **0.3** Add `core` and `apps` to `tsconfig.json` `include`; add `"workspaces": ["apps/*"]` to
+  root `package.json`; `npm run typecheck` green
   - _Requirements: 3 (P3.1 depends on typecheck)_
+  - _Design: §2_
+  - _Test: `npm run typecheck` exits 0_
+
+---
 
 ## M1: Phone demo of page 1 (target Mon 11-23)
 
 ### Interaction model
 
-- [ ] 1.1 `core/provenance.ts`: `sha256Hex(bytes|string)` on `crypto.subtle`
-  - Test first: known vectors (`""`, `"abc"`) and the IMM 5257 fixture hash equal to the pin in `tools/fetch-fixtures.ts`
+- [x] **1.1** `core/provenance.ts`: `sha256Hex(bytes|string)` on `crypto.subtle`
+  - Test first: known vectors (`""`, `"abc"`) and the IMM 5257 fixture hash equal to the pin in
+    `tools/fetch-fixtures.ts`
   - _Requirements: 2.1, 3.5_
-- [ ] 1.2 `core/schema.ts`: types from design §3 and `parseModel(json)` runtime validator
-  - Test first (`tests/schema.test.ts`): a minimal valid model parses; each of these throws: unknown `status`, unknown `ruleType`, unknown `implementation.kind`, `status ≠ supported` without `reason`, rule `somPath` not in `fields`, non-hex `scriptHash`, regex source with a back-reference
-  - Move `Check` here, re-exported from `plugins/xfa/src/verify.ts`
+  - _Design: §3.1_
+  - _Test: `tests/provenance.test.ts`_
+
+- [x] **1.2** `core/schema.ts`: types from design §3 and `parseModel(json)` runtime validator
+  - Test first (`tests/schema.test.ts`): a minimal valid model parses; each of these throws: unknown
+    `status`, unknown `ruleType`, unknown `implementation.kind`, `status ≠ supported` without
+    `reason`, rule `somPath` not in `fields` or `containers`, non-hex `scriptHash`, regex source
+    with a back-reference
+  - `containers: string[]` field is included in `InteractionModel` (design §3)
+  - `Check` moves to `core/schema.ts`, re-exported from `plugins/xfa/src/verify.ts`
   - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 2.7, 9.5, P2.3, P3.1_
+  - _Design: §3, §3.2_
+  - _Test: `tests/schema.test.ts`_
 
-### Map v0: fields, bindings, inventory (no translators yet)
+### Map v0: fields, bindings, inventory
 
-- [ ] 1.3 Binding resolver `plugins/xfa/src/map/binding.ts`
-  - Test first on the real template: `form1.Page1.ButtonsHeader.Age` → `form1/Page1/Age`; `…Fragment1.PreviousCOR.Row2.Country` → `form1/Page1/PersonalDetails/PreviousCOR/Row2/Country`; the AliasNameIndicator exclGroup → `…/AliasName/AliasNameIndicator/AliasNameIndicator`; buttons (`match="none"`) → no data path; every resolved page-1 path passes `getDatasetValue`
+- [x] **1.3** Binding resolver `plugins/xfa/src/map/binding.ts`
+  - Test first on the real template: `form1.Page1.ButtonsHeader.Age` → `form1/Page1/Age`
+    (ButtonsHeader has `bind match="none"`); `…Fragment1.PreviousCOR.Row2.Country` →
+    `form1/Page1/PersonalDetails/PreviousCOR/Row2/Country`; the AliasNameIndicator exclGroup →
+    `…/AliasName/AliasNameIndicator/AliasNameIndicator`; buttons (`match="none"`) → no data path;
+    every resolved page-1 path passes `getDatasetValue`
   - _Requirements: 2.2, P2.2_
-- [ ] 1.4 Page-1 field table `plugins/xfa/src/map/fields.ts`
-  - Test first: FamilyName has caption "Family name (as shown on your passport…", `required: true`, `maxChars: 100`; DOBYear `maxChars: 4`; `CORDates.FromYr` is `role: "derived"`; field count under `form1.Page1` matches the inspect inventory
+  - _Design: §4.2_
+  - _Test: `tests/map-binding.test.ts`_
+
+- [x] **1.4** Page-1 field table `plugins/xfa/src/map/fields.ts`
+  - Test first: FamilyName has caption "Family name (as shown on your passport…", `required: true`,
+    `maxChars: 100`; DOBYear `maxChars: 4`; `CORDates.FromYr` is `role: "derived"`;
+    `ApplicationValidatedFlag` (access="protected") is `role: "derived"`; field count under
+    `form1.Page1` matches the inspect inventory
+  - Captions strip a leading `*` (the form's own required marker) and fall back to `<assist><speak>`
   - _Requirements: 3.1, 6.3_
-- [ ] 1.5 Choice options from `bindItems` + the `LOV` script object
-  - Test first: Citizenship has more than 150 options, each `{value: lic, label}`; Sex has its options; exclGroup AliasNameIndicator → `[{value:"Y"},{value:"N"}]` from child `<items>`
+  - _Design: §4.1_
+  - _Test: `tests/map-fields.test.ts`_
+
+- [x] **1.5** Choice options from `bindItems` + the `LOV` script object
+  - Test first: Citizenship has more than 150 options; Albania is `{value: "081", label: "Albania"}`;
+    Sex options resolved from GenderMelList; AliasNameIndicator exclGroup →
+    `[{value:"Y"},{value:"N"}]` from child `<items>`; blank options (lic="" and empty label) dropped
   - _Requirements: 6.4, 2.2_
-- [ ] 1.6 Source inventory + fallback translator `plugins/xfa/src/map/sources.ts`
-  - Every page-1 `<validate>` attribute, validate/calculate script, `<picture>` and behavioural event script (`exit`, `click`, `change`, `initialize`, `ready`) becomes a Rule (`unsupported`, reason "no translator yet", hash from design §3.1) or an `InertSource` (empty / comments-only)
+  - _Design: §4.1, §1.5_
+  - _Test: `tests/map-fields.test.ts`_
+
+- [ ] **1.6** Source inventory + fallback translator `plugins/xfa/src/map/sources.ts`
+  - Every page-1 `<validate>` attribute, validate/calculate script, `<picture>` and behavioural
+    event script (`exit`, `click`, `change`, `initialize`, `ready`) becomes a `Rule`
+    (`unsupported`, reason "no translator yet", hash per design §3.1) or an `InertSource`
+    (empty / comments-only)
   - `nullTest="error"` → supported `required` rule (the only deterministic translator in M1)
-  - Test first: page 1 has 34 validate scripts, 13 inert; coverage assertion (design §4.6) throws when a source is removed from the output
+  - Test first: page 1 has **33 validate scripts**, 13 inert, 20 with content (§1.2); **16
+    nullTest="error"** attributes on page 1; coverage assertion (design §4.6) throws when a source
+    is removed from the output
   - _Requirements: 2.1, 2.4, 2.7, 5.6_
-- [ ] 1.7 `plugins/xfa/cli/map.ts` + `npm run map -- <pdf> <out.json> [--scope] [--now]`; prints the coverage table
-  - Test first: two runs with the same `--now` give byte-identical JSON; output passes `parseModel`
-  - Commit `fixtures/imm5257/interaction_model.json` (no PDF bytes in it)
+  - _Design: §4.3, §4.6_
+  - _Test: `tests/map-sources.test.ts`_
+
+- [ ] **1.7** `plugins/xfa/cli/map.ts` + `npm run map -- <pdf> <out.json> [--scope] [--now]`;
+  prints coverage table
+  - Test first: two runs with the same `--now` give byte-identical JSON; output passes `parseModel`;
+    commit `fixtures/imm5257/interaction_model.json` (no PDF bytes)
   - _Requirements: 2.1, 2.7, 3.5, P1.1_
-- [ ] 1.8 `verifyModel` `plugins/xfa/src/verify-model.ts` (+ `npm run verify -- --model`)
-  - Test first: passes on the committed model; fails when one `scriptHash` is altered (P2.1), a `dataPath` is altered (P2.2), or a duplicate (`somPath`,`event`) has another hash (P3.2)
+  - _Design: §4_
+  - _Test: `tests/map-cli.test.ts`_
+
+- [ ] **1.8** `verifyModel` `plugins/xfa/src/verify-model.ts` (+ `npm run verify -- --model`)
+  - Test first: passes on the committed model; fails when one `scriptHash` is altered (P2.1), a
+    `dataPath` is altered (P2.2), or a duplicate (`somPath`, `event`) has another hash (P3.2)
   - _Requirements: 9.4, P2.1, P2.2, P3.2_
+  - _Design: §7_
+  - _Test: `tests/verify-model.test.ts`_
 
 ### Engine v0 + prepare
 
-- [ ] 1.9 `core/rule-engine.ts` v0: load gate, status gate, `required`, `fieldState`
-  - Test first (`tests/rule-engine.test.ts`): blank required field → issue with `somPath` and `caption`; `unsupported` rule not executed and listed in `skipped`; `needs-review` skipped unless an override with matching `ruleId`+`scriptHash` exists; override with a stale hash is ignored; forged rule kind → `EngineError("unknown-rule")`; same input twice → deep-equal output (P5.1)
+- [ ] **1.9** `core/rule-engine.ts` v0: load gate, status gate, `required`, `fieldState`
+  - Test first (`tests/rule-engine.test.ts`): blank required field → issue with `somPath` and
+    `caption`; `unsupported` rule not executed and listed in `skipped`; `needs-review` skipped
+    unless an override with matching `ruleId`+`scriptHash` exists; override with a stale hash is
+    ignored; forged rule kind → `EngineError("unknown-rule")`; same input twice → deep-equal output
+    (P5.1)
   - _Requirements: 5.1, 5.6, 5.7, 9.5, P5.1_
-- [ ] 1.10 `plugins/xfa/src/prepare.ts` `prepareXfa(original, model, values, {now})`
-  - Test first (`tests/prepare.test.ts`): wrong PDF hash → `form-mismatch`; unknown key → throws; remaining `error` issue → throws; synthetic page-1 values → `verifyFill` all ok and `renderCheck` shows the text values; first `len(original)` bytes unchanged (P8.2); `globalThis.fetch` and `XMLHttpRequest` replaced by throwing stubs during the call (P8.1); filename `imm5257-filled-2026-11-23.pdf` for that `now`
-  - Extend `fixtures/imm5257/synthetic_values.json` with fictional page-1 values (SOM-keyed copy for the app)
+  - _Design: §5.1, §5.2_
+  - _Test: `tests/rule-engine.test.ts`_
+
+- [ ] **1.10** `plugins/xfa/src/prepare.ts` `prepareXfa(original, model, values, {now})`
+  - Test first (`tests/prepare.test.ts`): wrong PDF hash → `form-mismatch`; unknown key → throws;
+    remaining `error` issue → throws; synthetic page-1 values → `verifyFill` all ok and
+    `renderCheck` shows the text values; first `len(original)` bytes unchanged (P8.2);
+    `globalThis.fetch` and `XMLHttpRequest` replaced by throwing stubs during the call (P8.1);
+    filename `imm5257-filled-2026-11-23.pdf` for that `now`
+  - Extend `fixtures/imm5257/synthetic_values.json` with fictional page-1 values (SOM-keyed)
   - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, P8.1, P8.2_
-- [ ] 1.11 Browser-safety test: no `node:` import is reachable from `core/` or `plugins/xfa/src/prepare.ts` (static import walk)
+  - _Design: §6.4_
+  - _Test: `tests/prepare.test.ts`_
+
+- [ ] **1.11** Browser-safety test: static import walk confirms no `node:` import is reachable from
+  `core/` or `plugins/xfa/src/prepare.ts`
   - _Requirements: 8.1_
+  - _Design: §6.1_
+  - _Test: `tests/browser-safety.test.ts`_
 
 ### App v0
 
-- [ ] 1.12 `apps/ircc-visa` Vite scaffold (vite pinned exact, `@vitejs/plugin-basic-ssl` pinned for LAN HTTPS); copies the verified fixture PDF into assets at build/dev; CSP meta; loads model with `parseModel`; fetches PDF from own origin and checks SHA-256, refusing on mismatch; "use my own copy" picker fallback
-  - Test first: `vite build` succeeds in `npm run build -w apps/ircc-visa`; `dist/` contains no `interaction_model` keys other than the model file, and no `reviewed/` data
+- [ ] **1.12** `apps/ircc-visa` Vite scaffold: vite and `@vitejs/plugin-basic-ssl` pinned exact;
+  Vite plugin copies the verified fixture PDF into assets at build/dev; CSP meta
+  (`connect-src 'none'`); loads model with `parseModel`; fetches PDF from own origin and checks
+  SHA-256, refusing on mismatch; "use my own copy" picker fallback
+  - Test first: `vite build` succeeds in `npm run build -w apps/ircc-visa`; `dist/` contains no
+    `reviewed/` data
   - _Requirements: 8.1, 8.5_
-- [ ] 1.13 `steps.ts` `buildSteps(model)` (pure) + section titles from the template
+  - _Design: §6.1_
+  - _Test: `tests/app-build.test.ts`_
+
+- [ ] **1.13** `steps.ts` `buildSteps(model)` (pure) + section titles from the template
   - Test first: every page-1 field appears in exactly one step (P6.1); steps in template order
   - _Requirements: 6.1, P6.1_
-- [ ] 1.14 Form renderer: one section per screen, progress, Back/Next, control mapping (text/date/select/radio), `*` required marker from `fieldState`, inline issues on input (150 ms debounce) and blur
-  - Test first: pure `controlFor(field)` mapping test (dateTimeEdit → `type=date`, choiceList → `select`, maxChars → `maxlength`)
+  - _Design: §6.2_
+  - _Test: `tests/steps.test.ts`_
+
+- [ ] **1.14** Form renderer: one section per screen, progress, Back/Next, control mapping
+  (`textEdit` → `input`, `dateTimeEdit` → `input type=date`, `choiceList` → `select`,
+  `exclGroup` → radio group), `*` required marker from `fieldState`, inline issues on input
+  (150 ms debounce) and blur
+  - Test first: pure `controlFor(field)` mapping (`dateTimeEdit` → `type=date`, `choiceList` →
+    `select`, `maxChars` → `maxlength`)
   - _Requirements: 6.1, 6.2, 6.3, 6.4_
-- [ ] 1.15 Review screen view-model `review.ts` (pure) + screen + gate
-  - Test first: lists every non-empty field (P7.1); lists every unsupported/needs-review rule, filled-field ones first (P7.2); `canDownload` false with an `error` issue or without acknowledgement; acknowledgement resets on value change
+  - _Design: §6.2_
+  - _Test: `tests/form-renderer.test.ts`_
+
+- [ ] **1.15** Review screen view-model `review.ts` (pure) + screen + gate
+  - Test first: lists every non-empty field (P7.1); lists every unsupported/needs-review rule,
+    filled-field ones first (P7.2); `canDownload` false with an `error` issue or without
+    acknowledgement; acknowledgement resets on value change
   - _Requirements: 7.1, 7.2, 7.4, 7.5, P7.1, P7.2_
-- [ ] 1.16 Download: `prepareXfa` → Blob → `<a download>`; screen explains "open on a computer in Adobe Acrobat Reader and press Validate"
+  - _Design: §6.3_
+  - _Test: `tests/review.test.ts`_
+
+- [ ] **1.16** Download: `prepareXfa` → Blob → `<a download>`; screen explains "open on a computer
+  in Adobe Acrobat Reader and press Validate"
   - _Requirements: 8.2, 8.4_
-- [ ] 1.17 **DEMO CHECKPOINT M1**: on a real phone over HTTPS, fill page 1 with fictional values → download → move to desktop → Adobe Acrobat Reader: values visible, no usage-rights warning. Record in `docs/adobe-check.md` (Reader version, OS, file SHA-256, screenshot). Fix-forward only what blocks this.
+  - _Design: §6.4_
+  - _Test: manual_
+
+- [ ] **1.17 DEMO CHECKPOINT M1:** on a real phone over HTTPS, fill page 1 with fictional values →
+  download → move to desktop → Adobe Acrobat Reader: values visible, no usage-rights warning.
+  Record in `docs/adobe-check.md` (Reader version, OS, file SHA-256, screenshot). Fix-forward only
+  what blocks this.
   - _Requirements: 6, 7, 8 (end to end)_
+  - _Design: §8 manual check_
 
-## M2: Deterministic translators for page 1 (Tue 11-24 → Wed 11-25)
+---
 
-- [ ] 2.1 `map/js-tokens.ts` tokenizer + inert / ui-only / blocklist classifiers
-  - Test first with real snippets: `//Nothing` → inert; `xfa.host.setFocus(DOBMonth)` change script → inert ui-only; `console.show();` → unsupported; `this.h = '1.3071in'` → unsupported (layout); `JavaScriptMessage.presence = "hidden"` → unsupported (layout); `xfa.resolveNode("a[" + i + "]")` → unsupported (dynamic SOM); `globValidatePressed.value = …` → unsupported (form state)
+## M2: Deterministic translators + MCP server (Tue 11-24 → Wed 11-25)
+
+### Deterministic translators
+
+- [ ] **2.1** `map/js-tokens.ts` tokenizer + inert / ui-only / blocklist classifiers
+  - Test first with real snippets: `//Nothing` → inert; `xfa.host.setFocus(DOBMonth)` change script
+    → inert ui-only; `console.show();` → unsupported; `this.h = '1.3071in'` → unsupported (layout);
+    `JavaScriptMessage.presence = "hidden"` → unsupported (layout);
+    `xfa.resolveNode("a[" + i + "]")` → unsupported (dynamic SOM);
+    `globValidatePressed.value = …` → unsupported (form state)
   - _Requirements: 2.2, 2.4_
-- [ ] 2.2 `core/picture.ts` compiler + interpreter for `num{99}`, `date{YYYY-MM-DD}`, the 3-alternative edit date picture; anything else → `unsupported`
-  - Test first: `num{99}` formats `3` → `03`, rejects `123`; date edit accepts `2026/11/21` and `20261121`, normalizes to `2026-11-21`, rejects `2026-02-30`; property `parse(format(x)) = x` over generated values
+  - _Design: §4.3, §4.4_
+  - _Test: `tests/map-tokens.test.ts`_
+
+- [ ] **2.2** `core/picture.ts` compiler + interpreter for `num{99}`, `date{YYYY-MM-DD}`, the
+  3-alternative edit date picture; anything else → `unsupported`
+  - Test first: `num{99}` formats `3` → `03`, rejects `123`; date edit accepts `2026/11/21` and
+    `20261121`, normalises to `2026-11-21`, rejects `2026-02-30`; property `parse(format(x)) = x`
+    over generated values
   - _Requirements: 2.6, 5.2_
-- [ ] 2.3 Script-object function extractor + `fnHash` (cut `function name(…) {…}` from `val`, `util`, `utilDates`, `color` by token-aware brace matching)
-  - Test first: extracts `val.validateName` and `util.validateFormat`; hash stable across runs; unbalanced input → throws
+  - _Design: §5.3_
+  - _Test: `tests/picture.test.ts`_
+
+- [ ] **2.3** Script-object function extractor + `fnHash` (cut `function name(…) {…}` from `val`,
+  `util`, `utilDates`, `color` by token-aware brace matching)
+  - Test first: extracts `val.validateName` and `util.validateFormat`; hash stable across runs;
+    unbalanced input → throws
   - _Requirements: 2.1, 3.3_
-- [ ] 2.4 Library-call matcher + XFA implicit SOM scoping
-  - Test first: `val.validateDOBDD(DOBYear, DOBMonth, this, ButtonsHeader.Age)` at DOBDay binds 4 absolute SOM paths; an ambiguous name → unsupported "ambiguous SOM reference"; extra statements → no match
+  - _Design: §4.3_
+  - _Test: `tests/map-extractor.test.ts`_
+
+- [ ] **2.4** Library-call matcher + XFA implicit SOM scoping
+  - Test first: `val.validateDOBDD(DOBYear, DOBMonth, this, ButtonsHeader.Age)` at DOBDay binds 4
+    absolute SOM paths; an ambiguous name → unsupported "ambiguous SOM reference"; extra statements
+    → no match
   - _Requirements: 2.2, 2.8_
-- [ ] 2.5 Reviewed library entries (agent-assisted, each with ≥ 2 cases): `val.validateName`, `validateOpenText`, `validatePOBText`, `validateUCI`, `validateDropDown` → `pattern` / `required` rules; regex copied verbatim from `util.validateFormat`
+  - _Design: §4.3_
+  - _Test: `tests/map-library.test.ts`_
+
+- [ ] **2.5** Reviewed library entries (agent-assisted via MCP, each with ≥ 2 cases):
+  `val.validateName`, `validateOpenText`, `validatePOBText`, `validateUCI`, `validateDropDown` →
+  `pattern` / `required` rules; regex copied verbatim from `util.validateFormat`
   - Test first (`tests/reviewed.test.ts`): runs all `cases`; library hash mismatch → `needs-review`
   - _Requirements: 2.3, 5.2, P2.1_
-- [ ] 2.6 DOB: `validateDOBYYYY` / `MM` / `DD` → `range` (1900..today's year, or stars), `range` 1..12, `dayOfMonth` (leap years), `clearIf` Age (Age stays derived and unwritten); engine gets `range`, `dayOfMonth`, `clearIf`
-  - Test first: 2026-02-29 rejected, 2024-02-29 accepted, year 1899 rejected, `****` accepted, with `now` injected
+  - _Design: §4.3, §4.5, §10_
+  - _Test: `tests/reviewed.test.ts`_
+
+- [ ] **2.6** DOB: `validateDOBYYYY` / `MM` / `DD` → `range`, `dayOfMonth`, `clearIf` Age; engine
+  gets `range`, `dayOfMonth`, `clearIf`
+  - Test first: 2026-02-29 rejected, 2024-02-29 accepted, year 1899 rejected, `****` accepted,
+    with `now` injected
   - _Requirements: 5.2, 5.3, 5.5_
-- [ ] 2.7 Dates: `validateDateWithHiddenFields` → `dateCompare` + `splitDate` into `CORDates.*`, `PCRDatesR1/R2.*`, `CWADates.*`; prepare writes the derived parts
-  - Test first: From after today → issue; valid From → `FromYr/FromMM/FromDD` in the prepared datasets (round-trip via `getDatasetValue`)
+  - _Design: §4.3, §5.2_
+  - _Test: `tests/rule-engine.test.ts`_
+
+- [ ] **2.7** Dates: `validateDateWithHiddenFields` → `dateCompare` + `splitDate` into
+  `CORDates.*`, `PCRDatesR1/R2.*`, `CWADates.*`; prepare writes the derived parts. Page 1 has
+  **9** exit scripts calling this function.
+  - Test first: From after today → issue; valid From → `FromYr/FromMM/FromDD` in prepared datasets
+    (round-trip via `getDatasetValue`)
   - _Requirements: 5.4, 5.5, 2.8_
-- [ ] 2.8 FormCalc: the 5 barcode echoes → unsupported "barcode: generated by Adobe on Validate"; empty page-count scripts → inert
+  - _Design: §4.3_
+  - _Test: `tests/rule-engine.test.ts`_
+
+- [ ] **2.8** FormCalc: the 5 barcode echoes → unsupported "barcode: generated by Adobe on
+  Validate"; empty page-count scripts → inert
   - _Requirements: 2.5_
-- [ ] 2.9 Regenerate the model; coverage table in the PR description; phone re-check that the new inline errors show
+  - _Design: §4.3_
+  - _Test: `tests/map-formcalc.test.ts`_
+
+- [ ] **2.9** Regenerate the model; coverage table in the commit description; phone re-check that
+  the new inline errors show
   - _Requirements: 2.7, 6.2_
-- [ ] **2.10 Cut decision 11-25:** second app (US court form) — cut unless 2.1–2.9 are done. Record the decision in `product.md`.
+
+- [ ] **2.10 Cut decision 11-25:** second app (US court form) — cut unless 2.1–2.9 are done.
+  Record the decision in `product.md`.
+
+### MCP server (Necropolis)
+
+- [ ] **M2.A** `tools/mcp-server/index.ts`: MCP server skeleton; registers the four tools;
+  `inspect_form` calls the existing `inspectXfa` pipeline
+  - Test first (`tests/mcp-server.test.ts`): server starts; `inspect_form` with the fixture PDF
+    returns a report with the correct field count
+  - _Requirements: 2.3_
+  - _Design: §10_
+  - _Test: `tests/mcp-server.test.ts`_
+
+- [ ] **M2.B** `get_script(somPath, event)`: reads the last-loaded template, returns source text,
+  SHA-256, and surrounding context (parent subform, field caption)
+  - Test first: `get_script("form1.Page1.PersonalDetails.UCIClientID", "validate")` returns the
+    correct text and hash matching the hash in `interaction_model.json`
+  - _Requirements: 2.3_
+  - _Design: §10.2_
+  - _Test: `tests/mcp-server.test.ts`_
+
+- [ ] **M2.C** `propose_rule(entry)`: validates against schema (hash matches template, citation is
+  substring of source, cases non-empty, all `RuleImpl` kinds known) and writes to `reviewed/` on
+  success
+  - Test first: valid entry is written; hash mismatch → error; missing citation → error; empty
+    cases → error; writing to a path outside `plugins/xfa/reviewed/` → error
+  - _Requirements: 2.3, P2.1_
+  - _Design: §10.2_
+  - _Test: `tests/mcp-server.test.ts`_
+
+- [ ] **M2.D** `run_rule_tests()`: runs `npm test -- --test-name-pattern reviewed` and returns
+  pass/fail counts; `.kiro/settings/mcp.json` updated with the necropolis server entry
+  - Test first: when reviewed tests pass, returns `{pass: n, fail: 0}`
+  - _Requirements: 2.3_
+  - _Design: §10.3, §10.4_
+  - _Test: `tests/mcp-server.test.ts`_
+
+---
 
 ## M3: Cross-field rules, provenance UI, proof (Thu 11-26 → Sat 11-28)
 
-- [ ] 3.1 Engine: `Cond`, `enabledIf` (fixed point, `clearWhenDisabled`), `requiredIf`, topological calculate order; cycle → map error
-  - Test first: P5.2 (A filled and B required → issue when B empty); disabled field excluded from validation and export
+- [ ] **3.1** Engine: `Cond`, `enabledIf` (fixed point, `clearWhenDisabled`), `requiredIf`,
+  topological calculate order; cycle → map error
+  - Test first: P5.2 (A filled and B required → issue when B empty); disabled field excluded from
+    validation and export
   - _Requirements: 5.4, P5.2_
-- [ ] 3.2 Reviewed site entries for page-1 behaviour, each with citation substring and cases: AliasNameIndicator Yes/No, PCRIndicator Yes/No, SameAsCORIndicator Yes/No, CurrentCOR/PreviousCOR/CWA `Status` exit ("06" → Other required; "03–05" → dates required), PreviousCOR Row3 validate (any filled → all required), MaritalStatus exit ("01"/"03" → marriage date + spouse names). VisaType "Transit" targets page 3, so it is recorded with reason "targets outside scope".
+  - _Design: §5.2_
+  - _Test: `tests/rule-engine.test.ts`_
+
+- [ ] **3.2** Reviewed site entries for page-1 behaviour (agent-assisted via MCP, each with
+  citation and cases): AliasNameIndicator Yes/No, PCRIndicator Yes/No, SameAsCORIndicator Yes/No,
+  CurrentCOR/PreviousCOR/CWA `Status` exit ("06" → Other required; "03–05" → dates required),
+  PreviousCOR Row3 validate (any filled → all required), MaritalStatus exit ("01"/"03" → marriage
+  date + spouse names). VisaType "Transit" targets page 3: recorded with reason "targets outside
+  scope".
   - _Requirements: 2.3, 2.8, 5.4, 6.5_
-- [ ] 3.3 Dependency graph `dependencies` + tests (PCRIndicator → PreviousCOR row fields)
+  - _Design: §4.5_
+  - _Test: `tests/reviewed.test.ts`_
+
+- [ ] **3.3** Dependency graph `dependencies` + tests (PCRIndicator → PreviousCOR row fields)
   - _Requirements: 2.8, 3.4_
-- [ ] 3.4 UI: hide/show on `fieldState.enabled` with the condition note; ⓘ skip-reason sheet; provenance detail on review (full hash, method, reason, ≤ 400-char excerpt stored at map time)
+  - _Design: §4.7_
+  - _Test: `tests/map-deps.test.ts`_
+
+- [ ] **3.4** UI: hide/show on `fieldState.enabled` with the condition note; ⓘ skip-reason sheet;
+  provenance detail on review (full hash, method, reason, ≤ 400-char excerpt stored at map time)
   - _Requirements: 6.5, 6.6, 7.3_
-- [ ] 3.5 `core/test-harness.ts` seeded generator (`PBT_SEED` replay) + `tests/properties.test.ts`: P4.1 × 100, P4.2 × 50, P5.1, P5.2, P6.1, P7.1, P7.2, P1.1, P1.2
+  - _Design: §6.2, §6.3_
+  - _Test: `tests/review.test.ts`_
+
+- [ ] **3.5** `core/test-harness.ts` seeded generator (`PBT_SEED` replay) +
+  `tests/properties.test.ts`: P4.1 × 100, P4.2 × 50, P5.1, P5.2, P6.1, P7.1, P7.2, P1.1, P1.2
   - _Requirements: 9.1, 9.2, 9.3, P1.1, P1.2, P4.1, P4.2_
-- [ ] 3.6 Differential tests: run the original `util.validateFormat` cases and `util.validateField` in `node:vm` with stubs; compare with our rules on generated inputs
+  - _Design: §8_
+  - _Test: `tests/properties.test.ts`_
+
+- [ ] **3.6** Differential tests: run original `util.validateFormat` and `val.validateDOBYYYY` in
+  `node:vm` with stubs; compare accept/reject with our rules on generated inputs
   - _Requirements: 2.3 (evidence for translations)_
-- [ ] 3.7 Verify R4.4: `PdfDocument.revisions()`; double fill → each `startxref` ≥ previous revision length
+  - _Design: §8_
+  - _Test: `tests/differential.test.ts`_
+
+- [ ] **3.7** Verify R4.4: `PdfDocument.revisions()`; double fill → each `startxref` ≥ previous
+  revision length
   - _Requirements: 4.4, P4.2_
-- [ ] 3.8 `npm run coverage` with 80 % line + branch thresholds on `fill.ts`, `datasets.ts`, `rule-engine.ts`
+  - _Design: §7_
+  - _Test: `tests/verify.test.ts`_
+
+- [ ] **3.8** `npm run coverage` with 80% line + branch thresholds on `fill.ts`, `datasets.ts`,
+  `rule-engine.ts`
   - _Requirements: P9.1_
-- [ ] 3.9 Guardian check in Kiro: save a file in `plugins/xfa/src`, confirm the hook fires, then break a test and confirm the failure is shown
+  - _Design: §8_
+  - _Test: `npm run coverage` exits 0_
+
+- [ ] **3.9** Guardian check in Kiro: save a file in `plugins/xfa/src`, confirm the hook fires,
+  then break a test and confirm the failure is shown; log to `docs/kiro-log.md`
   - _Requirements: 10.1–10.4, P10.1_
+  - _Design: §9_
+
+---
 
 ## M4: Freeze (Sun 11-29 → Mon 11-30)
 
-- [ ] 4.1 Full manual Adobe check (design §8 checklist, steps 1–6) on a PDF downloaded from the phone; record the Validate result as observed
+- [ ] **4.1** Full manual Adobe check (design §8 checklist) on a PDF downloaded from the phone;
+  record the Validate result as observed in `docs/adobe-check.md`
   - _Requirements: 8.2_
-- [ ] 4.2 README: phone demo steps, honest scope ("IMM 5257 page 1"), unsupported-rule count, not-affiliated notice
-- [ ] 4.3 **Feature freeze 2026-11-30**: tag `freeze-2026-11-30`; from here, only fixes for red tests or demo blockers
+
+- [ ] **4.2** README: phone demo steps, honest scope ("IMM 5257 page 1"), unsupported-rule count,
+  not-affiliated notice
+
+- [ ] **4.3 Feature freeze 2026-11-30:** tag `freeze-2026-11-30`; from here, only fixes for red
+  tests or demo blockers
+
+---
 
 ## Post-freeze (12-01 → 12-04)
 
-- [ ] 5.1 Demo video: phone fill → review with skipped rules → download → Adobe Reader
-- [ ] 5.2 **Submission 2026-12-04**
+- [ ] **5.1** Demo video: phone fill → review with skipped rules → download → Adobe Reader
+
+- [ ] **5.2 Submission 2026-12-04**
