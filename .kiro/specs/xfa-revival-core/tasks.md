@@ -41,7 +41,7 @@ without changing the flow. If time runs out, what ships is still truthful.
   - _Design: §9_
   - _Test: `tests/summon-plugin.test.ts`_
 
-- [ ] **0.3** Add `core` and `apps` to `tsconfig.json` `include`; add `"workspaces": ["apps/*"]` to
+- [x] **0.3** Add `core` and `apps` to `tsconfig.json` `include`; add `"workspaces": ["apps/*"]` to
   root `package.json`; `npm run typecheck` green
   - _Requirements: 3 (P3.1 depends on typecheck)_
   - _Design: §2_
