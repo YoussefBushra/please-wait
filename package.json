@@ -1,0 +1,12 @@
+{
+  "name": "please-wait",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch:fixtures": "node tools/fetch_fixture.mjs",
+    "test:roundtrip": "sh tests/roundtrip.sh"
+  },
+  "dependencies": {
+    "pdfjs-dist": "4.10.38"
+  }
+}

@@ -1,0 +1,7 @@
+# Official forms are downloaded by tools/fetch_fixture.mjs, never committed.
+fixtures/**/*.pdf
+out/
+node_modules/
+.venv/
+__pycache__/
+.DS_Store
