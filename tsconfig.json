@@ -12,5 +12,5 @@
     "verbatimModuleSyntax": true,
     "skipLibCheck": true
   },
-  "include": ["plugins", "tests", "tools"]
+  "include": ["plugins", "tests", "tools", "core", "apps"]
 }
