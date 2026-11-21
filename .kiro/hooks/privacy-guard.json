@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Privacy guard",
+      "trigger": "PostFileSave",
+      "description": "On save of any TypeScript, JavaScript or HTML file under apps/, flags fetch/XHR/WebSocket/sendBeacon, analytics or tracking libraries, third-party script tags, CDN imports, and storage of answers (localStorage, sessionStorage, IndexedDB, cookies). Reports file and line number.",
+      "matcher": "apps/.*\\.(ts|js|html)$",
+      "action": {
+        "type": "command",
+        "command": "cd \"$KIRO_WORKSPACE_ROOT\" && node --input-type=module <<'JSEOF'\nimport { readFileSync } from \"node:fs\";\nconst path = process.env.KIRO_FILE_PATH;\nif (!path || !/\\.(ts|js|html)$/.test(path)) process.exit(0);\nlet src;\ntry { src = readFileSync(path, \"utf8\"); } catch { process.exit(0); }\nconst lines = src.split(\"\\n\");\nconst findings = [];\nconst checks = [\n  { re: /\\bfetch\\s*\\(/, label: \"fetch() — no network calls allowed in apps/\" },\n  { re: /\\bnew\\s+XMLHttpRequest\\b/, label: \"XMLHttpRequest — no network calls allowed\" },\n  { re: /\\bnew\\s+WebSocket\\b/, label: \"WebSocket — no network calls allowed\" },\n  { re: /\\bnavigator\\.sendBeacon\\b/, label: \"sendBeacon — no network calls allowed\" },\n  { re: /\\blocalStorage\\b/, label: \"localStorage — do not persist applicant answers\" },\n  { re: /\\bsessionStorage\\b/, label: \"sessionStorage — do not persist applicant answers\" },\n  { re: /\\bindexedDB\\b/i, label: \"IndexedDB — do not persist applicant answers\" },\n  { re: /\\bdocument\\.cookie\\b/, label: \"document.cookie — do not persist applicant answers\" },\n  { re: /<script[^>]+src=[\"']https?:\\/\\/(?!localhost)/i, label: \"third-party script tag — no external scripts\" },\n  { re: /import[^'\"]*['\"]https?:\\/\\/(?!localhost)/i, label: \"external import — no CDN imports\" },\n  { re: /gtag|analytics|mixpanel|segment|intercom|hotjar|clarity/i, label: \"analytics/tracking library — not permitted\" },\n];\nfor (let i = 0; i < lines.length; i++) {\n  for (const { re, label } of checks) {\n    if (re.test(lines[i])) findings.push(`  ${path}:${i+1}: ${label}`);\n  }\n}\nif (findings.length > 0) {\n  console.error(`Privacy guard: ${findings.length} violation(s):\\n` + findings.join(\"\\n\"));\n  process.exit(1);\n}\nJSEOF",
+        "timeout": 15
+      }
+    }
+  ]
+}

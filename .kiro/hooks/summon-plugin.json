@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Summon a plugin",
+      "trigger": "UserPromptSubmit",
+      "matcher": "(?i)summon.*(plugin|plug-in)|new.*(plugin|plug-in)|scaffold.*(plugin|plug-in)",
+      "action": {
+        "type": "agent",
+        "prompt": "You are being asked to scaffold a new Necropolis Kit plugin.\n\n1. Ask the user for the plugin name in kebab-case (for example `lotus-forms`). Do not guess or suggest one.\n2. Run exactly this command from the repository root: `node tools/summon-plugin.ts <name>`\n3. If the command exits with code 2, the name is invalid or `plugins/<name>/` already exists. Show the exact message it printed and stop — do not create, move or overwrite any files yourself.\n4. If it exits with code 0, list every file it created and every package.json script it added. Tell the user that `tests/<name>.test.ts` is intentionally failing until the plugin's inspect verb is implemented, and that the guardian hook will stay red until then.\n\nDo not edit, complete or improve any generated stub in this step, and do not start implementing the plugin."
+      }
+    }
+  ]
+}

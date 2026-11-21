@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Guardian",
+      "trigger": "PostFileSave",
+      "description": "Runs npm test whenever a TypeScript file in plugins/ or core/ is saved. Reports failures with file and test name; stays quiet on a fully green run.",
+      "matcher": "(plugins|core)/.*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "cd \"$KIRO_WORKSPACE_ROOT\" && result=$(npm test 2>&1); code=$?; if [ $code -ne 0 ]; then echo \"$result\" | grep -E '(✖|FAIL|Error|AssertionError)' | head -20; echo \"Guardian: $code test failure(s) — fix before committing.\"; exit 1; fi",
+        "timeout": 120
+      }
+    }
+  ]
+}
