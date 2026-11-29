@@ -8,6 +8,7 @@ import { sha256Hex } from "../../../../core/provenance.ts";
 import type { Field, Option, UiType } from "../../../../core/schema.ts";
 import { childElements, parseXml } from "../datasets.ts";
 import { resolveDataPathIn } from "./binding.ts";
+import { collectScope } from "./scope.ts";
 import { choiceOptions, exclGroupOptions, loadLov, type LovTable } from "./options.ts";
 
 const UI_KINDS: Record<string, UiType> = {
@@ -22,8 +23,6 @@ const UI_KINDS: Record<string, UiType> = {
   signature: "signature",
 };
 
-const SOM_KINDS = ["field", "exclGroup", "subform", "area"];
-
 const NEVER_WRITTEN: UiType[] = ["button", "barcode", "signature"];
 
 /** Fields and exclGroups under the scope prefixes, in template order.
@@ -31,46 +30,14 @@ const NEVER_WRITTEN: UiType[] = ["button", "barcode", "signature"];
 export async function extractFields(templateXml: string, scope: string[]): Promise<Field[]> {
   const root = parseXml(templateXml).documentElement!;
   const serializer = new XMLSerializer();
-  const found: { el: Element; chain: string[]; prefix: string; name: string; duplicate: boolean }[] = [];
-
-  const walk = (container: Element, chain: string[]) => {
-    const seen = new Map<string, number>();
-    const kids = childElements(container);
-    for (const el of kids) {
-      const n = el.getAttribute("name");
-      if (n && SOM_KINDS.includes(el.localName ?? "")) seen.set(n, (seen.get(n) ?? 0) + 1);
-    }
-    const index = new Map<string, number>();
-    for (const el of kids) {
-      const base = el.getAttribute("name");
-      let name = base;
-      const kind = el.localName;
-      // Same-named siblings are legal XFA; SOM tells them apart as Name[1], Name[2]...
-      let duplicate = false;
-      if (base && SOM_KINDS.includes(kind ?? "") && (seen.get(base) ?? 0) > 1) {
-        duplicate = true;
-        const i = index.get(base) ?? 0;
-        index.set(base, i + 1);
-        if (i > 0) name = `${base}[${i}]`;
-      }
-      if (kind === "subform" || kind === "area") {
-        if (duplicate && name) throw new Error(`duplicate-named container ${[...chain, name].join(".")}`);
-        const next = name ? [...chain, name] : chain;
-        if (relevant(next.join("."), scope)) walk(el, next);
-      } else if ((kind === "field" || kind === "exclGroup") && name) {
-        const som = [...chain, name].join(".");
-        const prefix = scope.find((p) => som === p || som.startsWith(p + "."));
-        if (prefix !== undefined) found.push({ el, chain, prefix, name, duplicate });
-      }
-    }
-  };
-  walk(root, []);
+  const found = collectScope(root, scope).filter(
+    (n) => (n.kind === "field" || n.kind === "exclGroup") && !n.inExclGroup,
+  );
 
   let lovTable: LovTable | undefined;
   const lov = () => (lovTable ??= loadLov(root));
   const out: Field[] = [];
-  for (const { el, chain, prefix, name, duplicate } of found) {
-    const somPath = [...chain, name].join(".");
+  for (const { el, somPath, chain, prefix, duplicate } of found) {
     const uiType = el.localName === "exclGroup" ? "exclGroup" : widgetKind(el, somPath);
     const dataPath = resolveDataPathIn(root, somPath) ?? "";
     // The resolver follows the first match only, so a duplicated bound name cannot be trusted.
@@ -90,11 +57,6 @@ export async function extractFields(templateXml: string, scope: string[]): Promi
     });
   }
   return out;
-}
-
-/** A subform path matters when it is on the way to a scope prefix or inside one. */
-function relevant(path: string, scope: string[]): boolean {
-  return scope.some((p) => p === path || p.startsWith(path + ".") || path.startsWith(p + "."));
 }
 
 function widgetKind(field: Element, somPath: string): UiType {

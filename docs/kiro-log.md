@@ -14,3 +14,4 @@ One dated line per meaningful event: what was asked, what was produced, what was
 - 2026-11-29: Commit 5f4986d said tasks 1.3-1.5 were done, but only 1.3 (binding.ts) exists; fields.ts and its tests are missing. Reopened 1.4 and 1.5 in tasks.md.
 - 2026-11-29: Task 1.4 done: map/fields.ts, 77 page-1 entries (74 fields + 3 exclGroups); same-named siblings (ValidateButton) get SOM [n] indexes, duplicate bound names throw.
 - 2026-11-29: Task 1.5 done: map/options.ts (LOV, static items, exclGroup). Spec changed first: exclGroup order is template order, bindItems plus non-blank static items stays unresolved.
+- 2026-11-29: Task 1.6 done: map/scope.ts + map/sources.ts. Page 1: 16 nullTest=error rules (supported), 33 validate scripts (13 inert, 20 unsupported), coverage assertion enforced. Ancestor subforms of the scope (form1) are not scanned.

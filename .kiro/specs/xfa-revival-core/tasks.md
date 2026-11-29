@@ -103,7 +103,7 @@ without changing the flow. If time runs out, what ships is still truthful.
   - _Design: §4.1, §1.5_
   - _Test: `tests/map-fields.test.ts`_
 
-- [ ] **1.6** Source inventory + fallback translator `plugins/xfa/src/map/sources.ts`
+- [x] **1.6** Source inventory + fallback translator `plugins/xfa/src/map/sources.ts`
   - Every page-1 `<validate>` attribute, validate/calculate script, `<picture>` and behavioural
     event script (`exit`, `click`, `change`, `initialize`, `ready`) becomes a `Rule`
     (`unsupported`, reason "no translator yet", hash per design §3.1) or an `InertSource`
