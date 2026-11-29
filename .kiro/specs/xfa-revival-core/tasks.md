@@ -93,10 +93,12 @@ without changing the flow. If time runs out, what ships is still truthful.
   - _Design: §4.1_
   - _Test: `tests/map-fields.test.ts`_
 
-- [ ] **1.5** Choice options from `bindItems` + the `LOV` script object
+- [x] **1.5** Choice options from `bindItems` + the `LOV` script object
   - Test first: Citizenship has more than 150 options; Albania is `{value: "081", label: "Albania"}`;
     Sex options resolved from GenderMelList; AliasNameIndicator exclGroup →
-    `[{value:"Y"},{value:"N"}]` from child `<items>`; blank options (lic="" and empty label) dropped
+    `[{N, "No"}, {Y, "Yes"}]` (any order) from each child field's `<items>` and caption; blank options (lic="" and empty label) dropped; static-only lists pair display/save `<items>`;
+    a list with `bindItems` plus non-blank static items is left without options (fail closed;
+    1.6 reports it `unsupported`) — on page 1 that is the PreviousCOR `Status` list with "Student"/"05"
   - _Requirements: 6.4, 2.2_
   - _Design: §4.1, §1.5_
   - _Test: `tests/map-fields.test.ts`_
