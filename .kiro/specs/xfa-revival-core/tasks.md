@@ -83,7 +83,7 @@ without changing the flow. If time runs out, what ships is still truthful.
   - _Design: §4.2_
   - _Test: `tests/map-binding.test.ts`_
 
-- [ ] **1.4** Page-1 field table `plugins/xfa/src/map/fields.ts`
+- [x] **1.4** Page-1 field table `plugins/xfa/src/map/fields.ts`
   - Test first: FamilyName has caption "Family name (as shown on your passport…", `required: true`,
     `maxChars: 100`; DOBYear `maxChars: 4`; `CORDates.FromYr` is `role: "derived"`;
     `ApplicationValidatedFlag` (access="protected") is `role: "derived"`; field count under

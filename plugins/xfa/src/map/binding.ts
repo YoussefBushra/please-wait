@@ -15,12 +15,16 @@ import { childElements, parseXml } from "../datasets.ts";
 /** Returns the datasets slash-path for a template SOM path, or null if the
  *  field/node has no data binding (e.g. buttons, decorative draws). */
 export function resolveDataPath(templateXml: string, somPath: string): string | null {
-  const dom = parseXml(templateXml);
+  return resolveDataPathIn(parseXml(templateXml).documentElement!, somPath);
+}
+
+/** Same as resolveDataPath, for a template root that is already parsed. */
+export function resolveDataPathIn(root: Element, somPath: string): string | null {
   const parts = somPath.split(".");
 
   // Walk the DOM following the SOM path segments.
   // At each step we look for a child element (subform, field, exclGroup) with the given name.
-  let node: Element = dom.documentElement!;
+  let node: Element = root;
   const chain: Array<{ name: string; transparent: boolean }> = [];
 
   for (let i = 0; i < parts.length; i++) {
