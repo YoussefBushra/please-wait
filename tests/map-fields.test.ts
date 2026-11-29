@@ -76,3 +76,46 @@ test("somPaths are unique and every field has a section", () => {
 test("scope filter: a prefix that matches nothing yields no fields", async () => {
   assert.deepEqual(await extractFields(TEMPLATE, ["form1.NoSuchPage"]), []);
 });
+
+// ── Task 1.5: choice options ────────────────────────────────────────────────
+test("Citizenship has more than 150 options; Albania is {081, Albania}", () => {
+  const f = bySom("form1.Page1.PersonalDetails.Citizenship.Citizenship");
+  assert.ok(f.options && f.options.length > 150, `got ${f.options?.length}`);
+  assert.deepEqual(f.options.find((o) => o.label === "Albania"), { value: "081", label: "Albania" });
+});
+
+test("Sex options come from GenderMelList and the blank placeholder is dropped", () => {
+  const f = fields.find((x) => x.somPath.endsWith(".Sex"));
+  assert.ok(f?.options && f.options.length > 0);
+  assert.ok(f.options.every((o) => o.value !== "" || o.label !== ""));
+  assert.ok(f.options.every((o) => o.label.length > 0));
+});
+
+test("AliasNameIndicator exclGroup options come from the child <items>", () => {
+  const f = fields.find((x) => x.somPath.endsWith(".AliasNameIndicator"));
+  assert.ok(f?.options);
+  assert.deepEqual(
+    [...f.options].sort((a, b) => a.value.localeCompare(b.value)),
+    [{ value: "N", label: "No" }, { value: "Y", label: "Yes" }],
+  );
+});
+
+test("static-only list (VisaType) pairs display and save items", () => {
+  const f = fields.find((x) => x.somPath.endsWith(".VisaType"));
+  assert.ok(f?.options);
+  assert.ok(f.options.length >= 2);
+  assert.ok(f.options.every((o) => o.value && o.label));
+});
+
+test("bindItems that also carry non-blank static items are left unresolved (fail closed)", () => {
+  // One PreviousCOR Status list has a static "Student"/"05" item next to bindItems.
+  const ambiguous = fields.filter((f) => f.uiType === "choiceList" && f.options === undefined);
+  assert.ok(ambiguous.length >= 1);
+  assert.ok(ambiguous.every((f) => f.somPath.endsWith(".Status")));
+});
+
+test("every other choiceList on page 1 has options", () => {
+  for (const f of fields.filter((x) => x.uiType === "choiceList" && !x.somPath.endsWith(".Status"))) {
+    assert.ok(f.options && f.options.length > 0, f.somPath);
+  }
+});

@@ -5,9 +5,10 @@
 // labelled fallback, <assist><speak>; unknown widget kinds throw (fail closed).
 import { XMLSerializer, type Element } from "@xmldom/xmldom";
 import { sha256Hex } from "../../../../core/provenance.ts";
-import type { Field, UiType } from "../../../../core/schema.ts";
+import type { Field, Option, UiType } from "../../../../core/schema.ts";
 import { childElements, parseXml } from "../datasets.ts";
 import { resolveDataPathIn } from "./binding.ts";
+import { choiceOptions, exclGroupOptions, loadLov, type LovTable } from "./options.ts";
 
 const UI_KINDS: Record<string, UiType> = {
   textEdit: "textEdit",
@@ -65,6 +66,8 @@ export async function extractFields(templateXml: string, scope: string[]): Promi
   };
   walk(root, []);
 
+  let lovTable: LovTable | undefined;
+  const lov = () => (lovTable ??= loadLov(root));
   const out: Field[] = [];
   for (const { el, chain, prefix, name, duplicate } of found) {
     const somPath = [...chain, name].join(".");
@@ -81,6 +84,7 @@ export async function extractFields(templateXml: string, scope: string[]): Promi
       maxChars: maxCharsOf(el),
       role: isDerived(el, uiType) ? "derived" : "input",
       section: sectionOf(chain, prefix),
+      ...optionsOf(el, uiType, lov),
       ...picturesOf(el),
       sourceSha256: await sha256Hex(serializer.serializeToString(el)),
     });
@@ -161,4 +165,11 @@ function picturesOf(el: Element): { pictures?: Field["pictures"] } {
   if (display) pictures.display = display;
   if (data) pictures.data = data;
   return Object.keys(pictures).length ? { pictures } : {};
+}
+
+function optionsOf(el: Element, uiType: UiType, lov: () => LovTable): { options?: Option[] } {
+  let options: Option[] | null = null;
+  if (uiType === "choiceList") options = choiceOptions(el, lov());
+  else if (uiType === "exclGroup") options = exclGroupOptions(el, (f) => captionOf(f));
+  return options ? { options } : {};
 }
