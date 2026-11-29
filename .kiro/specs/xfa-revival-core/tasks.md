@@ -83,7 +83,7 @@ without changing the flow. If time runs out, what ships is still truthful.
   - _Design: §4.2_
   - _Test: `tests/map-binding.test.ts`_
 
-- [x] **1.4** Page-1 field table `plugins/xfa/src/map/fields.ts`
+- [ ] **1.4** Page-1 field table `plugins/xfa/src/map/fields.ts`
   - Test first: FamilyName has caption "Family name (as shown on your passport…", `required: true`,
     `maxChars: 100`; DOBYear `maxChars: 4`; `CORDates.FromYr` is `role: "derived"`;
     `ApplicationValidatedFlag` (access="protected") is `role: "derived"`; field count under
@@ -93,7 +93,7 @@ without changing the flow. If time runs out, what ships is still truthful.
   - _Design: §4.1_
   - _Test: `tests/map-fields.test.ts`_
 
-- [x] **1.5** Choice options from `bindItems` + the `LOV` script object
+- [ ] **1.5** Choice options from `bindItems` + the `LOV` script object
   - Test first: Citizenship has more than 150 options; Albania is `{value: "081", label: "Albania"}`;
     Sex options resolved from GenderMelList; AliasNameIndicator exclGroup →
     `[{value:"Y"},{value:"N"}]` from child `<items>`; blank options (lic="" and empty label) dropped
