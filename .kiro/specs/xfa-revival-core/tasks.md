@@ -429,8 +429,8 @@ before 2.3–2.6.
   - _Design: §7_
   - _Test: `tests/verify.test.ts`_
 
-- [ ] **3.8** `npm run coverage` with 80% line + branch thresholds on `fill.ts`, `datasets.ts`,
-  `rule-engine.ts`
+- [x] **3.8** `npm run coverage` with 80% line + branch thresholds on `fill.ts`, `datasets.ts`,
+  `rule-engine.ts` (and `core/picture.ts`). Measured 2026-11-30: lines 98.75%, branches 92.08%
   - _Requirements: P9.1_
   - _Design: §8_
   - _Test: `npm run coverage` exits 0_

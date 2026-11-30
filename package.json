@@ -12,6 +12,7 @@
     "inspect": "node plugins/xfa/cli/inspect.ts",
     "fill": "node plugins/xfa/cli/fill.ts",
     "verify": "node plugins/xfa/cli/verify.ts",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-include=plugins/xfa/src/fill.ts --test-coverage-include=plugins/xfa/src/datasets.ts --test-coverage-include=core/rule-engine.ts --test-coverage-include=core/picture.ts \"tests/**/*.test.ts\"",
     "map": "node plugins/xfa/cli/map.ts"
   },
   "dependencies": {

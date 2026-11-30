@@ -834,7 +834,7 @@ covered (gap named), ✗ open.
 | 6.1–6.6 | §6.2 | 1.13, 1.14, X.3 | `steps` (steps, `controlFor`), headless Chrome run, phone | ◐ renderer DOM has no unit test |
 | 7.1–7.5 | §6.3 | 1.15 | `steps` (review view-model), phone | ◐ provenance sheet manual only |
 | 8.1–8.5 | §6.4 | 1.10–1.12, 1.16, 1.17 | `prepare`, `browser-safety`, `app-build`, render check, `docs/adobe-check.md` | ✓ |
-| 9.1–9.5 | §8 | 3.5, 3.8 | `properties` (seeded harness, `PBT_SEED` replay), `picture` property | ◐ no coverage gate (3.8) |
+| 9.1–9.5 | §8 | 3.5, 3.8 | `properties` (seeded harness, `PBT_SEED` replay), `picture` property, `npm run coverage` (80% lines + branches) | ✓ |
 | 10.1–10.4 | §9 | 0.1 | hook file | ◐ manual check in Kiro (3.9) open |
 | 11.1–11.5 | §9 | 0.2 | `summon-plugin` | ✓ |
 | MCP server | §10 | M2.A–M2.D | none | ✗ |
