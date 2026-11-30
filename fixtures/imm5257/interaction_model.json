@@ -7038,6 +7038,13 @@
       "why": "empty"
     },
     {
+      "detail": "moves keyboard focus to the next box; changes no data",
+      "eventOrElement": "event:change",
+      "scriptHash": "c19e344a0fc8841e23d74fb98960f0ad1deec42e42adefafea6ca70d7f177245",
+      "somPath": "form1.Page1.PersonalDetails.DOBYear",
+      "why": "ui-only"
+    },
+    {
       "eventOrElement": "event:enter",
       "scriptHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "somPath": "form1.Page1.PersonalDetails.DOBMonth",
@@ -7054,6 +7061,13 @@
       "scriptHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "somPath": "form1.Page1.PersonalDetails.DOBMonth",
       "why": "empty"
+    },
+    {
+      "detail": "moves keyboard focus to the next box; changes no data",
+      "eventOrElement": "event:change",
+      "scriptHash": "b01bb907626789eb9e13e387a512df3756265bb92056a6fc0ab8bd661bb59860",
+      "somPath": "form1.Page1.PersonalDetails.DOBMonth",
+      "why": "ui-only"
     },
     {
       "eventOrElement": "event:enter",
@@ -7316,7 +7330,7 @@
         "sourceSomPath": "form1.Page1.Header.Button1",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
+      "reason": "uses the Acrobat debug console (console.*)",
       "ruleType": "cross-field",
       "scriptHash": "69dbdcb39df62ed179c29998d4c30d8c15f96e464f5d9f1400a5aebc91dc4f21",
       "severity": "error",
@@ -7335,7 +7349,7 @@
         "sourceSomPath": "form1.Page1.ButtonsHeader.ValidateButton",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
+      "reason": "reads or writes shared form state (globValidatePressed)",
       "ruleType": "cross-field",
       "scriptHash": "ab0d974b82449327e2762fbb34049e90973b3e4d4cf4d364a7352d2204b1f8c8",
       "severity": "error",
@@ -7354,7 +7368,7 @@
         "sourceSomPath": "form1.Page1.ButtonsHeader.ValidateButton[1]",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
+      "reason": "reads or writes shared form state (globValidatePressed)",
       "ruleType": "cross-field",
       "scriptHash": "55c5a68209d1669b31bc41174395efb5cc7b52cf59df9beed0f29a7aca4e1556",
       "severity": "error",
@@ -7411,7 +7425,7 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.UCIClientID",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
+      "reason": "changes layout or visibility (presence/size/position)",
       "ruleType": "cross-field",
       "scriptHash": "e217959f153e87cce06d9df42e2b8f08b91b84915a35ee2f9d3d932168df4ca2",
       "severity": "error",
@@ -7741,25 +7755,6 @@
       "status": "unsupported"
     },
     {
-      "eventOrElement": "event:change",
-      "id": "form1.Page1.PersonalDetails.DOBYear|event:change",
-      "implementation": null,
-      "provenance": {
-        "language": "javascript",
-        "scriptHash": "c19e344a0fc8841e23d74fb98960f0ad1deec42e42adefafea6ca70d7f177245",
-        "sourceEvent": "event:change",
-        "sourceKind": "script",
-        "sourceSomPath": "form1.Page1.PersonalDetails.DOBYear",
-        "translationMethod": "deterministic"
-      },
-      "reason": "no translator yet",
-      "ruleType": "cross-field",
-      "scriptHash": "c19e344a0fc8841e23d74fb98960f0ad1deec42e42adefafea6ca70d7f177245",
-      "severity": "error",
-      "somPath": "form1.Page1.PersonalDetails.DOBYear",
-      "status": "unsupported"
-    },
-    {
       "eventOrElement": "validate@nullTest",
       "id": "form1.Page1.PersonalDetails.DOBMonth|validate@nullTest",
       "implementation": {
@@ -7850,25 +7845,6 @@
       "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
-      "severity": "error",
-      "somPath": "form1.Page1.PersonalDetails.DOBMonth",
-      "status": "unsupported"
-    },
-    {
-      "eventOrElement": "event:change",
-      "id": "form1.Page1.PersonalDetails.DOBMonth|event:change",
-      "implementation": null,
-      "provenance": {
-        "language": "javascript",
-        "scriptHash": "b01bb907626789eb9e13e387a512df3756265bb92056a6fc0ab8bd661bb59860",
-        "sourceEvent": "event:change",
-        "sourceKind": "script",
-        "sourceSomPath": "form1.Page1.PersonalDetails.DOBMonth",
-        "translationMethod": "deterministic"
-      },
-      "reason": "no translator yet",
-      "ruleType": "cross-field",
-      "scriptHash": "b01bb907626789eb9e13e387a512df3756265bb92056a6fc0ab8bd661bb59860",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.DOBMonth",
       "status": "unsupported"
@@ -8204,7 +8180,7 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.Other",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
+      "reason": "reads or writes shared form state (globValidatePressed)",
       "ruleType": "cross-field",
       "scriptHash": "9575ffd5e4315ace4e5ab82264514dcfe18e4aaa6d9c0c34ba3070ddc7fb660c",
       "severity": "error",
@@ -8505,7 +8481,7 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Other",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
+      "reason": "reads or writes shared form state (globValidatePressed)",
       "ruleType": "cross-field",
       "scriptHash": "456ef6659a276725711e0c8e3770b483a5089db9a43f73ede70ef30686d24121",
       "severity": "error",
@@ -8764,7 +8740,7 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Other",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
+      "reason": "reads or writes shared form state (globValidatePressed)",
       "ruleType": "cross-field",
       "scriptHash": "41e1216216c71faffb1902e0fd1e1ad6226b68781b036e50427f9f0e808c67b5",
       "severity": "error",
@@ -9065,7 +9041,7 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Other",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
+      "reason": "reads or writes shared form state (globValidatePressed)",
       "ruleType": "cross-field",
       "scriptHash": "37110f3b4fa1393ab91688be8cfcb22004db637ddc5c55172497017ea2887467",
       "severity": "error",
@@ -9230,7 +9206,7 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.ApplicationValidatedFlag",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
+      "reason": "reads or writes shared form state (globValidatePressed)",
       "ruleType": "cross-field",
       "scriptHash": "a6049f869e7edd743ec97687660301ecc70aabafd0ecca51847ee0b7113ed064",
       "severity": "error",
@@ -9420,7 +9396,7 @@
         "sourceSomPath": "form1.Page1.OfficeUseOnly",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
+      "reason": "changes layout or visibility (presence/size/position)",
       "ruleType": "cross-field",
       "scriptHash": "535d9c1f17c307ff3b61b0a055d55be9d761ccef9d10fa2591ab222a89f3d4e0",
       "severity": "error",

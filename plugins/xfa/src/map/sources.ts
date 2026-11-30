@@ -11,6 +11,7 @@ import type {
 } from "../../../../core/schema.ts";
 import { childElements, parseXml } from "../datasets.ts";
 import { extractFields } from "./fields.ts";
+import { classifyScript } from "./js-tokens.ts";
 import { collectScope } from "./scope.ts";
 
 export interface Source {
@@ -76,7 +77,10 @@ export async function mapSources(templateXml: string, scope: string[]): Promise<
     const hash = await sha256Hex(s.text);
     const dead = deadWhy(s);
     if (dead) {
-      inert.push({ somPath: s.somPath, eventOrElement: s.eventOrElement, scriptHash: hash, why: dead });
+      inert.push({
+        somPath: s.somPath, eventOrElement: s.eventOrElement, scriptHash: hash, why: dead.why,
+        ...(dead.detail ? { detail: dead.detail } : {}),
+      });
     } else {
       rules.push(translate(s, hash));
     }
@@ -113,12 +117,15 @@ function ownerSources(owner: Element, somPath: string): Omit<Source, "key">[] {
       if (OWNER_KINDS.includes(name)) continue; // belongs to a nested owner
       const parent = el.localName ?? "";
       if (name === "script") {
+        const language = languageOf(c);
+        const blocked = language.language === "javascript" ? classifyScript(c.textContent ?? "") : null;
         out.push({
           somPath,
           eventOrElement: scriptLabel(el),
           kind: "script",
           text: c.textContent ?? "",
-          ...languageOf(c),
+          ...language,
+          ...(blocked?.kind === "unsupported" ? { reason: blocked.reason } : {}),
           severity: parent === "validate" ? validateSeverity : "error",
         });
       } else if (name === "picture") {
@@ -163,12 +170,12 @@ function languageOf(script: Element): { language?: "javascript" | "formcalc" } {
   return {};
 }
 
-function deadWhy(s: Source): InertWhy | null {
+function deadWhy(s: Source): { why: InertWhy; detail?: string } | null {
   if (s.kind !== "script" && s.kind !== "picture") return null;
-  if (s.text.trim() === "") return "empty";
+  if (s.text.trim() === "") return { why: "empty" };
   if (s.kind === "script" && s.language === "javascript") {
-    const code = s.text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n\r]*/g, "");
-    if (code.trim() === "") return "comments-only";
+    const c = classifyScript(s.text);
+    if (c?.kind === "inert") return { why: c.why, ...(c.detail ? { detail: c.detail } : {}) };
   }
   return null;
 }

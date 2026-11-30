@@ -216,7 +216,7 @@ without changing the flow. If time runs out, what ships is still truthful.
 
 ### Deterministic translators
 
-- [ ] **2.1** `map/js-tokens.ts` tokenizer + inert / ui-only / blocklist classifiers
+- [x] **2.1** `map/js-tokens.ts` tokenizer + inert / ui-only / blocklist classifiers
   - Test first with real snippets: `//Nothing` → inert; `xfa.host.setFocus(DOBMonth)` change script
     → inert ui-only; `console.show();` → unsupported; `this.h = '1.3071in'` → unsupported (layout);
     `JavaScriptMessage.presence = "hidden"` → unsupported (layout);
