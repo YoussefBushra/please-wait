@@ -24,9 +24,12 @@ test("index.html has a CSP with connect-src 'none' and no external scripts", () 
   assert.doesNotMatch(html, /<script[^>]+src="https?:/);
 });
 
-test("dist contains no reviewed/ data", () => {
+test("dist contains no reviewed/ data (provenance may cite the file path, but not its contents)", () => {
   for (const f of files(DIST)) {
     assert.ok(!f.includes("reviewed"), f);
-    if (/\.(js|html|css)$/.test(f)) assert.doesNotMatch(readFileSync(f, "utf8"), /plugins\/xfa\/reviewed/, f);
+    if (/\.(js|html|css)$/.test(f)) {
+      const text = readFileSync(f, "utf8");
+      assert.doesNotMatch(text, /translationNote|"cases"|"citation"|"ignored"/, f);
+    }
   }
 });

@@ -26,6 +26,7 @@ function rule(id: string, owner: string, impl: RuleImpl): Rule {
 }
 function withRules(...rules: Rule[]): InteractionModel {
   const m = structuredClone(base);
+  m.rules = m.rules.filter((r) => !r.id.startsWith("validateForm#")); // isolate the engine from reviewed data
   m.rules.push(...rules);
   return m;
 }

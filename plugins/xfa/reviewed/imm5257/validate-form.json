@@ -7,7 +7,10 @@
   },
   "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
   "method": "agent-assisted",
-  "reviewed": null,
+  "reviewed": {
+    "by": "youssefbushra",
+    "at": "2026-11-30"
+  },
   "entries": [
     {
       "fn": "validateNames",
