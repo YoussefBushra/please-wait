@@ -214,6 +214,37 @@ without changing the flow. If time runs out, what ships is still truthful.
 
 ## M2: Deterministic translators + MCP server (Tue 11-24 → Wed 11-25)
 
+### Pulled forward after the first Adobe check (2026-11-30)
+
+The first real Adobe Validate cleared answers that the app had accepted (alias Yes/No with alias
+names filled; Status not "06" with "Other" text; citizen-type Status with dates). These tasks come
+before 2.3–2.6.
+
+- [ ] **X.1** Engine: `Cond`, `enabledIf` (fixed point, `clearWhenDisabled`), `dateCompare`,
+  `splitDate`; disabled fields are excluded from validation and export; `today` from `opts.now`
+  in local time
+  - Test first: disabled target's value is dropped from `values` and has no required issue;
+    `dateCompare` From > today → issue; `splitDate` writes Yr/MM/DD; same input twice → same output
+  - _Requirements: 5.4, 5.5, P5.1, P5.2_
+  - _Design: §5.2_
+  - _Test: `tests/rule-engine-xfield.test.ts`_
+
+- [ ] **X.2** `plugins/xfa/reviewed/imm5257/validate-form.json`: translations of
+  `validateNames`, `validateCOR`, `validatePCOR`, `validateCWA`, `validateMaritalStatus` (page 1),
+  each with citation, `ignored`, and positive + negative cases; `map` binds them by `scriptHash` +
+  `fnHash`; unreviewed → `needs-review`
+  - Test first (`tests/reviewed.test.ts`): every case passes through the real engine; citation is a
+    substring of the cut function; altered `fnHash` → `needs-review`; `reviewed: null` →
+    `needs-review`
+  - _Requirements: 2.3, 5.4, P2.1_
+  - _Design: §4.5_
+  - _Test: `tests/reviewed.test.ts`_
+
+- [ ] **X.3** App: hide disabled fields with a note; prepare writes `splitDate` outputs; the
+  row-3 Status list is resolved or explained
+  - _Requirements: 6.5, 8.1_
+  - _Test: `tests/prepare.test.ts`, manual Adobe re-check_
+
 ### Deterministic translators
 
 - [x] **2.1** `map/js-tokens.ts` tokenizer + inert / ui-only / blocklist classifiers

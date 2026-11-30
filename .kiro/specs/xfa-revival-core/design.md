@@ -464,6 +464,35 @@ Rules for this data:
 5. **Never at runtime.** The app loads `interaction_model.json` only. The `reviewed/` folder is not
    bundled.
 
+**Form-level Validate functions (added 2026-11-30 after the first Adobe check).** Adobe's
+Validate button runs `validateCompletedForm()` in the `validateForm` script object (under `form1`
+`<variables>`). For page 1 it calls `validateNames`, `validateCOR`, `validatePCOR`, `validateCWA`
+and `validateMaritalStatus`, which **clear** answers they consider contradictory (for example the
+alias Yes/No answer when it is No but alias names are filled, or a Status when "Other" text is
+filled but the status is not "06"). These functions are the source of truth for page-1 cross-field
+behaviour, so reviewed entries may cite them instead of the per-field click/exit scripts:
+
+```jsonc
+// plugins/xfa/reviewed/imm5257/validate-form.json
+{ "source": { "somPath": "form1", "event": "variables", "script": "validateForm",
+              "scriptHash": "<sha256 of the whole script object>" },
+  "translatedBy": "Kiro (agent-assisted)", "method": "agent-assisted",
+  "reviewed": null,                       // or { "by": "<person>", "at": "<ISO date>" }
+  "entries": [{ "fn": "validateNames", "fnHash": "<sha256 of the cut function>",
+                "citation": "<verbatim excerpt of the function>",
+                "rules": [{ "id": "…", "owner": "<field SOM>", "ruleType": "cross-field",
+                            "severity": "error", "impl": { "kind": "enabledIf", … } }],
+                "ignored": ["color.mark*: UI colouring", …],
+                "cases": [{ "values": { … }, "expect": { "enabled": { … }, "issues": [ … ] } }] }] }
+```
+
+`map` binds an entry only when both `scriptHash` and `fnHash` match the current template; a
+mismatch gives `needs-review` with reason "source changed since translation". An entry with
+`reviewed: null` also gives `needs-review` with reason "translation not yet reviewed by a person":
+the engine skips it until a person signs it off. The per-field click/exit scripts these entries
+supersede stay in the model as `unsupported` (they are still not executed); the review screen
+lists them as before.
+
 ### 4.6 Coverage assertion (supports P2.1, R5.6, R7.2)
 
 After translation, every source found in §4.3 must appear exactly once as a `Rule` or an
