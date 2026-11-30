@@ -486,7 +486,10 @@ behaviour, so reviewed entries may cite them instead of the per-field click/exit
                 "cases": [{ "values": { … }, "expect": { "enabled": { … }, "issues": [ … ] } }] }] }
 ```
 
-`map` binds an entry only when both `scriptHash` and `fnHash` match the current template; a
+An entry may also list `extraSources` (`somPath`, `event`, `scriptHash`, `citation`) when the
+function triggers a field script, e.g. `oPCORInd.Yes.execEvent("click")`. Rules built from these
+entries carry `provenance.translatedBy` (pdf-rules: every translated rule names its translator).
+`map` binds an entry only when `scriptHash`, `fnHash` and every `extraSources[].scriptHash` match the current template; a
 mismatch gives `needs-review` with reason "source changed since translation". An entry with
 `reviewed: null` also gives `needs-review` with reason "translation not yet reviewed by a person":
 the engine skips it until a person signs it off. The per-field click/exit scripts these entries
