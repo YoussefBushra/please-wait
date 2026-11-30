@@ -410,8 +410,9 @@ before 2.3–2.6.
   - _Design: §6.2, §6.3_
   - _Test: `tests/review.test.ts`_
 
-- [ ] **3.5** `core/test-harness.ts` seeded generator (`PBT_SEED` replay) +
+- [x] **3.5** `core/test-harness.ts` seeded generator (`PBT_SEED` replay) +
   `tests/properties.test.ts`: P4.1 × 100, P4.2 × 50, P5.1, P5.2, P6.1, P7.1, P7.2, P1.1, P1.2
+  (P4.1/P4.2 × 100/50 run on the minimal synthetic form; P4.1 on IMM 5257 × 3, to keep `npm test` fast)
   - _Requirements: 9.1, 9.2, 9.3, P1.1, P1.2, P4.1, P4.2_
   - _Design: §8_
   - _Test: `tests/properties.test.ts`_

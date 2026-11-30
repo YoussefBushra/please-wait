@@ -817,7 +817,7 @@ covered (gap named), ✗ open.
 
 | Req | Design § | Task IDs | Verified by | Status |
 |---|---|---|---|---|
-| 1.1–1.5 | §2 (existing `inspect.ts`) | 1.3–1.7 | `map-binding`, `map-fields`, `map-sources` on the real template | ◐ no P1.1 idempotence / P1.2 sum test for `inspect` |
+| 1.1–1.5 | §2 (existing `inspect.ts`) | 1.3–1.7, 3.5 | `map-binding`, `map-fields`, `map-sources`, `properties` (P1.1, P1.2) | ✓ |
 | 2.1 | §3.1, §4 | 1.6–1.8 | `map-sources` (hashes), `map-cli` (determinism), `verify-model` (P2.1) | ✓ |
 | 2.2 | §4.3 | 2.1–2.3 | `map-tokens`, `map-extractor` | ✓ |
 | 2.3 | §4.5, §10 | X.2, 2.5, 2.6 | `reviewed.test` (cases through the engine, citations, hash binding) | ✓ (MCP path ✗) |
@@ -834,7 +834,7 @@ covered (gap named), ✗ open.
 | 6.1–6.6 | §6.2 | 1.13, 1.14, X.3 | `steps` (steps, `controlFor`), headless Chrome run, phone | ◐ renderer DOM has no unit test |
 | 7.1–7.5 | §6.3 | 1.15 | `steps` (review view-model), phone | ◐ provenance sheet manual only |
 | 8.1–8.5 | §6.4 | 1.10–1.12, 1.16, 1.17 | `prepare`, `browser-safety`, `app-build`, render check, `docs/adobe-check.md` | ✓ |
-| 9.1–9.5 | §8 | 3.5, 3.8 | engine/picture properties only | ◐ no seeded harness, no coverage gate |
+| 9.1–9.5 | §8 | 3.5, 3.8 | `properties` (seeded harness, `PBT_SEED` replay), `picture` property | ◐ no coverage gate (3.8) |
 | 10.1–10.4 | §9 | 0.1 | hook file | ◐ manual check in Kiro (3.9) open |
 | 11.1–11.5 | §9 | 0.2 | `summon-plugin` | ✓ |
 | MCP server | §10 | M2.A–M2.D | none | ✗ |

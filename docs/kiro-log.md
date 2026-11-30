@@ -37,3 +37,4 @@ One dated line per meaningful event: what was asked, what was produced, what was
 - 2026-11-30: Adobe check 3 (docs/adobe-check.md): with 109 rules active, Validate reports only the page-2 question 11; page 1 clean.
 - 2026-11-30: Task 2.11 code: dob-whole-and-duplicate-name.json (6 rules: whole DOB not after today with star handling, 4 forbidden star combinations, alias ≠ real name); engine/schema gained forbidIf, datePartsCompare, matches; notEqualFields defined. Needs review.
 - 2026-11-30: Task 3.3 done: dependency graph built from translated rules only (untranslated scripts add no edges; design §4.7 asked for those too, not done).
+- 2026-11-30: Task 3.5 done: core/test-harness.ts (seeded, PBT_SEED replay) and tests/properties.test.ts (P1.1, P1.2, P4.1 x100 + x3 on IMM 5257, P4.2 x50, P5.1, P5.2, P6.1, P7.1, P7.2).
