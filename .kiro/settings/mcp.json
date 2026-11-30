@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "necropolis": {
+      "command": "node",
+      "args": ["tools/mcp-server/index.ts"],
+      "env": { "PDF_PATH": "fixtures/imm5257/imm5257e.pdf" },
+      "disabled": false
+    }
+  }
+}
