@@ -22,8 +22,8 @@ without changing the flow. If time runs out, what ships is still truthful.
 | **M1 Phone demo** | Sat 11-21 → Mon 11-23 | fill page 1 on a phone → download the official PDF → desktop Adobe Reader shows the values, UR3 intact |
 | **M2 Deterministic rules + MCP** | Tue 11-24 → Wed 11-25 | page-1 library calls, pictures, dates translated; MCP server operational; **cut decision for second app 11-25** |
 | **M3 Cross-field + proof** | Thu 11-26 → Sat 11-28 | enable/require logic, provenance UI, property tests, differential tests, coverage ≥ 80% |
-| **M4 Freeze** | Sun 11-29 → **Mon 11-30** | final Adobe check recorded, docs, no open red tests |
-| Post-freeze | 12-01 → **Fri 12-04** | bug fixes only, demo video, submission |
+| **M4 Freeze** | Sun 11-29 → **Wed 12-02** (moved from 11-30 on 2026-11-30) | final Adobe check recorded, docs, no open red tests |
+| Post-freeze | 12-03 → **Fri 12-04** | bug fixes only, demo video, submission |
 
 ---
 
@@ -449,7 +449,7 @@ before 2.3–2.6.
 
 ---
 
-## M4: Freeze (Sun 11-29 → Mon 11-30)
+## M4: Freeze (Sun 11-29 → Wed 12-02)
 
 - [ ] **4.1** Full manual Adobe check (design §8 checklist) on a PDF downloaded from the phone;
   record the Validate result as observed in `docs/adobe-check.md`
@@ -458,12 +458,12 @@ before 2.3–2.6.
 - [x] **4.2** README: phone demo steps, honest scope ("IMM 5257 page 1"), unsupported-rule count,
   not-affiliated notice
 
-- [ ] **4.3 Feature freeze 2026-11-30:** tag `freeze-2026-11-30`; from here, only fixes for red
+- [ ] **4.3 Feature freeze 2026-12-02:** tag `freeze-2026-12-02`; from here, only fixes for red
   tests or demo blockers
 
 ---
 
-## Post-freeze (12-01 → 12-04)
+## Post-freeze (12-03 → 12-04)
 
 - [ ] **5.1** Demo video: phone fill → review with skipped rules → download → Adobe Reader
 
