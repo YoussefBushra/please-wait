@@ -5,6 +5,7 @@
 // content is an `unsupported` rule, so it is shown to the applicant and never silently passes.
 // Browser-compatible, no node: imports.
 import type { Element } from "@xmldom/xmldom";
+import { compilePicture } from "../../../../core/picture.ts";
 import { sha256Hex } from "../../../../core/provenance.ts";
 import type {
   InertSource, InertWhy, Rule, RuleType, Severity, SourceKind,
@@ -205,6 +206,20 @@ function translate(s: Source, scriptHash: string): Rule {
       implementation: { kind: "required", emptyValues: [""] },
       provenance,
     };
+  }
+  if (s.kind === "picture") {
+    const role = { "picture:edit": "edit", "picture:display": "display", "picture:data": "data" }[s.eventOrElement.replace(/#\d+$/, "")] as
+      | "edit" | "display" | "data" | undefined;
+    const clause = role ? compilePicture(s.text) : null;
+    if (role && clause) {
+      return {
+        ...base,
+        status: "supported",
+        ruleType: "picture",
+        implementation: { kind: "picture", role, clause },
+        provenance,
+      };
+    }
   }
   return {
     ...base,

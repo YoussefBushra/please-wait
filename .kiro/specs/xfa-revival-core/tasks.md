@@ -226,7 +226,7 @@ without changing the flow. If time runs out, what ships is still truthful.
   - _Design: §4.3, §4.4_
   - _Test: `tests/map-tokens.test.ts`_
 
-- [ ] **2.2** `core/picture.ts` compiler + interpreter for `num{99}`, `date{YYYY-MM-DD}`, the
+- [x] **2.2** `core/picture.ts` compiler + interpreter for `num{99}`, `date{YYYY-MM-DD}`, the
   3-alternative edit date picture; anything else → `unsupported`
   - Test first: `num{99}` formats `3` → `03`, rejects `123`; date edit accepts `2026/11/21` and
     `20261121`, normalises to `2026-11-21`, rejects `2026-02-30`; property `parse(format(x)) = x`

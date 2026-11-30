@@ -7779,7 +7779,14 @@
     {
       "eventOrElement": "picture:edit",
       "id": "form1.Page1.PersonalDetails.DOBMonth|picture:edit",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "kind": "num",
+          "width": 2
+        },
+        "kind": "picture",
+        "role": "edit"
+      },
       "provenance": {
         "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
         "sourceEvent": "picture:edit",
@@ -7787,12 +7794,11 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.DOBMonth",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.DOBMonth",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "validate",
@@ -7816,7 +7822,14 @@
     {
       "eventOrElement": "picture:display",
       "id": "form1.Page1.PersonalDetails.DOBMonth|picture:display",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "kind": "num",
+          "width": 2
+        },
+        "kind": "picture",
+        "role": "display"
+      },
       "provenance": {
         "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
         "sourceEvent": "picture:display",
@@ -7824,17 +7837,23 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.DOBMonth",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.DOBMonth",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "picture:data",
       "id": "form1.Page1.PersonalDetails.DOBMonth|picture:data",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "kind": "num",
+          "width": 2
+        },
+        "kind": "picture",
+        "role": "data"
+      },
       "provenance": {
         "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
         "sourceEvent": "picture:data",
@@ -7842,12 +7861,11 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.DOBMonth",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.DOBMonth",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "validate@nullTest",
@@ -7874,7 +7892,14 @@
     {
       "eventOrElement": "picture:edit",
       "id": "form1.Page1.PersonalDetails.DOBDay|picture:edit",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "kind": "num",
+          "width": 2
+        },
+        "kind": "picture",
+        "role": "edit"
+      },
       "provenance": {
         "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
         "sourceEvent": "picture:edit",
@@ -7882,17 +7907,23 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.DOBDay",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.DOBDay",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "picture:display",
       "id": "form1.Page1.PersonalDetails.DOBDay|picture:display",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "kind": "num",
+          "width": 2
+        },
+        "kind": "picture",
+        "role": "display"
+      },
       "provenance": {
         "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
         "sourceEvent": "picture:display",
@@ -7900,17 +7931,23 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.DOBDay",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.DOBDay",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "picture:data",
       "id": "form1.Page1.PersonalDetails.DOBDay|picture:data",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "kind": "num",
+          "width": 2
+        },
+        "kind": "picture",
+        "role": "data"
+      },
       "provenance": {
         "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
         "sourceEvent": "picture:data",
@@ -7918,12 +7955,11 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.DOBDay",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.DOBDay",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "validate",
@@ -8190,7 +8226,27 @@
     {
       "eventOrElement": "picture:edit",
       "id": "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate|picture:edit",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "clauses": [
+            {
+              "kind": "date",
+              "pattern": "YYYY-MM-DD"
+            },
+            {
+              "kind": "date",
+              "pattern": "YYYYMMDD"
+            },
+            {
+              "kind": "date",
+              "pattern": "YYYY/MM/DD"
+            }
+          ],
+          "kind": "alternatives"
+        },
+        "kind": "picture",
+        "role": "edit"
+      },
       "provenance": {
         "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
         "sourceEvent": "picture:edit",
@@ -8198,17 +8254,23 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "picture:display",
       "id": "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate|picture:display",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "kind": "date",
+          "pattern": "YYYY-MM-DD"
+        },
+        "kind": "picture",
+        "role": "display"
+      },
       "provenance": {
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:display",
@@ -8216,17 +8278,23 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "picture:data",
       "id": "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate|picture:data",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "kind": "date",
+          "pattern": "YYYY-MM-DD"
+        },
+        "kind": "picture",
+        "role": "data"
+      },
       "provenance": {
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:data",
@@ -8234,12 +8302,11 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "event:exit",
@@ -8263,7 +8330,27 @@
     {
       "eventOrElement": "picture:edit",
       "id": "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate|picture:edit",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "clauses": [
+            {
+              "kind": "date",
+              "pattern": "YYYY-MM-DD"
+            },
+            {
+              "kind": "date",
+              "pattern": "YYYYMMDD"
+            },
+            {
+              "kind": "date",
+              "pattern": "YYYY/MM/DD"
+            }
+          ],
+          "kind": "alternatives"
+        },
+        "kind": "picture",
+        "role": "edit"
+      },
       "provenance": {
         "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
         "sourceEvent": "picture:edit",
@@ -8271,17 +8358,23 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "picture:display",
       "id": "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate|picture:display",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "kind": "date",
+          "pattern": "YYYY-MM-DD"
+        },
+        "kind": "picture",
+        "role": "display"
+      },
       "provenance": {
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:display",
@@ -8289,17 +8382,23 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "picture:data",
       "id": "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate|picture:data",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "kind": "date",
+          "pattern": "YYYY-MM-DD"
+        },
+        "kind": "picture",
+        "role": "data"
+      },
       "provenance": {
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:data",
@@ -8307,12 +8406,11 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "event:exit",
@@ -8491,7 +8589,27 @@
     {
       "eventOrElement": "picture:edit",
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate|picture:edit",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "clauses": [
+            {
+              "kind": "date",
+              "pattern": "YYYY-MM-DD"
+            },
+            {
+              "kind": "date",
+              "pattern": "YYYYMMDD"
+            },
+            {
+              "kind": "date",
+              "pattern": "YYYY/MM/DD"
+            }
+          ],
+          "kind": "alternatives"
+        },
+        "kind": "picture",
+        "role": "edit"
+      },
       "provenance": {
         "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
         "sourceEvent": "picture:edit",
@@ -8499,17 +8617,23 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "picture:display",
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate|picture:display",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "kind": "date",
+          "pattern": "YYYY-MM-DD"
+        },
+        "kind": "picture",
+        "role": "display"
+      },
       "provenance": {
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:display",
@@ -8517,17 +8641,23 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "picture:data",
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate|picture:data",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "kind": "date",
+          "pattern": "YYYY-MM-DD"
+        },
+        "kind": "picture",
+        "role": "data"
+      },
       "provenance": {
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:data",
@@ -8535,12 +8665,11 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "event:exit",
@@ -8564,7 +8693,27 @@
     {
       "eventOrElement": "picture:edit",
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate|picture:edit",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "clauses": [
+            {
+              "kind": "date",
+              "pattern": "YYYY-MM-DD"
+            },
+            {
+              "kind": "date",
+              "pattern": "YYYYMMDD"
+            },
+            {
+              "kind": "date",
+              "pattern": "YYYY/MM/DD"
+            }
+          ],
+          "kind": "alternatives"
+        },
+        "kind": "picture",
+        "role": "edit"
+      },
       "provenance": {
         "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
         "sourceEvent": "picture:edit",
@@ -8572,17 +8721,23 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "picture:display",
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate|picture:display",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "kind": "date",
+          "pattern": "YYYY-MM-DD"
+        },
+        "kind": "picture",
+        "role": "display"
+      },
       "provenance": {
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:display",
@@ -8590,17 +8745,23 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "picture:data",
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate|picture:data",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "kind": "date",
+          "pattern": "YYYY-MM-DD"
+        },
+        "kind": "picture",
+        "role": "data"
+      },
       "provenance": {
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:data",
@@ -8608,12 +8769,11 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "event:exit",
@@ -8750,7 +8910,27 @@
     {
       "eventOrElement": "picture:edit",
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate|picture:edit",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "clauses": [
+            {
+              "kind": "date",
+              "pattern": "YYYY-MM-DD"
+            },
+            {
+              "kind": "date",
+              "pattern": "YYYYMMDD"
+            },
+            {
+              "kind": "date",
+              "pattern": "YYYY/MM/DD"
+            }
+          ],
+          "kind": "alternatives"
+        },
+        "kind": "picture",
+        "role": "edit"
+      },
       "provenance": {
         "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
         "sourceEvent": "picture:edit",
@@ -8758,17 +8938,23 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "picture:display",
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate|picture:display",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "kind": "date",
+          "pattern": "YYYY-MM-DD"
+        },
+        "kind": "picture",
+        "role": "display"
+      },
       "provenance": {
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:display",
@@ -8776,17 +8962,23 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "picture:data",
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate|picture:data",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "kind": "date",
+          "pattern": "YYYY-MM-DD"
+        },
+        "kind": "picture",
+        "role": "data"
+      },
       "provenance": {
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:data",
@@ -8794,12 +8986,11 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "event:exit",
@@ -8823,7 +9014,27 @@
     {
       "eventOrElement": "picture:edit",
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate|picture:edit",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "clauses": [
+            {
+              "kind": "date",
+              "pattern": "YYYY-MM-DD"
+            },
+            {
+              "kind": "date",
+              "pattern": "YYYYMMDD"
+            },
+            {
+              "kind": "date",
+              "pattern": "YYYY/MM/DD"
+            }
+          ],
+          "kind": "alternatives"
+        },
+        "kind": "picture",
+        "role": "edit"
+      },
       "provenance": {
         "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
         "sourceEvent": "picture:edit",
@@ -8831,17 +9042,23 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "picture:display",
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate|picture:display",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "kind": "date",
+          "pattern": "YYYY-MM-DD"
+        },
+        "kind": "picture",
+        "role": "display"
+      },
       "provenance": {
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:display",
@@ -8849,17 +9066,23 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "picture:data",
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate|picture:data",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "kind": "date",
+          "pattern": "YYYY-MM-DD"
+        },
+        "kind": "picture",
+        "role": "data"
+      },
       "provenance": {
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:data",
@@ -8867,12 +9090,11 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "event:exit",
@@ -9051,7 +9273,27 @@
     {
       "eventOrElement": "picture:edit",
       "id": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate|picture:edit",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "clauses": [
+            {
+              "kind": "date",
+              "pattern": "YYYY-MM-DD"
+            },
+            {
+              "kind": "date",
+              "pattern": "YYYYMMDD"
+            },
+            {
+              "kind": "date",
+              "pattern": "YYYY/MM/DD"
+            }
+          ],
+          "kind": "alternatives"
+        },
+        "kind": "picture",
+        "role": "edit"
+      },
       "provenance": {
         "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
         "sourceEvent": "picture:edit",
@@ -9059,17 +9301,23 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "picture:display",
       "id": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate|picture:display",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "kind": "date",
+          "pattern": "YYYY-MM-DD"
+        },
+        "kind": "picture",
+        "role": "display"
+      },
       "provenance": {
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:display",
@@ -9077,17 +9325,23 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "picture:data",
       "id": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate|picture:data",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "kind": "date",
+          "pattern": "YYYY-MM-DD"
+        },
+        "kind": "picture",
+        "role": "data"
+      },
       "provenance": {
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:data",
@@ -9095,12 +9349,11 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "event:exit",
@@ -9124,7 +9377,27 @@
     {
       "eventOrElement": "picture:edit",
       "id": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate|picture:edit",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "clauses": [
+            {
+              "kind": "date",
+              "pattern": "YYYY-MM-DD"
+            },
+            {
+              "kind": "date",
+              "pattern": "YYYYMMDD"
+            },
+            {
+              "kind": "date",
+              "pattern": "YYYY/MM/DD"
+            }
+          ],
+          "kind": "alternatives"
+        },
+        "kind": "picture",
+        "role": "edit"
+      },
       "provenance": {
         "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
         "sourceEvent": "picture:edit",
@@ -9132,17 +9405,23 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "picture:display",
       "id": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate|picture:display",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "kind": "date",
+          "pattern": "YYYY-MM-DD"
+        },
+        "kind": "picture",
+        "role": "display"
+      },
       "provenance": {
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:display",
@@ -9150,17 +9429,23 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "picture:data",
       "id": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate|picture:data",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "kind": "date",
+          "pattern": "YYYY-MM-DD"
+        },
+        "kind": "picture",
+        "role": "data"
+      },
       "provenance": {
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:data",
@@ -9168,12 +9453,11 @@
         "sourceSomPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "event:exit",
@@ -9276,7 +9560,27 @@
     {
       "eventOrElement": "picture:edit",
       "id": "form1.Page1.MaritalStatus.SectionA.DateOfMarriage|picture:edit",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "clauses": [
+            {
+              "kind": "date",
+              "pattern": "YYYY-MM-DD"
+            },
+            {
+              "kind": "date",
+              "pattern": "YYYYMMDD"
+            },
+            {
+              "kind": "date",
+              "pattern": "YYYY/MM/DD"
+            }
+          ],
+          "kind": "alternatives"
+        },
+        "kind": "picture",
+        "role": "edit"
+      },
       "provenance": {
         "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
         "sourceEvent": "picture:edit",
@@ -9284,17 +9588,23 @@
         "sourceSomPath": "form1.Page1.MaritalStatus.SectionA.DateOfMarriage",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
       "severity": "error",
       "somPath": "form1.Page1.MaritalStatus.SectionA.DateOfMarriage",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "picture:display",
       "id": "form1.Page1.MaritalStatus.SectionA.DateOfMarriage|picture:display",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "kind": "date",
+          "pattern": "YYYY-MM-DD"
+        },
+        "kind": "picture",
+        "role": "display"
+      },
       "provenance": {
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:display",
@@ -9302,17 +9612,23 @@
         "sourceSomPath": "form1.Page1.MaritalStatus.SectionA.DateOfMarriage",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
       "severity": "error",
       "somPath": "form1.Page1.MaritalStatus.SectionA.DateOfMarriage",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "picture:data",
       "id": "form1.Page1.MaritalStatus.SectionA.DateOfMarriage|picture:data",
-      "implementation": null,
+      "implementation": {
+        "clause": {
+          "kind": "date",
+          "pattern": "YYYY-MM-DD"
+        },
+        "kind": "picture",
+        "role": "data"
+      },
       "provenance": {
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:data",
@@ -9320,12 +9636,11 @@
         "sourceSomPath": "form1.Page1.MaritalStatus.SectionA.DateOfMarriage",
         "translationMethod": "deterministic"
       },
-      "reason": "no translator yet",
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
       "severity": "error",
       "somPath": "form1.Page1.MaritalStatus.SectionA.DateOfMarriage",
-      "status": "unsupported"
+      "status": "supported"
     },
     {
       "eventOrElement": "event:exit",

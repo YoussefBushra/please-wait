@@ -1,6 +1,7 @@
 // prepare verb: validated answers → the original official PDF with values written back.
 // Browser-compatible: Uint8Array, TextEncoder, crypto.subtle, CompressionStream only.
 // Design §6.4. Fails closed at every step.
+import { dataValue } from "../../../core/picture.ts";
 import { evaluate, type ValueMap } from "../../../core/rule-engine.ts";
 import { sha256Hex } from "../../../core/provenance.ts";
 import type { InteractionModel } from "../../../core/schema.ts";
@@ -43,7 +44,11 @@ export async function prepareXfa(
   // 4. SOM path → data path. Blank answers are not written.
   const dataValues: Record<string, string> = {};
   for (const [key, value] of Object.entries(values)) {
-    if (value !== "") dataValues[fields.get(key)!.dataPath] = value;
+    if (value === "") continue;
+    const field = fields.get(key)!;
+    const written = dataValue(model.rules.filter((r) => r.somPath === key), value.trim());
+    if (written === null) throw new PdfError("invalid-values", `${field.caption}: does not fit the form's format`);
+    dataValues[field.dataPath] = written;
   }
 
   // 5. Write back as an incremental update, then verify before offering the file.

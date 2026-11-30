@@ -1,6 +1,7 @@
 // Client-side rule engine, v0: load gate, status gate, `required`, fieldState.
 // Pure and deterministic: no I/O, no clock reads, no randomness. Design §5.
 // Fail closed: a supported rule the engine cannot run throws instead of passing.
+import { matchPicture } from "./picture.ts";
 import type { InteractionModel, Rule, Severity } from "./schema.ts";
 
 export type ValueMap = Record<string, string>;
@@ -64,6 +65,26 @@ export function evaluate(model: InteractionModel, input: ValueMap, _opts: Engine
       continue;
     }
     const impl = r.implementation;
+    if (impl.kind === "picture") {
+      if (!field) throw new EngineError("unknown-rule", `rule ${r.id}: picture rule needs a field owner`);
+      if (impl.role === "display" || field.role === "derived") continue; // display only formats
+      const value = (input[r.somPath] ?? "").trim();
+      if (value === "") continue; // emptiness is the required rule's business
+      // A data picture applies to the value after the edit picture has normalised it.
+      const editRule = model.rules.find((x) => x.somPath === r.somPath && x.status === "supported"
+        && x.implementation?.kind === "picture" && x.implementation.role === "edit");
+      let candidate: string | null = value;
+      if (impl.role === "data" && editRule?.implementation?.kind === "picture") {
+        candidate = matchPicture(editRule.implementation.clause, value);
+      }
+      if (candidate === null || matchPicture(impl.clause, candidate) === null) {
+        issues.push({
+          ruleId: r.id, somPath: r.somPath, caption: field.caption, severity: r.severity, code: "picture",
+          message: r.message ?? `${field.caption}: this does not match the format the form expects`,
+        });
+      }
+      continue;
+    }
     if (impl.kind !== "required") {
       throw new EngineError("unimplemented-rule", `rule ${r.id}: engine cannot run "${impl.kind}" yet`);
     }
