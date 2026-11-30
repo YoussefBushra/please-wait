@@ -1,0 +1,416 @@
+{
+  "source": {
+    "somPath": "form1",
+    "event": "variables",
+    "script": "util",
+    "scriptHash": "b5956957a4785ee177bda7a493e946629c5f5182fef34542d9e7ccebe1045503"
+  },
+  "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+  "method": "agent-assisted",
+  "reviewed": null,
+  "entries": [
+    {
+      "fn": "validateFormat",
+      "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+      "citation": "case \"Name\":",
+      "alsoFunctions": [
+        {
+          "script": "val",
+          "fn": "validateName",
+          "fnHash": "758627f8c0c94c04e91353bb4f99d33a36f94898e869e9994533b7422f25115e",
+          "citation": "util.validateFormat(\"Name\", oField.rawValue)"
+        },
+        {
+          "script": "validateForm",
+          "fn": "validateNames",
+          "fnHash": "3358ac8bcdfd3a20dade27ebee05910d81d273978cfea096ae125a660d17b12a",
+          "citation": "processField(oFamilyName, validateName, oFamilyName);"
+        },
+        {
+          "script": "validateForm",
+          "fn": "validateMaritalStatus",
+          "fnHash": "638b8a916162ef896167b232897cfd33e840db9f22b77fac8bc3685f75ff1d51",
+          "citation": "processField(oSpouseFamName, validateName, oSpouseFamName);"
+        }
+      ],
+      "rules": [
+        {
+          "id": "name-family",
+          "owner": "form1.Page1.PersonalDetails.Name.FamilyName",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Use letters, spaces, hyphens and apostrophes only",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[a-zA-Za-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s][a-zA-Z-'a-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s]*$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#Name"
+          }
+        },
+        {
+          "id": "name-given",
+          "owner": "form1.Page1.PersonalDetails.Name.GivenName",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Use letters, spaces, hyphens and apostrophes only",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[a-zA-Za-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s][a-zA-Z-'a-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s]*$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#Name"
+          }
+        },
+        {
+          "id": "name-alias-family",
+          "owner": "form1.Page1.PersonalDetails.AliasName.AliasFamilyName",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Use letters, spaces, hyphens and apostrophes only",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[a-zA-Za-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s][a-zA-Z-'a-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s]*$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#Name"
+          }
+        },
+        {
+          "id": "name-alias-given",
+          "owner": "form1.Page1.PersonalDetails.AliasName.AliasGivenName",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Use letters, spaces, hyphens and apostrophes only",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[a-zA-Za-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s][a-zA-Z-'a-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s]*$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#Name"
+          }
+        },
+        {
+          "id": "name-spouse-family",
+          "owner": "form1.Page1.MaritalStatus.SectionA.FamilyName",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Use letters, spaces, hyphens and apostrophes only",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[a-zA-Za-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s][a-zA-Z-'a-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s]*$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#Name"
+          }
+        },
+        {
+          "id": "name-spouse-given",
+          "owner": "form1.Page1.MaritalStatus.SectionA.GivenName",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Use letters, spaces, hyphens and apostrophes only",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[a-zA-Za-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s][a-zA-Z-'a-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s]*$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#Name"
+          }
+        }
+      ],
+      "ignored": [
+        "util.trim also replaces carriage returns (removeCarraigeReturn); the app trims leading/trailing whitespace only, and every translated pattern except Digits accepts \\r and \\s anyway",
+        "checkLeadingSpace: cannot fail after trimming",
+        "findInvalidCharacters and xfa.host.messageBox: the app shows its own inline message",
+        "validateDuplicateName (exit scripts): not translated yet"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.Name.FamilyName": "O'NEIL-RÉE"
+          },
+          "expect": {
+            "noIssues": [
+              "name-family"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.Name.FamilyName": "R2D2"
+          },
+          "expect": {
+            "issues": [
+              "name-family"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.Name.GivenName": "-ANNE"
+          },
+          "expect": {
+            "issues": [
+              "name-given"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fn": "validateFormat",
+      "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+      "citation": "default:",
+      "alsoFunctions": [
+        {
+          "script": "val",
+          "fn": "validateOpenText",
+          "fnHash": "6b5f1637bf8fc72eb915194bd3c1bf965bdf2f34f58b1d5adb9fa79787a43d2c",
+          "citation": "util.validateFormat(\"Open Text\", oField.rawValue)"
+        },
+        {
+          "script": "validateForm",
+          "fn": "validateCOR",
+          "fnHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+          "citation": "processField(oOther, validateOpenText, oOther);"
+        },
+        {
+          "script": "validateForm",
+          "fn": "validatePCOR",
+          "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+          "citation": "processField(oOther1, validateOpenText, oOther1);"
+        },
+        {
+          "script": "validateForm",
+          "fn": "validateCWA",
+          "fnHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+          "citation": "processField(oOther, validateOpenText, oOther);"
+        }
+      ],
+      "rules": [
+        {
+          "id": "open-cor",
+          "owner": "form1.Page1.PersonalDetails.CurrentCOR.Row2.Other",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-pcor1",
+          "owner": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Other",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-pcor2",
+          "owner": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Other",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-cwa",
+          "owner": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Other",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        }
+      ],
+      "ignored": [
+        "util.trim also replaces carriage returns (removeCarraigeReturn); the app trims leading/trailing whitespace only, and every translated pattern except Digits accepts \\r and \\s anyway",
+        "checkLeadingSpace: cannot fail after trimming",
+        "findInvalidCharacters and xfa.host.messageBox: the app shows its own inline message"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status": "06",
+            "form1.Page1.PersonalDetails.CurrentCOR.Row2.Other": "Visitor, 2 yrs (approx.)"
+          },
+          "expect": {
+            "noIssues": [
+              "open-cor"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status": "06",
+            "form1.Page1.PersonalDetails.CurrentCOR.Row2.Other": "Visitor ✓"
+          },
+          "expect": {
+            "issues": [
+              "open-cor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fn": "validateFormat",
+      "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+      "citation": "case \"POB\":",
+      "alsoFunctions": [
+        {
+          "script": "val",
+          "fn": "validatePOBText",
+          "fnHash": "1c5e50e9ace899479838886c12af638adbc724dc5aa631e432ffa8fdbf250e25",
+          "citation": "util.validateFormat(\"POB\", oField.rawValue)"
+        },
+        {
+          "script": "validateForm",
+          "fn": "validateGenderSection",
+          "fnHash": "8fdd06697cfda6988c7ba6d018772dfe4f7427c41db490ab2b6473889743e801",
+          "citation": "processField(oCity, validatePOBText, oCity);"
+        }
+      ],
+      "rules": [
+        {
+          "id": "pob-city",
+          "owner": "form1.Page1.PersonalDetails.PlaceBirthCity",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Use letters, spaces and . , ' - / & only",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[a-zA-ZéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\'\\-\\s\\,\\.\\/\\&\"\"]*$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#POB"
+          }
+        }
+      ],
+      "ignored": [
+        "util.trim also replaces carriage returns (removeCarraigeReturn); the app trims leading/trailing whitespace only, and every translated pattern except Digits accepts \\r and \\s anyway",
+        "checkLeadingSpace: cannot fail after trimming",
+        "findInvalidCharacters and xfa.host.messageBox: the app shows its own inline message"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.PlaceBirthCity": "ST. JOHN'S"
+          },
+          "expect": {
+            "noIssues": [
+              "pob-city"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.PlaceBirthCity": "CITY 17"
+          },
+          "expect": {
+            "issues": [
+              "pob-city"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fn": "validateFormat",
+      "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+      "citation": "case \"Digits\":",
+      "alsoFunctions": [
+        {
+          "script": "val",
+          "fn": "validateUCI",
+          "fnHash": "c2a262fe699541857b7f7ba861480ec71bc058ca0493daadf5b2111015e7122c",
+          "citation": "util.validateFormat(\"Digits\", oUCI.rawValue)"
+        },
+        {
+          "script": "validateForm",
+          "fn": "validateFirstSection",
+          "fnHash": "723c8678dde38db1c13fb9ca7378577adf0a89540bf1c0a1ababf5c92d018441",
+          "citation": "processField(oUCI, validateUCI, oUCI);"
+        }
+      ],
+      "rules": [
+        {
+          "id": "uci-digits",
+          "owner": "form1.Page1.PersonalDetails.UCIClientID",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Use digits only",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[0-9]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#Digits"
+          }
+        }
+      ],
+      "ignored": [
+        "util.trim also replaces carriage returns (removeCarraigeReturn); the app trims leading/trailing whitespace only, and every translated pattern except Digits accepts \\r and \\s anyway",
+        "checkLeadingSpace: cannot fail after trimming",
+        "findInvalidCharacters and xfa.host.messageBox: the app shows its own inline message"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.UCIClientID": "1234567890"
+          },
+          "expect": {
+            "noIssues": [
+              "uci-digits"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.UCIClientID": "12-34"
+          },
+          "expect": {
+            "issues": [
+              "uci-digits"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

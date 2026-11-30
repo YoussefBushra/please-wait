@@ -135,3 +135,13 @@ test("requiredIf: target required only while the condition holds and the target 
   assert.equal(req({ [S]: "02" }), false);
   assert.equal(req({ [S]: "01" }), false); // condition holds but the target is disabled
 });
+
+test("pattern: trimmed value tested; empty allowed; failure is a 'pattern' issue", () => {
+  const F = P + "Name.FamilyName";
+  const m = withRules(rule("p", F, { kind: "pattern", source: "^[A-Z][A-Z' -]*$", flags: "", normalize: "trim", allowEmpty: true, name: "test" }));
+  const has = (v: string) => evaluate(m, { [F]: v }, opts).issues.some((i) => i.ruleId === "p" && i.code === "pattern");
+  assert.equal(has("O'NEIL"), false);
+  assert.equal(has("  O'NEIL  "), false);
+  assert.equal(has("R2D2"), true);
+  assert.equal(has(""), false);
+});

@@ -154,6 +154,11 @@ export function evaluate(model: InteractionModel, input: ValueMap, opts: EngineO
       if (candidate === null || matchPicture(impl.clause, candidate) === null) {
         issue("picture", `${field.caption}: this does not match the format the form expects`);
       }
+    } else if (impl.kind === "pattern") {
+      if (field.role === "derived") continue;
+      const v = impl.normalize === "trim" ? value : (values[r.somPath] ?? "");
+      if (v === "" && impl.allowEmpty) continue; // emptiness is the required rule's business
+      if (!new RegExp(impl.source, impl.flags).test(v)) issue("pattern", `${field.caption}: contains characters the form does not accept`);
     } else if (impl.kind === "dateCompare") {
       const leftField = impl.left.field;
       if (enabled.get(leftField) === false) continue;
@@ -179,7 +184,7 @@ export function evaluate(model: InteractionModel, input: ValueMap, opts: EngineO
   return { values, issues, skipped, fieldState };
 }
 
-const IMPLEMENTED = new Set(["required", "picture", "enabledIf", "requiredIf", "dateCompare", "splitDate"]);
+const IMPLEMENTED = new Set(["required", "picture", "pattern", "enabledIf", "requiredIf", "dateCompare", "splitDate"]);
 
 function test(c: Cond, read: (path: string) => string): boolean {
   switch (c.op) {

@@ -9739,6 +9739,616 @@
       "status": "unsupported"
     },
     {
+      "eventOrElement": "variables:util#validateFormat",
+      "id": "util#validateFormat/name-family",
+      "implementation": {
+        "allowEmpty": true,
+        "flags": "",
+        "kind": "pattern",
+        "name": "util.validateFormat#Name",
+        "normalize": "trim",
+        "source": "^[a-zA-Za-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s][a-zA-Z-'a-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s]*$"
+      },
+      "message": "Use letters, spaces, hyphens and apostrophes only",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateFormat",
+            "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+            "object": "util"
+          },
+          {
+            "fn": "validateName",
+            "fnHash": "758627f8c0c94c04e91353bb4f99d33a36f94898e869e9994533b7422f25115e",
+            "object": "val"
+          },
+          {
+            "fn": "validateNames",
+            "fnHash": "3358ac8bcdfd3a20dade27ebee05910d81d273978cfea096ae125a660d17b12a",
+            "object": "validateForm"
+          },
+          {
+            "fn": "validateMaritalStatus",
+            "fnHash": "638b8a916162ef896167b232897cfd33e840db9f22b77fac8bc3685f75ff1d51",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+        "sourceEvent": "variables:util",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "format",
+      "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.Name.FamilyName",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:util#validateFormat",
+      "id": "util#validateFormat/name-given",
+      "implementation": {
+        "allowEmpty": true,
+        "flags": "",
+        "kind": "pattern",
+        "name": "util.validateFormat#Name",
+        "normalize": "trim",
+        "source": "^[a-zA-Za-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s][a-zA-Z-'a-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s]*$"
+      },
+      "message": "Use letters, spaces, hyphens and apostrophes only",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateFormat",
+            "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+            "object": "util"
+          },
+          {
+            "fn": "validateName",
+            "fnHash": "758627f8c0c94c04e91353bb4f99d33a36f94898e869e9994533b7422f25115e",
+            "object": "val"
+          },
+          {
+            "fn": "validateNames",
+            "fnHash": "3358ac8bcdfd3a20dade27ebee05910d81d273978cfea096ae125a660d17b12a",
+            "object": "validateForm"
+          },
+          {
+            "fn": "validateMaritalStatus",
+            "fnHash": "638b8a916162ef896167b232897cfd33e840db9f22b77fac8bc3685f75ff1d51",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+        "sourceEvent": "variables:util",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "format",
+      "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.Name.GivenName",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:util#validateFormat",
+      "id": "util#validateFormat/name-alias-family",
+      "implementation": {
+        "allowEmpty": true,
+        "flags": "",
+        "kind": "pattern",
+        "name": "util.validateFormat#Name",
+        "normalize": "trim",
+        "source": "^[a-zA-Za-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s][a-zA-Z-'a-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s]*$"
+      },
+      "message": "Use letters, spaces, hyphens and apostrophes only",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateFormat",
+            "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+            "object": "util"
+          },
+          {
+            "fn": "validateName",
+            "fnHash": "758627f8c0c94c04e91353bb4f99d33a36f94898e869e9994533b7422f25115e",
+            "object": "val"
+          },
+          {
+            "fn": "validateNames",
+            "fnHash": "3358ac8bcdfd3a20dade27ebee05910d81d273978cfea096ae125a660d17b12a",
+            "object": "validateForm"
+          },
+          {
+            "fn": "validateMaritalStatus",
+            "fnHash": "638b8a916162ef896167b232897cfd33e840db9f22b77fac8bc3685f75ff1d51",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+        "sourceEvent": "variables:util",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "format",
+      "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.AliasName.AliasFamilyName",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:util#validateFormat",
+      "id": "util#validateFormat/name-alias-given",
+      "implementation": {
+        "allowEmpty": true,
+        "flags": "",
+        "kind": "pattern",
+        "name": "util.validateFormat#Name",
+        "normalize": "trim",
+        "source": "^[a-zA-Za-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s][a-zA-Z-'a-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s]*$"
+      },
+      "message": "Use letters, spaces, hyphens and apostrophes only",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateFormat",
+            "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+            "object": "util"
+          },
+          {
+            "fn": "validateName",
+            "fnHash": "758627f8c0c94c04e91353bb4f99d33a36f94898e869e9994533b7422f25115e",
+            "object": "val"
+          },
+          {
+            "fn": "validateNames",
+            "fnHash": "3358ac8bcdfd3a20dade27ebee05910d81d273978cfea096ae125a660d17b12a",
+            "object": "validateForm"
+          },
+          {
+            "fn": "validateMaritalStatus",
+            "fnHash": "638b8a916162ef896167b232897cfd33e840db9f22b77fac8bc3685f75ff1d51",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+        "sourceEvent": "variables:util",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "format",
+      "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.AliasName.AliasGivenName",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:util#validateFormat",
+      "id": "util#validateFormat/name-spouse-family",
+      "implementation": {
+        "allowEmpty": true,
+        "flags": "",
+        "kind": "pattern",
+        "name": "util.validateFormat#Name",
+        "normalize": "trim",
+        "source": "^[a-zA-Za-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s][a-zA-Z-'a-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s]*$"
+      },
+      "message": "Use letters, spaces, hyphens and apostrophes only",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateFormat",
+            "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+            "object": "util"
+          },
+          {
+            "fn": "validateName",
+            "fnHash": "758627f8c0c94c04e91353bb4f99d33a36f94898e869e9994533b7422f25115e",
+            "object": "val"
+          },
+          {
+            "fn": "validateNames",
+            "fnHash": "3358ac8bcdfd3a20dade27ebee05910d81d273978cfea096ae125a660d17b12a",
+            "object": "validateForm"
+          },
+          {
+            "fn": "validateMaritalStatus",
+            "fnHash": "638b8a916162ef896167b232897cfd33e840db9f22b77fac8bc3685f75ff1d51",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+        "sourceEvent": "variables:util",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "format",
+      "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+      "severity": "error",
+      "somPath": "form1.Page1.MaritalStatus.SectionA.FamilyName",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:util#validateFormat",
+      "id": "util#validateFormat/name-spouse-given",
+      "implementation": {
+        "allowEmpty": true,
+        "flags": "",
+        "kind": "pattern",
+        "name": "util.validateFormat#Name",
+        "normalize": "trim",
+        "source": "^[a-zA-Za-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s][a-zA-Z-'a-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s]*$"
+      },
+      "message": "Use letters, spaces, hyphens and apostrophes only",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateFormat",
+            "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+            "object": "util"
+          },
+          {
+            "fn": "validateName",
+            "fnHash": "758627f8c0c94c04e91353bb4f99d33a36f94898e869e9994533b7422f25115e",
+            "object": "val"
+          },
+          {
+            "fn": "validateNames",
+            "fnHash": "3358ac8bcdfd3a20dade27ebee05910d81d273978cfea096ae125a660d17b12a",
+            "object": "validateForm"
+          },
+          {
+            "fn": "validateMaritalStatus",
+            "fnHash": "638b8a916162ef896167b232897cfd33e840db9f22b77fac8bc3685f75ff1d51",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+        "sourceEvent": "variables:util",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "format",
+      "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+      "severity": "error",
+      "somPath": "form1.Page1.MaritalStatus.SectionA.GivenName",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:util#validateFormat",
+      "id": "util#validateFormat/open-cor",
+      "implementation": {
+        "allowEmpty": true,
+        "flags": "",
+        "kind": "pattern",
+        "name": "util.validateFormat#default (Open Text)",
+        "normalize": "trim",
+        "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$"
+      },
+      "message": "Contains a character the form does not accept",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateFormat",
+            "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+            "object": "util"
+          },
+          {
+            "fn": "validateOpenText",
+            "fnHash": "6b5f1637bf8fc72eb915194bd3c1bf965bdf2f34f58b1d5adb9fa79787a43d2c",
+            "object": "val"
+          },
+          {
+            "fn": "validateCOR",
+            "fnHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+            "object": "validateForm"
+          },
+          {
+            "fn": "validatePCOR",
+            "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+            "object": "validateForm"
+          },
+          {
+            "fn": "validateCWA",
+            "fnHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+        "sourceEvent": "variables:util",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "format",
+      "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.Other",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:util#validateFormat",
+      "id": "util#validateFormat/open-pcor1",
+      "implementation": {
+        "allowEmpty": true,
+        "flags": "",
+        "kind": "pattern",
+        "name": "util.validateFormat#default (Open Text)",
+        "normalize": "trim",
+        "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$"
+      },
+      "message": "Contains a character the form does not accept",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateFormat",
+            "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+            "object": "util"
+          },
+          {
+            "fn": "validateOpenText",
+            "fnHash": "6b5f1637bf8fc72eb915194bd3c1bf965bdf2f34f58b1d5adb9fa79787a43d2c",
+            "object": "val"
+          },
+          {
+            "fn": "validateCOR",
+            "fnHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+            "object": "validateForm"
+          },
+          {
+            "fn": "validatePCOR",
+            "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+            "object": "validateForm"
+          },
+          {
+            "fn": "validateCWA",
+            "fnHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+        "sourceEvent": "variables:util",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "format",
+      "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Other",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:util#validateFormat",
+      "id": "util#validateFormat/open-pcor2",
+      "implementation": {
+        "allowEmpty": true,
+        "flags": "",
+        "kind": "pattern",
+        "name": "util.validateFormat#default (Open Text)",
+        "normalize": "trim",
+        "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$"
+      },
+      "message": "Contains a character the form does not accept",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateFormat",
+            "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+            "object": "util"
+          },
+          {
+            "fn": "validateOpenText",
+            "fnHash": "6b5f1637bf8fc72eb915194bd3c1bf965bdf2f34f58b1d5adb9fa79787a43d2c",
+            "object": "val"
+          },
+          {
+            "fn": "validateCOR",
+            "fnHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+            "object": "validateForm"
+          },
+          {
+            "fn": "validatePCOR",
+            "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+            "object": "validateForm"
+          },
+          {
+            "fn": "validateCWA",
+            "fnHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+        "sourceEvent": "variables:util",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "format",
+      "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Other",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:util#validateFormat",
+      "id": "util#validateFormat/open-cwa",
+      "implementation": {
+        "allowEmpty": true,
+        "flags": "",
+        "kind": "pattern",
+        "name": "util.validateFormat#default (Open Text)",
+        "normalize": "trim",
+        "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$"
+      },
+      "message": "Contains a character the form does not accept",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateFormat",
+            "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+            "object": "util"
+          },
+          {
+            "fn": "validateOpenText",
+            "fnHash": "6b5f1637bf8fc72eb915194bd3c1bf965bdf2f34f58b1d5adb9fa79787a43d2c",
+            "object": "val"
+          },
+          {
+            "fn": "validateCOR",
+            "fnHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+            "object": "validateForm"
+          },
+          {
+            "fn": "validatePCOR",
+            "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+            "object": "validateForm"
+          },
+          {
+            "fn": "validateCWA",
+            "fnHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+        "sourceEvent": "variables:util",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "format",
+      "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Other",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:util#validateFormat",
+      "id": "util#validateFormat/pob-city",
+      "implementation": {
+        "allowEmpty": true,
+        "flags": "",
+        "kind": "pattern",
+        "name": "util.validateFormat#POB",
+        "normalize": "trim",
+        "source": "^[a-zA-ZéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\'\\-\\s\\,\\.\\/\\&\"\"]*$"
+      },
+      "message": "Use letters, spaces and . , ' - / & only",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateFormat",
+            "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+            "object": "util"
+          },
+          {
+            "fn": "validatePOBText",
+            "fnHash": "1c5e50e9ace899479838886c12af638adbc724dc5aa631e432ffa8fdbf250e25",
+            "object": "val"
+          },
+          {
+            "fn": "validateGenderSection",
+            "fnHash": "8fdd06697cfda6988c7ba6d018772dfe4f7427c41db490ab2b6473889743e801",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+        "sourceEvent": "variables:util",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "format",
+      "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.PlaceBirthCity",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:util#validateFormat",
+      "id": "util#validateFormat/uci-digits",
+      "implementation": {
+        "allowEmpty": true,
+        "flags": "",
+        "kind": "pattern",
+        "name": "util.validateFormat#Digits",
+        "normalize": "trim",
+        "source": "^[0-9]+$"
+      },
+      "message": "Use digits only",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateFormat",
+            "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+            "object": "util"
+          },
+          {
+            "fn": "validateUCI",
+            "fnHash": "c2a262fe699541857b7f7ba861480ec71bc058ca0493daadf5b2111015e7122c",
+            "object": "val"
+          },
+          {
+            "fn": "validateFirstSection",
+            "fnHash": "723c8678dde38db1c13fb9ca7378577adf0a89540bf1c0a1ababf5c92d018441",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+        "sourceEvent": "variables:util",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "format",
+      "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.UCIClientID",
+      "status": "needs-review"
+    },
+    {
       "eventOrElement": "variables:validateForm#validateNames",
       "id": "validateForm#validateNames/alias-names-enabled",
       "implementation": {

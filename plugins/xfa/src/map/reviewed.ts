@@ -34,6 +34,8 @@ export interface ReviewedEntry {
   citation: string;
   translationNote?: string;
   extraSources?: { somPath: string; event: string; scriptHash: string; citation: string }[];
+  /** Other script-object functions the translation depends on (callers and wrappers). */
+  alsoFunctions?: { script: string; fn: string; fnHash: string; citation: string }[];
   rules: ReviewedRule[];
   ignored: string[];
   cases: ReviewedCase[];
@@ -104,6 +106,15 @@ export async function bindReviewed(root: Element, data: ReviewedFile, file: stri
         extraOk = false;
       }
     }
+    for (const x of entry.alsoFunctions ?? []) {
+      const src = scriptObject(root, x.script);
+      try {
+        const fn = src === null ? "" : cutFunction(src, x.fn);
+        if (!fn || (await sha256Hex(fn)) !== x.fnHash || !fn.includes(x.citation)) extraOk = false;
+      } catch {
+        extraOk = false;
+      }
+    }
     const current = objectOk && fnOk && extraOk;
     const reason = !current
       ? "source changed since translation"
@@ -126,7 +137,10 @@ export async function bindReviewed(root: Element, data: ReviewedFile, file: stri
           sourceKind: "script",
           scriptHash: entry.fnHash,
           language: "javascript",
-          library: [{ object: data.source.script, fn: entry.fn, fnHash: entry.fnHash }],
+          library: [
+            { object: data.source.script, fn: entry.fn, fnHash: entry.fnHash },
+            ...(entry.alsoFunctions ?? []).map((x) => ({ object: x.script, fn: x.fn, fnHash: x.fnHash })),
+          ],
           translationMethod: data.method,
           translatedBy: data.translatedBy,
           ...(data.reviewed ? { reviewed: { ...data.reviewed, file } } : {}),
