@@ -1,0 +1,150 @@
+<?xml version="1.0"?>
+<!-- SYNTHETIC test form. Not a real government or company form. Written by hand from the
+     W3C Note "XFDL Version 4.0 Specification" (https://www.w3.org/TR/NOTE-XFDL) to exercise
+     the Necropolis Kit XFDL plugin. All names and values are fictional. -->
+<XFDL version="4.1.0">
+	<page sid="PAGE1">
+		<label>Equipment Loan Request (synthetic sample)</label>
+		<label sid="TITLE">
+			<value>Equipment Loan Request</value>
+		</label>
+		<field sid="LAST_NAME">
+			<label>Last name</label>
+			<value></value>
+			<format content="array">
+				<ae>string</ae>
+				<ae>mandatory</ae>
+				<length content="array">
+					<ae>1</ae>
+					<ae>40</ae>
+				</length>
+				<message>Enter your last name (up to 40 characters).</message>
+			</format>
+		</field>
+		<field sid="FIRST_NAME">
+			<label>First name</label>
+			<value></value>
+			<format content="array">
+				<ae>string</ae>
+				<ae>mandatory</ae>
+				<ae>upper_case</ae>
+			</format>
+		</field>
+		<field sid="BADGE">
+			<label>Badge number (two letters, dash, six digits)</label>
+			<value></value>
+			<format content="array">
+				<ae>string</ae>
+				<ae>mandatory</ae>
+				<template content="array">
+					<ae>@@-######</ae>
+				</template>
+			</format>
+		</field>
+		<field sid="PHONE">
+			<label>Phone</label>
+			<value></value>
+			<format content="array">
+				<ae>string</ae>
+				<template content="array">
+					<ae>###-###-####</ae>
+					<ae>###-###-####-###</ae>
+				</template>
+			</format>
+		</field>
+		<popup sid="SITE">
+			<label>Pick-up site</label>
+			<group>sites</group>
+			<format content="array">
+				<ae>string</ae>
+				<ae>mandatory</ae>
+			</format>
+		</popup>
+		<cell sid="SITE_NORTH">
+			<value>North depot</value>
+			<group>sites</group>
+			<type>select</type>
+		</cell>
+		<cell sid="SITE_SOUTH">
+			<value>South depot</value>
+			<group>sites</group>
+			<type>select</type>
+		</cell>
+		<cell sid="SITE_ANNEX">
+			<value>Annex</value>
+			<group>sites</group>
+			<type>select</type>
+		</cell>
+		<field sid="QUANTITY">
+			<label>Number of items (1 to 10)</label>
+			<value>1</value>
+			<format content="array">
+				<ae>integer</ae>
+				<ae>mandatory</ae>
+				<range content="array">
+					<ae>1</ae>
+					<ae>10</ae>
+				</range>
+			</format>
+		</field>
+		<field sid="DEPOSIT">
+			<label>Deposit offered</label>
+			<value></value>
+			<format content="array">
+				<ae>dollar</ae>
+				<ae>add_ds</ae>
+			</format>
+		</field>
+		<field sid="TOTAL">
+			<label>Deposit per item</label>
+			<editstate>readonly</editstate>
+			<value content="compute">
+				<cval></cval>
+				<compute>DEPOSIT.value / QUANTITY.value</compute>
+			</value>
+		</field>
+		<field sid="START">
+			<label>Start date</label>
+			<value></value>
+			<format content="array">
+				<ae>date</ae>
+				<ae>mandatory</ae>
+			</format>
+		</field>
+		<radio sid="PRIORITY_NORMAL">
+			<value>on</value>
+			<group>priority</group>
+			<label>Normal</label>
+		</radio>
+		<radio sid="PRIORITY_URGENT">
+			<group>priority</group>
+			<label>Urgent</label>
+		</radio>
+		<check sid="AGREE">
+			<value>off</value>
+			<label>I will return the equipment in working order</label>
+		</check>
+		<field sid="NOTES">
+			<label>Notes for the depot</label>
+			<value></value>
+			<format content="array">
+				<ae>string</ae>
+				<ae content="compute">
+					<compute>PRIORITY_URGENT.value=="on"?"mandatory":"optional"</compute>
+				</ae>
+			</format>
+		</field>
+		<button sid="SIGN">
+			<type>signature</type>
+			<value content="compute">
+				<compute>signer</compute>
+			</value>
+			<signer></signer>
+			<format content="array">
+				<ae>string</ae>
+				<ae>mandatory</ae>
+			</format>
+			<signature>SIGNATURE</signature>
+		</button>
+	</page>
+</XFDL>

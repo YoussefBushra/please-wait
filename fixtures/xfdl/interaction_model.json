@@ -1,0 +1,593 @@
+{
+  "containers": [],
+  "dependencies": {},
+  "fields": [
+    {
+      "caption": "Last name",
+      "dataPath": "PAGE1.LAST_NAME",
+      "maxChars": 40,
+      "required": true,
+      "role": "input",
+      "section": "PAGE1",
+      "somPath": "PAGE1.LAST_NAME",
+      "sourceSha256": "c0ec6025023c14bec4cd1f77148ec8fd54c477ba333eb9881a00c6a2e22bf03c",
+      "uiType": "textEdit"
+    },
+    {
+      "caption": "First name",
+      "dataPath": "PAGE1.FIRST_NAME",
+      "maxChars": null,
+      "required": true,
+      "role": "input",
+      "section": "PAGE1",
+      "somPath": "PAGE1.FIRST_NAME",
+      "sourceSha256": "c9014c6af5238c85db7810a4a84a2d75db1b99c2f517287cd91592bee43d6329",
+      "uiType": "textEdit"
+    },
+    {
+      "caption": "Badge number (two letters, dash, six digits)",
+      "dataPath": "PAGE1.BADGE",
+      "maxChars": null,
+      "required": true,
+      "role": "input",
+      "section": "PAGE1",
+      "somPath": "PAGE1.BADGE",
+      "sourceSha256": "3b615480612352d9bf08112a5c59e5bd7594063ab20bfc186f11606f47330369",
+      "uiType": "textEdit"
+    },
+    {
+      "caption": "Phone",
+      "dataPath": "PAGE1.PHONE",
+      "maxChars": null,
+      "required": false,
+      "role": "input",
+      "section": "PAGE1",
+      "somPath": "PAGE1.PHONE",
+      "sourceSha256": "0258bc0a06631ecb4f55752dbb79e52ff1af1021f77db432ccaeaa1c78c165ca",
+      "uiType": "textEdit"
+    },
+    {
+      "caption": "Pick-up site",
+      "dataPath": "PAGE1.SITE",
+      "maxChars": null,
+      "options": [
+        {
+          "label": "North depot",
+          "value": "SITE_NORTH"
+        },
+        {
+          "label": "South depot",
+          "value": "SITE_SOUTH"
+        },
+        {
+          "label": "Annex",
+          "value": "SITE_ANNEX"
+        }
+      ],
+      "required": true,
+      "role": "input",
+      "section": "PAGE1",
+      "somPath": "PAGE1.SITE",
+      "sourceSha256": "ccc86625b2430f31da90054abe19edca28630f5292fdb4214d2753c2a1fd9230",
+      "uiType": "choiceList"
+    },
+    {
+      "caption": "Number of items (1 to 10)",
+      "dataPath": "PAGE1.QUANTITY",
+      "maxChars": null,
+      "required": true,
+      "role": "input",
+      "section": "PAGE1",
+      "somPath": "PAGE1.QUANTITY",
+      "sourceSha256": "5583b1d6592b77e6ebc6f33764ad3e78c455b41c8c5824d06abb4f42c4c66768",
+      "uiType": "textEdit"
+    },
+    {
+      "caption": "Deposit offered",
+      "dataPath": "PAGE1.DEPOSIT",
+      "maxChars": null,
+      "required": false,
+      "role": "input",
+      "section": "PAGE1",
+      "somPath": "PAGE1.DEPOSIT",
+      "sourceSha256": "b0cee72a95cd92c10f38d2afb067b78e4f11fc0753f154d5aded2089267c4605",
+      "uiType": "textEdit"
+    },
+    {
+      "caption": "Deposit per item",
+      "dataPath": "PAGE1.TOTAL",
+      "maxChars": null,
+      "required": false,
+      "role": "derived",
+      "section": "PAGE1",
+      "somPath": "PAGE1.TOTAL",
+      "sourceSha256": "b8892794ea01e8ccaabf8531c03a1bc42ab1dcc2258d95169156dd1cfe886d40",
+      "uiType": "textEdit"
+    },
+    {
+      "caption": "Start date",
+      "dataPath": "PAGE1.START",
+      "maxChars": null,
+      "required": true,
+      "role": "input",
+      "section": "PAGE1",
+      "somPath": "PAGE1.START",
+      "sourceSha256": "ab8a383395249284aed574908813aba637480fd4ddda59cc7fb9349a2f7d679c",
+      "uiType": "textEdit"
+    },
+    {
+      "caption": "I will return the equipment in working order",
+      "dataPath": "PAGE1.AGREE",
+      "maxChars": null,
+      "options": [
+        {
+          "label": "Yes",
+          "value": "on"
+        },
+        {
+          "label": "No",
+          "value": "off"
+        }
+      ],
+      "required": false,
+      "role": "input",
+      "section": "PAGE1",
+      "somPath": "PAGE1.AGREE",
+      "sourceSha256": "418d18126c62788ee32177274e0e9f0cfa9470df9a876fe92fb525719d984534",
+      "uiType": "checkButton"
+    },
+    {
+      "caption": "Notes for the depot",
+      "dataPath": "PAGE1.NOTES",
+      "maxChars": null,
+      "required": false,
+      "role": "input",
+      "section": "PAGE1",
+      "somPath": "PAGE1.NOTES",
+      "sourceSha256": "543f01536cf943a3fbf385eb92fbebbf17b86b961fb7b23c95ee94e65d3bbfb1",
+      "uiType": "textEdit"
+    },
+    {
+      "caption": "",
+      "dataPath": "PAGE1.SIGN",
+      "maxChars": null,
+      "required": true,
+      "role": "derived",
+      "section": "PAGE1",
+      "somPath": "PAGE1.SIGN",
+      "sourceSha256": "6a7e1674eb181dd29d63a81f5c46fe6a2c239d2f1877373e266bf9dc5e39bd66",
+      "uiType": "signature"
+    },
+    {
+      "caption": "priority",
+      "dataPath": "PAGE1.group:priority",
+      "maxChars": null,
+      "options": [
+        {
+          "label": "Normal",
+          "value": "PRIORITY_NORMAL"
+        },
+        {
+          "label": "Urgent",
+          "value": "PRIORITY_URGENT"
+        }
+      ],
+      "required": false,
+      "role": "input",
+      "section": "PAGE1",
+      "somPath": "PAGE1.group:priority",
+      "sourceSha256": "f5046e82914a7d50cb26359a146d76f7ee9ed6a4781a086b8be62f52a4b71eb8",
+      "uiType": "exclGroup"
+    }
+  ],
+  "form": {
+    "formName": "Equipment Loan Request (synthetic)",
+    "inspectedAt": "2026-11-30T00:00:00.000Z",
+    "mappedAt": "2026-11-30T00:00:00.000Z",
+    "schemaVersion": 1,
+    "scope": [
+      "PAGE1"
+    ],
+    "sha256": "7d6cb5908ef661fe3fdee4053ba2a8f53a3cfc3b845422cd3aa345e07605fb30",
+    "templateSha256": "7d6cb5908ef661fe3fdee4053ba2a8f53a3cfc3b845422cd3aa345e07605fb30",
+    "version": "1"
+  },
+  "inert": [],
+  "overrides": [],
+  "rules": [
+    {
+      "eventOrElement": "format:mandatory",
+      "id": "PAGE1.LAST_NAME|format:mandatory",
+      "implementation": {
+        "emptyValues": [
+          ""
+        ],
+        "kind": "required"
+      },
+      "message": "Enter your last name (up to 40 characters).",
+      "provenance": {
+        "excerpt": "<format content=\"array\">\n\t\t\t\t<ae>string</ae>\n\t\t\t\t<ae>mandatory</ae>\n\t\t\t\t<length content=\"array\">\n\t\t\t\t\t<ae>1</ae>\n\t\t\t\t\t<ae>40</ae>\n\t\t\t\t</length>\n\t\t\t\t<message>Enter your last name (up to 40 characters).</message>\n\t\t\t</format>",
+        "scriptHash": "d7b853d8f985f797afaa3e8482d646b842ce4668048671baa1c085668b02313a",
+        "sourceEvent": "format:mandatory",
+        "sourceKind": "attribute",
+        "sourceSomPath": "PAGE1.LAST_NAME",
+        "translationMethod": "deterministic"
+      },
+      "ruleType": "required",
+      "scriptHash": "d7b853d8f985f797afaa3e8482d646b842ce4668048671baa1c085668b02313a",
+      "severity": "error",
+      "somPath": "PAGE1.LAST_NAME",
+      "status": "supported"
+    },
+    {
+      "eventOrElement": "format:length",
+      "id": "PAGE1.LAST_NAME|format:length",
+      "implementation": {
+        "allowEmpty": true,
+        "flags": "",
+        "kind": "pattern",
+        "name": "xfdl#length",
+        "normalize": "trim",
+        "source": "^[\\s\\S]{1,40}$"
+      },
+      "message": "Enter your last name (up to 40 characters).",
+      "provenance": {
+        "excerpt": "<format content=\"array\">\n\t\t\t\t<ae>string</ae>\n\t\t\t\t<ae>mandatory</ae>\n\t\t\t\t<length content=\"array\">\n\t\t\t\t\t<ae>1</ae>\n\t\t\t\t\t<ae>40</ae>\n\t\t\t\t</length>\n\t\t\t\t<message>Enter your last name (up to 40 characters).</message>\n\t\t\t</format>",
+        "scriptHash": "d7b853d8f985f797afaa3e8482d646b842ce4668048671baa1c085668b02313a",
+        "sourceEvent": "format:length",
+        "sourceKind": "attribute",
+        "sourceSomPath": "PAGE1.LAST_NAME",
+        "translationMethod": "deterministic"
+      },
+      "ruleType": "format",
+      "scriptHash": "d7b853d8f985f797afaa3e8482d646b842ce4668048671baa1c085668b02313a",
+      "severity": "error",
+      "somPath": "PAGE1.LAST_NAME",
+      "status": "supported"
+    },
+    {
+      "eventOrElement": "format:mandatory",
+      "id": "PAGE1.FIRST_NAME|format:mandatory",
+      "implementation": {
+        "emptyValues": [
+          ""
+        ],
+        "kind": "required"
+      },
+      "provenance": {
+        "excerpt": "<format content=\"array\">\n\t\t\t\t<ae>string</ae>\n\t\t\t\t<ae>mandatory</ae>\n\t\t\t\t<ae>upper_case</ae>\n\t\t\t</format>",
+        "scriptHash": "7d78d3d02f2cd30674a87a809c08affd06278e11f3916c8c82e33a2a4b51d723",
+        "sourceEvent": "format:mandatory",
+        "sourceKind": "attribute",
+        "sourceSomPath": "PAGE1.FIRST_NAME",
+        "translationMethod": "deterministic"
+      },
+      "ruleType": "required",
+      "scriptHash": "7d78d3d02f2cd30674a87a809c08affd06278e11f3916c8c82e33a2a4b51d723",
+      "severity": "error",
+      "somPath": "PAGE1.FIRST_NAME",
+      "status": "supported"
+    },
+    {
+      "eventOrElement": "format:mandatory",
+      "id": "PAGE1.BADGE|format:mandatory",
+      "implementation": {
+        "emptyValues": [
+          ""
+        ],
+        "kind": "required"
+      },
+      "provenance": {
+        "excerpt": "<format content=\"array\">\n\t\t\t\t<ae>string</ae>\n\t\t\t\t<ae>mandatory</ae>\n\t\t\t\t<template content=\"array\">\n\t\t\t\t\t<ae>@@-######</ae>\n\t\t\t\t</template>\n\t\t\t</format>",
+        "scriptHash": "f1fb2130c74417207c3c029ce2ef12347f23e7cb5e17e0825ab24f9dd12c4c89",
+        "sourceEvent": "format:mandatory",
+        "sourceKind": "attribute",
+        "sourceSomPath": "PAGE1.BADGE",
+        "translationMethod": "deterministic"
+      },
+      "ruleType": "required",
+      "scriptHash": "f1fb2130c74417207c3c029ce2ef12347f23e7cb5e17e0825ab24f9dd12c4c89",
+      "severity": "error",
+      "somPath": "PAGE1.BADGE",
+      "status": "supported"
+    },
+    {
+      "eventOrElement": "format:template",
+      "id": "PAGE1.BADGE|format:template",
+      "implementation": {
+        "allowEmpty": true,
+        "flags": "",
+        "kind": "pattern",
+        "name": "xfdl#template",
+        "normalize": "trim",
+        "source": "^(?:[A-Za-z][A-Za-z]\\-\\d\\d\\d\\d\\d\\d)$"
+      },
+      "message": "Use the form @@-######",
+      "provenance": {
+        "excerpt": "<format content=\"array\">\n\t\t\t\t<ae>string</ae>\n\t\t\t\t<ae>mandatory</ae>\n\t\t\t\t<template content=\"array\">\n\t\t\t\t\t<ae>@@-######</ae>\n\t\t\t\t</template>\n\t\t\t</format>",
+        "scriptHash": "f1fb2130c74417207c3c029ce2ef12347f23e7cb5e17e0825ab24f9dd12c4c89",
+        "sourceEvent": "format:template",
+        "sourceKind": "attribute",
+        "sourceSomPath": "PAGE1.BADGE",
+        "translationMethod": "deterministic"
+      },
+      "ruleType": "format",
+      "scriptHash": "f1fb2130c74417207c3c029ce2ef12347f23e7cb5e17e0825ab24f9dd12c4c89",
+      "severity": "error",
+      "somPath": "PAGE1.BADGE",
+      "status": "supported"
+    },
+    {
+      "eventOrElement": "format:template",
+      "id": "PAGE1.PHONE|format:template",
+      "implementation": {
+        "allowEmpty": true,
+        "flags": "",
+        "kind": "pattern",
+        "name": "xfdl#template",
+        "normalize": "trim",
+        "source": "^(?:\\d\\d\\d\\-\\d\\d\\d\\-\\d\\d\\d\\d|\\d\\d\\d\\-\\d\\d\\d\\-\\d\\d\\d\\d\\-\\d\\d\\d)$"
+      },
+      "message": "Use the form ###-###-#### or ###-###-####-###",
+      "provenance": {
+        "excerpt": "<format content=\"array\">\n\t\t\t\t<ae>string</ae>\n\t\t\t\t<template content=\"array\">\n\t\t\t\t\t<ae>###-###-####</ae>\n\t\t\t\t\t<ae>###-###-####-###</ae>\n\t\t\t\t</template>\n\t\t\t</format>",
+        "scriptHash": "6490b2885cb82df150588c5580144f107cd044e3fc449e3b8d8517723480e8ed",
+        "sourceEvent": "format:template",
+        "sourceKind": "attribute",
+        "sourceSomPath": "PAGE1.PHONE",
+        "translationMethod": "deterministic"
+      },
+      "ruleType": "format",
+      "scriptHash": "6490b2885cb82df150588c5580144f107cd044e3fc449e3b8d8517723480e8ed",
+      "severity": "error",
+      "somPath": "PAGE1.PHONE",
+      "status": "supported"
+    },
+    {
+      "eventOrElement": "format:mandatory",
+      "id": "PAGE1.SITE|format:mandatory",
+      "implementation": {
+        "emptyValues": [
+          ""
+        ],
+        "kind": "required"
+      },
+      "provenance": {
+        "excerpt": "<format content=\"array\">\n\t\t\t\t<ae>string</ae>\n\t\t\t\t<ae>mandatory</ae>\n\t\t\t</format>",
+        "scriptHash": "02a3a530f91ef11ebde66341d81f8803bac7353e35bfc0f48f671918a57dc878",
+        "sourceEvent": "format:mandatory",
+        "sourceKind": "attribute",
+        "sourceSomPath": "PAGE1.SITE",
+        "translationMethod": "deterministic"
+      },
+      "ruleType": "required",
+      "scriptHash": "02a3a530f91ef11ebde66341d81f8803bac7353e35bfc0f48f671918a57dc878",
+      "severity": "error",
+      "somPath": "PAGE1.SITE",
+      "status": "supported"
+    },
+    {
+      "eventOrElement": "format:mandatory",
+      "id": "PAGE1.QUANTITY|format:mandatory",
+      "implementation": {
+        "emptyValues": [
+          ""
+        ],
+        "kind": "required"
+      },
+      "provenance": {
+        "excerpt": "<format content=\"array\">\n\t\t\t\t<ae>integer</ae>\n\t\t\t\t<ae>mandatory</ae>\n\t\t\t\t<range content=\"array\">\n\t\t\t\t\t<ae>1</ae>\n\t\t\t\t\t<ae>10</ae>\n\t\t\t\t</range>\n\t\t\t</format>",
+        "scriptHash": "5cf58a1dbc976e6d5dcdb336a5de644e5a268320af558a58bc9f8fe2d6f67600",
+        "sourceEvent": "format:mandatory",
+        "sourceKind": "attribute",
+        "sourceSomPath": "PAGE1.QUANTITY",
+        "translationMethod": "deterministic"
+      },
+      "ruleType": "required",
+      "scriptHash": "5cf58a1dbc976e6d5dcdb336a5de644e5a268320af558a58bc9f8fe2d6f67600",
+      "severity": "error",
+      "somPath": "PAGE1.QUANTITY",
+      "status": "supported"
+    },
+    {
+      "eventOrElement": "format:type:integer",
+      "id": "PAGE1.QUANTITY|format:type:integer",
+      "implementation": {
+        "allowEmpty": true,
+        "flags": "",
+        "kind": "pattern",
+        "name": "xfdl#integer",
+        "normalize": "trim",
+        "source": "^[+-]?\\d+$"
+      },
+      "message": "Enter a valid number",
+      "provenance": {
+        "excerpt": "<format content=\"array\">\n\t\t\t\t<ae>integer</ae>\n\t\t\t\t<ae>mandatory</ae>\n\t\t\t\t<range content=\"array\">\n\t\t\t\t\t<ae>1</ae>\n\t\t\t\t\t<ae>10</ae>\n\t\t\t\t</range>\n\t\t\t</format>",
+        "scriptHash": "5cf58a1dbc976e6d5dcdb336a5de644e5a268320af558a58bc9f8fe2d6f67600",
+        "sourceEvent": "format:type:integer",
+        "sourceKind": "attribute",
+        "sourceSomPath": "PAGE1.QUANTITY",
+        "translationMethod": "deterministic"
+      },
+      "ruleType": "format",
+      "scriptHash": "5cf58a1dbc976e6d5dcdb336a5de644e5a268320af558a58bc9f8fe2d6f67600",
+      "severity": "error",
+      "somPath": "PAGE1.QUANTITY",
+      "status": "supported"
+    },
+    {
+      "eventOrElement": "format:range",
+      "id": "PAGE1.QUANTITY|format:range",
+      "implementation": {
+        "kind": "range",
+        "max": {
+          "literal": "10"
+        },
+        "min": {
+          "literal": "1"
+        },
+        "numeric": true
+      },
+      "message": "Enter a number from 1 to 10",
+      "provenance": {
+        "excerpt": "<format content=\"array\">\n\t\t\t\t<ae>integer</ae>\n\t\t\t\t<ae>mandatory</ae>\n\t\t\t\t<range content=\"array\">\n\t\t\t\t\t<ae>1</ae>\n\t\t\t\t\t<ae>10</ae>\n\t\t\t\t</range>\n\t\t\t</format>",
+        "scriptHash": "5cf58a1dbc976e6d5dcdb336a5de644e5a268320af558a58bc9f8fe2d6f67600",
+        "sourceEvent": "format:range",
+        "sourceKind": "attribute",
+        "sourceSomPath": "PAGE1.QUANTITY",
+        "translationMethod": "deterministic"
+      },
+      "ruleType": "range",
+      "scriptHash": "5cf58a1dbc976e6d5dcdb336a5de644e5a268320af558a58bc9f8fe2d6f67600",
+      "severity": "error",
+      "somPath": "PAGE1.QUANTITY",
+      "status": "supported"
+    },
+    {
+      "eventOrElement": "format:type:dollar",
+      "id": "PAGE1.DEPOSIT|format:type:dollar",
+      "implementation": {
+        "allowEmpty": true,
+        "flags": "",
+        "kind": "pattern",
+        "name": "xfdl#dollar",
+        "normalize": "trim",
+        "source": "^[+-]?(?:\\d+(?:\\.\\d{1,2})?|\\.\\d{1,2})$"
+      },
+      "message": "Enter a valid amount",
+      "provenance": {
+        "excerpt": "<format content=\"array\">\n\t\t\t\t<ae>dollar</ae>\n\t\t\t\t<ae>add_ds</ae>\n\t\t\t</format>",
+        "scriptHash": "96a019e445c6adb195c0cb4ab4b7b74330723c5645170e59aa72b99e90953c20",
+        "sourceEvent": "format:type:dollar",
+        "sourceKind": "attribute",
+        "sourceSomPath": "PAGE1.DEPOSIT",
+        "translationMethod": "deterministic"
+      },
+      "ruleType": "format",
+      "scriptHash": "96a019e445c6adb195c0cb4ab4b7b74330723c5645170e59aa72b99e90953c20",
+      "severity": "error",
+      "somPath": "PAGE1.DEPOSIT",
+      "status": "supported"
+    },
+    {
+      "eventOrElement": "compute",
+      "id": "PAGE1.TOTAL|compute",
+      "implementation": null,
+      "provenance": {
+        "excerpt": "<field sid=\"TOTAL\">\n\t\t\t<label>Deposit per item</label>\n\t\t\t<editstate>readonly</editstate>\n\t\t\t<value content=\"compute\">\n\t\t\t\t<cval></cval>\n\t\t\t\t<compute>DEPOSIT.value / QUANTITY.value</compute>\n\t\t\t</value>\n\t\t</field>",
+        "scriptHash": "b8892794ea01e8ccaabf8531c03a1bc42ab1dcc2258d95169156dd1cfe886d40",
+        "sourceEvent": "compute",
+        "sourceKind": "script",
+        "sourceSomPath": "PAGE1.TOTAL",
+        "translationMethod": "deterministic"
+      },
+      "reason": "computed value (XFDL compute) is not evaluated by the app",
+      "ruleType": "calculate",
+      "scriptHash": "b8892794ea01e8ccaabf8531c03a1bc42ab1dcc2258d95169156dd1cfe886d40",
+      "severity": "error",
+      "somPath": "PAGE1.TOTAL",
+      "status": "unsupported"
+    },
+    {
+      "eventOrElement": "format:mandatory",
+      "id": "PAGE1.START|format:mandatory",
+      "implementation": {
+        "emptyValues": [
+          ""
+        ],
+        "kind": "required"
+      },
+      "provenance": {
+        "excerpt": "<format content=\"array\">\n\t\t\t\t<ae>date</ae>\n\t\t\t\t<ae>mandatory</ae>\n\t\t\t</format>",
+        "scriptHash": "8a647333126172de0e547980a5ec5f6cff7d2b4cf58761e32c4f906e850bcadc",
+        "sourceEvent": "format:mandatory",
+        "sourceKind": "attribute",
+        "sourceSomPath": "PAGE1.START",
+        "translationMethod": "deterministic"
+      },
+      "ruleType": "required",
+      "scriptHash": "8a647333126172de0e547980a5ec5f6cff7d2b4cf58761e32c4f906e850bcadc",
+      "severity": "error",
+      "somPath": "PAGE1.START",
+      "status": "supported"
+    },
+    {
+      "eventOrElement": "format:type:date",
+      "id": "PAGE1.START|format:type:date",
+      "implementation": null,
+      "provenance": {
+        "excerpt": "<format content=\"array\">\n\t\t\t\t<ae>date</ae>\n\t\t\t\t<ae>mandatory</ae>\n\t\t\t</format>",
+        "scriptHash": "8a647333126172de0e547980a5ec5f6cff7d2b4cf58761e32c4f906e850bcadc",
+        "sourceEvent": "format:type:date",
+        "sourceKind": "attribute",
+        "sourceSomPath": "PAGE1.START",
+        "translationMethod": "deterministic"
+      },
+      "reason": "data type \"date\": parsing and formatting are not implemented, the value is written as typed",
+      "ruleType": "format",
+      "scriptHash": "8a647333126172de0e547980a5ec5f6cff7d2b4cf58761e32c4f906e850bcadc",
+      "severity": "error",
+      "somPath": "PAGE1.START",
+      "status": "unsupported"
+    },
+    {
+      "eventOrElement": "format:compute",
+      "id": "PAGE1.NOTES|format:compute",
+      "implementation": null,
+      "provenance": {
+        "excerpt": "<format content=\"array\">\n\t\t\t\t<ae>string</ae>\n\t\t\t\t<ae content=\"compute\">\n\t\t\t\t\t<compute>PRIORITY_URGENT.value==\"on\"?\"mandatory\":\"optional\"</compute>\n\t\t\t\t</ae>\n\t\t\t</format>",
+        "scriptHash": "1aab801f5bf77c2f35c0d6bc87fe03ce63fec204889f065900df9b434aac92a2",
+        "sourceEvent": "format:compute",
+        "sourceKind": "attribute",
+        "sourceSomPath": "PAGE1.NOTES",
+        "translationMethod": "deterministic"
+      },
+      "reason": "format flag computed at run time (e.g. mandatory/optional by compute) is not evaluated",
+      "ruleType": "format",
+      "scriptHash": "1aab801f5bf77c2f35c0d6bc87fe03ce63fec204889f065900df9b434aac92a2",
+      "severity": "error",
+      "somPath": "PAGE1.NOTES",
+      "status": "unsupported"
+    },
+    {
+      "eventOrElement": "signature",
+      "id": "PAGE1.SIGN|signature",
+      "implementation": null,
+      "provenance": {
+        "excerpt": "<button sid=\"SIGN\">\n\t\t\t<type>signature</type>\n\t\t\t<value content=\"compute\">\n\t\t\t\t<compute>signer</compute>\n\t\t\t</value>\n\t\t\t<signer></signer>\n\t\t\t<format content=\"array\">\n\t\t\t\t<ae>string</ae>\n\t\t\t\t<ae>mandatory</ae>\n\t\t\t</format>\n\t\t\t<signature>SIGNATURE</signature>\n\t\t</button>",
+        "scriptHash": "6a7e1674eb181dd29d63a81f5c46fe6a2c239d2f1877373e266bf9dc5e39bd66",
+        "sourceEvent": "signature",
+        "sourceKind": "attribute",
+        "sourceSomPath": "PAGE1.SIGN",
+        "translationMethod": "deterministic"
+      },
+      "reason": "signature: signing happens in the original viewer",
+      "ruleType": "cross-field",
+      "scriptHash": "6a7e1674eb181dd29d63a81f5c46fe6a2c239d2f1877373e266bf9dc5e39bd66",
+      "severity": "error",
+      "somPath": "PAGE1.SIGN",
+      "status": "unsupported"
+    }
+  ],
+  "sections": [
+    {
+      "fields": [
+        "PAGE1.LAST_NAME",
+        "PAGE1.FIRST_NAME",
+        "PAGE1.BADGE",
+        "PAGE1.PHONE",
+        "PAGE1.SITE",
+        "PAGE1.QUANTITY",
+        "PAGE1.DEPOSIT",
+        "PAGE1.TOTAL",
+        "PAGE1.START",
+        "PAGE1.AGREE",
+        "PAGE1.NOTES",
+        "PAGE1.SIGN",
+        "PAGE1.group:priority"
+      ],
+      "id": "PAGE1",
+      "title": "Equipment Loan Request (synthetic sample)"
+    }
+  ]
+}

@@ -29,7 +29,7 @@ function tsFiles(dir: string): string[] {
 }
 
 test("prepare.ts and everything in core/ reach no node: import", () => {
-  const graph = reachable(["plugins/xfa/src/prepare.ts", "plugins/xfa/src/map/model.ts", ...tsFiles("core")]);
+  const graph = reachable(["plugins/xfa/src/prepare.ts", "plugins/xfa/src/map/model.ts", "plugins/xfdl/src/plugin.ts", ...tsFiles("core")]);
   const offenders = [...graph].filter(([, specs]) => specs.some((s) => s.startsWith("node:")));
   assert.deepEqual(offenders.map(([f]) => f), []);
 });
@@ -43,7 +43,7 @@ test("the walk really follows imports (negative control)", () => {
 });
 
 test("no browser-reachable file mentions fetch, XMLHttpRequest, WebSocket or sendBeacon", () => {
-  const graph = reachable(["plugins/xfa/src/prepare.ts", ...tsFiles("core")]);
+  const graph = reachable(["plugins/xfa/src/prepare.ts", "plugins/xfdl/src/plugin.ts", ...tsFiles("core")]);
   for (const f of graph.keys()) {
     assert.doesNotMatch(readFileSync(f, "utf8"), /\b(fetch|XMLHttpRequest|WebSocket|sendBeacon)\b/, f);
   }

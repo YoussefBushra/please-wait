@@ -85,7 +85,7 @@ export type PictureClause = { kind: "num"; width: number }
 
 export type RuleImpl =
   | { kind: "required"; emptyValues: string[] }
-  | { kind: "pattern"; source: string; flags: "" | "u"; normalize?: "trim"; allowEmpty: true; name: string }
+  | { kind: "pattern"; source: string; flags: "" | "u" | "i" | "iu"; normalize?: "trim"; allowEmpty: true; name: string }
   | { kind: "range"; min?: Operand; max?: Operand; numeric: true; alsoAllow?: string }
   | { kind: "dayOfMonth"; year: Ref; month: Ref; alsoAllow?: string }
   | { kind: "dateCompare"; left: Ref; op: "<" | "<=" | ">" | ">="; right: Operand; format: string }

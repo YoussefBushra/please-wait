@@ -15,15 +15,15 @@ Trailers: `Kiro-Task: necropolis-kit#<id>`, `Kiro-Mode: spec`.
   `core/ui/app.ts` `startRevival`; `apps/ircc-visa/src/main.ts` becomes configuration
   - Test first: existing app tests pass from the new paths; app build test passes
   - _Requirements: K2.1, K2.4_
-- [ ] **K.4** Scaffold `plugins/xfdl` with `node tools/summon-plugin.ts xfdl`; synthetic fixture
+- [x] **K.4** Scaffold `plugins/xfdl` with `node tools/summon-plugin.ts xfdl`; synthetic fixture
   `fixtures/xfdl/leave-request.xfdl` written from the W3C XFDL 4.0 Note
   - _Requirements: K3.6_
-- [ ] **K.5** XFDL reader + inspect; the scaffolded failing test passes
+- [x] **K.5** XFDL reader + inspect; the scaffolded failing test passes
   - _Requirements: K3.1_
-- [ ] **K.6** XFDL map (format → rules, cells → options, radio groups, computes → unsupported)
+- [x] **K.6** XFDL map (format → rules, cells → options, radio groups, computes → unsupported)
   - Test first: each row of design §4 table on the fixture
   - _Requirements: K3.2, K3.3_
-- [ ] **K.7** XFDL prepare + verify (byte-preserving `<value>` splice)
+- [x] **K.7** XFDL prepare + verify (byte-preserving `<value>` splice)
   - Test first: only `<value>` spans change; read-back; unknown field rejected; XML escaping;
     radio on/off; property test over random values
   - _Requirements: K3.4, K3.5_

@@ -3,8 +3,9 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { RevivalPlugin } from "../core/plugin.ts";
 import { xfaPlugin } from "../plugins/xfa/src/plugin.ts";
+import { xfdlPlugin } from "../plugins/xfdl/src/plugin.ts";
 
-const plugins: RevivalPlugin[] = [xfaPlugin];
+const plugins: RevivalPlugin[] = [xfaPlugin, xfdlPlugin];
 
 for (const p of plugins) {
   test(`${p.id}: id, technology, file type and the four verbs`, () => {
