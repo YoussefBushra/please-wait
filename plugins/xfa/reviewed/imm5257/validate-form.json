@@ -1,0 +1,1214 @@
+{
+  "source": {
+    "somPath": "form1",
+    "event": "variables",
+    "script": "validateForm",
+    "scriptHash": "7c000989dad2436c42affe035e71ca544f5a5a3a3efa4a4ac86cb19ac95d39df"
+  },
+  "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+  "method": "agent-assisted",
+  "reviewed": null,
+  "entries": [
+    {
+      "fn": "validateNames",
+      "fnHash": "3358ac8bcdfd3a20dade27ebee05910d81d273978cfea096ae125a660d17b12a",
+      "citation": "if ((oAliasIndicator.rawValue == \"N\" && (!oAliasFamilyName.isNull || !oAliasGivenName.isNull))){",
+      "translationNote": "The original clears the Yes/No answer when it is No and alias names are filled. The app instead hides and clears the alias names while the answer is No, so the contradiction cannot reach Adobe.",
+      "rules": [
+        {
+          "id": "alias-names-enabled",
+          "owner": "form1.Page1.PersonalDetails.AliasName.AliasNameIndicator.AliasNameIndicator",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "notEquals",
+              "field": "form1.Page1.PersonalDetails.AliasName.AliasNameIndicator.AliasNameIndicator",
+              "value": "N"
+            },
+            "targets": [
+              "form1.Page1.PersonalDetails.AliasName.AliasFamilyName",
+              "form1.Page1.PersonalDetails.AliasName.AliasGivenName"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "alias-family-required",
+          "owner": "form1.Page1.PersonalDetails.AliasName.AliasNameIndicator.AliasNameIndicator",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page1.PersonalDetails.AliasName.AliasNameIndicator.AliasNameIndicator",
+              "value": "Y"
+            },
+            "targets": [
+              "form1.Page1.PersonalDetails.AliasName.AliasFamilyName"
+            ]
+          }
+        }
+      ],
+      "ignored": [
+        "color.markCorrect/markIncorrect/markRequired caption asterisks: UI colouring (requiredness itself is translated)",
+        "xfa.host.messageBox and setFocus/setGlobFirstField: the app shows its own inline message",
+        "processField(validateName / validateDuplicateName): name format and duplicate checks are separate translations (not yet done)"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.AliasName.AliasNameIndicator.AliasNameIndicator": "N",
+            "form1.Page1.PersonalDetails.AliasName.AliasFamilyName": "FICTIONAL"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page1.PersonalDetails.AliasName.AliasFamilyName": false,
+              "form1.Page1.PersonalDetails.AliasName.AliasGivenName": false
+            },
+            "cleared": [
+              "form1.Page1.PersonalDetails.AliasName.AliasFamilyName"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.AliasName.AliasNameIndicator.AliasNameIndicator": "Y"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page1.PersonalDetails.AliasName.AliasFamilyName": true
+            },
+            "issues": [
+              "alias-family-required"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.AliasName.AliasNameIndicator.AliasNameIndicator": "Y",
+            "form1.Page1.PersonalDetails.AliasName.AliasFamilyName": "FICTIONAL"
+          },
+          "expect": {
+            "noIssues": [
+              "alias-family-required"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fn": "validateCOR",
+      "fnHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+      "citation": "else if ((oStatus.rawValue == \"01\"|| oStatus.rawValue== \"02\"|| oStatus.rawValue== \"07\" || oStatus.rawValue== \"08\" )){",
+      "translationNote": "The original clears the Status when it conflicts with filled dates or Other text. The app instead hides and clears the dates (status 01, 02, 07, 08) and the Other text (status not 06).",
+      "rules": [
+        {
+          "id": "cor-other-enabled",
+          "owner": "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status",
+              "value": "06"
+            },
+            "targets": [
+              "form1.Page1.PersonalDetails.CurrentCOR.Row2.Other"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "cor-other-required",
+          "owner": "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status",
+              "value": "06"
+            },
+            "targets": [
+              "form1.Page1.PersonalDetails.CurrentCOR.Row2.Other"
+            ]
+          }
+        },
+        {
+          "id": "cor-dates-enabled",
+          "owner": "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "not",
+              "cond": {
+                "op": "in",
+                "field": "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status",
+                "values": [
+                  "01",
+                  "02",
+                  "07",
+                  "08"
+                ]
+              }
+            },
+            "targets": [
+              "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate",
+              "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "cor-dates-required",
+          "owner": "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "in",
+              "field": "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status",
+              "values": [
+                "03",
+                "04",
+                "05"
+              ]
+            },
+            "targets": [
+              "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate",
+              "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate"
+            ]
+          }
+        },
+        {
+          "id": "cor-from-not-future",
+          "owner": "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "From date cannot be after today",
+          "impl": {
+            "kind": "dateCompare",
+            "left": {
+              "field": "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate"
+            },
+            "op": "<=",
+            "right": {
+              "today": "date"
+            },
+            "format": "YYYY-MM-DD"
+          }
+        },
+        {
+          "id": "cor-to-future",
+          "owner": "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "To date must be after today",
+          "impl": {
+            "kind": "dateCompare",
+            "left": {
+              "field": "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate"
+            },
+            "op": ">",
+            "right": {
+              "today": "date"
+            },
+            "format": "YYYY-MM-DD"
+          }
+        },
+        {
+          "id": "cor-from-split",
+          "owner": "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate",
+          "ruleType": "calculate",
+          "severity": "error",
+          "impl": {
+            "kind": "splitDate",
+            "source": {
+              "field": "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate"
+            },
+            "format": "YYYY-MM-DD",
+            "year": "form1.Page1.PersonalDetails.CORDates.FromYr",
+            "month": "form1.Page1.PersonalDetails.CORDates.FromMM",
+            "day": "form1.Page1.PersonalDetails.CORDates.FromDD"
+          }
+        },
+        {
+          "id": "cor-to-split",
+          "owner": "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate",
+          "ruleType": "calculate",
+          "severity": "error",
+          "impl": {
+            "kind": "splitDate",
+            "source": {
+              "field": "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate"
+            },
+            "format": "YYYY-MM-DD",
+            "year": "form1.Page1.PersonalDetails.CORDates.ToYr",
+            "month": "form1.Page1.PersonalDetails.CORDates.ToMM",
+            "day": "form1.Page1.PersonalDetails.CORDates.ToDD"
+          }
+        }
+      ],
+      "ignored": [
+        "color.markCorrect/markIncorrect/markRequired caption asterisks: UI colouring (requiredness itself is translated)",
+        "xfa.host.messageBox and setFocus/setGlobFirstField: the app shows its own inline message",
+        "dateCompareWithStars: partial dates with * are not accepted by the app's date input, so star handling is not needed",
+        "processField(validateDropDown / validateOpenText): separate translations (not yet done)"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status": "05",
+            "form1.Page1.PersonalDetails.CurrentCOR.Row2.Other": "X"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page1.PersonalDetails.CurrentCOR.Row2.Other": false
+            },
+            "cleared": [
+              "form1.Page1.PersonalDetails.CurrentCOR.Row2.Other"
+            ],
+            "issues": [
+              "cor-dates-required"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status": "07",
+            "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate": "2020-01-01"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate": false,
+              "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate": false
+            },
+            "cleared": [
+              "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status": "06"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page1.PersonalDetails.CurrentCOR.Row2.Other": true
+            },
+            "issues": [
+              "cor-other-required"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status": "05",
+            "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate": "2026-01-01",
+            "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate": "2026-11-26"
+          },
+          "expect": {
+            "issues": [
+              "cor-to-future"
+            ],
+            "noIssues": [
+              "cor-from-not-future",
+              "cor-dates-required"
+            ],
+            "derived": {
+              "form1.Page1.PersonalDetails.CORDates.FromYr": "2026",
+              "form1.Page1.PersonalDetails.CORDates.FromMM": "01",
+              "form1.Page1.PersonalDetails.CORDates.FromDD": "01"
+            }
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status": "05",
+            "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate": "2026-12-01",
+            "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate": "2027-06-30"
+          },
+          "expect": {
+            "issues": [
+              "cor-from-not-future"
+            ],
+            "noIssues": [
+              "cor-to-future"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fn": "validatePCOR",
+      "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+      "citation": "if ((oPCORInd.rawValue == \"N\" && (!oCountry1.isNull || !oStatus1.isNull || !oOther1.isNull || !oFrom1.isNull || !oTo1.isNull ))){",
+      "extraSources": [
+        {
+          "somPath": "form1.Page1.PersonalDetails.PCRIndicator.Yes",
+          "event": "event:click",
+          "scriptHash": "5f75c2c9a22eb4dea31b789281a90285351c308104aa78af920591ad19180fd9",
+          "citation": "color.markRequired(Fragment1.PreviousCOR.Row2.Country);"
+        }
+      ],
+      "translationNote": "The original clears the Yes/No answer when it is No and a previous-residence row has data. The app instead hides and clears both rows while the answer is No. Row 1 requiredness comes from the Yes click script that validatePCOR triggers with execEvent(\"click\"). The status-dependent date checks for these rows are commented out in the source and are not translated.",
+      "rules": [
+        {
+          "id": "pcor-rows-enabled",
+          "owner": "form1.Page1.PersonalDetails.PCRIndicator",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "notEquals",
+              "field": "form1.Page1.PersonalDetails.PCRIndicator",
+              "value": "N"
+            },
+            "targets": [
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Country",
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Status",
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Other",
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate",
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate",
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Country",
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Other",
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "pcor-row1-required",
+          "owner": "form1.Page1.PersonalDetails.PCRIndicator",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page1.PersonalDetails.PCRIndicator",
+              "value": "Y"
+            },
+            "targets": [
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Country",
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Status",
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate",
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate"
+            ]
+          }
+        },
+        {
+          "id": "pcor-row2-required",
+          "owner": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Country",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "any",
+              "of": [
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Country"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Other"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate"
+                }
+              ]
+            },
+            "targets": [
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Country",
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate"
+            ]
+          }
+        },
+        {
+          "id": "pcor1-other-enabled",
+          "owner": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Status",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Status",
+              "value": "06"
+            },
+            "targets": [
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Other"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "pcor1-other-required",
+          "owner": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Status",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Status",
+              "value": "06"
+            },
+            "targets": [
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Other"
+            ]
+          }
+        },
+        {
+          "id": "pcor1-dates-required",
+          "owner": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Status",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "in",
+              "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Status",
+              "values": [
+                "03",
+                "04",
+                "05"
+              ]
+            },
+            "targets": [
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate",
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate"
+            ]
+          }
+        },
+        {
+          "id": "pcor1-from-past",
+          "owner": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "From date must be before today",
+          "impl": {
+            "kind": "dateCompare",
+            "left": {
+              "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate"
+            },
+            "op": "<",
+            "right": {
+              "today": "date"
+            },
+            "format": "YYYY-MM-DD"
+          }
+        },
+        {
+          "id": "pcor1-to-not-future",
+          "owner": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "To date cannot be after today",
+          "impl": {
+            "kind": "dateCompare",
+            "left": {
+              "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate"
+            },
+            "op": "<=",
+            "right": {
+              "today": "date"
+            },
+            "format": "YYYY-MM-DD"
+          }
+        },
+        {
+          "id": "pcor1-to-after-from",
+          "owner": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "To date must be after the From date",
+          "impl": {
+            "kind": "dateCompare",
+            "left": {
+              "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate"
+            },
+            "op": ">",
+            "right": {
+              "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate"
+            },
+            "format": "YYYY-MM-DD"
+          }
+        },
+        {
+          "id": "pcor1-from-split",
+          "owner": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate",
+          "ruleType": "calculate",
+          "severity": "error",
+          "impl": {
+            "kind": "splitDate",
+            "source": {
+              "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate"
+            },
+            "format": "YYYY-MM-DD",
+            "year": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.FromYr",
+            "month": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.FromMM",
+            "day": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.FromDD"
+          }
+        },
+        {
+          "id": "pcor1-to-split",
+          "owner": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate",
+          "ruleType": "calculate",
+          "severity": "error",
+          "impl": {
+            "kind": "splitDate",
+            "source": {
+              "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate"
+            },
+            "format": "YYYY-MM-DD",
+            "year": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.ToYr",
+            "month": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.ToMM",
+            "day": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.ToDD"
+          }
+        },
+        {
+          "id": "pcor2-other-enabled",
+          "owner": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
+              "value": "06"
+            },
+            "targets": [
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Other"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "pcor2-other-required",
+          "owner": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
+              "value": "06"
+            },
+            "targets": [
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Other"
+            ]
+          }
+        },
+        {
+          "id": "pcor2-dates-required",
+          "owner": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "in",
+              "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
+              "values": [
+                "03",
+                "04",
+                "05"
+              ]
+            },
+            "targets": [
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate"
+            ]
+          }
+        },
+        {
+          "id": "pcor2-from-past",
+          "owner": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "From date must be before today",
+          "impl": {
+            "kind": "dateCompare",
+            "left": {
+              "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate"
+            },
+            "op": "<",
+            "right": {
+              "today": "date"
+            },
+            "format": "YYYY-MM-DD"
+          }
+        },
+        {
+          "id": "pcor2-to-not-future",
+          "owner": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "To date cannot be after today",
+          "impl": {
+            "kind": "dateCompare",
+            "left": {
+              "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate"
+            },
+            "op": "<=",
+            "right": {
+              "today": "date"
+            },
+            "format": "YYYY-MM-DD"
+          }
+        },
+        {
+          "id": "pcor2-to-after-from",
+          "owner": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "To date must be after the From date",
+          "impl": {
+            "kind": "dateCompare",
+            "left": {
+              "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate"
+            },
+            "op": ">",
+            "right": {
+              "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate"
+            },
+            "format": "YYYY-MM-DD"
+          }
+        },
+        {
+          "id": "pcor2-from-split",
+          "owner": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
+          "ruleType": "calculate",
+          "severity": "error",
+          "impl": {
+            "kind": "splitDate",
+            "source": {
+              "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate"
+            },
+            "format": "YYYY-MM-DD",
+            "year": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.FromYr",
+            "month": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.FromMM",
+            "day": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.FromDD"
+          }
+        },
+        {
+          "id": "pcor2-to-split",
+          "owner": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate",
+          "ruleType": "calculate",
+          "severity": "error",
+          "impl": {
+            "kind": "splitDate",
+            "source": {
+              "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate"
+            },
+            "format": "YYYY-MM-DD",
+            "year": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.ToYr",
+            "month": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.ToMM",
+            "day": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.ToDD"
+          }
+        }
+      ],
+      "ignored": [
+        "color.markCorrect/markIncorrect/markRequired caption asterisks: UI colouring (requiredness itself is translated)",
+        "xfa.host.messageBox and setFocus/setGlobFirstField: the app shows its own inline message",
+        "dateCompareWithStars: partial dates with * are not accepted by the app's date input, so star handling is not needed",
+        "processField(validateDropDown / validateOpenText): separate translations (not yet done)",
+        "commented-out negative cases for dates (/* ... */ in the source): not active in the original either"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.PCRIndicator": "N",
+            "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Country": "081"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Country": false,
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate": false
+            },
+            "cleared": [
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Country"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.PCRIndicator": "Y"
+          },
+          "expect": {
+            "issues": [
+              "pcor-row1-required"
+            ],
+            "enabled": {
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Country": true
+            }
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.PCRIndicator": "Y",
+            "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Country": "081"
+          },
+          "expect": {
+            "issues": [
+              "pcor-row2-required"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.PCRIndicator": "Y",
+            "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Country": "081",
+            "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Status": "05",
+            "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate": "2026-11-26",
+            "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate": "2026-11-20"
+          },
+          "expect": {
+            "issues": [
+              "pcor1-to-after-from"
+            ],
+            "noIssues": [
+              "pcor1-from-past",
+              "pcor1-to-not-future",
+              "pcor-row1-required"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.PCRIndicator": "Y",
+            "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Country": "081",
+            "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Status": "05",
+            "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate": "2020-01-01",
+            "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate": "2021-01-01"
+          },
+          "expect": {
+            "noIssues": [
+              "pcor1-to-after-from",
+              "pcor1-from-past",
+              "pcor1-to-not-future",
+              "pcor-row1-required"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.PCRIndicator": "Y",
+            "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Other": "X"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Other": false
+            },
+            "cleared": [
+              "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Other"
+            ],
+            "noIssues": [
+              "pcor-row2-required"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fn": "validateCWA",
+      "fnHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+      "citation": "if (!oCountry.isNull || !oStatus.isNull ||  !oOther.isNull || !oFrom.isNull || !oTo.isNull){",
+      "translationNote": "The original clears the Same-as Yes/No answer when it is Yes and the row has data. The app instead hides and clears the row while the answer is Yes.",
+      "rules": [
+        {
+          "id": "cwa-row-enabled",
+          "owner": "form1.Page1.PersonalDetails.SameAsCORIndicator",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "notEquals",
+              "field": "form1.Page1.PersonalDetails.SameAsCORIndicator",
+              "value": "Y"
+            },
+            "targets": [
+              "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Country",
+              "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Status",
+              "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Other",
+              "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate",
+              "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "cwa-row-required",
+          "owner": "form1.Page1.PersonalDetails.SameAsCORIndicator",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page1.PersonalDetails.SameAsCORIndicator",
+              "value": "N"
+            },
+            "targets": [
+              "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Country",
+              "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Status",
+              "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate",
+              "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate"
+            ]
+          }
+        },
+        {
+          "id": "cwa-other-enabled",
+          "owner": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Status",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Status",
+              "value": "06"
+            },
+            "targets": [
+              "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Other"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "cwa-other-required",
+          "owner": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Status",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Status",
+              "value": "06"
+            },
+            "targets": [
+              "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Other"
+            ]
+          }
+        },
+        {
+          "id": "cwa-dates-required",
+          "owner": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Status",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "in",
+              "field": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Status",
+              "values": [
+                "03",
+                "04",
+                "05"
+              ]
+            },
+            "targets": [
+              "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate",
+              "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate"
+            ]
+          }
+        },
+        {
+          "id": "cwa-from-not-future",
+          "owner": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "From date cannot be after today",
+          "impl": {
+            "kind": "dateCompare",
+            "left": {
+              "field": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate"
+            },
+            "op": "<=",
+            "right": {
+              "today": "date"
+            },
+            "format": "YYYY-MM-DD"
+          }
+        },
+        {
+          "id": "cwa-to-future",
+          "owner": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "To date must be after today",
+          "impl": {
+            "kind": "dateCompare",
+            "left": {
+              "field": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate"
+            },
+            "op": ">",
+            "right": {
+              "today": "date"
+            },
+            "format": "YYYY-MM-DD"
+          }
+        },
+        {
+          "id": "cwa-from-split",
+          "owner": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate",
+          "ruleType": "calculate",
+          "severity": "error",
+          "impl": {
+            "kind": "splitDate",
+            "source": {
+              "field": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate"
+            },
+            "format": "YYYY-MM-DD",
+            "year": "form1.Page1.PersonalDetails.CWADates.FromYr",
+            "month": "form1.Page1.PersonalDetails.CWADates.FromMM",
+            "day": "form1.Page1.PersonalDetails.CWADates.FromDD"
+          }
+        },
+        {
+          "id": "cwa-to-split",
+          "owner": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate",
+          "ruleType": "calculate",
+          "severity": "error",
+          "impl": {
+            "kind": "splitDate",
+            "source": {
+              "field": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate"
+            },
+            "format": "YYYY-MM-DD",
+            "year": "form1.Page1.PersonalDetails.CWADates.ToYr",
+            "month": "form1.Page1.PersonalDetails.CWADates.ToMM",
+            "day": "form1.Page1.PersonalDetails.CWADates.ToDD"
+          }
+        }
+      ],
+      "ignored": [
+        "color.markCorrect/markIncorrect/markRequired caption asterisks: UI colouring (requiredness itself is translated)",
+        "xfa.host.messageBox and setFocus/setGlobFirstField: the app shows its own inline message",
+        "dateCompareWithStars: partial dates with * are not accepted by the app's date input, so star handling is not needed",
+        "processField(validateDropDown / validateOpenText): separate translations (not yet done)",
+        "commented-out negative case for dates: not active in the original either"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.SameAsCORIndicator": "Y",
+            "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Country": "151"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Country": false
+            },
+            "cleared": [
+              "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Country"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.SameAsCORIndicator": "N"
+          },
+          "expect": {
+            "issues": [
+              "cwa-row-required"
+            ],
+            "enabled": {
+              "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Country": true
+            }
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.SameAsCORIndicator": "N",
+            "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Country": "151",
+            "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Status": "07",
+            "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Other": "X",
+            "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate": "2026-01-01",
+            "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate": "2027-01-01"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Other": false
+            },
+            "cleared": [
+              "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Other"
+            ],
+            "noIssues": [
+              "cwa-row-required",
+              "cwa-to-future"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fn": "validateMaritalStatus",
+      "fnHash": "638b8a916162ef896167b232897cfd33e840db9f22b77fac8bc3685f75ff1d51",
+      "citation": "if (oMaritalStatus.rawValue == \"01\"  || oMaritalStatus.rawValue == \"03\" ) {",
+      "translationNote": "The original clears the marital status when it is not married/common-law (01, 03) and a marriage date or spouse name is filled. The app instead hides and clears those fields.",
+      "rules": [
+        {
+          "id": "marriage-enabled",
+          "owner": "form1.Page1.MaritalStatus.SectionA.MaritalStatus",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "in",
+              "field": "form1.Page1.MaritalStatus.SectionA.MaritalStatus",
+              "values": [
+                "01",
+                "03"
+              ]
+            },
+            "targets": [
+              "form1.Page1.MaritalStatus.SectionA.DateOfMarriage",
+              "form1.Page1.MaritalStatus.SectionA.FamilyName",
+              "form1.Page1.MaritalStatus.SectionA.GivenName"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "marriage-required",
+          "owner": "form1.Page1.MaritalStatus.SectionA.MaritalStatus",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "in",
+              "field": "form1.Page1.MaritalStatus.SectionA.MaritalStatus",
+              "values": [
+                "01",
+                "03"
+              ]
+            },
+            "targets": [
+              "form1.Page1.MaritalStatus.SectionA.DateOfMarriage",
+              "form1.Page1.MaritalStatus.SectionA.FamilyName"
+            ]
+          }
+        },
+        {
+          "id": "marriage-not-future",
+          "owner": "form1.Page1.MaritalStatus.SectionA.DateOfMarriage",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "Date of marriage cannot be after today",
+          "impl": {
+            "kind": "dateCompare",
+            "left": {
+              "field": "form1.Page1.MaritalStatus.SectionA.DateOfMarriage"
+            },
+            "op": "<=",
+            "right": {
+              "today": "date"
+            },
+            "format": "YYYY-MM-DD"
+          }
+        },
+        {
+          "id": "marriage-split",
+          "owner": "form1.Page1.MaritalStatus.SectionA.DateOfMarriage",
+          "ruleType": "calculate",
+          "severity": "error",
+          "impl": {
+            "kind": "splitDate",
+            "source": {
+              "field": "form1.Page1.MaritalStatus.SectionA.DateOfMarriage"
+            },
+            "format": "YYYY-MM-DD",
+            "year": "form1.Page1.MaritalStatus.SectionA.MarriageDate.FromYr",
+            "month": "form1.Page1.MaritalStatus.SectionA.MarriageDate.FromMM",
+            "day": "form1.Page1.MaritalStatus.SectionA.MarriageDate.FromDD"
+          }
+        }
+      ],
+      "ignored": [
+        "color.markCorrect/markIncorrect/markRequired caption asterisks: UI colouring (requiredness itself is translated)",
+        "xfa.host.messageBox and setFocus/setGlobFirstField: the app shows its own inline message",
+        "dateCompareWithStars: partial dates with * are not accepted by the app's date input, so star handling is not needed",
+        "processField(validateDropDown / validateName): separate translations (not yet done)"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page1.MaritalStatus.SectionA.MaritalStatus": "04",
+            "form1.Page1.MaritalStatus.SectionA.DateOfMarriage": "2020-01-01",
+            "form1.Page1.MaritalStatus.SectionA.FamilyName": "X"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page1.MaritalStatus.SectionA.DateOfMarriage": false,
+              "form1.Page1.MaritalStatus.SectionA.FamilyName": false
+            },
+            "cleared": [
+              "form1.Page1.MaritalStatus.SectionA.DateOfMarriage",
+              "form1.Page1.MaritalStatus.SectionA.FamilyName"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.MaritalStatus.SectionA.MaritalStatus": "01"
+          },
+          "expect": {
+            "issues": [
+              "marriage-required"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.MaritalStatus.SectionA.MaritalStatus": "01",
+            "form1.Page1.MaritalStatus.SectionA.DateOfMarriage": "2020-05-04",
+            "form1.Page1.MaritalStatus.SectionA.FamilyName": "X"
+          },
+          "expect": {
+            "noIssues": [
+              "marriage-required",
+              "marriage-not-future"
+            ],
+            "derived": {
+              "form1.Page1.MaritalStatus.SectionA.MarriageDate.FromYr": "2020",
+              "form1.Page1.MaritalStatus.SectionA.MarriageDate.FromMM": "05",
+              "form1.Page1.MaritalStatus.SectionA.MarriageDate.FromDD": "04"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

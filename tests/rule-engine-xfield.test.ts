@@ -120,3 +120,17 @@ test("deterministic: same input twice gives deep-equal output", () => {
   const v = { [IND]: "N", [AF]: "X" };
   assert.deepEqual(evaluate(m, v, opts), evaluate(m, v, opts));
 });
+
+test("requiredIf: target required only while the condition holds and the target is enabled", () => {
+  const S = P + "CurrentCOR.Row2.Status";
+  const m = withRules(
+    rule("dates-on", S, { kind: "enabledIf", when: { op: "not", cond: { op: "in", field: S, values: ["01"] } }, targets: [FROM], clearWhenDisabled: true }),
+    rule("dates-req", S, { kind: "requiredIf", when: { op: "in", field: S, values: ["03", "01"] }, targets: [FROM] }),
+  );
+  const req = (v: Record<string, string>) => evaluate(m, v, opts).issues.some((i) => i.somPath === FROM && i.code === "required");
+  assert.equal(req({ [S]: "03" }), true);
+  assert.equal(evaluate(m, { [S]: "03" }, opts).fieldState[FROM].required, true);
+  assert.equal(req({ [S]: "03", [FROM]: "2026-01-01" }), false);
+  assert.equal(req({ [S]: "02" }), false);
+  assert.equal(req({ [S]: "01" }), false); // condition holds but the target is disabled
+});

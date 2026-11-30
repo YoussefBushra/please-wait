@@ -1,7 +1,7 @@
 // Usage: node plugins/xfa/cli/map.ts <form.pdf> <out.json> --form-name <name> --version <v>
-//          [--scope form1.Page1[,more]] [--now <ISO date>]
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
+//          [--scope form1.Page1[,more]] [--now <ISO date>] [--reviewed <dir>]
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { parseModel } from "../../../core/schema.ts";
 import { buildModel, stableStringify } from "../src/map/model.ts";
@@ -14,6 +14,7 @@ const { values, positionals } = parseArgs({
     now: { type: "string" },
     "form-name": { type: "string" },
     version: { type: "string" },
+    reviewed: { type: "string", default: "plugins/xfa/reviewed/imm5257" },
   },
 });
 const [pdf, out] = positionals;
@@ -22,11 +23,19 @@ if (!pdf || !out || !values["form-name"] || !values.version) {
   process.exit(2);
 }
 
+const reviewedDir = values.reviewed!;
+const reviewed = existsSync(reviewedDir)
+  ? readdirSync(reviewedDir).filter((n) => n.endsWith(".json")).sort().map((n) => {
+      const file = join(reviewedDir, n);
+      return { file, data: JSON.parse(readFileSync(file, "utf8")) };
+    })
+  : [];
 const model = parseModel(await buildModel(new Uint8Array(readFileSync(pdf)), {
   scope: values.scope!.split(",").map((s) => s.trim()).filter(Boolean),
   formName: values["form-name"],
   version: values.version,
   now: values.now ?? new Date().toISOString(),
+  reviewed,
 }));
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, stableStringify(model));

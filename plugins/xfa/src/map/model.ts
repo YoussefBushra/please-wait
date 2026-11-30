@@ -4,6 +4,8 @@ import { SCHEMA_VERSION, type InteractionModel } from "../../../../core/schema.t
 import { PdfDocument } from "../pdf/document.ts";
 import { findPacket, packetText } from "../xfa.ts";
 import { extractFields } from "./fields.ts";
+import { parseXml } from "../datasets.ts";
+import { bindReviewed, type ReviewedFile } from "./reviewed.ts";
 import { mapSources } from "./sources.ts";
 
 export interface MapOptions {
@@ -13,6 +15,8 @@ export interface MapOptions {
   version: string;
   /** ISO 8601. Tests pass a fixed value so output is byte-stable. */
   now: string;
+  /** Reviewed translation files with their repo paths, read by the caller. */
+  reviewed?: { file: string; data: ReviewedFile }[];
 }
 
 export async function buildModel(pdf: Uint8Array, opts: MapOptions): Promise<InteractionModel> {
@@ -20,6 +24,15 @@ export async function buildModel(pdf: Uint8Array, opts: MapOptions): Promise<Int
   const template = await packetText(doc, await findPacket(doc, "template"));
   const fields = await extractFields(template, opts.scope);
   const { rules, inert, containers } = await mapSources(template, opts.scope);
+  const root = parseXml(template).documentElement!;
+  const fieldPaths = new Set(fields.map((f) => f.somPath));
+  for (const { file, data } of opts.reviewed ?? []) {
+    for (const r of await bindReviewed(root, data, file)) {
+      // A reviewed rule must only touch fields in scope; otherwise the file and the scope disagree.
+      if (!fieldPaths.has(r.somPath)) throw new Error(`reviewed rule ${r.id}: owner ${r.somPath} is not in scope`);
+      rules.push(r);
+    }
+  }
 
   const sections: InteractionModel["sections"] = [];
   for (const f of fields) {

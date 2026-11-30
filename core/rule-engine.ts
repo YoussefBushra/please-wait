@@ -114,10 +114,26 @@ export function evaluate(model: InteractionModel, input: ValueMap, opts: EngineO
 
   // 5. Validation. Disabled fields are not checked.
   const issues: Issue[] = [];
+  // Dynamic requiredness (requiredIf) adds to the static nullTest flag.
+  const requiredBy = new Map<string, Rule>();
+  for (const r of active) {
+    const impl = r.implementation!;
+    if (impl.kind !== "requiredIf") continue;
+    for (const t of impl.targets) needField(r, t, "target");
+    if (test(impl.when, read)) for (const t of impl.targets) if (!requiredBy.has(t)) requiredBy.set(t, r);
+  }
+  for (const [t, r] of requiredBy) {
+    const f = fieldByPath.get(t)!;
+    if (enabled.get(t) === false || f.role === "derived" || f.required) continue; // static rule reports it
+    if ((values[t] ?? "").trim() === "") {
+      issues.push({ ruleId: r.id, somPath: t, caption: f.caption, severity: r.severity, code: "required",
+        message: `${f.caption} is required` });
+    }
+  }
   const today = localIsoDate(opts.now);
   for (const r of active) {
     const impl = r.implementation!;
-    if (impl.kind === "enabledIf" || impl.kind === "splitDate") continue;
+    if (impl.kind === "enabledIf" || impl.kind === "splitDate" || impl.kind === "requiredIf") continue;
     const field = needField(r, r.somPath, "owner");
     if (enabled.get(field.somPath) === false) continue;
     const issue = (code: string, fallback: string) => issues.push({
@@ -158,12 +174,12 @@ export function evaluate(model: InteractionModel, input: ValueMap, opts: EngineO
   const fieldState: Record<string, FieldState> = {};
   for (const f of model.fields) {
     const on = enabled.get(f.somPath) !== false;
-    fieldState[f.somPath] = { enabled: on, required: on && f.required };
+    fieldState[f.somPath] = { enabled: on, required: on && (f.required || requiredBy.has(f.somPath)) };
   }
   return { values, issues, skipped, fieldState };
 }
 
-const IMPLEMENTED = new Set(["required", "picture", "enabledIf", "dateCompare", "splitDate"]);
+const IMPLEMENTED = new Set(["required", "picture", "enabledIf", "requiredIf", "dateCompare", "splitDate"]);
 
 function test(c: Cond, read: (path: string) => string): boolean {
   switch (c.op) {

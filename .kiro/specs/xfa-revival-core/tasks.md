@@ -229,7 +229,7 @@ before 2.3–2.6.
   - _Design: §5.2_
   - _Test: `tests/rule-engine-xfield.test.ts`_
 
-- [ ] **X.2** `plugins/xfa/reviewed/imm5257/validate-form.json`: translations of
+- [x] **X.2** `plugins/xfa/reviewed/imm5257/validate-form.json`: translations of
   `validateNames`, `validateCOR`, `validatePCOR`, `validateCWA`, `validateMaritalStatus` (page 1),
   each with citation, `ignored`, and positive + negative cases; `map` binds them by `scriptHash` +
   `fnHash`; unreviewed → `needs-review`

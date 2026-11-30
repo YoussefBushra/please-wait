@@ -26,11 +26,11 @@ test("a filled required field clears its issue; whitespace-only does not", () =>
   assert.ok(evaluate(model, { [FAMILY]: "   " }, opts).issues.some((i) => i.somPath === FAMILY));
 });
 
-test("unsupported rules are not executed and are listed in skipped", () => {
+test("unsupported and needs-review rules are not executed and are listed in skipped", () => {
   const ev = evaluate(model, {}, opts);
-  const unsupported = model.rules.filter((r) => r.status === "unsupported");
+  const unsupported = model.rules.filter((r) => r.status !== "supported");
   assert.equal(ev.skipped.length, unsupported.length);
-  assert.ok(ev.skipped.every((s) => s.rule.status === "unsupported"));
+  assert.ok(ev.skipped.every((s) => s.rule.status !== "supported"));
 });
 
 test("skipped marks whether the field has a value", () => {

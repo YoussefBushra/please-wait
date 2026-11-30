@@ -60,3 +60,50 @@ export function classifyScript(src: string): Classification | null {
   for (const b of BLOCKLIST) if (b.re.test(code)) return { kind: "unsupported", reason: b.reason };
   return null;
 }
+
+/** Same length as `src`; comments and string contents become spaces (newlines are kept), so
+ *  offsets found in the mask are valid in the source. */
+export function maskCode(src: string): string {
+  const out = src.split("");
+  for (let i = 0; i < src.length; ) {
+    const c = src[i];
+    const n = src[i + 1];
+    const blank = (from: number, to: number) => {
+      for (let k = from; k < to; k++) if (out[k] !== "\n" && out[k] !== "\r") out[k] = " ";
+    };
+    if (c === "/" && n === "/") {
+      let j = i;
+      while (j < src.length && src[j] !== "\n" && src[j] !== "\r") j++;
+      blank(i, j);
+      i = j;
+    } else if (c === "/" && n === "*") {
+      const end = src.indexOf("*/", i + 2);
+      const j = end < 0 ? src.length : end + 2;
+      blank(i, j);
+      i = j;
+    } else if (c === '"' || c === "'" || c === "`") {
+      let j = i + 1;
+      while (j < src.length && src[j] !== c) j += src[j] === "\\" ? 2 : 1;
+      blank(i + 1, Math.min(j, src.length));
+      i = j + 1;
+    } else {
+      i++;
+    }
+  }
+  return out.join("");
+}
+
+/** Cuts `function name(...) { ... }` out of a script object by brace matching on the mask. */
+export function cutFunction(src: string, name: string): string {
+  const mask = maskCode(src);
+  const m = new RegExp(`\\bfunction\\s+${name}\\s*\\(`).exec(mask);
+  if (!m) throw new Error(`function ${name} not found`);
+  const open = mask.indexOf("{", m.index);
+  if (open < 0) throw new Error(`function ${name}: no body`);
+  let depth = 0;
+  for (let k = open; k < mask.length; k++) {
+    if (mask[k] === "{") depth++;
+    else if (mask[k] === "}" && --depth === 0) return src.slice(m.index, k + 1);
+  }
+  throw new Error(`function ${name}: unbalanced braces`);
+}

@@ -9717,6 +9717,1652 @@
       "severity": "error",
       "somPath": "form1.Page1.OfficeUseOnly",
       "status": "unsupported"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validateNames",
+      "id": "validateForm#validateNames/alias-names-enabled",
+      "implementation": {
+        "clearWhenDisabled": true,
+        "kind": "enabledIf",
+        "targets": [
+          "form1.Page1.PersonalDetails.AliasName.AliasFamilyName",
+          "form1.Page1.PersonalDetails.AliasName.AliasGivenName"
+        ],
+        "when": {
+          "field": "form1.Page1.PersonalDetails.AliasName.AliasNameIndicator.AliasNameIndicator",
+          "op": "notEquals",
+          "value": "N"
+        }
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateNames",
+            "fnHash": "3358ac8bcdfd3a20dade27ebee05910d81d273978cfea096ae125a660d17b12a",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "3358ac8bcdfd3a20dade27ebee05910d81d273978cfea096ae125a660d17b12a",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "3358ac8bcdfd3a20dade27ebee05910d81d273978cfea096ae125a660d17b12a",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.AliasName.AliasNameIndicator.AliasNameIndicator",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validateNames",
+      "id": "validateForm#validateNames/alias-family-required",
+      "implementation": {
+        "kind": "requiredIf",
+        "targets": [
+          "form1.Page1.PersonalDetails.AliasName.AliasFamilyName"
+        ],
+        "when": {
+          "field": "form1.Page1.PersonalDetails.AliasName.AliasNameIndicator.AliasNameIndicator",
+          "op": "equals",
+          "value": "Y"
+        }
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateNames",
+            "fnHash": "3358ac8bcdfd3a20dade27ebee05910d81d273978cfea096ae125a660d17b12a",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "3358ac8bcdfd3a20dade27ebee05910d81d273978cfea096ae125a660d17b12a",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "3358ac8bcdfd3a20dade27ebee05910d81d273978cfea096ae125a660d17b12a",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.AliasName.AliasNameIndicator.AliasNameIndicator",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validateCOR",
+      "id": "validateForm#validateCOR/cor-other-enabled",
+      "implementation": {
+        "clearWhenDisabled": true,
+        "kind": "enabledIf",
+        "targets": [
+          "form1.Page1.PersonalDetails.CurrentCOR.Row2.Other"
+        ],
+        "when": {
+          "field": "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status",
+          "op": "equals",
+          "value": "06"
+        }
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateCOR",
+            "fnHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validateCOR",
+      "id": "validateForm#validateCOR/cor-other-required",
+      "implementation": {
+        "kind": "requiredIf",
+        "targets": [
+          "form1.Page1.PersonalDetails.CurrentCOR.Row2.Other"
+        ],
+        "when": {
+          "field": "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status",
+          "op": "equals",
+          "value": "06"
+        }
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateCOR",
+            "fnHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validateCOR",
+      "id": "validateForm#validateCOR/cor-dates-enabled",
+      "implementation": {
+        "clearWhenDisabled": true,
+        "kind": "enabledIf",
+        "targets": [
+          "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate",
+          "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate"
+        ],
+        "when": {
+          "cond": {
+            "field": "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status",
+            "op": "in",
+            "values": [
+              "01",
+              "02",
+              "07",
+              "08"
+            ]
+          },
+          "op": "not"
+        }
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateCOR",
+            "fnHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validateCOR",
+      "id": "validateForm#validateCOR/cor-dates-required",
+      "implementation": {
+        "kind": "requiredIf",
+        "targets": [
+          "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate",
+          "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate"
+        ],
+        "when": {
+          "field": "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status",
+          "op": "in",
+          "values": [
+            "03",
+            "04",
+            "05"
+          ]
+        }
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateCOR",
+            "fnHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validateCOR",
+      "id": "validateForm#validateCOR/cor-from-not-future",
+      "implementation": {
+        "format": "YYYY-MM-DD",
+        "kind": "dateCompare",
+        "left": {
+          "field": "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate"
+        },
+        "op": "<=",
+        "right": {
+          "today": "date"
+        }
+      },
+      "message": "From date cannot be after today",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateCOR",
+            "fnHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validateCOR",
+      "id": "validateForm#validateCOR/cor-to-future",
+      "implementation": {
+        "format": "YYYY-MM-DD",
+        "kind": "dateCompare",
+        "left": {
+          "field": "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate"
+        },
+        "op": ">",
+        "right": {
+          "today": "date"
+        }
+      },
+      "message": "To date must be after today",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateCOR",
+            "fnHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validateCOR",
+      "id": "validateForm#validateCOR/cor-from-split",
+      "implementation": {
+        "day": "form1.Page1.PersonalDetails.CORDates.FromDD",
+        "format": "YYYY-MM-DD",
+        "kind": "splitDate",
+        "month": "form1.Page1.PersonalDetails.CORDates.FromMM",
+        "source": {
+          "field": "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate"
+        },
+        "year": "form1.Page1.PersonalDetails.CORDates.FromYr"
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateCOR",
+            "fnHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "calculate",
+      "scriptHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validateCOR",
+      "id": "validateForm#validateCOR/cor-to-split",
+      "implementation": {
+        "day": "form1.Page1.PersonalDetails.CORDates.ToDD",
+        "format": "YYYY-MM-DD",
+        "kind": "splitDate",
+        "month": "form1.Page1.PersonalDetails.CORDates.ToMM",
+        "source": {
+          "field": "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate"
+        },
+        "year": "form1.Page1.PersonalDetails.CORDates.ToYr"
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateCOR",
+            "fnHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "calculate",
+      "scriptHash": "4c0e128efd6092674e06bc91ed0aac11c242be41814e6db86e39986b229d79eb",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validatePCOR",
+      "id": "validateForm#validatePCOR/pcor-rows-enabled",
+      "implementation": {
+        "clearWhenDisabled": true,
+        "kind": "enabledIf",
+        "targets": [
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Country",
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Status",
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Other",
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate",
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate",
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Country",
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Other",
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate"
+        ],
+        "when": {
+          "field": "form1.Page1.PersonalDetails.PCRIndicator",
+          "op": "notEquals",
+          "value": "N"
+        }
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validatePCOR",
+            "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.PCRIndicator",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validatePCOR",
+      "id": "validateForm#validatePCOR/pcor-row1-required",
+      "implementation": {
+        "kind": "requiredIf",
+        "targets": [
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Country",
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Status",
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate",
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate"
+        ],
+        "when": {
+          "field": "form1.Page1.PersonalDetails.PCRIndicator",
+          "op": "equals",
+          "value": "Y"
+        }
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validatePCOR",
+            "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.PCRIndicator",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validatePCOR",
+      "id": "validateForm#validatePCOR/pcor-row2-required",
+      "implementation": {
+        "kind": "requiredIf",
+        "targets": [
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Country",
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate"
+        ],
+        "when": {
+          "of": [
+            {
+              "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Country",
+              "op": "notEmpty"
+            },
+            {
+              "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
+              "op": "notEmpty"
+            },
+            {
+              "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Other",
+              "op": "notEmpty"
+            },
+            {
+              "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
+              "op": "notEmpty"
+            },
+            {
+              "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate",
+              "op": "notEmpty"
+            }
+          ],
+          "op": "any"
+        }
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validatePCOR",
+            "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Country",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validatePCOR",
+      "id": "validateForm#validatePCOR/pcor1-other-enabled",
+      "implementation": {
+        "clearWhenDisabled": true,
+        "kind": "enabledIf",
+        "targets": [
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Other"
+        ],
+        "when": {
+          "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Status",
+          "op": "equals",
+          "value": "06"
+        }
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validatePCOR",
+            "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Status",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validatePCOR",
+      "id": "validateForm#validatePCOR/pcor1-other-required",
+      "implementation": {
+        "kind": "requiredIf",
+        "targets": [
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Other"
+        ],
+        "when": {
+          "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Status",
+          "op": "equals",
+          "value": "06"
+        }
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validatePCOR",
+            "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Status",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validatePCOR",
+      "id": "validateForm#validatePCOR/pcor1-dates-required",
+      "implementation": {
+        "kind": "requiredIf",
+        "targets": [
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate",
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate"
+        ],
+        "when": {
+          "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Status",
+          "op": "in",
+          "values": [
+            "03",
+            "04",
+            "05"
+          ]
+        }
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validatePCOR",
+            "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Status",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validatePCOR",
+      "id": "validateForm#validatePCOR/pcor1-from-past",
+      "implementation": {
+        "format": "YYYY-MM-DD",
+        "kind": "dateCompare",
+        "left": {
+          "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate"
+        },
+        "op": "<",
+        "right": {
+          "today": "date"
+        }
+      },
+      "message": "From date must be before today",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validatePCOR",
+            "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validatePCOR",
+      "id": "validateForm#validatePCOR/pcor1-to-not-future",
+      "implementation": {
+        "format": "YYYY-MM-DD",
+        "kind": "dateCompare",
+        "left": {
+          "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate"
+        },
+        "op": "<=",
+        "right": {
+          "today": "date"
+        }
+      },
+      "message": "To date cannot be after today",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validatePCOR",
+            "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validatePCOR",
+      "id": "validateForm#validatePCOR/pcor1-to-after-from",
+      "implementation": {
+        "format": "YYYY-MM-DD",
+        "kind": "dateCompare",
+        "left": {
+          "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate"
+        },
+        "op": ">",
+        "right": {
+          "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate"
+        }
+      },
+      "message": "To date must be after the From date",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validatePCOR",
+            "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validatePCOR",
+      "id": "validateForm#validatePCOR/pcor1-from-split",
+      "implementation": {
+        "day": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.FromDD",
+        "format": "YYYY-MM-DD",
+        "kind": "splitDate",
+        "month": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.FromMM",
+        "source": {
+          "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate"
+        },
+        "year": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.FromYr"
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validatePCOR",
+            "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "calculate",
+      "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validatePCOR",
+      "id": "validateForm#validatePCOR/pcor1-to-split",
+      "implementation": {
+        "day": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.ToDD",
+        "format": "YYYY-MM-DD",
+        "kind": "splitDate",
+        "month": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.ToMM",
+        "source": {
+          "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate"
+        },
+        "year": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.ToYr"
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validatePCOR",
+            "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "calculate",
+      "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validatePCOR",
+      "id": "validateForm#validatePCOR/pcor2-other-enabled",
+      "implementation": {
+        "clearWhenDisabled": true,
+        "kind": "enabledIf",
+        "targets": [
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Other"
+        ],
+        "when": {
+          "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
+          "op": "equals",
+          "value": "06"
+        }
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validatePCOR",
+            "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validatePCOR",
+      "id": "validateForm#validatePCOR/pcor2-other-required",
+      "implementation": {
+        "kind": "requiredIf",
+        "targets": [
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Other"
+        ],
+        "when": {
+          "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
+          "op": "equals",
+          "value": "06"
+        }
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validatePCOR",
+            "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validatePCOR",
+      "id": "validateForm#validatePCOR/pcor2-dates-required",
+      "implementation": {
+        "kind": "requiredIf",
+        "targets": [
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
+          "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate"
+        ],
+        "when": {
+          "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
+          "op": "in",
+          "values": [
+            "03",
+            "04",
+            "05"
+          ]
+        }
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validatePCOR",
+            "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validatePCOR",
+      "id": "validateForm#validatePCOR/pcor2-from-past",
+      "implementation": {
+        "format": "YYYY-MM-DD",
+        "kind": "dateCompare",
+        "left": {
+          "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate"
+        },
+        "op": "<",
+        "right": {
+          "today": "date"
+        }
+      },
+      "message": "From date must be before today",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validatePCOR",
+            "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validatePCOR",
+      "id": "validateForm#validatePCOR/pcor2-to-not-future",
+      "implementation": {
+        "format": "YYYY-MM-DD",
+        "kind": "dateCompare",
+        "left": {
+          "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate"
+        },
+        "op": "<=",
+        "right": {
+          "today": "date"
+        }
+      },
+      "message": "To date cannot be after today",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validatePCOR",
+            "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validatePCOR",
+      "id": "validateForm#validatePCOR/pcor2-to-after-from",
+      "implementation": {
+        "format": "YYYY-MM-DD",
+        "kind": "dateCompare",
+        "left": {
+          "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate"
+        },
+        "op": ">",
+        "right": {
+          "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate"
+        }
+      },
+      "message": "To date must be after the From date",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validatePCOR",
+            "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validatePCOR",
+      "id": "validateForm#validatePCOR/pcor2-from-split",
+      "implementation": {
+        "day": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.FromDD",
+        "format": "YYYY-MM-DD",
+        "kind": "splitDate",
+        "month": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.FromMM",
+        "source": {
+          "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate"
+        },
+        "year": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.FromYr"
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validatePCOR",
+            "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "calculate",
+      "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validatePCOR",
+      "id": "validateForm#validatePCOR/pcor2-to-split",
+      "implementation": {
+        "day": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.ToDD",
+        "format": "YYYY-MM-DD",
+        "kind": "splitDate",
+        "month": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.ToMM",
+        "source": {
+          "field": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate"
+        },
+        "year": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.ToYr"
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validatePCOR",
+            "fnHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "calculate",
+      "scriptHash": "f338004b186a5545a43ad87d0448b03205ad9f329943658ccb9900b0437957ad",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validateCWA",
+      "id": "validateForm#validateCWA/cwa-row-enabled",
+      "implementation": {
+        "clearWhenDisabled": true,
+        "kind": "enabledIf",
+        "targets": [
+          "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Country",
+          "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Status",
+          "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Other",
+          "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate",
+          "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate"
+        ],
+        "when": {
+          "field": "form1.Page1.PersonalDetails.SameAsCORIndicator",
+          "op": "notEquals",
+          "value": "Y"
+        }
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateCWA",
+            "fnHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.SameAsCORIndicator",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validateCWA",
+      "id": "validateForm#validateCWA/cwa-row-required",
+      "implementation": {
+        "kind": "requiredIf",
+        "targets": [
+          "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Country",
+          "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Status",
+          "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate",
+          "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate"
+        ],
+        "when": {
+          "field": "form1.Page1.PersonalDetails.SameAsCORIndicator",
+          "op": "equals",
+          "value": "N"
+        }
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateCWA",
+            "fnHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.SameAsCORIndicator",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validateCWA",
+      "id": "validateForm#validateCWA/cwa-other-enabled",
+      "implementation": {
+        "clearWhenDisabled": true,
+        "kind": "enabledIf",
+        "targets": [
+          "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Other"
+        ],
+        "when": {
+          "field": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Status",
+          "op": "equals",
+          "value": "06"
+        }
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateCWA",
+            "fnHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Status",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validateCWA",
+      "id": "validateForm#validateCWA/cwa-other-required",
+      "implementation": {
+        "kind": "requiredIf",
+        "targets": [
+          "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Other"
+        ],
+        "when": {
+          "field": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Status",
+          "op": "equals",
+          "value": "06"
+        }
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateCWA",
+            "fnHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Status",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validateCWA",
+      "id": "validateForm#validateCWA/cwa-dates-required",
+      "implementation": {
+        "kind": "requiredIf",
+        "targets": [
+          "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate",
+          "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate"
+        ],
+        "when": {
+          "field": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Status",
+          "op": "in",
+          "values": [
+            "03",
+            "04",
+            "05"
+          ]
+        }
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateCWA",
+            "fnHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Status",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validateCWA",
+      "id": "validateForm#validateCWA/cwa-from-not-future",
+      "implementation": {
+        "format": "YYYY-MM-DD",
+        "kind": "dateCompare",
+        "left": {
+          "field": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate"
+        },
+        "op": "<=",
+        "right": {
+          "today": "date"
+        }
+      },
+      "message": "From date cannot be after today",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateCWA",
+            "fnHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validateCWA",
+      "id": "validateForm#validateCWA/cwa-to-future",
+      "implementation": {
+        "format": "YYYY-MM-DD",
+        "kind": "dateCompare",
+        "left": {
+          "field": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate"
+        },
+        "op": ">",
+        "right": {
+          "today": "date"
+        }
+      },
+      "message": "To date must be after today",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateCWA",
+            "fnHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validateCWA",
+      "id": "validateForm#validateCWA/cwa-from-split",
+      "implementation": {
+        "day": "form1.Page1.PersonalDetails.CWADates.FromDD",
+        "format": "YYYY-MM-DD",
+        "kind": "splitDate",
+        "month": "form1.Page1.PersonalDetails.CWADates.FromMM",
+        "source": {
+          "field": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate"
+        },
+        "year": "form1.Page1.PersonalDetails.CWADates.FromYr"
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateCWA",
+            "fnHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "calculate",
+      "scriptHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validateCWA",
+      "id": "validateForm#validateCWA/cwa-to-split",
+      "implementation": {
+        "day": "form1.Page1.PersonalDetails.CWADates.ToDD",
+        "format": "YYYY-MM-DD",
+        "kind": "splitDate",
+        "month": "form1.Page1.PersonalDetails.CWADates.ToMM",
+        "source": {
+          "field": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate"
+        },
+        "year": "form1.Page1.PersonalDetails.CWADates.ToYr"
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateCWA",
+            "fnHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "calculate",
+      "scriptHash": "2bcd0d040de615b97eeb26edadd6889944efd30be47f17a79d8e25f39583b9f2",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validateMaritalStatus",
+      "id": "validateForm#validateMaritalStatus/marriage-enabled",
+      "implementation": {
+        "clearWhenDisabled": true,
+        "kind": "enabledIf",
+        "targets": [
+          "form1.Page1.MaritalStatus.SectionA.DateOfMarriage",
+          "form1.Page1.MaritalStatus.SectionA.FamilyName",
+          "form1.Page1.MaritalStatus.SectionA.GivenName"
+        ],
+        "when": {
+          "field": "form1.Page1.MaritalStatus.SectionA.MaritalStatus",
+          "op": "in",
+          "values": [
+            "01",
+            "03"
+          ]
+        }
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateMaritalStatus",
+            "fnHash": "638b8a916162ef896167b232897cfd33e840db9f22b77fac8bc3685f75ff1d51",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "638b8a916162ef896167b232897cfd33e840db9f22b77fac8bc3685f75ff1d51",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "638b8a916162ef896167b232897cfd33e840db9f22b77fac8bc3685f75ff1d51",
+      "severity": "error",
+      "somPath": "form1.Page1.MaritalStatus.SectionA.MaritalStatus",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validateMaritalStatus",
+      "id": "validateForm#validateMaritalStatus/marriage-required",
+      "implementation": {
+        "kind": "requiredIf",
+        "targets": [
+          "form1.Page1.MaritalStatus.SectionA.DateOfMarriage",
+          "form1.Page1.MaritalStatus.SectionA.FamilyName"
+        ],
+        "when": {
+          "field": "form1.Page1.MaritalStatus.SectionA.MaritalStatus",
+          "op": "in",
+          "values": [
+            "01",
+            "03"
+          ]
+        }
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateMaritalStatus",
+            "fnHash": "638b8a916162ef896167b232897cfd33e840db9f22b77fac8bc3685f75ff1d51",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "638b8a916162ef896167b232897cfd33e840db9f22b77fac8bc3685f75ff1d51",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "638b8a916162ef896167b232897cfd33e840db9f22b77fac8bc3685f75ff1d51",
+      "severity": "error",
+      "somPath": "form1.Page1.MaritalStatus.SectionA.MaritalStatus",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validateMaritalStatus",
+      "id": "validateForm#validateMaritalStatus/marriage-not-future",
+      "implementation": {
+        "format": "YYYY-MM-DD",
+        "kind": "dateCompare",
+        "left": {
+          "field": "form1.Page1.MaritalStatus.SectionA.DateOfMarriage"
+        },
+        "op": "<=",
+        "right": {
+          "today": "date"
+        }
+      },
+      "message": "Date of marriage cannot be after today",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateMaritalStatus",
+            "fnHash": "638b8a916162ef896167b232897cfd33e840db9f22b77fac8bc3685f75ff1d51",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "638b8a916162ef896167b232897cfd33e840db9f22b77fac8bc3685f75ff1d51",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "638b8a916162ef896167b232897cfd33e840db9f22b77fac8bc3685f75ff1d51",
+      "severity": "error",
+      "somPath": "form1.Page1.MaritalStatus.SectionA.DateOfMarriage",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:validateForm#validateMaritalStatus",
+      "id": "validateForm#validateMaritalStatus/marriage-split",
+      "implementation": {
+        "day": "form1.Page1.MaritalStatus.SectionA.MarriageDate.FromDD",
+        "format": "YYYY-MM-DD",
+        "kind": "splitDate",
+        "month": "form1.Page1.MaritalStatus.SectionA.MarriageDate.FromMM",
+        "source": {
+          "field": "form1.Page1.MaritalStatus.SectionA.DateOfMarriage"
+        },
+        "year": "form1.Page1.MaritalStatus.SectionA.MarriageDate.FromYr"
+      },
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateMaritalStatus",
+            "fnHash": "638b8a916162ef896167b232897cfd33e840db9f22b77fac8bc3685f75ff1d51",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "638b8a916162ef896167b232897cfd33e840db9f22b77fac8bc3685f75ff1d51",
+        "sourceEvent": "variables:validateForm",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "calculate",
+      "scriptHash": "638b8a916162ef896167b232897cfd33e840db9f22b77fac8bc3685f75ff1d51",
+      "severity": "error",
+      "somPath": "form1.Page1.MaritalStatus.SectionA.DateOfMarriage",
+      "status": "needs-review"
     }
   ],
   "sections": [

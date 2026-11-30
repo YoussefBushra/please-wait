@@ -66,9 +66,9 @@ test("lists every non-empty input answer, with option labels (P7.1)", () => {
   assert.notEqual(citizenship.display, VALUES[citizenship.somPath]);
 });
 
-test("lists every unsupported rule; ones on filled fields first (P7.2)", () => {
+test("lists every unsupported or needs-review rule; ones on filled fields first (P7.2)", () => {
   const r = review(VALUES, true);
-  const unsupported = model.rules.filter((x) => x.status === "unsupported").length;
+  const unsupported = model.rules.filter((x) => x.status !== "supported").length;
   assert.equal(r.skippedFilled.length + r.skippedOther.length, unsupported);
   assert.ok(r.skippedFilled.length > 0);
   assert.ok(r.skippedFilled.every((s) => s.fieldFilled));
