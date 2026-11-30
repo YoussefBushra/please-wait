@@ -179,6 +179,13 @@ function derivedList(fields: Field[]): HTMLElement | null {
   );
 }
 
+let version = "";
+/** Shown in the footer so a tester can tell which build and model produced a file. */
+export function setVersion(v: string): void {
+  version = v;
+}
+
 export function footer(): HTMLElement {
-  return h("footer", {}, "Independent open-source project. Not affiliated with IRCC. Not legal advice. You are responsible for your answers.");
+  return h("footer", {}, "Independent open-source project. Not affiliated with IRCC. Not legal advice. You are responsible for your answers.",
+    version ? h("div", { class: "version" }, version) : null);
 }

@@ -30,3 +30,4 @@ ul.skipped li { padding: .4rem 0; border-bottom: 1px solid var(--line); }
 .gate { margin-top: 1.5rem; display: grid; gap: .9rem; }
 .status { min-height: 1.4rem; }
 footer { margin: 2rem 0 1rem; font-size: .8rem; color: var(--muted); }
+footer .version { margin-top: .4rem; font: .72rem ui-monospace, monospace; }

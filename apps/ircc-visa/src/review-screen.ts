@@ -30,7 +30,7 @@ export function renderReview(root: HTMLElement, ctx: ReviewContext): void {
       status.textContent = "Preparing your PDF…";
       try {
         const out = await downloadFilled(ctx.pdf, ctx.model, ctx.values);
-        status.textContent = `Saved ${out.filename}. Next: open it on a computer in Adobe Acrobat Reader and press Validate.`;
+        status.textContent = `Saved ${out.filename} (${out.bytes.toLocaleString()} bytes, SHA-256 ${out.sha256.slice(0, 8)}). Next: open it on a computer in Adobe Acrobat Reader and press Validate.`;
       } catch (e) {
         status.textContent = `Could not prepare the PDF: ${(e as Error).message}`;
       }

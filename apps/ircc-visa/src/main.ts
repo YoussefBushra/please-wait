@@ -3,7 +3,7 @@ import { parseModel, type InteractionModel } from "../../../core/schema.ts";
 import { sha256Hex } from "../../../core/provenance.ts";
 import modelJson from "../../../fixtures/imm5257/interaction_model.json" with { type: "json" };
 import { h } from "./dom.ts";
-import { footer, renderForm, type FormContext } from "./form-renderer.ts";
+import { footer, renderForm, setVersion, type FormContext } from "./form-renderer.ts";
 import { renderReview } from "./review-screen.ts";
 import { buildSteps } from "./steps.ts";
 import "./style.css";
@@ -26,6 +26,8 @@ function decodeBase64(b64: string): Uint8Array {
 }
 
 async function start(model: InteractionModel, pdf: Uint8Array): Promise<void> {
+  const supported = model.rules.filter((r) => r.status === "supported").length;
+  setVersion(`Model ${(await sha256Hex(JSON.stringify(model))).slice(0, 8)} · ${supported} checks run · loaded ${new Date().toLocaleTimeString()}`);
   const steps = buildSteps(model);
   const state = { values: {} as Record<string, string>, stepIndex: 0, touched: new Set<string>(), acknowledged: false };
 
