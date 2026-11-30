@@ -449,6 +449,27 @@ before 2.3–2.6.
 
 ---
 
+## M5: Page 2 (added 2026-11-30, before the 12-02 freeze)
+
+Page 2 maps today (`npm run map -- … --scope form1.Page2`): 91 fields (72 input), 43 supported
+rules (required + pictures), 115 unsupported. Adobe's first message after page 1 is page 2
+question 11, so page 2 is the next scope. The app keeps page 1 only until P2.4 passes in Adobe.
+
+- [ ] **P2.1** Model and app scope `form1.Page1,form1.Page2`; step table for page 2 (marital
+  history, languages, passport, national ID, US card, contact, details of visit)
+  - Test first: every page-2 field in exactly one step; map CLI and verify pass with both pages
+- [ ] **P2.2** Reviewed `validateForm` page-2 functions (agent-assisted via the Necropolis MCP
+  server, `propose_rule`, then a person signs off): `validatePrevMarriedSection` (needs Page1
+  MaritalStatus: cross-page condition), `validateLanguageSection`, `validatePassportSection`,
+  `validateIdentityDocument`, `validateUSCard`
+- [ ] **P2.3** Reviewed contact functions: `validateMailingAddress`, `validateResidentialAddress`,
+  `validateUniqueTelephone`, `validateTelephone`, `validateAlternateTelephone`, `validateFaxNumber`,
+  `validateEmail` (+ util.validateFormat Phone, AreaCode, Email, PostalCode cases)
+- [ ] **P2.4** Phone fill of pages 1–2 → Adobe Validate; record as check 4. Pass = first message
+  is on page 3
+- [ ] **P2.5** `validateDetailsOfVisit` and the VisaType "Transit" rule that targets page 3: either
+  translated or listed with reason "targets outside scope"
+
 ## M4: Freeze (Sun 11-29 → Wed 12-02)
 
 - [ ] **4.1** Full manual Adobe check (design §8 checklist) on a PDF downloaded from the phone;
