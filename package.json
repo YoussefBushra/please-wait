@@ -2,8 +2,12 @@
   "name": "please-wait",
   "private": true,
   "type": "module",
-  "workspaces": ["apps/*"],
-  "engines": { "node": ">=24" },
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "fixtures": "node tools/fetch-fixtures.ts",
     "pretest": "node tools/fetch-fixtures.ts",
@@ -13,7 +17,10 @@
     "fill": "node plugins/xfa/cli/fill.ts",
     "verify": "node plugins/xfa/cli/verify.ts",
     "coverage": "node --test --experimental-test-coverage --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-include=plugins/xfa/src/fill.ts --test-coverage-include=plugins/xfa/src/datasets.ts --test-coverage-include=core/rule-engine.ts --test-coverage-include=core/picture.ts \"tests/**/*.test.ts\"",
-    "map": "node plugins/xfa/cli/map.ts"
+    "map": "node plugins/xfa/cli/map.ts",
+    "inspect:xfdl": "node plugins/xfdl/cli/inspect.ts",
+    "map:xfdl": "node plugins/xfdl/cli/map.ts",
+    "verify:xfdl": "node plugins/xfdl/cli/verify.ts"
   },
   "dependencies": {
     "@xmldom/xmldom": "0.9.12",
