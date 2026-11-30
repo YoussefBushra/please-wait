@@ -486,7 +486,9 @@ behaviour, so reviewed entries may cite them instead of the per-field click/exit
                 "cases": [{ "values": { … }, "expect": { "enabled": { … }, "issues": [ … ] } }] }] }
 ```
 
-An entry may also list `extraSources` (`somPath`, `event`, `scriptHash`, `citation`) when the
+An entry may also list `alsoFunctions` (`script`, `fn`, `fnHash`, `citation`) for wrapper and
+caller functions in other script objects (e.g. `val.validateName` and the `validateForm` caller
+for a `util.validateFormat` case). An entry may also list `extraSources` (`somPath`, `event`, `scriptHash`, `citation`) when the
 function triggers a field script, e.g. `oPCORInd.Yes.execEvent("click")`. Rules built from these
 entries carry `provenance.translatedBy` (pdf-rules: every translated rule names its translator).
 `map` binds an entry only when `scriptHash`, `fnHash` and every `extraSources[].scriptHash` match the current template; a

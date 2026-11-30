@@ -269,7 +269,7 @@ before 2.3–2.6.
   - _Design: §5.3_
   - _Test: `tests/picture.test.ts`_
 
-- [ ] **2.3** Script-object function extractor + `fnHash` (cut `function name(…) {…}` from `val`,
+- [x] **2.3** Script-object function extractor + `fnHash` (cut `function name(…) {…}` from `val`,
   `util`, `utilDates`, `color` by token-aware brace matching)
   - Test first: extracts `val.validateName` and `util.validateFormat`; hash stable across runs;
     unbalanced input → throws
@@ -285,9 +285,14 @@ before 2.3–2.6.
   - _Design: §4.3_
   - _Test: `tests/map-library.test.ts`_
 
-- [ ] **2.5** Reviewed library entries (agent-assisted via MCP, each with ≥ 2 cases):
-  `val.validateName`, `validateOpenText`, `validatePOBText`, `validateUCI`, `validateDropDown` →
-  `pattern` / `required` rules; regex copied verbatim from `util.validateFormat`
+- [ ] **2.5** Reviewed format checks (agent-assisted, each with ≥ 2 cases) in
+  `plugins/xfa/reviewed/imm5257/format-checks.json`: `util.validateFormat` cases Name, POB, Digits
+  and the default (Open Text), bound to the fields that `val.validateName` / `validatePOBText` /
+  `validateUCI` / `validateOpenText` are called on from `validateForm` (`alsoFunctions` hashes);
+  regex copied verbatim. `val.validateDropDown` only checks mandatory + empty, which the
+  `required` / `requiredIf` rules already enforce, so it gets no separate rule.
+  (Changed 2026-11-30: bound by call site in `validateForm`, as for X.2, instead of a per-field
+  library-call matcher.)
   - Test first (`tests/reviewed.test.ts`): runs all `cases`; library hash mismatch → `needs-review`
   - _Requirements: 2.3, 5.2, P2.1_
   - _Design: §4.3, §4.5, §10_
