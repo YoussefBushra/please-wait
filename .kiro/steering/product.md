@@ -17,7 +17,7 @@ IRCC IMM 5257 (Application for Visitor Visa) explicitly warns it "may not open o
 3. **verify** (offline, developer time): Check that the interaction model faithfully represents the original form's behavior
 4. **prepare** (runtime, browser only, zero LLM calls): Given user input, render the form, apply rules, gate with human review, and export by writing values back into the original official file
 
-The XFA plugin is the first and only real plugin for the Kiroween 2026 hackathon.
+The XFA plugin was the first plugin. Since 2026-11-30 (user decision) a second plugin, **XFDL** (PureEdge / IBM Lotus Forms), proves the core is generic. It is built from the W3C XFDL 4.0 Note and tested on a synthetic form only; say so wherever it is shown.
 
 ## User Flow
 
@@ -44,13 +44,13 @@ The XFA plugin is the first and only real plugin for the Kiroween 2026 hackathon
 - **Usage Rights**: UR3 signature permits Form: FillIn
 - **Test Status**: Fill and write-back working; values render correctly in pdf.js 4.10.38
 
-The goal is a working phone demo of **page 1 only** as early as possible: fill personal details on mobile, download the revived official PDF, open in Adobe Reader to see the values intact.
+The page-1 phone demo works end to end (Adobe check 3, 2026-11-30). The IMM 5257 model now covers pages 1–2; page-2 script translations wait for human review.
 
 ## Out of Scope for Hackathon
 
 - Pages beyond page 1 before the page-1 demo works end to end
 - Translating every script before the demo (page-1 rules first; the rest are listed as unsupported until mapped)
-- Second app (US court form) — cut decision 2026-11-25
+- Second app (US court form) — cut decision 2026-11-25. Replaced 2026-11-30 by the XFDL demo app (second technology, synthetic form).
 - Barcode generation (Adobe Reader handles that on Validate)
 - Server-side processing (everything runs in the browser)
 

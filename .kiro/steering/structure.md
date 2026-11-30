@@ -5,12 +5,15 @@
 ```
 please-wait/
 ├── core/                       # Necropolis Kit: plugin-agnostic infrastructure
+│   ├── plugin.ts               # RevivalPlugin contract, assignSteps
+│   ├── ui/                     # step form, controls, review gate, download (shared by all apps)
 │   ├── schema.ts               # Interaction model TypeScript types
 │   ├── rule-engine.ts          # Client-side validation/calculation engine
 │   ├── provenance.ts           # Citation and source-hash utilities
 │   └── test-harness.ts         # Property-based test runner
 │
 ├── plugins/
+│   ├── xfdl/                   # XFDL (IBM Lotus Forms) plugin: reader, inspect, map, prepare, verify
 │   └── xfa/                    # XFA (Adobe LiveCycle) plugin
 │       ├── src/                # Browser-compatible library code
 │       │   ├── crypto/         # md5.ts, rc4.ts (WebCrypto lacks both)
@@ -37,7 +40,8 @@ please-wait/
 │           └── map.ts          # npm run map (TO ADD)
 │
 ├── apps/
-│   └── ircc-visa/              # Browser app for IMM 5257 (TO ADD)
+│   ├── xfdl-demo/              # XFDL app on the same core/ui (configuration only)
+│   └── ircc-visa/              # Browser app for IMM 5257 (configuration only)
 │       ├── src/
 │       │   ├── main.ts         # Vite entry point
 │       │   ├── form-renderer.ts    # Mobile-first step-by-step UI

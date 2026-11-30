@@ -2,15 +2,45 @@
 
 > "Please wait… If this message is not eventually replaced by the proper contents of the document, your PDF viewer may not be able to display this type of document."
 
-Government forms built on **XFA**, a dead Adobe PDF technology removed from PDF 2.0, show only that message on phones, in browsers and in most PDF apps. PLEASE WAIT… revives them: it reads the form's fields and embedded validation scripts, turns the scripts into cited rules, gives people a mobile-friendly form, and writes their answers back into the **original official PDF**, leaving its usage-rights signature intact.
+Forms built on dead form technologies still run governments and companies, but they only open in software that no longer ships. **PLEASE WAIT…** is a small kit for reviving them: it reads the original file, turns the form's own validation logic into cited, tested rules, gives people a mobile step-by-step form in the browser, and writes their answers back into **the original file**, changing nothing else.
 
-**Status:** early build for Kiroween 2026 (Resurrection category). Scope is **IMM 5257, page 1 only** (English, IRCC version 01-11-2026). The phone app fills page 1 and downloads the original official PDF with the answers written in; the filled file has been opened in Adobe Reader with the values intact. Other pages and other forms are not mapped.
+The kit has one technology-agnostic core and one plugin per dead technology. Two plugins exist today:
 
-**Validation coverage on page 1:** 77 fields (74 plus 3 yes/no groups). Of 174 rules, **115 are translated and run**: 16 "required" checks, 33 format checks from the form's picture clauses, and 66 rules translated from the form's own scripts with agent help and reviewed by a person (42 cross-field rules from its Validate functions, 12 character checks from `util.validateFormat`, 12 date-of-birth and duplicate-name checks). **59 are `unsupported`** and do not run; the review screen lists them with their source path, event and script SHA-256. 71 further scripts are empty, comments only, or only move keyboard focus. In the phone test on 2026-11-30, Adobe Reader's Validate reported nothing on page 1 (see `docs/adobe-check.md`); pages 2–5 are not covered.
+| Plugin | Technology | Proof |
+|---|---|---|
+| `plugins/xfa` | **XFA** (Adobe LiveCycle), removed from PDF 2.0 | IRCC **IMM 5257** visitor-visa form, pages 1–2, official file (SHA-256 pinned). Page 1 filled on a phone passed Adobe Reader's Validate (`docs/adobe-check.md`). |
+| `plugins/xfdl` | **XFDL** (PureEdge / IBM Lotus Forms); the IBM Forms Viewer is discontinued | A **synthetic** form written from the W3C *XFDL 4.0* Note. Not tested on a real XFDL form. |
 
-Not affiliated with IRCC or any government. Not legal or immigration advice.
+Both apps (`apps/ircc-visa`, `apps/xfdl-demo`) are configuration files of under 30 lines around the same `core/ui`.
 
-## Phone demo (page 1)
+Kiroween 2026, Resurrection category. Independent open-source project. Not affiliated with IRCC, IBM or any government. Not legal or immigration advice.
+
+## How it works
+
+```
+ DEVELOPER TIME (Node, agents allowed)                         APPLICANT TIME (browser only, no AI, no network)
+ original file ─► inspect ─► map ─────────► interaction_model.json ─► rule engine ─► step form ─► review gate ─► prepare ─► original file + answers
+                              ▲   (data: fields, rules, provenance)   core/          core/ui      core/ui        plugin
+                              └── reviewed/*.json  ◄── Necropolis MCP server (agent proposes, a person signs off)
+                 verify ◄──────────── checks every hash and data path against the original file
+```
+
+- **inspect** lists fields, scripts and formats in the original file.
+- **map** produces the interaction model. Deterministic translators cover what is declarative (XFA `nullTest` and picture clauses; XFDL's `format` option). The form's scripts are translated **once, at developer time**, with agent help through the Necropolis MCP server, and stored as reviewed data: each rule cites the script's SHA-256 and a verbatim excerpt, carries test cases, and stays `needs-review` (not run) until a person signs it off. If the official form changes, the hashes stop matching and the rules turn off by themselves.
+- Anything that cannot be translated safely is **`unsupported`**: it never runs, and the review screen lists it with its citation, so nothing is skipped silently.
+- **prepare** runs in the browser. XFA: an incremental PDF update that replaces only the datasets stream, keeping the original bytes and Adobe's usage-rights signature. XFDL: only the `<value>` elements of answered items change.
+
+## Coverage
+
+| Form | Fields | Rules run | Waiting for review | Unsupported (shown, not run) |
+|---|---|---|---|---|
+| IMM 5257 page 1 | 77 | 115 | 0 | 59 |
+| IMM 5257 page 2 | 91 | 43 | 52 | 115 |
+| XFDL synthetic form | 13 | 12 | 0 | 4 |
+
+IMM 5257 pages 3–5 are not mapped. On page 2, the province/postal-code and phone-number format scripts are not translated. Differential tests run the form's original `util` JavaScript in a sandbox and compare it with the engine on about 1,900 generated inputs.
+
+## Phone demo (IMM 5257)
 
 ```sh
 npm install
@@ -18,23 +48,34 @@ npm run fixtures                    # downloads the official blank form, checks 
 npm run dev -w apps/ircc-visa       # prints a https://<your-LAN-address>:5173 URL
 ```
 
-1. Open the printed network URL on a phone on the same Wi-Fi and accept the self-signed certificate warning (WebCrypto needs HTTPS).
-2. Answer the 7 steps. Nothing leaves the browser: the page's Content-Security-Policy forbids all network requests, and answers are kept in memory only.
-3. On the review screen, read the list of checks that were not run, tick the acknowledgement and press **Download PDF**.
-4. Move the file to a desktop, open it in **Adobe Acrobat Reader**, check your answers and press **Validate** (Adobe creates the barcodes; this project never does).
+1. Open the network URL on a phone on the same Wi-Fi and accept the self-signed certificate warning (WebCrypto needs HTTPS). The footer shows the build and how many checks run.
+2. Answer the steps. Nothing leaves the browser: the Content-Security-Policy forbids all network requests, and answers stay in memory.
+3. On the review screen, read the checks that were not run, tick the acknowledgement and press **Download PDF**.
+4. On a desktop, open the file in **Adobe Acrobat Reader** and press **Validate** (Adobe creates the barcodes; this project never does).
 
-Regenerate the interaction model with `npm run map -- fixtures/imm5257/imm5257e.pdf fixtures/imm5257/interaction_model.json --form-name "IMM 5257 E" --version 01-11-2026`.
+XFDL demo: `npm run dev -w apps/xfdl-demo` (port 5174).
 
-## Try it
+## Developer commands
 
-Requires Node.js 24+ (runs the TypeScript sources directly, no build step).
+Requires Node.js 24+ (TypeScript runs directly, no build step).
 
 ```sh
-npm install
-npm test          # downloads the official blank IMM 5257 (SHA-256 pinned), fills it with synthetic data, verifies
-npm run inspect -- fixtures/imm5257/imm5257e.pdf out/inspect
-npm run fill -- fixtures/imm5257/imm5257e.pdf fixtures/imm5257/synthetic_values.json out/filled.pdf
-npm run verify -- fixtures/imm5257/imm5257e.pdf out/filled.pdf fixtures/imm5257/synthetic_values.json
+npm test                    # 254 tests: parsers, crypto, engine, reviewed translations, properties, both apps
+npm run coverage            # fails below 80% lines/branches on fill, datasets, engine, pictures
+npm run map -- fixtures/imm5257/imm5257e.pdf fixtures/imm5257/interaction_model.json --form-name "IMM 5257 E" --version 01-11-2026
+npm run verify -- --model fixtures/imm5257/imm5257e.pdf fixtures/imm5257/interaction_model.json
+npm run inspect:xfdl -- fixtures/xfdl/equipment-loan.xfdl
+node tools/summon-plugin.ts <name>   # scaffold a new plugin (how plugins/xfdl started)
 ```
 
-The PDF code uses only APIs browsers also have (WebCrypto, CompressionStream), so the same write-back can run on the applicant’s device. Official forms are downloaded, never committed. All test data is fictional.
+Official forms are downloaded, never committed. All test data is fictional.
+
+## Adding a technology
+
+1. `node tools/summon-plugin.ts <name>` scaffolds `inspect`, `map`, `verify`, `prepare` and a failing test.
+2. Implement `RevivalPlugin` (`core/plugin.ts`). `src/` must stay browser-safe.
+3. Write an app: a model, the original file, the plugin's runtime half, and labels (see `apps/xfdl-demo/src/main.ts`).
+
+## How Kiro was used
+
+See [`docs/kiro-writeup.md`](docs/kiro-writeup.md): specs (`.kiro/specs/`), steering, hooks, the Necropolis MCP server, and the dated log of every decision and mistake (`docs/kiro-log.md`).
