@@ -220,7 +220,7 @@ The first real Adobe Validate cleared answers that the app had accepted (alias Y
 names filled; Status not "06" with "Other" text; citizen-type Status with dates). These tasks come
 before 2.3–2.6.
 
-- [ ] **X.1** Engine: `Cond`, `enabledIf` (fixed point, `clearWhenDisabled`), `dateCompare`,
+- [x] **X.1** Engine: `Cond`, `enabledIf` (fixed point, `clearWhenDisabled`), `dateCompare`,
   `splitDate`; disabled fields are excluded from validation and export; `today` from `opts.now`
   in local time
   - Test first: disabled target's value is dropped from `values` and has no required issue;
