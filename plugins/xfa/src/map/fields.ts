@@ -40,8 +40,11 @@ export async function extractFields(templateXml: string, scope: string[]): Promi
   for (const { el, somPath, chain, prefix, duplicate } of found) {
     const uiType = el.localName === "exclGroup" ? "exclGroup" : widgetKind(el, somPath);
     const dataPath = resolveDataPathIn(root, somPath) ?? "";
-    // The resolver follows the first match only, so a duplicated bound name cannot be trusted.
-    if (duplicate && dataPath) throw new Error(`duplicate-named bound field ${somPath}`);
+    // Same-named siblings resolve by SOM index (binding.ts); a duplicate that still fails to
+    // resolve while bound is a template shape we do not understand.
+    if (duplicate && dataPath === "" && el.localName !== "exclGroup" && widgetKind(el, somPath) !== "button" && !hasMatchNone(el)) {
+      throw new Error(`duplicate-named field ${somPath} has no data path`);
+    }
     out.push({
       somPath,
       dataPath,
@@ -134,4 +137,8 @@ function optionsOf(el: Element, uiType: UiType, lov: () => LovTable): { options?
   if (uiType === "choiceList") options = choiceOptions(el, lov());
   else if (uiType === "exclGroup") options = exclGroupOptions(el, (f) => captionOf(f));
   return options ? { options } : {};
+}
+
+function hasMatchNone(el: Element): boolean {
+  return childElements(el).some((c) => c.localName === "bind" && c.getAttribute("match") === "none");
 }

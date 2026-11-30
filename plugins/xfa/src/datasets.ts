@@ -1,6 +1,7 @@
 // Reading and writing values in the XFA datasets packet (xfa:data subtree).
 // Paths are slash-separated element names below xfa:data, e.g.
-// "form1/Page1/PersonalDetails/Name/FamilyName"; the first match wins at each step.
+// "form1/Page1/PersonalDetails/Name/FamilyName"; the first match wins at each step unless the
+// segment has an index, e.g. "form1/Page5/TextField1[2]" (0-based, as in SOM).
 import { DOMParser, XMLSerializer, type Document, type Element, type Node } from "@xmldom/xmldom";
 import { PdfError } from "./pdf/objects.ts";
 
@@ -30,8 +31,12 @@ function dataRoot(doc: Document): Element {
 
 function findLeaf(doc: Document, path: string): Element {
   let node = dataRoot(doc);
-  for (const part of path.split("/")) {
-    const next = childElements(node).find((c) => c.localName === part);
+  for (const segment of path.split("/")) {
+    // "Name[n]" selects the n-th (0-based) same-named child; plain "Name" is the first.
+    const m = /^(.*)\[(\d+)\]$/.exec(segment);
+    const part = m ? m[1] : segment;
+    const index = m ? Number(m[2]) : 0;
+    const next = childElements(node).filter((c) => c.localName === part)[index];
     if (!next) throw new PdfError("path", `field path not found: ${path} (at ${part})`);
     node = next;
   }

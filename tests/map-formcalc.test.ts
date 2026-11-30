@@ -18,8 +18,11 @@ test("the template has exactly 5 FormCalc scripts; each copies a barcode field a
   assert.match(classifyFormCalc("$ = a + b").reason, /^FormCalc script;/);
 });
 
-test("mapping page 5 fails closed: its five same-named bound TextField1 fields cannot be told apart", async () => {
-  await assert.rejects(mapSources(TEMPLATE, ["form1.Page5"]), /duplicate-named bound field form1\.Page5\.TextField1/);
+test("page 5 maps: its five FormCalc calculates are unsupported rules on TextField1[0..4]", async () => {
+  const r = await mapSources(TEMPLATE, ["form1.Page5"]);
+  const fc = r.rules.filter((x) => x.provenance.language === "formcalc");
+  assert.deepEqual(fc.map((x) => x.somPath).sort(), ["form1.Page5.TextField1", ...[1, 2, 3, 4].map((i) => `form1.Page5.TextField1[${i}]`)].sort());
+  assert.ok(fc.every((x) => x.status === "unsupported" && /^FormCalc calculate copying/.test(x.reason ?? "")));
 });
 
 test("page 1 has no FormCalc", async () => {

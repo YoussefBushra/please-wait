@@ -47,3 +47,4 @@ One dated line per meaningful event: what was asked, what was produced, what was
 - 2026-11-30: Decision (user): feature freeze moved from 2026-11-30 to 2026-12-02; submission stays 2026-12-04.
 - 2026-11-30: User (youssefbushra) approved dob-whole-and-duplicate-name.json; model 115 supported, 59 unsupported; verify --model PASS.
 - 2026-11-30: First use of the Necropolis MCP server from a Kiro session: get_script(form1.Page1.PersonalDetails.PCRIndicator.Yes, event:click) returned the click script with SHA-256 5f75c2c9…, equal to the model's scriptHash and the validate-form.json extraSources hash; run_rule_tests returned 32 pass, 0 fail.
+- 2026-11-30: Page-5 binding fixed: same-named siblings resolve by SOM index (TextField1[n] → form1/Page5/TextField1[n]); datasets paths accept [n]. Page 5 now maps (5 derived fields, 5 FormCalc rules unsupported).

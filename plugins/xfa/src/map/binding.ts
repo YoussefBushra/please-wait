@@ -28,9 +28,13 @@ export function resolveDataPathIn(root: Element, somPath: string): string | null
   const chain: Array<{ name: string; transparent: boolean }> = [];
 
   for (let i = 0; i < parts.length; i++) {
-    const part = parts[i];
-    // Find matching child (by name attribute)
-    const child = findChildByName(node, part);
+    // SOM tells same-named siblings apart as Name[n] (0-based). Under normal binding the n-th
+    // same-named template sibling binds the n-th same-named data sibling, so the index carries over.
+    const m = /^(.*)\[(\d+)\]$/.exec(parts[i]);
+    const name = m ? m[1] : parts[i];
+    const index = m ? Number(m[2]) : 0;
+    const part = index > 0 ? `${name}[${index}]` : name;
+    const child = findChildByName(node, name, index);
     if (!child) return null; // path not found in template → no data path
 
     const local = child.localName;
@@ -55,9 +59,10 @@ export function resolveDataPathIn(root: Element, somPath: string): string | null
   return dataParts.join("/");
 }
 
-function findChildByName(parent: Element, name: string): Element | null {
+function findChildByName(parent: Element, name: string, index = 0): Element | null {
+  let seen = 0;
   for (const c of childElements(parent)) {
-    if (c.getAttribute("name") === name) return c;
+    if (c.getAttribute("name") === name && seen++ === index) return c;
   }
   return null;
 }

@@ -68,3 +68,16 @@ test("fields with match=none return null dataPath", () => {
   const result = resolveDataPath(TEMPLATE, "form1.Page1.ButtonsHeader.ValidateButton");
   assert.equal(result, null);
 });
+
+test("same-named siblings resolve by SOM index: Page5 TextField1[0..4]", async () => {
+  const pdf = new Uint8Array(readFileSync("fixtures/imm5257/imm5257e.pdf"));
+  const doc = await PdfDocument.load(pdf);
+  const xml = await packetText(doc, await findPacket(doc, "datasets"));
+  assert.equal(resolveDataPath(TEMPLATE, "form1.Page5.TextField1"), "form1/Page5/TextField1");
+  for (let i = 1; i < 5; i++) {
+    const p = resolveDataPath(TEMPLATE, `form1.Page5.TextField1[${i}]`);
+    assert.equal(p, `form1/Page5/TextField1[${i}]`);
+    assert.equal(typeof getDatasetValue(xml, p!), "string");
+  }
+  assert.equal(resolveDataPath(TEMPLATE, "form1.Page5.TextField1[5]"), null);
+});

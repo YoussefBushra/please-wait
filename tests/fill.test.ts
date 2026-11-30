@@ -55,3 +55,13 @@ test("IMM 5257: a second fill on top of the first keeps both revisions valid", a
   const second = await fillXfa(first, { "form1/Page1/PersonalDetails/Name/GivenName": "MERYT" });
   allOk(await verifyFill(original, second, { ...VALUES, "form1/Page1/PersonalDetails/Name/GivenName": "MERYT" }));
 });
+
+test("indexed data paths write the n-th same-named node only", async () => {
+  const { setDatasetValues } = await import("../plugins/xfa/src/datasets.ts");
+  const xml = '<xfa:datasets xmlns:xfa="http://www.xfa.org/schema/xfa-data/1.0/"><xfa:data><f><T/><T/><T/></f></xfa:data></xfa:datasets>';
+  const out = setDatasetValues(xml, { "f/T[1]": "B", "f/T": "A" });
+  assert.equal(getDatasetValue(out, "f/T[0]"), "A");
+  assert.equal(getDatasetValue(out, "f/T[1]"), "B");
+  assert.equal(getDatasetValue(out, "f/T[2]"), "");
+  assert.throws(() => getDatasetValue(out, "f/T[3]"), /not found/);
+});
