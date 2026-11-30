@@ -394,7 +394,8 @@
       "maxChars": 2,
       "pictures": {
         "data": "num{99}",
-        "display": "num{99}"
+        "display": "num{99}",
+        "edit": "num{99}"
       },
       "required": true,
       "role": "input",
@@ -409,7 +410,8 @@
       "maxChars": 2,
       "pictures": {
         "data": "num{99}",
-        "display": "num{99}"
+        "display": "num{99}",
+        "edit": "num{99}"
       },
       "required": true,
       "role": "input",
@@ -3374,7 +3376,8 @@
       "maxChars": null,
       "pictures": {
         "data": "date{YYYY-MM-DD}",
-        "display": "date{YYYY-MM-DD}"
+        "display": "date{YYYY-MM-DD}",
+        "edit": "date{YYYY-MM-DD}|date{YYYYMMDD}|date{YYYY/MM/DD}"
       },
       "required": false,
       "role": "input",
@@ -3389,7 +3392,8 @@
       "maxChars": null,
       "pictures": {
         "data": "date{YYYY-MM-DD}",
-        "display": "date{YYYY-MM-DD}"
+        "display": "date{YYYY-MM-DD}",
+        "edit": "date{YYYY-MM-DD}|date{YYYYMMDD}|date{YYYY/MM/DD}"
       },
       "required": false,
       "role": "input",
@@ -4532,7 +4536,8 @@
       "maxChars": null,
       "pictures": {
         "data": "date{YYYY-MM-DD}",
-        "display": "date{YYYY-MM-DD}"
+        "display": "date{YYYY-MM-DD}",
+        "edit": "date{YYYY-MM-DD}|date{YYYYMMDD}|date{YYYY/MM/DD}"
       },
       "required": false,
       "role": "input",
@@ -4547,7 +4552,8 @@
       "maxChars": null,
       "pictures": {
         "data": "date{YYYY-MM-DD}",
-        "display": "date{YYYY-MM-DD}"
+        "display": "date{YYYY-MM-DD}",
+        "edit": "date{YYYY-MM-DD}|date{YYYYMMDD}|date{YYYY/MM/DD}"
       },
       "required": false,
       "role": "input",
@@ -5603,7 +5609,8 @@
       "maxChars": null,
       "pictures": {
         "data": "date{YYYY-MM-DD}",
-        "display": "date{YYYY-MM-DD}"
+        "display": "date{YYYY-MM-DD}",
+        "edit": "date{YYYY-MM-DD}|date{YYYYMMDD}|date{YYYY/MM/DD}"
       },
       "required": false,
       "role": "input",
@@ -5618,7 +5625,8 @@
       "maxChars": null,
       "pictures": {
         "data": "date{YYYY-MM-DD}",
-        "display": "date{YYYY-MM-DD}"
+        "display": "date{YYYY-MM-DD}",
+        "edit": "date{YYYY-MM-DD}|date{YYYYMMDD}|date{YYYY/MM/DD}"
       },
       "required": false,
       "role": "input",
@@ -6827,7 +6835,8 @@
       "maxChars": null,
       "pictures": {
         "data": "date{YYYY-MM-DD}",
-        "display": "date{YYYY-MM-DD}"
+        "display": "date{YYYY-MM-DD}",
+        "edit": "date{YYYY-MM-DD}|date{YYYYMMDD}|date{YYYY/MM/DD}"
       },
       "required": false,
       "role": "input",
@@ -6842,7 +6851,8 @@
       "maxChars": null,
       "pictures": {
         "data": "date{YYYY-MM-DD}",
-        "display": "date{YYYY-MM-DD}"
+        "display": "date{YYYY-MM-DD}",
+        "edit": "date{YYYY-MM-DD}|date{YYYYMMDD}|date{YYYY/MM/DD}"
       },
       "required": false,
       "role": "input",
@@ -6979,7 +6989,8 @@
       "maxChars": null,
       "pictures": {
         "data": "date{YYYY-MM-DD}",
-        "display": "date{YYYY-MM-DD}"
+        "display": "date{YYYY-MM-DD}",
+        "edit": "date{YYYY-MM-DD}|date{YYYYMMDD}|date{YYYY/MM/DD}"
       },
       "required": false,
       "role": "input",

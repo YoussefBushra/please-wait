@@ -29,8 +29,11 @@ export async function buildModel(pdf: Uint8Array, opts: MapOptions): Promise<Int
   const fieldPaths = new Set(fields.map((f) => f.somPath));
   for (const { file, data } of opts.reviewed ?? []) {
     for (const r of await bindReviewed(root, data, file)) {
-      // A reviewed rule must only touch fields in scope; otherwise the file and the scope disagree.
-      if (!fieldPaths.has(r.somPath)) throw new Error(`reviewed rule ${r.id}: owner ${r.somPath} is not in scope`);
+      // Rules for other pages are not part of this model. Inside the scope, an owner that is not
+      // a field means the reviewed file and the template disagree.
+      const inScope = opts.scope.some((p) => r.somPath === p || r.somPath.startsWith(p + "."));
+      if (!inScope) continue;
+      if (!fieldPaths.has(r.somPath)) throw new Error(`reviewed rule ${r.id}: owner ${r.somPath} is not a field`);
       rules.push(r);
     }
   }

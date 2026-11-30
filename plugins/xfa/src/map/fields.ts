@@ -64,7 +64,9 @@ export async function extractFields(templateXml: string, scope: string[]): Promi
 
 function widgetKind(field: Element, somPath: string): UiType {
   const ui = childElements(field).find((c) => c.localName === "ui");
-  const kind = ui ? childElements(ui)[0]?.localName : undefined;
+  // <ui> may carry <picture> or <extras> before the widget element.
+  const kids = ui ? childElements(ui).filter((c) => c.localName !== "picture" && c.localName !== "extras") : [];
+  const kind = kids[0]?.localName;
   const mapped = kind ? UI_KINDS[kind] : undefined;
   if (!mapped) throw new Error(`unknown or missing widget "${kind ?? "none"}" at ${somPath}`);
   return mapped;
@@ -123,7 +125,8 @@ function picturesOf(el: Element): { pictures?: Field["pictures"] } {
     return p?.textContent || undefined;
   };
   const ui = childElements(el).find((c) => c.localName === "ui");
-  const edit = text(ui && childElements(ui)[0]);
+  // The edit picture sits in the widget element, or directly in <ui>.
+  const edit = text(ui) ?? text(ui && childElements(ui).find((c) => c.localName !== "picture"));
   const display = text(childElements(el).find((c) => c.localName === "format"));
   const data = text(childElements(el).find((c) => c.localName === "bind"));
   if (edit) pictures.edit = edit;
