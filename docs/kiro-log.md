@@ -45,3 +45,4 @@ One dated line per meaningful event: what was asked, what was produced, what was
 - 2026-11-30: Task 3.4 done: provenance.excerpt (verbatim, ≤ 400 chars; reviewed rules show their citation) shown in the ⓘ sheet and on the review screen with the full hash and reason.
 - 2026-11-30: Tasks M2.A-M2.D done: tools/mcp-server (MCP over stdio JSON-RPC, no SDK): inspect_form, get_script, get_function, propose_rule (rejects outside reviewed/, self-approval, hash or citation mismatch, missing cases, failing cases, unknown kinds; never overwrites), run_rule_tests. Not registered: writing .kiro/settings/mcp.json was blocked by a workspace permission rule; the user adds it. Not yet exercised from a Kiro session.
 - 2026-11-30: Decision (user): feature freeze moved from 2026-11-30 to 2026-12-02; submission stays 2026-12-04.
+- 2026-11-30: User (youssefbushra) approved dob-whole-and-duplicate-name.json; model 115 supported, 59 unsupported; verify --model PASS.

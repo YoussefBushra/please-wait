@@ -10033,6 +10033,11 @@
             "object": "util"
           }
         ],
+        "reviewed": {
+          "at": "2026-11-30",
+          "by": "youssefbushra",
+          "file": "plugins/xfa/reviewed/imm5257/dob-whole-and-duplicate-name.json"
+        },
         "scriptHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
         "sourceEvent": "variables:val",
         "sourceKind": "script",
@@ -10040,12 +10045,11 @@
         "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
         "translationMethod": "agent-assisted"
       },
-      "reason": "translation not yet reviewed by a person",
       "ruleType": "cross-field",
       "scriptHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.DOBYear",
-      "status": "needs-review"
+      "status": "supported"
     },
     {
       "eventOrElement": "variables:val#checkDOBAsWhole",
@@ -10124,6 +10128,11 @@
             "object": "util"
           }
         ],
+        "reviewed": {
+          "at": "2026-11-30",
+          "by": "youssefbushra",
+          "file": "plugins/xfa/reviewed/imm5257/dob-whole-and-duplicate-name.json"
+        },
         "scriptHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
         "sourceEvent": "variables:val",
         "sourceKind": "script",
@@ -10131,12 +10140,11 @@
         "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
         "translationMethod": "agent-assisted"
       },
-      "reason": "translation not yet reviewed by a person",
       "ruleType": "cross-field",
       "scriptHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.DOBYear",
-      "status": "needs-review"
+      "status": "supported"
     },
     {
       "eventOrElement": "variables:val#checkDOBAsWhole",
@@ -10220,6 +10228,11 @@
             "object": "util"
           }
         ],
+        "reviewed": {
+          "at": "2026-11-30",
+          "by": "youssefbushra",
+          "file": "plugins/xfa/reviewed/imm5257/dob-whole-and-duplicate-name.json"
+        },
         "scriptHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
         "sourceEvent": "variables:val",
         "sourceKind": "script",
@@ -10227,12 +10240,11 @@
         "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
         "translationMethod": "agent-assisted"
       },
-      "reason": "translation not yet reviewed by a person",
       "ruleType": "cross-field",
       "scriptHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.DOBYear",
-      "status": "needs-review"
+      "status": "supported"
     },
     {
       "eventOrElement": "variables:val#checkDOBAsWhole",
@@ -10313,6 +10325,11 @@
             "object": "util"
           }
         ],
+        "reviewed": {
+          "at": "2026-11-30",
+          "by": "youssefbushra",
+          "file": "plugins/xfa/reviewed/imm5257/dob-whole-and-duplicate-name.json"
+        },
         "scriptHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
         "sourceEvent": "variables:val",
         "sourceKind": "script",
@@ -10320,12 +10337,11 @@
         "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
         "translationMethod": "agent-assisted"
       },
-      "reason": "translation not yet reviewed by a person",
       "ruleType": "cross-field",
       "scriptHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.DOBYear",
-      "status": "needs-review"
+      "status": "supported"
     },
     {
       "eventOrElement": "variables:val#checkDOBAsWhole",
@@ -10409,6 +10425,11 @@
             "object": "util"
           }
         ],
+        "reviewed": {
+          "at": "2026-11-30",
+          "by": "youssefbushra",
+          "file": "plugins/xfa/reviewed/imm5257/dob-whole-and-duplicate-name.json"
+        },
         "scriptHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
         "sourceEvent": "variables:val",
         "sourceKind": "script",
@@ -10416,12 +10437,11 @@
         "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
         "translationMethod": "agent-assisted"
       },
-      "reason": "translation not yet reviewed by a person",
       "ruleType": "cross-field",
       "scriptHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.DOBYear",
-      "status": "needs-review"
+      "status": "supported"
     },
     {
       "eventOrElement": "variables:val#validateDuplicateName",
@@ -10452,6 +10472,11 @@
             "object": "validateForm"
           }
         ],
+        "reviewed": {
+          "at": "2026-11-30",
+          "by": "youssefbushra",
+          "file": "plugins/xfa/reviewed/imm5257/dob-whole-and-duplicate-name.json"
+        },
         "scriptHash": "5174b17a4e9d6e6e47ea8220c353f041992a4af7ba0d5bba616844b3764ca129",
         "sourceEvent": "variables:val",
         "sourceKind": "script",
@@ -10459,12 +10484,11 @@
         "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
         "translationMethod": "agent-assisted"
       },
-      "reason": "translation not yet reviewed by a person",
       "ruleType": "cross-field",
       "scriptHash": "5174b17a4e9d6e6e47ea8220c353f041992a4af7ba0d5bba616844b3764ca129",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.AliasName.AliasFamilyName",
-      "status": "needs-review"
+      "status": "supported"
     },
     {
       "eventOrElement": "variables:val#validateDOBYYYY",

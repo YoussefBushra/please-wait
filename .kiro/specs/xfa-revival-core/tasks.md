@@ -311,7 +311,7 @@ before 2.3–2.6.
   - _Design: §4.3, §5.2, §5.3_
   - _Test: `tests/rule-engine-xfield.test.ts`, `tests/reviewed.test.ts`_
 
-- [ ] **2.11** Whole DOB and duplicate names (added 2026-11-30): `val.checkDOBAsWhole`
+- [x] **2.11** Whole DOB and duplicate names (added 2026-11-30): `val.checkDOBAsWhole`
   (date ≤ today with star handling, `utilDates.validateDateOfBirth` star combinations) and
   `val.validateDuplicateName` (alias = real name) → `datePartsCompare`, `forbidIf`, `notEqualFields`;
   engine and schema get the new kinds (design §3); stored in `reviewed/imm5257/dob-whole.json`
