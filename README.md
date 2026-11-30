@@ -34,8 +34,8 @@ Kiroween 2026, Resurrection category. Independent open-source project. Not affil
 
 | Form | Fields | Rules run | Waiting for review | Unsupported (shown, not run) |
 |---|---|---|---|---|
-| IMM 5257 page 1 | 77 | 115 | 0 | 59 |
-| IMM 5257 page 2 | 91 | 43 | 52 | 115 |
+| IMM 5257 page 1 (Adobe Validate clean, check 3) | 77 | 115 | 0 | 59 |
+| IMM 5257 page 2 (not yet checked in Adobe) | 91 | 43 | 52 | 115 |
 | XFDL synthetic form | 13 | 12 | 0 | 4 |
 
 IMM 5257 pages 3–5 are not mapped. On page 2, the province/postal-code and phone-number format scripts are not translated. Differential tests run the form's original `util` JavaScript in a sandbox and compare it with the engine on about 1,900 generated inputs.
@@ -49,7 +49,7 @@ npm run dev -w apps/ircc-visa       # prints a https://<your-LAN-address>:5173 U
 ```
 
 1. Open the network URL on a phone on the same Wi-Fi and accept the self-signed certificate warning (WebCrypto needs HTTPS). The footer shows the build and how many checks run.
-2. Answer the steps. Nothing leaves the browser: the Content-Security-Policy forbids all network requests, and answers stay in memory.
+2. Answer the steps. Answers stay in memory and are never sent: the app has no code that sends data, and its Content-Security-Policy sets `connect-src 'none'` (no fetch, XHR or WebSocket) and allows scripts, styles and images from its own origin only.
 3. On the review screen, read the checks that were not run, tick the acknowledgement and press **Download PDF**.
 4. On a desktop, open the file in **Adobe Acrobat Reader** and press **Validate** (Adobe creates the barcodes; this project never does).
 
@@ -60,7 +60,7 @@ XFDL demo: `npm run dev -w apps/xfdl-demo` (port 5174).
 Requires Node.js 24+ (TypeScript runs directly, no build step).
 
 ```sh
-npm test                    # 254 tests: parsers, crypto, engine, reviewed translations, properties, both apps
+npm test                    # all tests: parsers, crypto, engine, reviewed translations, properties, both apps
 npm run coverage            # fails below 80% lines/branches on fill, datasets, engine, pictures
 npm run map -- fixtures/imm5257/imm5257e.pdf fixtures/imm5257/interaction_model.json --form-name "IMM 5257 E" --version 01-11-2026
 npm run verify -- --model fixtures/imm5257/imm5257e.pdf fixtures/imm5257/interaction_model.json
@@ -68,7 +68,7 @@ npm run inspect:xfdl -- fixtures/xfdl/equipment-loan.xfdl
 node tools/summon-plugin.ts <name>   # scaffold a new plugin (how plugins/xfdl started)
 ```
 
-Official forms are downloaded, never committed. All test data is fictional.
+Official forms are downloaded, never committed. All test data is fictional. See [NOTICE](NOTICE) for what the MIT license does not cover.
 
 ## Adding a technology
 
