@@ -561,10 +561,12 @@ Roles: **edit** validates what the user typed, **display** formats it for the re
   `apps/ircc-visa/package.json` (dev dependency only).
 - The app imports `core/*.ts` and `plugins/xfa/src/prepare.ts` through relative paths.
   `@xmldom/xmldom` is pure JS and bundles as is. pdf.js is **not** bundled (Node render checks only).
-- **Getting the official PDF:** at dev/build time a small Vite plugin copies the SHA-256-verified
-  `fixtures/imm5257/imm5257e.pdf` into the served assets. At runtime the app fetches it from its own
-  origin once, before any personal data exists, and checks `sha256 === model.form.sha256`. On
-  mismatch it refuses to start. Fallback: "Use my own copy" file picker (same hash check).
+- **Getting the official PDF:** at dev/build time a small Vite plugin reads the SHA-256-verified
+  `fixtures/imm5257/imm5257e.pdf` and exposes it as a virtual module (`virtual:official-pdf`, base64).
+  The app decodes it in memory and checks `sha256 === model.form.sha256` before any personal data
+  exists. On mismatch it refuses to start. Fallback: "Use my own copy" file picker (same hash
+  check). Embedding avoids a runtime `fetch`, so `connect-src 'none'` holds without an exception
+  (an earlier draft fetched the PDF from the app's own origin, which `connect-src 'none'` blocks).
 - CSP meta: `default-src 'self'; connect-src 'none'; script-src 'self'`. No analytics, no CDN fonts.
   Note: `connect-src 'none'` (not `'self'`): the app makes no network calls at all, including to
   its own origin, once the initial page load completes.

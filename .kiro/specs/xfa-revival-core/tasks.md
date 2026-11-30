@@ -164,9 +164,9 @@ without changing the flow. If time runs out, what ships is still truthful.
 ### App v0
 
 - [ ] **1.12** `apps/ircc-visa` Vite scaffold: vite and `@vitejs/plugin-basic-ssl` pinned exact;
-  Vite plugin copies the verified fixture PDF into assets at build/dev; CSP meta
-  (`connect-src 'none'`); loads model with `parseModel`; fetches PDF from own origin and checks
-  SHA-256, refusing on mismatch; "use my own copy" picker fallback
+  Vite plugin exposes the verified fixture PDF as the virtual module `virtual:official-pdf`
+  (no runtime fetch); CSP meta (`connect-src 'none'`); loads model with `parseModel`; checks the
+  PDF SHA-256, refusing on mismatch; "use my own copy" picker fallback
   - Test first: `vite build` succeeds in `npm run build -w apps/ircc-visa`; `dist/` contains no
     `reviewed/` data
   - _Requirements: 8.1, 8.5_
