@@ -15,7 +15,7 @@
   "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status": "03",
   "form1.Page1.PersonalDetails.PCRIndicator": "N",
   "form1.Page1.PersonalDetails.SameAsCORIndicator": "Y",
-  "form1.Page1.MaritalStatus.SectionA.MaritalStatus": "04",
+  "form1.Page1.MaritalStatus.SectionA.MaritalStatus": "02",
   "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate": "2024-01-15",
   "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate": "2030-01-14"
 }

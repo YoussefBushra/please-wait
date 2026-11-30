@@ -18,7 +18,7 @@ test("blank required field gives an issue with somPath and caption", () => {
   assert.equal(issue.code, "required");
   assert.equal(issue.severity, "error");
   assert.ok(issue.caption.startsWith("Family name"));
-  assert.equal(ev.issues.length, 16);
+  assert.equal(ev.issues.filter((i) => i.somPath.startsWith("form1.Page1.")).length, 16);
 });
 
 test("a filled required field clears its issue; whitespace-only does not", () => {

@@ -139,9 +139,19 @@ function optionsOf(el: Element, uiType: UiType, lov: () => LovTable): { options?
   let options: Option[] | null = null;
   if (uiType === "choiceList") options = choiceOptions(el, lov());
   else if (uiType === "exclGroup") options = exclGroupOptions(el, (f) => captionOf(f));
+  else if (uiType === "checkButton") options = checkButtonOptions(el);
   return options ? { options } : {};
 }
 
 function hasMatchNone(el: Element): boolean {
   return childElements(el).some((c) => c.localName === "bind" && c.getAttribute("match") === "none");
+}
+
+/** XFA checkButton <items>: first value = on, second = off, optional third = neutral (XFA 3.3
+ *  checkButton). The app offers on and off only. */
+function checkButtonOptions(el: Element): Option[] | null {
+  const items = childElements(el).find((c) => c.localName === "items");
+  const vals = items ? childElements(items).map((c) => (c.textContent ?? "").trim()) : [];
+  if (vals.length < 2 || vals[0] === "" || vals[1] === "" || vals[0] === vals[1]) return null;
+  return [{ value: vals[0], label: "Yes" }, { value: vals[1], label: "No" }];
 }

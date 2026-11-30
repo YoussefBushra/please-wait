@@ -29,7 +29,7 @@ Trailers: `Kiro-Task: necropolis-kit#<id>`, `Kiro-Mode: spec`.
   - _Requirements: K3.4, K3.5_
 - [x] **K.8** `apps/xfdl-demo` using `core/ui`; build test with CSP
   - _Requirements: K4_
-- [ ] **K.9** IMM 5257 model scope page 1 + page 2; page-2 steps in `steps.json`
+- [x] **K.9** IMM 5257 model scope page 1 + page 2; page-2 steps in `steps.json`
   - _Requirements: K5.1_
-- [ ] **K.10** Page-2 `validateForm` translations via `propose_rule`, `needs-review`
+- [x] **K.10** Page-2 `validateForm` translations via `propose_rule`, `needs-review`
   - _Requirements: K5.2_

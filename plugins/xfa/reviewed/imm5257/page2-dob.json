@@ -1,0 +1,775 @@
+{
+  "source": {
+    "somPath": "form1",
+    "event": "variables",
+    "script": "val",
+    "scriptHash": "a25b00be6e0946126064f4d87df9ccc05723e3fb509186bb7d509c4564f3daee"
+  },
+  "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30, via Necropolis MCP propose_rule",
+  "method": "agent-assisted",
+  "reviewed": null,
+  "entries": [
+    {
+      "fn": "validateDOBYYYY",
+      "fnHash": "6b84e9596c24d3e399ef30a6fca46e1c561be8cc5fb403930ff55aebbe2e18a4",
+      "citation": "result[0] = util.validateField(\"DOBYear\", oYYYY.rawValue);",
+      "alsoFunctions": [
+        {
+          "script": "util",
+          "fn": "validateFormat",
+          "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+          "citation": "case \"Date\": //for date numeric and *"
+        },
+        {
+          "script": "util",
+          "fn": "isStars",
+          "fnHash": "2e7484679da3af25d6d68c1d8840a2b9aadbe38bd8d793f02c93f85a077fa702",
+          "citation": "var starsRegEx = /^\\*{1,4}$/;"
+        },
+        {
+          "script": "util",
+          "fn": "validateField",
+          "fnHash": "d89e7dd61d25d1d3b544c329283ad9c69a4efc656e30622c0455490ddbf39aab",
+          "citation": "if (numValue >= 1900 && numValue <= dteToday.getFullYear())"
+        },
+        {
+          "script": "validateForm",
+          "fn": "validatePrevMarriedSection",
+          "fnHash": "bbcac7b85254f254a53021d4f54a30bb2f773e3f4ac09de168f56f9481dc15cc",
+          "citation": "val.validateDOBYYYY(oDOBYear, oPrevSpouseAge);"
+        }
+      ],
+      "rules": [
+        {
+          "id": "spouse-year-format",
+          "owner": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Use digits, or * if unknown",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[0-9]+$|^[*]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#Date"
+          }
+        },
+        {
+          "id": "spouse-year-range",
+          "owner": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear",
+          "ruleType": "range",
+          "severity": "error",
+          "message": "Year must be between 1900 and this year, or * to **** if unknown",
+          "impl": {
+            "kind": "range",
+            "min": {
+              "literal": "1900"
+            },
+            "max": {
+              "today": "year"
+            },
+            "numeric": true,
+            "alsoAllow": "^\\*{1,4}$"
+          }
+        }
+      ],
+      "ignored": [
+        "color.mark* and xfa.host.messageBox: UI; the app shows its own inline message",
+        "oAge.rawValue = null: Age is derived and is not written by the app"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear": "1990"
+          },
+          "expect": {
+            "noIssues": [
+              "spouse-year-format",
+              "spouse-year-range"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear": "****"
+          },
+          "expect": {
+            "noIssues": [
+              "spouse-year-format",
+              "spouse-year-range"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear": "1899"
+          },
+          "expect": {
+            "issues": [
+              "spouse-year-range"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear": "2027"
+          },
+          "expect": {
+            "issues": [
+              "spouse-year-range"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear": "19a0"
+          },
+          "expect": {
+            "issues": [
+              "spouse-year-format"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fn": "validateDOBMM",
+      "fnHash": "617663fe5f19b64c480ab3d91a7bd4aeabc6de3711a7a865bd54db09adb6c66d",
+      "citation": "result[0] = util.validateField(\"Month\", oMM.rawValue);",
+      "alsoFunctions": [
+        {
+          "script": "util",
+          "fn": "validateFormat",
+          "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+          "citation": "case \"Date\": //for date numeric and *"
+        },
+        {
+          "script": "util",
+          "fn": "isStars",
+          "fnHash": "2e7484679da3af25d6d68c1d8840a2b9aadbe38bd8d793f02c93f85a077fa702",
+          "citation": "var starsRegEx = /^\\*{1,4}$/;"
+        },
+        {
+          "script": "util",
+          "fn": "validateField",
+          "fnHash": "d89e7dd61d25d1d3b544c329283ad9c69a4efc656e30622c0455490ddbf39aab",
+          "citation": "if (numValue <= 12 && numValue >= 1)"
+        },
+        {
+          "script": "validateForm",
+          "fn": "validatePrevMarriedSection",
+          "fnHash": "bbcac7b85254f254a53021d4f54a30bb2f773e3f4ac09de168f56f9481dc15cc",
+          "citation": "val.validateDOBYYYY(oDOBYear, oPrevSpouseAge);"
+        }
+      ],
+      "rules": [
+        {
+          "id": "spouse-month-format",
+          "owner": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Use digits, or * if unknown",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[0-9]+$|^[*]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#Date"
+          }
+        },
+        {
+          "id": "spouse-month-range",
+          "owner": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth",
+          "ruleType": "range",
+          "severity": "error",
+          "message": "Month must be 1 to 12, or * to **** if unknown",
+          "impl": {
+            "kind": "range",
+            "min": {
+              "literal": "1"
+            },
+            "max": {
+              "literal": "12"
+            },
+            "numeric": true,
+            "alsoAllow": "^\\*{1,4}$"
+          }
+        }
+      ],
+      "ignored": [
+        "color.mark* and xfa.host.messageBox: UI; the app shows its own inline message",
+        "oAge.rawValue = null: Age is derived and is not written by the app",
+        "a leading '-' clears the month in the original; the app's numeric format check rejects it instead"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth": "7"
+          },
+          "expect": {
+            "noIssues": [
+              "spouse-month-format",
+              "spouse-month-range"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth": "**"
+          },
+          "expect": {
+            "noIssues": [
+              "spouse-month-format",
+              "spouse-month-range"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth": "13"
+          },
+          "expect": {
+            "issues": [
+              "spouse-month-range"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth": "*****"
+          },
+          "expect": {
+            "issues": [
+              "spouse-month-range"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fn": "validateDOBDD",
+      "fnHash": "3a3af882a0c415a4bd11873798dc6f1ea8a45d0da7f05959f1305dd2996eb763",
+      "citation": "result = utilDates.validateDayRange(oYYYY.rawValue, oMM.rawValue, oDD.rawValue);",
+      "alsoFunctions": [
+        {
+          "script": "util",
+          "fn": "validateFormat",
+          "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+          "citation": "case \"Date\": //for date numeric and *"
+        },
+        {
+          "script": "utilDates",
+          "fn": "isStars",
+          "fnHash": "5c88ecc3232f6ed1ba06fce89aafb57da1918ccc022c59e5158677133665beda",
+          "citation": "sNum == \"*\" || sNum == \"**\" || sNum == \"****\" ||sNum == \"*****\""
+        },
+        {
+          "script": "utilDates",
+          "fn": "validateDayRange",
+          "fnHash": "fcca3561c4ebf3bb93e44285ed2bfac676ec83356bf15b99c25eeee355e30780",
+          "citation": "numYr = \"2011\";  //use a non leap-year year."
+        },
+        {
+          "script": "validateForm",
+          "fn": "validatePrevMarriedSection",
+          "fnHash": "bbcac7b85254f254a53021d4f54a30bb2f773e3f4ac09de168f56f9481dc15cc",
+          "citation": "val.validateDOBYYYY(oDOBYear, oPrevSpouseAge);"
+        }
+      ],
+      "translationNote": "validateDayRange switches on the month text (\"1\"…\"12\"); a zero-padded month such as \"02\" falls to its default branch and is not checked. The app compares the month as a number, so 02 is checked like 2. This is stricter than the original only for impossible dates.",
+      "rules": [
+        {
+          "id": "spouse-day-format",
+          "owner": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Use digits, or * if unknown",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[0-9]+$|^[*]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#Date"
+          }
+        },
+        {
+          "id": "spouse-day-of-month",
+          "owner": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay",
+          "ruleType": "range",
+          "severity": "error",
+          "message": "There is no such day in that month",
+          "impl": {
+            "kind": "dayOfMonth",
+            "year": {
+              "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear"
+            },
+            "month": {
+              "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth"
+            },
+            "alsoAllow": "^(?:\\*|\\*\\*|\\*\\*\\*\\*|\\*\\*\\*\\*\\*)$"
+          }
+        }
+      ],
+      "ignored": [
+        "color.mark* and xfa.host.messageBox: UI; the app shows its own inline message",
+        "oAge.rawValue = null: Age is derived and is not written by the app",
+        "checkDOBAsWhole (whole date not after today, utilDates.validateDateOfBirth, Age): not translated yet"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear": "2024",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth": "2",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay": "29"
+          },
+          "expect": {
+            "noIssues": [
+              "spouse-day-of-month"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear": "2026",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth": "2",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay": "29"
+          },
+          "expect": {
+            "issues": [
+              "spouse-day-of-month"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear": "2026",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth": "04",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay": "31"
+          },
+          "expect": {
+            "issues": [
+              "spouse-day-of-month"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear": "****",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth": "**",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay": "31"
+          },
+          "expect": {
+            "noIssues": [
+              "spouse-day-of-month"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear": "1990",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth": "2",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay": "**"
+          },
+          "expect": {
+            "noIssues": [
+              "spouse-day-of-month",
+              "spouse-day-format"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fn": "checkDOBAsWhole",
+      "fnHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
+      "citation": "result = utilDates.XRefValidate(myDate, \"<=\", utilDates.getToday());",
+      "alsoFunctions": [
+        {
+          "script": "val",
+          "fn": "validateDOBDD",
+          "fnHash": "3a3af882a0c415a4bd11873798dc6f1ea8a45d0da7f05959f1305dd2996eb763",
+          "citation": "result = checkDOBAsWhole(oYYYY, oMM, oDD, oAge);"
+        },
+        {
+          "script": "utilDates",
+          "fn": "XRefValidate",
+          "fnHash": "9bfb746ba2bdbc1a8fb6a731e4fc56b0671afae18b4c1b2c1b67755abdecd741",
+          "citation": "sResult = dateCompareWithStars(dateA, sOperator, dateB);"
+        },
+        {
+          "script": "utilDates",
+          "fn": "dateCompareWithStars",
+          "fnHash": "e43169548229fc8d105441c7a2e5c381203edd501f7ac4f683e01b3a13c90bcd",
+          "citation": "if  ((isStars(oDateA.year) || isStars(oDateB.year)) )"
+        },
+        {
+          "script": "utilDates",
+          "fn": "validateDateOfBirth",
+          "fnHash": "eb2d08ef5d702e70ac444fa307e9cf33a740d78b05fcd567153787e5d3359e93",
+          "citation": "//check for special case YYYY/**/DD, this is not allowed. Chan Chac"
+        },
+        {
+          "script": "util",
+          "fn": "hasAlphas",
+          "fnHash": "e4397fc5b1c75b6087c873f5a8e2f8fe867bd2c65f4c258768a8a5f756d29476",
+          "citation": "var re = /^[0-9]*$/;"
+        },
+        {
+          "script": "validateForm",
+          "fn": "validatePrevMarriedSection",
+          "fnHash": "bbcac7b85254f254a53021d4f54a30bb2f773e3f4ac09de168f56f9481dc15cc",
+          "citation": "val.validateDOBYYYY(oDOBYear, oPrevSpouseAge);"
+        }
+      ],
+      "translationNote": "dateCompareWithStars: an unknown (starred) year passes; an unknown month compares the year only; an unknown day compares year and month. The four validateDateOfBirth star combinations are translated as forbidden combinations. The original runs this only when year, month and day each passed their own checks; the app runs it whenever all three are filled, so a date with an invalid part can show two messages.",
+      "rules": [
+        {
+          "id": "spouse-dob-not-future",
+          "owner": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "Date of birth cannot be after today",
+          "impl": {
+            "kind": "datePartsCompare",
+            "year": {
+              "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear"
+            },
+            "month": {
+              "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth"
+            },
+            "day": {
+              "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay"
+            },
+            "op": "<=",
+            "right": {
+              "today": "date"
+            }
+          }
+        },
+        {
+          "id": "spouse-dob-yyyy-stars-dd",
+          "owner": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "If the month is unknown, the day must be unknown too",
+          "impl": {
+            "kind": "forbidIf",
+            "when": {
+              "op": "all",
+              "of": [
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay"
+                },
+                {
+                  "op": "matches",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear",
+                  "source": "^[0-9]*$"
+                },
+                {
+                  "op": "in",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth",
+                  "values": [
+                    "*",
+                    "**"
+                  ]
+                },
+                {
+                  "op": "matches",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay",
+                  "source": "^[0-9]*$"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "spouse-dob-stars-stars-dd",
+          "owner": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "If the year and month are unknown, the day must be unknown too",
+          "impl": {
+            "kind": "forbidIf",
+            "when": {
+              "op": "all",
+              "of": [
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay"
+                },
+                {
+                  "op": "in",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear",
+                  "values": [
+                    "*",
+                    "**",
+                    "***",
+                    "****"
+                  ]
+                },
+                {
+                  "op": "in",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth",
+                  "values": [
+                    "*",
+                    "**"
+                  ]
+                },
+                {
+                  "op": "matches",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay",
+                  "source": "^[0-9]*$"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "spouse-dob-stars-mm-dd",
+          "owner": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "The year must be a number when the month and day are known",
+          "impl": {
+            "kind": "forbidIf",
+            "when": {
+              "op": "all",
+              "of": [
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay"
+                },
+                {
+                  "op": "in",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear",
+                  "values": [
+                    "*",
+                    "**",
+                    "***",
+                    "****"
+                  ]
+                },
+                {
+                  "op": "matches",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth",
+                  "source": "^[0-9]*$"
+                },
+                {
+                  "op": "matches",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay",
+                  "source": "^[0-9]*$"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "spouse-dob-stars-mm-stars",
+          "owner": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "If the year is unknown, the month must be unknown too",
+          "impl": {
+            "kind": "forbidIf",
+            "when": {
+              "op": "all",
+              "of": [
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay"
+                },
+                {
+                  "op": "in",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear",
+                  "values": [
+                    "*",
+                    "**",
+                    "***",
+                    "****"
+                  ]
+                },
+                {
+                  "op": "matches",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth",
+                  "source": "^[0-9]*$"
+                },
+                {
+                  "op": "in",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay",
+                  "values": [
+                    "*",
+                    "**"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "ignored": [
+        "validateForm.updateAge / util.calculateAge: Age is derived and is not written by the app",
+        "color.mark* and xfa.host.messageBox: the app shows its own inline message"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear": "1990",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth": "10",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay": "31"
+          },
+          "expect": {
+            "noIssues": [
+              "spouse-dob-not-future",
+              "spouse-dob-yyyy-stars-dd",
+              "spouse-dob-stars-mm-dd"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear": "2026",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth": "12",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay": "01"
+          },
+          "expect": {
+            "issues": [
+              "spouse-dob-not-future"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear": "****",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth": "**",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay": "**"
+          },
+          "expect": {
+            "noIssues": [
+              "spouse-dob-not-future",
+              "spouse-dob-stars-stars-dd",
+              "spouse-dob-stars-mm-stars"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear": "1990",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth": "**",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay": "15"
+          },
+          "expect": {
+            "issues": [
+              "spouse-dob-yyyy-stars-dd"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear": "1990",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth": "**",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay": "**"
+          },
+          "expect": {
+            "noIssues": [
+              "spouse-dob-yyyy-stars-dd"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear": "****",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth": "**",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay": "15"
+          },
+          "expect": {
+            "issues": [
+              "spouse-dob-stars-stars-dd"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear": "****",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth": "05",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay": "15"
+          },
+          "expect": {
+            "issues": [
+              "spouse-dob-stars-mm-dd"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear": "****",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth": "05",
+            "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay": "**"
+          },
+          "expect": {
+            "issues": [
+              "spouse-dob-stars-mm-stars"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

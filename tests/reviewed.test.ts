@@ -58,10 +58,9 @@ for (const file of FILES) {
   }
 
   test(`${file}: the committed model carries these rules with translatedBy`, () => {
-    const n = d.entries.reduce((x, e) => x + e.rules.length, 0);
-    const prefixes = d.entries.map((e) => `${d.source.script}#${e.fn}/`);
-    const inModel = model.rules.filter((r) => prefixes.some((p) => r.id.startsWith(p)));
-    assert.equal(inModel.length, n);
+    const ids = new Set(d.entries.flatMap((e) => e.rules.map((r) => `${d.source.script}#${e.fn}/${r.id}`)));
+    const inModel = model.rules.filter((r) => ids.has(r.id));
+    assert.equal(inModel.length, ids.size);
     assert.ok(inModel.every((r) => r.provenance.translatedBy === d.translatedBy));
   });
 }

@@ -1,0 +1,196 @@
+{
+  "source": {
+    "somPath": "form1",
+    "event": "variables",
+    "script": "util",
+    "scriptHash": "b5956957a4785ee177bda7a493e946629c5f5182fef34542d9e7ccebe1045503"
+  },
+  "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30, via Necropolis MCP propose_rule",
+  "method": "agent-assisted",
+  "reviewed": null,
+  "entries": [
+    {
+      "fn": "validateFormat",
+      "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+      "citation": "case \"Name\":",
+      "alsoFunctions": [
+        {
+          "script": "val",
+          "fn": "validateName",
+          "fnHash": "758627f8c0c94c04e91353bb4f99d33a36f94898e869e9994533b7422f25115e",
+          "citation": "util.validateFormat(\"Name\", oField.rawValue)"
+        },
+        {
+          "script": "validateForm",
+          "fn": "validatePrevMarriedSection",
+          "fnHash": "bbcac7b85254f254a53021d4f54a30bb2f773e3f4ac09de168f56f9481dc15cc",
+          "citation": "processField(oFamilyName, validateName, oFamilyName);"
+        }
+      ],
+      "rules": [
+        {
+          "id": "name-pm-family",
+          "owner": "form1.Page2.MaritalStatus.SectionA.PMFamilyName",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Use letters, spaces, hyphens and apostrophes only",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[a-zA-Za-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s][a-zA-Z-'a-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s]*$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#Name"
+          }
+        },
+        {
+          "id": "name-pm-given",
+          "owner": "form1.Page2.MaritalStatus.SectionA.GivenName.PMGivenName",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Use letters, spaces, hyphens and apostrophes only",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[a-zA-Za-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s][a-zA-Z-'a-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s]*$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#Name"
+          }
+        }
+      ],
+      "ignored": [
+        "util.trim also replaces carriage returns; the app trims leading/trailing whitespace only",
+        "findInvalidCharacters and xfa.host.messageBox: the app shows its own inline message"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.PMFamilyName": "O'NEIL"
+          },
+          "expect": {
+            "noIssues": [
+              "name-pm-family"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.PMFamilyName": "R2D2"
+          },
+          "expect": {
+            "issues": [
+              "name-pm-family"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fn": "validateFormat",
+      "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+      "citation": "case \"IdDocument\":",
+      "alsoFunctions": [
+        {
+          "script": "val",
+          "fn": "validatePassportNum",
+          "fnHash": "a2e39761b338be945caca682274637d4674fa179a603c4d493d20a2de9de4e2c",
+          "citation": "util.validateFormat(\"IdDocument\", oField.rawValue)"
+        },
+        {
+          "script": "validateForm",
+          "fn": "validatePassportSection",
+          "fnHash": "003eb8009cdc7e2584a3363514a9c183e19dbd9c4fec08b551bff4fcfbbf646f",
+          "citation": "processField(oPassportNum, validatePassportNum, oPassportNum);"
+        },
+        {
+          "script": "validateForm",
+          "fn": "validateIdentityDocument",
+          "fnHash": "230eab5053ea091ba304340084961e5ad3f7cb2c07542f7aabaec13c5edfef0d",
+          "citation": "processField(oPassportNum, validatePassportNum, oPassportNum);"
+        },
+        {
+          "script": "validateForm",
+          "fn": "validateUSCard",
+          "fnHash": "9fcfa9b6db039ae261202361eaa70ef9d3b665afd3db7205a64cac7e629d69d0",
+          "citation": "processField(oPassportNum, validatePassportNum, oPassportNum);"
+        }
+      ],
+      "rules": [
+        {
+          "id": "iddoc-passport",
+          "owner": "form1.Page2.MaritalStatus.SectionA.Passport.PassportNum.PassportNum",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Use letters, digits and spaces only",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[ a-zA-Z0-9]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#IdDocument"
+          }
+        },
+        {
+          "id": "iddoc-natid",
+          "owner": "form1.Page2.natID.natIDdocs.DocNum.DocNum",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Use letters, digits and spaces only",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[ a-zA-Z0-9]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#IdDocument"
+          }
+        },
+        {
+          "id": "iddoc-uscard",
+          "owner": "form1.Page2.USCard.usCarddocs.DocNum.DocNum",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Use letters, digits and spaces only",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[ a-zA-Z0-9]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#IdDocument"
+          }
+        }
+      ],
+      "ignored": [
+        "util.trim also replaces carriage returns; the app trims leading/trailing whitespace only",
+        "findInvalidCharacters and xfa.host.messageBox: the app shows its own inline message"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.Passport.PassportNum.PassportNum": "AB 123456"
+          },
+          "expect": {
+            "noIssues": [
+              "iddoc-passport"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.Passport.PassportNum.PassportNum": "AB-123456"
+          },
+          "expect": {
+            "issues": [
+              "iddoc-passport"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

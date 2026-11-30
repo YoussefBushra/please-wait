@@ -28,8 +28,9 @@ test("output passes parseModel and records the pinned PDF hash", () => {
   parseModel(model);
   assert.equal(model.form.sha256, createHash("sha256").update(readFileSync(PDF)).digest("hex"));
   assert.equal(model.form.mappedAt, NOW);
-  assert.deepEqual(model.form.scope, ["form1.Page1"]);
-  assert.equal(model.fields.length, 77);
+  assert.deepEqual(model.form.scope, ["form1.Page1", "form1.Page2"]);
+  assert.equal(model.fields.filter((f) => f.somPath.startsWith("form1.Page1.")).length, 77);
+  assert.equal(model.fields.length, 168);
 });
 
 test("prints a coverage table", () => {

@@ -9,7 +9,7 @@ import { evaluate } from "../core/rule-engine.ts";
 import { parseModel, type InteractionModel } from "../core/schema.ts";
 
 const model = parseModel(JSON.parse(readFileSync("fixtures/imm5257/interaction_model.json", "utf8")) as InteractionModel);
-const VALUES = JSON.parse(readFileSync("fixtures/imm5257/synthetic_page1.json", "utf8")) as Record<string, string>;
+import { VALUES } from "./helpers/imm-values.ts";
 const opts = { now: new Date("2026-11-30T12:00:00Z") };
 const field = (suffix: string) => model.fields.find((f) => f.somPath.endsWith(suffix))!;
 
@@ -21,9 +21,10 @@ test("every field is in exactly one step (P6.1)", () => {
   assert.equal(new Set(all).size, model.fields.length);
 });
 
-test("page 1 becomes the 7 steps of the design, in order, with no 'Other fields'", () => {
+test("pages 1-2 become the steps of steps.json, in order, with no 'Other fields'", () => {
   assert.deepEqual(buildSteps(model).map((s) => s.id), [
     "application", "names", "birth", "citizenship", "previous", "applying", "marital",
+    "previous-marriage", "languages", "passport", "national-id", "us-card", "address", "phone",
   ]);
 });
 

@@ -1,0 +1,809 @@
+{
+  "source": {
+    "somPath": "form1",
+    "event": "variables",
+    "script": "validateForm",
+    "scriptHash": "7c000989dad2436c42affe035e71ca544f5a5a3a3efa4a4ac86cb19ac95d39df"
+  },
+  "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30, via Necropolis MCP propose_rule",
+  "method": "agent-assisted",
+  "reviewed": null,
+  "entries": [
+    {
+      "fn": "validatePrevMarriedSection",
+      "fnHash": "bbcac7b85254f254a53021d4f54a30bb2f773e3f4ac09de168f56f9481dc15cc",
+      "citation": "if(oPrevMarriedInd.rawValue == \"Y\"){",
+      "translationNote": "The original clears the Yes/No answer when it is No and previous-relationship fields have data. The app instead hides and clears those fields while the answer is No. Given name is not marked required by the original and is not required here.",
+      "rules": [
+        {
+          "id": "pm-enabled",
+          "owner": "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "notEquals",
+              "field": "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator",
+              "value": "N"
+            },
+            "targets": [
+              "form1.Page2.MaritalStatus.SectionA.PMFamilyName",
+              "form1.Page2.MaritalStatus.SectionA.GivenName.PMGivenName",
+              "form1.Page2.MaritalStatus.SectionA.TypeOfRelationship",
+              "form1.Page2.MaritalStatus.SectionA.FromDate",
+              "form1.Page2.MaritalStatus.SectionA.ToDate.ToDate",
+              "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear",
+              "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth",
+              "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "pm-required",
+          "owner": "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator",
+              "value": "Y"
+            },
+            "targets": [
+              "form1.Page2.MaritalStatus.SectionA.PMFamilyName",
+              "form1.Page2.MaritalStatus.SectionA.TypeOfRelationship",
+              "form1.Page2.MaritalStatus.SectionA.FromDate",
+              "form1.Page2.MaritalStatus.SectionA.ToDate.ToDate",
+              "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear",
+              "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth",
+              "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay"
+            ]
+          }
+        },
+        {
+          "id": "pm-from-not-future",
+          "owner": "form1.Page2.MaritalStatus.SectionA.FromDate",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "From date cannot be after today",
+          "impl": {
+            "kind": "dateCompare",
+            "left": {
+              "field": "form1.Page2.MaritalStatus.SectionA.FromDate"
+            },
+            "op": "<=",
+            "right": {
+              "today": "date"
+            },
+            "format": "YYYY-MM-DD"
+          }
+        },
+        {
+          "id": "pm-to-not-future",
+          "owner": "form1.Page2.MaritalStatus.SectionA.ToDate.ToDate",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "To date cannot be after today",
+          "impl": {
+            "kind": "dateCompare",
+            "left": {
+              "field": "form1.Page2.MaritalStatus.SectionA.ToDate.ToDate"
+            },
+            "op": "<=",
+            "right": {
+              "today": "date"
+            },
+            "format": "YYYY-MM-DD"
+          }
+        },
+        {
+          "id": "pm-to-after-from",
+          "owner": "form1.Page2.MaritalStatus.SectionA.ToDate.ToDate",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "To date cannot be before the From date",
+          "impl": {
+            "kind": "dateCompare",
+            "left": {
+              "field": "form1.Page2.MaritalStatus.SectionA.ToDate.ToDate"
+            },
+            "op": ">=",
+            "right": {
+              "field": "form1.Page2.MaritalStatus.SectionA.FromDate"
+            },
+            "format": "YYYY-MM-DD"
+          }
+        },
+        {
+          "id": "pm-from-split",
+          "owner": "form1.Page2.MaritalStatus.SectionA.FromDate",
+          "ruleType": "calculate",
+          "severity": "error",
+          "impl": {
+            "kind": "splitDate",
+            "source": {
+              "field": "form1.Page2.MaritalStatus.SectionA.FromDate"
+            },
+            "format": "YYYY-MM-DD",
+            "year": "form1.Page2.MaritalStatus.SectionA.PreviouslyMarriedDates.FromYr",
+            "month": "form1.Page2.MaritalStatus.SectionA.PreviouslyMarriedDates.FromMM",
+            "day": "form1.Page2.MaritalStatus.SectionA.PreviouslyMarriedDates.FromDD"
+          }
+        },
+        {
+          "id": "pm-to-split",
+          "owner": "form1.Page2.MaritalStatus.SectionA.ToDate.ToDate",
+          "ruleType": "calculate",
+          "severity": "error",
+          "impl": {
+            "kind": "splitDate",
+            "source": {
+              "field": "form1.Page2.MaritalStatus.SectionA.ToDate.ToDate"
+            },
+            "format": "YYYY-MM-DD",
+            "year": "form1.Page2.MaritalStatus.SectionA.PreviouslyMarriedDates.ToYr",
+            "month": "form1.Page2.MaritalStatus.SectionA.PreviouslyMarriedDates.ToMM",
+            "day": "form1.Page2.MaritalStatus.SectionA.PreviouslyMarriedDates.ToDD"
+          }
+        }
+      ],
+      "ignored": [
+        "color.mark*: UI colouring (requiredness itself is translated)",
+        "xfa.host.messageBox and setFocus/setGlobFirstField: the app shows its own inline message",
+        "processField(validateDropDown): mandatory + empty, already enforced by the required rules",
+        "oPrevSpouseAge (Page1.ButtonsHeader.PrevSpouseAge): derived, not written by the app",
+        "validateName and validateDOB* on the spouse fields: in page2-format-checks.json and page2-dob.json"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "N",
+            "form1.Page2.MaritalStatus.SectionA.PMFamilyName": "FICTIONAL"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page2.MaritalStatus.SectionA.PMFamilyName": false,
+              "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay": false
+            },
+            "cleared": [
+              "form1.Page2.MaritalStatus.SectionA.PMFamilyName"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y"
+          },
+          "expect": {
+            "issues": [
+              "pm-required"
+            ],
+            "enabled": {
+              "form1.Page2.MaritalStatus.SectionA.PMFamilyName": true
+            }
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.FromDate": "2015-06-01",
+            "form1.Page2.MaritalStatus.SectionA.ToDate.ToDate": "2014-01-01"
+          },
+          "expect": {
+            "issues": [
+              "pm-to-after-from"
+            ],
+            "noIssues": [
+              "pm-from-not-future"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page2.MaritalStatus.SectionA.FromDate": "2015-06-01",
+            "form1.Page2.MaritalStatus.SectionA.ToDate.ToDate": "2019-01-31"
+          },
+          "expect": {
+            "noIssues": [
+              "pm-to-after-from",
+              "pm-to-not-future"
+            ],
+            "derived": {
+              "form1.Page2.MaritalStatus.SectionA.PreviouslyMarriedDates.FromYr": "2015",
+              "form1.Page2.MaritalStatus.SectionA.PreviouslyMarriedDates.ToMM": "01",
+              "form1.Page2.MaritalStatus.SectionA.PreviouslyMarriedDates.ToDD": "31"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fn": "checkCurrentPrevMaritalStat",
+      "fnHash": "a8dcf39d88faa72d71426e0babd7fe9609f6962c2f6a29d98793a9e90c71810d",
+      "citation": "if (oCurrMaritalStat.rawValue == \"09\"|| oCurrMaritalStat.rawValue == \"04\" || oCurrMaritalStat.rawValue == \"05\" || oCurrMaritalStat.rawValue == \"06\")",
+      "alsoFunctions": [
+        {
+          "script": "validateForm",
+          "fn": "validatePrevMarriedSection",
+          "fnHash": "bbcac7b85254f254a53021d4f54a30bb2f773e3f4ac09de168f56f9481dc15cc",
+          "citation": "checkCurrentPrevMaritalStat(oCurrentMaritalStatus.somExpression);"
+        }
+      ],
+      "translationNote": "Called by validatePrevMarriedSection when the answer is No: a current status of annulled (09), divorced (04), legally separated (05) or widowed (06) means there was a previous marriage, so No is rejected.",
+      "rules": [
+        {
+          "id": "pm-no-conflicts-with-status",
+          "owner": "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "Your current marital status means you were married before: answer Yes",
+          "impl": {
+            "kind": "forbidIf",
+            "when": {
+              "op": "all",
+              "of": [
+                {
+                  "op": "equals",
+                  "field": "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator",
+                  "value": "N"
+                },
+                {
+                  "op": "in",
+                  "field": "form1.Page1.MaritalStatus.SectionA.MaritalStatus",
+                  "values": [
+                    "09",
+                    "04",
+                    "05",
+                    "06"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "ignored": [
+        "color.mark*: UI colouring (requiredness itself is translated)",
+        "xfa.host.messageBox and setFocus/setGlobFirstField: the app shows its own inline message"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "N",
+            "form1.Page1.MaritalStatus.SectionA.MaritalStatus": "04"
+          },
+          "expect": {
+            "issues": [
+              "pm-no-conflicts-with-status"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "N",
+            "form1.Page1.MaritalStatus.SectionA.MaritalStatus": "02"
+          },
+          "expect": {
+            "noIssues": [
+              "pm-no-conflicts-with-status"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator": "Y",
+            "form1.Page1.MaritalStatus.SectionA.MaritalStatus": "06"
+          },
+          "expect": {
+            "noIssues": [
+              "pm-no-conflicts-with-status"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fn": "validateLanguageSection",
+      "fnHash": "edc802e8de818605a45aa8dd60ad8e7b265a13f486ca4421707af80eb06a186b",
+      "citation": "if(oAbilityToCommunicate.rawValue == \"Both\"){",
+      "extraSources": [
+        {
+          "somPath": "form1.Page2.MaritalStatus.SectionA.Languages.languages.ableToCommunicate.ableToCommunicate",
+          "event": "event:exit",
+          "scriptHash": "c9fbefde79d8d224029008e44127052dddc5c82ada51d96526f9ee43d5edbb1e",
+          "citation": "color.markRequired(lov);"
+        }
+      ],
+      "translationNote": "The language you are most at ease in is asked only when you can communicate in both English and French. The original disables it otherwise, clearing it only when the answer is empty; the app clears it whenever it is hidden.",
+      "rules": [
+        {
+          "id": "lang-at-ease-enabled",
+          "owner": "form1.Page2.MaritalStatus.SectionA.Languages.languages.ableToCommunicate.ableToCommunicate",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page2.MaritalStatus.SectionA.Languages.languages.ableToCommunicate.ableToCommunicate",
+              "value": "Both"
+            },
+            "targets": [
+              "form1.Page2.MaritalStatus.SectionA.Languages.languages.lov"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "lang-at-ease-required",
+          "owner": "form1.Page2.MaritalStatus.SectionA.Languages.languages.ableToCommunicate.ableToCommunicate",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page2.MaritalStatus.SectionA.Languages.languages.ableToCommunicate.ableToCommunicate",
+              "value": "Both"
+            },
+            "targets": [
+              "form1.Page2.MaritalStatus.SectionA.Languages.languages.lov"
+            ]
+          }
+        }
+      ],
+      "ignored": [
+        "color.mark*: UI colouring (requiredness itself is translated)",
+        "xfa.host.messageBox and setFocus/setGlobFirstField: the app shows its own inline message",
+        "processField(validateDropDown): mandatory + empty, already enforced by the required rules",
+        "commented-out native-language checks (/* ... */ in the source): not active in the original either"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.Languages.languages.ableToCommunicate.ableToCommunicate": "Both"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page2.MaritalStatus.SectionA.Languages.languages.lov": true
+            },
+            "issues": [
+              "lang-at-ease-required"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.Languages.languages.ableToCommunicate.ableToCommunicate": "English",
+            "form1.Page2.MaritalStatus.SectionA.Languages.languages.lov": "02"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page2.MaritalStatus.SectionA.Languages.languages.lov": false
+            },
+            "cleared": [
+              "form1.Page2.MaritalStatus.SectionA.Languages.languages.lov"
+            ],
+            "noIssues": [
+              "lang-at-ease-required"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fn": "validatePassportSection",
+      "fnHash": "003eb8009cdc7e2584a3363514a9c183e19dbd9c4fec08b551bff4fcfbbf646f",
+      "citation": "if(util.isRequiredAndEmpty(oPassportTaiwan)&& oCountryIssue == \"203\" )",
+      "extraSources": [
+        {
+          "somPath": "form1.Page2.MaritalStatus.SectionA.Passport.CountryofIssue.CountryofIssue",
+          "event": "event:exit",
+          "scriptHash": "a2bcf4b9015df1dded00c216f8c7caddf861f7ea93c0c2f64b087a72d2643790",
+          "citation": "if(this.rawValue == \"203\")"
+        }
+      ],
+      "translationNote": "The Taiwan question is asked only for a passport issued by Taiwan (203) and the Israel question only for Israel (206), as the country-of-issue exit script enables them. The original's Israel branch sets the Taiwan field mandatory (a bug in the source); the app requires the Israel answer when it is asked, through the field's own nullTest.",
+      "rules": [
+        {
+          "id": "passport-taiwan-asked",
+          "owner": "form1.Page2.MaritalStatus.SectionA.Passport.CountryofIssue.CountryofIssue",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page2.MaritalStatus.SectionA.Passport.CountryofIssue.CountryofIssue",
+              "value": "203"
+            },
+            "targets": [
+              "form1.Page2.MaritalStatus.SectionA.Passport.TaiwanPIN"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "passport-israel-asked",
+          "owner": "form1.Page2.MaritalStatus.SectionA.Passport.CountryofIssue.CountryofIssue",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page2.MaritalStatus.SectionA.Passport.CountryofIssue.CountryofIssue",
+              "value": "206"
+            },
+            "targets": [
+              "form1.Page2.MaritalStatus.SectionA.Passport.IsraelPassportIndicator"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "passport-issue-not-future",
+          "owner": "form1.Page2.MaritalStatus.SectionA.Passport.IssueDate.IssueDate",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "Issue date cannot be after today",
+          "impl": {
+            "kind": "dateCompare",
+            "left": {
+              "field": "form1.Page2.MaritalStatus.SectionA.Passport.IssueDate.IssueDate"
+            },
+            "op": "<=",
+            "right": {
+              "today": "date"
+            },
+            "format": "YYYY-MM-DD"
+          }
+        },
+        {
+          "id": "passport-expiry-future",
+          "owner": "form1.Page2.MaritalStatus.SectionA.Passport.ExpiryDate",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "The passport must not be expired",
+          "impl": {
+            "kind": "dateCompare",
+            "left": {
+              "field": "form1.Page2.MaritalStatus.SectionA.Passport.ExpiryDate"
+            },
+            "op": ">",
+            "right": {
+              "today": "date"
+            },
+            "format": "YYYY-MM-DD"
+          }
+        },
+        {
+          "id": "passport-issue-split",
+          "owner": "form1.Page2.MaritalStatus.SectionA.Passport.IssueDate.IssueDate",
+          "ruleType": "calculate",
+          "severity": "error",
+          "impl": {
+            "kind": "splitDate",
+            "source": {
+              "field": "form1.Page2.MaritalStatus.SectionA.Passport.IssueDate.IssueDate"
+            },
+            "format": "YYYY-MM-DD",
+            "year": "form1.Page2.MaritalStatus.SectionA.Passport.IssueYYYY",
+            "month": "form1.Page2.MaritalStatus.SectionA.Passport.IssueMM",
+            "day": "form1.Page2.MaritalStatus.SectionA.Passport.IssueDD"
+          }
+        },
+        {
+          "id": "passport-expiry-split",
+          "owner": "form1.Page2.MaritalStatus.SectionA.Passport.ExpiryDate",
+          "ruleType": "calculate",
+          "severity": "error",
+          "impl": {
+            "kind": "splitDate",
+            "source": {
+              "field": "form1.Page2.MaritalStatus.SectionA.Passport.ExpiryDate"
+            },
+            "format": "YYYY-MM-DD",
+            "year": "form1.Page2.MaritalStatus.SectionA.Passport.expiryYYYY",
+            "month": "form1.Page2.MaritalStatus.SectionA.Passport.expiryMM",
+            "day": "form1.Page2.MaritalStatus.SectionA.Passport.expiryDD"
+          }
+        }
+      ],
+      "ignored": [
+        "color.mark*: UI colouring (requiredness itself is translated)",
+        "xfa.host.messageBox and setFocus/setGlobFirstField: the app shows its own inline message",
+        "processField(validateDropDown): mandatory + empty, already enforced by the required rules",
+        "validatePassportNum: in page2-format-checks.json (util.validateFormat IdDocument)"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.Passport.CountryofIssue.CountryofIssue": "203"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page2.MaritalStatus.SectionA.Passport.TaiwanPIN": true,
+              "form1.Page2.MaritalStatus.SectionA.Passport.IsraelPassportIndicator": false
+            }
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.Passport.CountryofIssue.CountryofIssue": "081",
+            "form1.Page2.MaritalStatus.SectionA.Passport.TaiwanPIN": "Y"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page2.MaritalStatus.SectionA.Passport.TaiwanPIN": false
+            },
+            "cleared": [
+              "form1.Page2.MaritalStatus.SectionA.Passport.TaiwanPIN"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.MaritalStatus.SectionA.Passport.IssueDate.IssueDate": "2020-01-01",
+            "form1.Page2.MaritalStatus.SectionA.Passport.ExpiryDate": "2026-01-01"
+          },
+          "expect": {
+            "issues": [
+              "passport-expiry-future"
+            ],
+            "noIssues": [
+              "passport-issue-not-future"
+            ],
+            "derived": {
+              "form1.Page2.MaritalStatus.SectionA.Passport.IssueYYYY": "2020"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fn": "validateIdentityDocument",
+      "fnHash": "230eab5053ea091ba304340084961e5ad3f7cb2c07542f7aabaec13c5edfef0d",
+      "citation": "if(oValidInd.rawValue == \"Y\"){",
+      "translationNote": "Document fields are asked unless the answer is No; number and country are required when Yes. Issue date must not be after today and must be before the expiry date (validateDateNID). The expiry-after-today check is commented out in the source and is not translated.",
+      "rules": [
+        {
+          "id": "natid-enabled",
+          "owner": "form1.Page2.natID.q1.natIDIndicator",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "notEquals",
+              "field": "form1.Page2.natID.q1.natIDIndicator",
+              "value": "N"
+            },
+            "targets": [
+              "form1.Page2.natID.natIDdocs.DocNum.DocNum",
+              "form1.Page2.natID.natIDdocs.CountryofIssue.CountryofIssue",
+              "form1.Page2.natID.natIDdocs.IssueDate.IssueDate",
+              "form1.Page2.natID.natIDdocs.ExpiryDate"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "natid-required",
+          "owner": "form1.Page2.natID.q1.natIDIndicator",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page2.natID.q1.natIDIndicator",
+              "value": "Y"
+            },
+            "targets": [
+              "form1.Page2.natID.natIDdocs.DocNum.DocNum",
+              "form1.Page2.natID.natIDdocs.CountryofIssue.CountryofIssue"
+            ]
+          }
+        },
+        {
+          "id": "natid-issue-not-future",
+          "owner": "form1.Page2.natID.natIDdocs.IssueDate.IssueDate",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "Issue date cannot be after today",
+          "impl": {
+            "kind": "dateCompare",
+            "left": {
+              "field": "form1.Page2.natID.natIDdocs.IssueDate.IssueDate"
+            },
+            "op": "<=",
+            "right": {
+              "today": "date"
+            },
+            "format": "YYYY-MM-DD"
+          }
+        },
+        {
+          "id": "natid-issue-before-expiry",
+          "owner": "form1.Page2.natID.natIDdocs.IssueDate.IssueDate",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "Issue date must be before the expiry date",
+          "impl": {
+            "kind": "dateCompare",
+            "left": {
+              "field": "form1.Page2.natID.natIDdocs.IssueDate.IssueDate"
+            },
+            "op": "<",
+            "right": {
+              "field": "form1.Page2.natID.natIDdocs.ExpiryDate"
+            },
+            "format": "YYYY-MM-DD"
+          }
+        }
+      ],
+      "ignored": [
+        "color.mark*: UI colouring (requiredness itself is translated)",
+        "xfa.host.messageBox and setFocus/setGlobFirstField: the app shows its own inline message",
+        "processField(validateDropDown): mandatory + empty, already enforced by the required rules",
+        "validatePassportNum: in page2-format-checks.json"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page2.natID.q1.natIDIndicator": "N",
+            "form1.Page2.natID.natIDdocs.DocNum.DocNum": "X1"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page2.natID.natIDdocs.DocNum.DocNum": false
+            },
+            "cleared": [
+              "form1.Page2.natID.natIDdocs.DocNum.DocNum"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.natID.q1.natIDIndicator": "Y"
+          },
+          "expect": {
+            "issues": [
+              "natid-required"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.natID.q1.natIDIndicator": "Y",
+            "form1.Page2.natID.natIDdocs.IssueDate.IssueDate": "2022-01-01",
+            "form1.Page2.natID.natIDdocs.ExpiryDate": "2021-01-01"
+          },
+          "expect": {
+            "issues": [
+              "natid-issue-before-expiry"
+            ],
+            "noIssues": [
+              "natid-issue-not-future"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fn": "validateUSCard",
+      "fnHash": "9fcfa9b6db039ae261202361eaa70ef9d3b665afd3db7205a64cac7e629d69d0",
+      "citation": "if (oPassportNum.isNull && oExpiryDate.isNull){",
+      "translationNote": "US PR card fields are asked unless the answer is No and are required when Yes; the card must not be expired.",
+      "rules": [
+        {
+          "id": "uscard-enabled",
+          "owner": "form1.Page2.USCard.q1.usCardIndicator",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "notEquals",
+              "field": "form1.Page2.USCard.q1.usCardIndicator",
+              "value": "N"
+            },
+            "targets": [
+              "form1.Page2.USCard.usCarddocs.DocNum.DocNum",
+              "form1.Page2.USCard.usCarddocs.ExpiryDate"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "uscard-required",
+          "owner": "form1.Page2.USCard.q1.usCardIndicator",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page2.USCard.q1.usCardIndicator",
+              "value": "Y"
+            },
+            "targets": [
+              "form1.Page2.USCard.usCarddocs.DocNum.DocNum",
+              "form1.Page2.USCard.usCarddocs.ExpiryDate"
+            ]
+          }
+        },
+        {
+          "id": "uscard-expiry-future",
+          "owner": "form1.Page2.USCard.usCarddocs.ExpiryDate",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "The card must not be expired",
+          "impl": {
+            "kind": "dateCompare",
+            "left": {
+              "field": "form1.Page2.USCard.usCarddocs.ExpiryDate"
+            },
+            "op": ">",
+            "right": {
+              "today": "date"
+            },
+            "format": "YYYY-MM-DD"
+          }
+        }
+      ],
+      "ignored": [
+        "color.mark*: UI colouring (requiredness itself is translated)",
+        "xfa.host.messageBox and setFocus/setGlobFirstField: the app shows its own inline message",
+        "validatePassportNum: in page2-format-checks.json",
+        "commented-out country and issue-date fields: not active in the original either"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page2.USCard.q1.usCardIndicator": "N",
+            "form1.Page2.USCard.usCarddocs.DocNum.DocNum": "A1"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page2.USCard.usCarddocs.DocNum.DocNum": false
+            },
+            "cleared": [
+              "form1.Page2.USCard.usCarddocs.DocNum.DocNum"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.USCard.q1.usCardIndicator": "Y",
+            "form1.Page2.USCard.usCarddocs.ExpiryDate": "2020-01-01"
+          },
+          "expect": {
+            "issues": [
+              "uscard-required",
+              "uscard-expiry-future"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.USCard.q1.usCardIndicator": "Y",
+            "form1.Page2.USCard.usCarddocs.DocNum.DocNum": "A1",
+            "form1.Page2.USCard.usCarddocs.ExpiryDate": "2030-01-01"
+          },
+          "expect": {
+            "noIssues": [
+              "uscard-required",
+              "uscard-expiry-future"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

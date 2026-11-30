@@ -66,7 +66,7 @@ const MONTH = "form1.Page1.PersonalDetails.DOBMonth";
 const FROM = "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate";
 
 test("model: page-1 picture sources are supported rules (none left 'no translator')", () => {
-  const pics = model.rules.filter((r) => r.provenance.sourceKind === "picture");
+  const pics = model.rules.filter((r) => r.provenance.sourceKind === "picture" && r.somPath.startsWith("form1.Page1."));
   assert.equal(pics.length, 33);
   assert.ok(pics.every((r) => r.status === "supported" && r.implementation?.kind === "picture"));
 });
@@ -94,7 +94,7 @@ test("dataValue: pads the month, normalises the date", () => {
 
 test("prepare writes the padded month into the datasets", async () => {
   const original = new Uint8Array(readFileSync("fixtures/imm5257/imm5257e.pdf"));
-  const values = JSON.parse(readFileSync("fixtures/imm5257/synthetic_page1.json", "utf8")) as Record<string, string>;
+  const { VALUES: values } = await import("./helpers/imm-values.ts");
   const out = await prepareXfa(original, model, { ...values, [MONTH]: "1" }, { now: opts.now });
   const doc = await PdfDocument.load(out.pdf);
   const xml = await packetText(doc, await findPacket(doc, "datasets"));

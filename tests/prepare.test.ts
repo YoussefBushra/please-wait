@@ -8,7 +8,7 @@ import { renderCheck } from "../plugins/xfa/src/render-check.ts";
 
 const ORIGINAL = new Uint8Array(readFileSync("fixtures/imm5257/imm5257e.pdf"));
 const model = parseModel(JSON.parse(readFileSync("fixtures/imm5257/interaction_model.json", "utf8")) as InteractionModel);
-const VALUES = JSON.parse(readFileSync("fixtures/imm5257/synthetic_page1.json", "utf8")) as Record<string, string>;
+import { VALUES } from "./helpers/imm-values.ts";
 const NOW = new Date(2026, 10, 23, 12, 0, 0); // local time, 23 Nov 2026
 const FAMILY = "form1.Page1.PersonalDetails.Name.FamilyName";
 
