@@ -1,0 +1,584 @@
+{
+  "source": {
+    "somPath": "form1",
+    "event": "variables",
+    "script": "validateForm",
+    "scriptHash": "7c000989dad2436c42affe035e71ca544f5a5a3a3efa4a4ac86cb19ac95d39df"
+  },
+  "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30, via Necropolis MCP propose_rule",
+  "method": "agent-assisted",
+  "reviewed": null,
+  "entries": [
+    {
+      "fn": "validateResidentialAddress",
+      "fnHash": "199a160a54bd12a36f9d6d8780c8d5e98cd74368df8ce3ba6222fe64175810cb",
+      "citation": "if (oSameAsInd.rawValue == 'Y' && !MailingPOBox.isNull ) {",
+      "extraSources": [
+        {
+          "somPath": "form1.Page2.ContactInformation.contact.SameAsMailingIndicator.No",
+          "event": "event:click",
+          "scriptHash": "e0fbb417b1a37621e7b7eba1a1e407a759248395b4f64bb9abe781ec03afb872",
+          "citation": "color.markRequired(ResidentialAddressRow1.StreetName.Streetname);"
+        }
+      ],
+      "translationNote": "The original clears the Same-as Yes/No answer when it is Yes and the residential fields have data, or when it is Yes and the mailing address is a P.O. box. The app hides and clears the residential fields while the answer is Yes, and rejects Yes with a P.O. box.",
+      "rules": [
+        {
+          "id": "res-shown",
+          "owner": "form1.Page2.ContactInformation.contact.SameAsMailingIndicator",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "notEquals",
+              "field": "form1.Page2.ContactInformation.contact.SameAsMailingIndicator",
+              "value": "Y"
+            },
+            "targets": [
+              "form1.Page2.ContactInformation.contact.ResidentialAddressRow1.AptUnit.AptUnit",
+              "form1.Page2.ContactInformation.contact.ResidentialAddressRow1.StreetNum.StreetNum",
+              "form1.Page2.ContactInformation.contact.ResidentialAddressRow1.StreetName.Streetname",
+              "form1.Page2.ContactInformation.contact.ResidentialAddressRow1.CityTown.CityTown",
+              "form1.Page2.ContactInformation.contact.ResidentialAddressRow2.Country.Country",
+              "form1.Page2.ContactInformation.contact.ResidentialAddressRow2.ProvinceState.ProvinceState",
+              "form1.Page2.ContactInformation.contact.ResidentialAddressRow2.PostalCode.PostalCode",
+              "form1.Page2.ContactInformation.contact.ResidentialAddressRow2.District"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "res-required",
+          "owner": "form1.Page2.ContactInformation.contact.SameAsMailingIndicator",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page2.ContactInformation.contact.SameAsMailingIndicator",
+              "value": "N"
+            },
+            "targets": [
+              "form1.Page2.ContactInformation.contact.ResidentialAddressRow1.StreetName.Streetname",
+              "form1.Page2.ContactInformation.contact.ResidentialAddressRow1.CityTown.CityTown",
+              "form1.Page2.ContactInformation.contact.ResidentialAddressRow2.Country.Country"
+            ]
+          }
+        },
+        {
+          "id": "res-not-po-box",
+          "owner": "form1.Page2.ContactInformation.contact.SameAsMailingIndicator",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "A P.O. box cannot be your residential address: answer No and enter where you live",
+          "impl": {
+            "kind": "forbidIf",
+            "when": {
+              "op": "all",
+              "of": [
+                {
+                  "op": "equals",
+                  "field": "form1.Page2.ContactInformation.contact.SameAsMailingIndicator",
+                  "value": "Y"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page2.ContactInformation.contact.AddressRow1.POBox.POBox"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "ignored": [
+        "color.mark*: UI colouring (requiredness itself is translated)",
+        "xfa.host.messageBox and setFocus/setGlobFirstField: the app shows its own inline message",
+        "province/state and postal code rules (util.setProvinceBasedOnCountry, util.setPostalCodeStateDistrict, validatePostalCodeBasedOnCountry): not translated, still unsupported",
+        "validateOpenText on the address fields: format-checks for page 2 not yet translated"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page2.ContactInformation.contact.SameAsMailingIndicator": "Y",
+            "form1.Page2.ContactInformation.contact.ResidentialAddressRow1.CityTown.CityTown": "SPRINGFIELD"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page2.ContactInformation.contact.ResidentialAddressRow1.CityTown.CityTown": false
+            },
+            "cleared": [
+              "form1.Page2.ContactInformation.contact.ResidentialAddressRow1.CityTown.CityTown"
+            ],
+            "noIssues": [
+              "res-not-po-box"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.ContactInformation.contact.SameAsMailingIndicator": "N"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page2.ContactInformation.contact.ResidentialAddressRow1.CityTown.CityTown": true
+            },
+            "issues": [
+              "res-required"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.ContactInformation.contact.SameAsMailingIndicator": "Y",
+            "form1.Page2.ContactInformation.contact.AddressRow1.POBox.POBox": "123"
+          },
+          "expect": {
+            "issues": [
+              "res-not-po-box"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fn": "validateTelephone",
+      "fnHash": "711ad2e7251daf7622a0bf2ad72a7d092a7f581834056ce043e1d88937dc1c74",
+      "citation": "var oCanadaUS\t \t\t = xfa.resolveNode(\"Page2.ContactInformation.contact.PhoneNumbers.Phone.CanadaUS\");",
+      "extraSources": [
+        {
+          "somPath": "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.CanadaUS",
+          "event": "event:click",
+          "scriptHash": "267a7855b9681318b1a82e83c2834d2cd7d8c84a47e52d47e1464f535f2c0b09",
+          "citation": "NANumber.presence = \"visible\";"
+        },
+        {
+          "somPath": "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.Other",
+          "event": "event:click",
+          "scriptHash": "ec38ac3964e127b83114eef43d04ae31836792598bbb4fb22a410efa3123c408",
+          "citation": "IntlNumber.presence = \"visible\";"
+        }
+      ],
+      "translationNote": "The Canada/US and Other checkboxes are exclusive (each click script sets the other to 0). Canada/US shows the three North American number boxes; Other shows the international number box; the hidden boxes are cleared, as the click scripts do.",
+      "rules": [
+        {
+          "id": "phone-na-shown",
+          "owner": "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.CanadaUS",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.CanadaUS",
+              "value": "1"
+            },
+            "targets": [
+              "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.NANumber.AreaCode",
+              "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.NANumber.FirstThree",
+              "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.NANumber.LastFive"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "phone-intl-shown",
+          "owner": "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.Other",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.Other",
+              "value": "1"
+            },
+            "targets": [
+              "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.IntlNumber.IntlNumber"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "phone-one-type",
+          "owner": "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.Other",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "Choose Canada/US or Other, not both",
+          "impl": {
+            "kind": "forbidIf",
+            "when": {
+              "op": "all",
+              "of": [
+                {
+                  "op": "equals",
+                  "field": "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.CanadaUS",
+                  "value": "1"
+                },
+                {
+                  "op": "equals",
+                  "field": "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.Other",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "ignored": [
+        "color.mark*: UI colouring (requiredness itself is translated)",
+        "xfa.host.messageBox and setFocus/setGlobFirstField: the app shows its own inline message",
+        "phone number formats (validateAreaCode, validatePhoneNAN, validateIntlNum, validateCountryTeleCode) and ActualNumber (a calculate Adobe Reader runs): not translated",
+        "requiredness of the number parts once any phone data is entered: not translated"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.CanadaUS": "1",
+            "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.NANumber.AreaCode": "613",
+            "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.IntlNumber.IntlNumber": "999"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.NANumber.AreaCode": true,
+              "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.IntlNumber.IntlNumber": false
+            },
+            "cleared": [
+              "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.IntlNumber.IntlNumber"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.Other": "1",
+            "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.NANumber.AreaCode": "613"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.NANumber.AreaCode": false,
+              "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.IntlNumber.IntlNumber": true
+            },
+            "cleared": [
+              "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.NANumber.AreaCode"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.CanadaUS": "1",
+            "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.Other": "1"
+          },
+          "expect": {
+            "issues": [
+              "phone-one-type"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.CanadaUS": "1",
+            "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.Other": "0"
+          },
+          "expect": {
+            "noIssues": [
+              "phone-one-type"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fn": "validateAlternateTelephone",
+      "fnHash": "9f04d3eed160c5de9169b8003fa2b955b64511fbb8d2bda667c9dec0407a3886",
+      "citation": "var oCanadaUS\t \t\t = xfa.resolveNode(\"Page2.ContactInformation.contact.PhoneNumbers.AltPhone.CanadaUS\");",
+      "extraSources": [
+        {
+          "somPath": "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.CanadaUS",
+          "event": "event:click",
+          "scriptHash": "4fb691f9f3e7e6a50e4dc0f6435d82c0e2eb110c950dbc5b565cf58eb3927369",
+          "citation": "NANumber.presence = \"visible\";"
+        },
+        {
+          "somPath": "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.Other",
+          "event": "event:click",
+          "scriptHash": "a4a98a9cec044dfe7519db52c3d1177e9cf3079cbc20b328673e1c03c36957d3",
+          "citation": "IntlNumber.presence = \"visible\";"
+        }
+      ],
+      "translationNote": "The Canada/US and Other checkboxes are exclusive (each click script sets the other to 0). Canada/US shows the three North American number boxes; Other shows the international number box; the hidden boxes are cleared, as the click scripts do.",
+      "rules": [
+        {
+          "id": "altphone-na-shown",
+          "owner": "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.CanadaUS",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.CanadaUS",
+              "value": "1"
+            },
+            "targets": [
+              "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.NANumber.AreaCode",
+              "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.NANumber.FirstThree",
+              "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.NANumber.LastFive"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "altphone-intl-shown",
+          "owner": "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.Other",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.Other",
+              "value": "1"
+            },
+            "targets": [
+              "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.IntlNumber.IntlNumber"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "altphone-one-type",
+          "owner": "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.Other",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "Choose Canada/US or Other, not both",
+          "impl": {
+            "kind": "forbidIf",
+            "when": {
+              "op": "all",
+              "of": [
+                {
+                  "op": "equals",
+                  "field": "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.CanadaUS",
+                  "value": "1"
+                },
+                {
+                  "op": "equals",
+                  "field": "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.Other",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "ignored": [
+        "color.mark*: UI colouring (requiredness itself is translated)",
+        "xfa.host.messageBox and setFocus/setGlobFirstField: the app shows its own inline message",
+        "phone number formats (validateAreaCode, validatePhoneNAN, validateIntlNum, validateCountryTeleCode) and ActualNumber (a calculate Adobe Reader runs): not translated",
+        "requiredness of the number parts once any phone data is entered: not translated"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.CanadaUS": "1",
+            "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.NANumber.AreaCode": "613",
+            "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.IntlNumber.IntlNumber": "999"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.NANumber.AreaCode": true,
+              "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.IntlNumber.IntlNumber": false
+            },
+            "cleared": [
+              "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.IntlNumber.IntlNumber"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.Other": "1",
+            "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.NANumber.AreaCode": "613"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.NANumber.AreaCode": false,
+              "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.IntlNumber.IntlNumber": true
+            },
+            "cleared": [
+              "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.NANumber.AreaCode"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.CanadaUS": "1",
+            "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.Other": "1"
+          },
+          "expect": {
+            "issues": [
+              "altphone-one-type"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.CanadaUS": "1",
+            "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.Other": "0"
+          },
+          "expect": {
+            "noIssues": [
+              "altphone-one-type"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fn": "validateFaxNumber",
+      "fnHash": "57f4cef0daad986124e82cd0b714ed571f236aa403e47df2ad9c63b61dc221d6",
+      "citation": "var oCanadaUS\t \t\t = xfa.resolveNode(\"Page2.ContactInformation.contact.FaxEmail.Phone.CanadaUS\");",
+      "extraSources": [
+        {
+          "somPath": "form1.Page2.ContactInformation.contact.FaxEmail.Phone.CanadaUS",
+          "event": "event:click",
+          "scriptHash": "b5bdeca5d1bd76bd2a4dfcbe04ba4186ed2c8b310d2172d01a90cb6868f89f92",
+          "citation": "NANumber.presence = \"visible\";"
+        },
+        {
+          "somPath": "form1.Page2.ContactInformation.contact.FaxEmail.Phone.Other",
+          "event": "event:click",
+          "scriptHash": "0addbbd667a846e0162e90811ac307a6c61eb655aaa22446868255f395a639cc",
+          "citation": "IntlNumber.presence = \"visible\";"
+        }
+      ],
+      "translationNote": "The Canada/US and Other checkboxes are exclusive (each click script sets the other to 0). Canada/US shows the three North American number boxes; Other shows the international number box; the hidden boxes are cleared, as the click scripts do.",
+      "rules": [
+        {
+          "id": "fax-na-shown",
+          "owner": "form1.Page2.ContactInformation.contact.FaxEmail.Phone.CanadaUS",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page2.ContactInformation.contact.FaxEmail.Phone.CanadaUS",
+              "value": "1"
+            },
+            "targets": [
+              "form1.Page2.ContactInformation.contact.FaxEmail.Phone.NANumber.AreaCode",
+              "form1.Page2.ContactInformation.contact.FaxEmail.Phone.NANumber.FirstThree",
+              "form1.Page2.ContactInformation.contact.FaxEmail.Phone.NANumber.LastFive"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "fax-intl-shown",
+          "owner": "form1.Page2.ContactInformation.contact.FaxEmail.Phone.Other",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page2.ContactInformation.contact.FaxEmail.Phone.Other",
+              "value": "1"
+            },
+            "targets": [
+              "form1.Page2.ContactInformation.contact.FaxEmail.Phone.IntlNumber.IntlNumber"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "fax-one-type",
+          "owner": "form1.Page2.ContactInformation.contact.FaxEmail.Phone.Other",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "Choose Canada/US or Other, not both",
+          "impl": {
+            "kind": "forbidIf",
+            "when": {
+              "op": "all",
+              "of": [
+                {
+                  "op": "equals",
+                  "field": "form1.Page2.ContactInformation.contact.FaxEmail.Phone.CanadaUS",
+                  "value": "1"
+                },
+                {
+                  "op": "equals",
+                  "field": "form1.Page2.ContactInformation.contact.FaxEmail.Phone.Other",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "ignored": [
+        "color.mark*: UI colouring (requiredness itself is translated)",
+        "xfa.host.messageBox and setFocus/setGlobFirstField: the app shows its own inline message",
+        "phone number formats (validateAreaCode, validatePhoneNAN, validateIntlNum, validateCountryTeleCode) and ActualNumber (a calculate Adobe Reader runs): not translated",
+        "requiredness of the number parts once any phone data is entered: not translated"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page2.ContactInformation.contact.FaxEmail.Phone.CanadaUS": "1",
+            "form1.Page2.ContactInformation.contact.FaxEmail.Phone.NANumber.AreaCode": "613",
+            "form1.Page2.ContactInformation.contact.FaxEmail.Phone.IntlNumber.IntlNumber": "999"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page2.ContactInformation.contact.FaxEmail.Phone.NANumber.AreaCode": true,
+              "form1.Page2.ContactInformation.contact.FaxEmail.Phone.IntlNumber.IntlNumber": false
+            },
+            "cleared": [
+              "form1.Page2.ContactInformation.contact.FaxEmail.Phone.IntlNumber.IntlNumber"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.ContactInformation.contact.FaxEmail.Phone.Other": "1",
+            "form1.Page2.ContactInformation.contact.FaxEmail.Phone.NANumber.AreaCode": "613"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page2.ContactInformation.contact.FaxEmail.Phone.NANumber.AreaCode": false,
+              "form1.Page2.ContactInformation.contact.FaxEmail.Phone.IntlNumber.IntlNumber": true
+            },
+            "cleared": [
+              "form1.Page2.ContactInformation.contact.FaxEmail.Phone.NANumber.AreaCode"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.ContactInformation.contact.FaxEmail.Phone.CanadaUS": "1",
+            "form1.Page2.ContactInformation.contact.FaxEmail.Phone.Other": "1"
+          },
+          "expect": {
+            "issues": [
+              "fax-one-type"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.ContactInformation.contact.FaxEmail.Phone.CanadaUS": "1",
+            "form1.Page2.ContactInformation.contact.FaxEmail.Phone.Other": "0"
+          },
+          "expect": {
+            "noIssues": [
+              "fax-one-type"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

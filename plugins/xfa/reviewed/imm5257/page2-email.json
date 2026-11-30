@@ -1,0 +1,96 @@
+{
+  "source": {
+    "somPath": "form1",
+    "event": "variables",
+    "script": "util",
+    "scriptHash": "b5956957a4785ee177bda7a493e946629c5f5182fef34542d9e7ccebe1045503"
+  },
+  "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30, via Necropolis MCP propose_rule",
+  "method": "agent-assisted",
+  "reviewed": null,
+  "entries": [
+    {
+      "fn": "validateFormat",
+      "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+      "citation": "case \"Email\":",
+      "alsoFunctions": [
+        {
+          "script": "val",
+          "fn": "validateEmail",
+          "fnHash": "f55f2d4c198f4bd3bc3bd8217dfe6ddb3093216d07ad28b7d411fe56160d1431",
+          "citation": "util.validateFormat(\"Email\", oField.rawValue)"
+        },
+        {
+          "script": "validateForm",
+          "fn": "validateEmail",
+          "fnHash": "2633136628e11e77508639e8c21bbd6093506d2eecc2f2ed4222f7619b5f27d2",
+          "citation": "processField(oEmail, validateEmailField, oEmail );"
+        }
+      ],
+      "translationNote": "The active Email regex (the uncommented one, 'Updated 04/2026') is copied verbatim; the commented-out older versions are ignored.",
+      "rules": [
+        {
+          "id": "email-format",
+          "owner": "form1.Page2.ContactInformation.contact.FaxEmail.Email",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Enter a valid email address",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[A-Za-z0-9_\\-éàèùâêîôûäëïöüæçœÉÀÈÙÂÊÎÔÛÄËÏÖÜÆÇŒ]+(\\.[A-Za-z0-9_\\-éàèùâêîôûäëïöüæçœÉÀÈÙÂÊÎÔÛÄËÏÖÜÆÇŒ]+)*@[A-Za-z0-9]+(-[A-Za-z0-9]+)*(\\.[A-Za-z0-9]+(-[A-Za-z0-9]+)*)*\\.[A-Za-z]{2,6}$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#Email"
+          }
+        }
+      ],
+      "ignored": [
+        "commented-out older Email regexes",
+        "findInvalidCharacters and xfa.host.messageBox: the app shows its own inline message"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page2.ContactInformation.contact.FaxEmail.Email": "anna.fictional@example.org"
+          },
+          "expect": {
+            "noIssues": [
+              "email-format"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.ContactInformation.contact.FaxEmail.Email": "élodie@exemple.fr"
+          },
+          "expect": {
+            "noIssues": [
+              "email-format"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.ContactInformation.contact.FaxEmail.Email": "not-an-email"
+          },
+          "expect": {
+            "issues": [
+              "email-format"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page2.ContactInformation.contact.FaxEmail.Email": "a@b"
+          },
+          "expect": {
+            "issues": [
+              "email-format"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

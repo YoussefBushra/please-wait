@@ -455,14 +455,17 @@ Page 2 maps today (`npm run map -- … --scope form1.Page2`): 91 fields (72 inpu
 rules (required + pictures), 115 unsupported. Adobe's first message after page 1 is page 2
 question 11, so page 2 is the next scope. The app keeps page 1 only until P2.4 passes in Adobe.
 
-- [ ] **P2.1** Model and app scope `form1.Page1,form1.Page2`; step table for page 2 (marital
+- [x] **P2.1** Model and app scope `form1.Page1,form1.Page2`; step table for page 2 (marital
+  - 2026-11-30: done via necropolis-kit K.9 (scope pages 1-2, steps.json).
   history, languages, passport, national ID, US card, contact, details of visit)
   - Test first: every page-2 field in exactly one step; map CLI and verify pass with both pages
-- [ ] **P2.2** Reviewed `validateForm` page-2 functions (agent-assisted via the Necropolis MCP
+- [x] **P2.2** Reviewed `validateForm` page-2 functions (agent-assisted via the Necropolis MCP
+  - 2026-11-30: done via necropolis-kit K.10: page2-validate-form.json, page2-format-checks.json, page2-dob.json (needs review).
   server, `propose_rule`, then a person signs off): `validatePrevMarriedSection` (needs Page1
   MaritalStatus: cross-page condition), `validateLanguageSection`, `validatePassportSection`,
   `validateIdentityDocument`, `validateUSCard`
-- [ ] **P2.3** Reviewed contact functions: `validateMailingAddress`, `validateResidentialAddress`,
+- [~] **P2.3** Reviewed contact functions: `validateMailingAddress`, `validateResidentialAddress`,
+  - 2026-11-30: partly: page2-contact.json (residential address gate, P.O. box conflict, phone type exclusivity for phone, alternate phone and fax) and page2-email.json (needs review). Province/postal-code and phone-number formats are not translated and stay unsupported.
   `validateUniqueTelephone`, `validateTelephone`, `validateAlternateTelephone`, `validateFaxNumber`,
   `validateEmail` (+ util.validateFormat Phone, AreaCode, Email, PostalCode cases)
 - [ ] **P2.4** Phone fill of pages 1–2 → Adobe Validate; record as check 4. Pass = first message
