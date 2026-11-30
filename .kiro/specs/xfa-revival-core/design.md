@@ -575,6 +575,11 @@ supported clause over generated values.
 Roles: **edit** validates what the user typed, **display** formats it for the review screen,
 **data** produces what goes into datasets (what Adobe expects from the bind picture).
 
+Changed 2026-11-30: a value that does not fit the **data** picture is not an error by itself. XFA
+stores a value it cannot format with the bind picture unformatted, and IMM 5257 relies on that:
+the DOB month and day carry `num{99}` but the form's scripts accept `**` (unknown). Such values are
+written as entered; the translated script rules (e.g. DOB `range`) decide whether they are valid.
+
 ### 5.4 Fail-closed semantics
 
 - Unknown rule kind, unknown field, bad regex: **reject load** (no form shown).

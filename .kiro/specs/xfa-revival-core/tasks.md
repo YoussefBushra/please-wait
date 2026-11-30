@@ -298,13 +298,17 @@ before 2.3–2.6.
   - _Design: §4.3, §4.5, §10_
   - _Test: `tests/reviewed.test.ts`_
 
-- [ ] **2.6** DOB: `validateDOBYYYY` / `MM` / `DD` → `range`, `dayOfMonth`, `clearIf` Age; engine
-  gets `range`, `dayOfMonth`, `clearIf`
+- [ ] **2.6** DOB: `validateDOBYYYY` / `MM` / `DD` (called from `validateForm.validateGenderSection`)
+  → `pattern` (util.validateFormat "Date"), `range` (year 1900..this year, month 1..12, stars
+  `*`, `**`, `****`, `*****` allowed as in `isStars`), `dayOfMonth` (utilDates.validateDayRange);
+  engine gets `range` and `dayOfMonth`; data-picture mismatch is no longer an error (design §5.3).
+  `checkDOBAsWhole` (whole date ≤ today, `validateDateOfBirth`) and Age are not translated yet
+  (listed in `ignored`). Stored in `plugins/xfa/reviewed/imm5257/dob.json`, needs review.
   - Test first: 2026-02-29 rejected, 2024-02-29 accepted, year 1899 rejected, `****` accepted,
-    with `now` injected
+    `**` month accepted, with `now` injected
   - _Requirements: 5.2, 5.3, 5.5_
-  - _Design: §4.3, §5.2_
-  - _Test: `tests/rule-engine.test.ts`_
+  - _Design: §4.3, §5.2, §5.3_
+  - _Test: `tests/rule-engine-xfield.test.ts`, `tests/reviewed.test.ts`_
 
 - [ ] **2.7** Dates: `validateDateWithHiddenFields` → `dateCompare` + `splitDate` into
   `CORDates.*`, `PCRDatesR1/R2.*`, `CWADates.*`; prepare writes the derived parts. Page 1 has
