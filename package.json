@@ -11,7 +11,8 @@
     "typecheck": "tsc",
     "inspect": "node plugins/xfa/cli/inspect.ts",
     "fill": "node plugins/xfa/cli/fill.ts",
-    "verify": "node plugins/xfa/cli/verify.ts"
+    "verify": "node plugins/xfa/cli/verify.ts",
+    "map": "node plugins/xfa/cli/map.ts"
   },
   "dependencies": {
     "@xmldom/xmldom": "0.9.12",

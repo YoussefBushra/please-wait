@@ -116,7 +116,7 @@ without changing the flow. If time runs out, what ships is still truthful.
   - _Design: §4.3, §4.6_
   - _Test: `tests/map-sources.test.ts`_
 
-- [ ] **1.7** `plugins/xfa/cli/map.ts` + `npm run map -- <pdf> <out.json> [--scope] [--now]`;
+- [x] **1.7** `plugins/xfa/cli/map.ts` + `npm run map -- <pdf> <out.json> [--scope] [--now]`;
   prints coverage table
   - Test first: two runs with the same `--now` give byte-identical JSON; output passes `parseModel`;
     commit `fixtures/imm5257/interaction_model.json` (no PDF bytes)

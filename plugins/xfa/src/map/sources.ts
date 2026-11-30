@@ -32,7 +32,7 @@ export interface MapSourcesResult {
   sources: Source[];
   rules: Rule[];
   inert: InertSource[];
-  /** Subforms under the scope that carry at least one script. */
+  /** Owners that carry sources but are not in the field table (subforms, draws, Yes/No children). */
   containers: string[];
 }
 
@@ -56,14 +56,8 @@ export async function mapSources(templateXml: string, scope: string[]): Promise<
     sources.push({ ...s, eventOrElement, key });
   };
 
-  const containers: string[] = [];
   for (const node of collectScope(root, scope)) {
-    const before = sources.length;
     for (const s of ownerSources(node.el, node.somPath)) add(s);
-    const hasScript = sources.slice(before).some((s) => s.kind === "script");
-    if ((node.kind === "subform" || node.kind === "area") && hasScript && !containers.includes(node.somPath)) {
-      containers.push(node.somPath);
-    }
     if (node.kind === "field" && unresolved.has(node.somPath)) {
       const bind = childElements(node.el).filter((c) => c.localName === "bindItems");
       for (const b of bind) {
@@ -88,6 +82,8 @@ export async function mapSources(templateXml: string, scope: string[]): Promise<
     }
   }
   assertCoverage(sources, rules, inert);
+  const fieldPaths = new Set(fields.map((f) => f.somPath));
+  const containers = [...new Set(sources.map((s) => s.somPath))].filter((p) => !fieldPaths.has(p));
   return { sources, rules, inert, containers };
 }
 
@@ -153,7 +149,7 @@ function scriptLabel(parent: Element): string {
 function pictureLabel(parent: Element): string {
   const name = parent.localName ?? "unknown";
   const grand = (parent.parentNode as unknown as Element | null)?.localName;
-  if (grand === "ui") return "picture:edit";
+  if (name === "ui" || grand === "ui") return "picture:edit";
   if (name === "format") return "picture:display";
   if (name === "bind") return "picture:data";
   return `picture:${name}`;

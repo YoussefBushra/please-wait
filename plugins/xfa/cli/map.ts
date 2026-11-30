@@ -1,0 +1,39 @@
+// Usage: node plugins/xfa/cli/map.ts <form.pdf> <out.json> --form-name <name> --version <v>
+//          [--scope form1.Page1[,more]] [--now <ISO date>]
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
+import { parseArgs } from "node:util";
+import { parseModel } from "../../../core/schema.ts";
+import { buildModel, stableStringify } from "../src/map/model.ts";
+
+const USAGE = "map.ts <form.pdf> <out.json> --form-name <name> --version <v> [--scope form1.Page1] [--now ISO]";
+const { values, positionals } = parseArgs({
+  allowPositionals: true,
+  options: {
+    scope: { type: "string", default: "form1.Page1" },
+    now: { type: "string" },
+    "form-name": { type: "string" },
+    version: { type: "string" },
+  },
+});
+const [pdf, out] = positionals;
+if (!pdf || !out || !values["form-name"] || !values.version) {
+  console.error(`usage: ${USAGE}`);
+  process.exit(2);
+}
+
+const model = parseModel(await buildModel(new Uint8Array(readFileSync(pdf)), {
+  scope: values.scope!.split(",").map((s) => s.trim()).filter(Boolean),
+  formName: values["form-name"],
+  version: values.version,
+  now: values.now ?? new Date().toISOString(),
+}));
+mkdirSync(dirname(out), { recursive: true });
+writeFileSync(out, stableStringify(model));
+
+const tally = (keys: string[]) => keys.reduce<Record<string, number>>((m, k) => ((m[k] = (m[k] ?? 0) + 1), m), {});
+console.log(`fields: ${model.fields.length}  (derived: ${model.fields.filter((f) => f.role === "derived").length})`);
+console.log("rules by status:", tally(model.rules.map((r) => r.status)));
+console.log("inert by reason:", tally(model.inert.map((i) => i.why)));
+console.log("unsupported by event:", tally(model.rules.filter((r) => r.status === "unsupported").map((r) => r.eventOrElement.replace(/#\d+$/, ""))));
+console.log(`wrote ${out}`);
