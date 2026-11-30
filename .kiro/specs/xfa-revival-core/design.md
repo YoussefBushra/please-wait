@@ -822,7 +822,7 @@ covered (gap named), ✗ open.
 | 2.2 | §4.3 | 2.1–2.3 | `map-tokens`, `map-extractor` | ✓ |
 | 2.3 | §4.5, §10 | X.2, 2.5, 2.6, 2.11, 3.6 | `reviewed.test` (cases through the engine, citations, hash binding), `differential.test` (original util functions in node:vm vs the engine) | ✓ (MCP path ✗) |
 | 2.4 | §4.4 | 2.1 | `map-tokens` blocklist with real snippets | ✓ |
-| 2.5 | §4.3 formcalc | 2.8 | none (no FormCalc on page 1) | ✗ |
+| 2.5 | §4.3 formcalc | 2.8 | `map-formcalc` (the 5 real scripts; page-5 mapping fails closed) | ✓ |
 | 2.6 | §5.3 | 2.2 | `picture` incl. round-trip property | ✓ |
 | 2.7 | §3 `RuleStatus` | 1.6 | `schema`, `parseModel` | ✓ |
 | 2.8 | §4.7 | 3.3 | `dependencies` (PCRIndicator → PreviousCOR rows, dates → hidden parts) | ◐ untranslated scripts add no edges |

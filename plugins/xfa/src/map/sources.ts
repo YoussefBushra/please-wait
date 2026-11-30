@@ -120,7 +120,8 @@ function ownerSources(owner: Element, somPath: string): Omit<Source, "key">[] {
       const parent = el.localName ?? "";
       if (name === "script") {
         const language = languageOf(c);
-        const blocked = language.language === "javascript" ? classifyScript(c.textContent ?? "") : null;
+        const blocked = language.language === "javascript" ? classifyScript(c.textContent ?? "")
+          : language.language === "formcalc" ? classifyFormCalc(c.textContent ?? "") : null;
         out.push({
           somPath,
           eventOrElement: scriptLabel(el),
@@ -258,4 +259,15 @@ export function assertCoverage(sources: Source[], rules: Rule[], inert: InertSou
   for (const k of counts.keys()) {
     if (!known.has(k)) throw new Error(`coverage: output without a source: ${k}`);
   }
+}
+
+const SOM_REF = /^[A-Za-z_][\w]*(?:\[\d+\])?(?:\.[A-Za-z_][\w]*(?:\[\d+\])?)*$/;
+
+/** FormCalc is never run by the app. A script that is only a SOM reference copies that node's
+ *  value (IMM 5257 page 5 copies its barcode fields this way); say so. Anything else is plain
+ *  unsupported. Empty scripts are inert before this is reached. */
+export function classifyFormCalc(src: string): { kind: "unsupported"; reason: string } {
+  const t = src.trim();
+  if (SOM_REF.test(t)) return { kind: "unsupported", reason: `FormCalc calculate copying ${t}; FormCalc is not run by the app (Adobe Reader computes it)` };
+  return { kind: "unsupported", reason: "FormCalc script; FormCalc is not run by the app" };
 }
