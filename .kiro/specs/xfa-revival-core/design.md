@@ -797,29 +797,32 @@ data files the map pipeline relies on.
 
 ## 11. Requirement traceability
 
-| Req | Design § | Task IDs | Verified by |
-|---|---|---|---|
-| 1.1–1.5 | §2 (existing `inspect.ts`) | 1.3–1.8 | `tests/inspect.test.ts` (new: P1.1 idempotence, P1.2 sum = total) |
-| 2.1 | §3.1, §4 | 1.6, 1.7 | P2.1 in `verifyModel` |
-| 2.2 | §4.3 | 2.1–2.4 | `map-deterministic.test.ts` |
-| 2.3 | §4.5, §10 | 2.5, 3.2 | `reviewed.test.ts` cases; citation substring check |
-| 2.4 | §4.4 | 2.1 | blocklist unit tests with real snippets |
-| 2.5 | §4.3 formcalc | 2.8 | test on the 5 real FormCalc scripts |
-| 2.6 | §5.3 | 2.2 | `picture.test.ts` + round-trip property |
-| 2.7 | §3 `RuleStatus` | 1.6 | `parseModel` requires it |
-| 2.8 | §4.7 | 3.3 | dependency test (PCRIndicator → PreviousCOR row fields) |
-| 3.1–3.5 | §3 | 1.2 | `schema.test.ts`, P3.1 via `parseModel`, P3.2 in `verifyModel` |
-| 4.1–4.3 | §7 (existing `verifyFill`) | 1.8 | existing tests |
-| 4.4 | §7 revisions | 3.7 | `verify.test.ts` double fill |
-| 5.1–5.5 | §5.2 | 1.9, 2.6, 2.7 | `rule-engine.test.ts` |
-| 5.6, 5.7 | §5.2 steps 2, §5.4 | 1.9 | engine tests for skipped + stale override hash |
-| 6.1–6.6 | §6.2 | 1.13, 1.14, 3.4 | `steps.test.ts` (pure), phone demo |
-| 7.1–7.5 | §6.3 | 1.15, 3.4 | `review.test.ts` (pure view-model), phone demo |
-| 8.1–8.5 | §6.4 | 1.10, 1.12, 1.16 | `prepare.test.ts`, `browser-safety.test.ts`, render check, Adobe check |
-| 9.1–9.5 | §8 | 3.5, 3.8 | `properties.test.ts`, `npm run coverage` |
-| 10.1–10.4 | §9 | 0.1 | hook file + manual check in Kiro |
-| 11.1–11.5 | §9 | 0.2 | `tests/summon-plugin.test.ts` |
-| MCP server | §10 | M2.A, M2.B, M2.C, M2.D | `tests/mcp-server.test.ts` |
+Updated 2026-11-30 to the tests that exist. **Status:** ✓ covered by a passing test, ◐ partly
+covered (gap named), ✗ open.
+
+| Req | Design § | Task IDs | Verified by | Status |
+|---|---|---|---|---|
+| 1.1–1.5 | §2 (existing `inspect.ts`) | 1.3–1.7 | `map-binding`, `map-fields`, `map-sources` on the real template | ◐ no P1.1 idempotence / P1.2 sum test for `inspect` |
+| 2.1 | §3.1, §4 | 1.6, 1.7 | `map-sources` (hashes), `map-cli` (determinism) | ◐ P2.1 re-check lives in `reviewed.test`; `verifyModel` (1.8) not built |
+| 2.2 | §4.3 | 2.1–2.3 | `map-tokens`, `map-extractor` | ✓ |
+| 2.3 | §4.5, §10 | X.2, 2.5, 2.6 | `reviewed.test` (cases through the engine, citations, hash binding) | ✓ (MCP path ✗) |
+| 2.4 | §4.4 | 2.1 | `map-tokens` blocklist with real snippets | ✓ |
+| 2.5 | §4.3 formcalc | 2.8 | none (no FormCalc on page 1) | ✗ |
+| 2.6 | §5.3 | 2.2 | `picture` incl. round-trip property | ✓ |
+| 2.7 | §3 `RuleStatus` | 1.6 | `schema`, `parseModel` | ✓ |
+| 2.8 | §4.7 | 3.3 | none; `dependencies` is `{}` | ✗ |
+| 3.1–3.5 | §3 | 1.2, 1.7 | `schema`, `map-cli` (output passes `parseModel`) | ◐ P3.2 duplicate check needs `verifyModel` |
+| 4.1–4.3 | §7 (`verifyFill`) | — | `fill`, `prepare` | ✓ |
+| 4.4 | §7 revisions | 3.7 | `fill` "second fill keeps both revisions valid" | ◐ no `revisions()` API |
+| 5.1–5.5 | §5.2 | 1.9, X.1, 2.6 | `rule-engine`, `rule-engine-xfield`, `reviewed` | ✓ |
+| 5.6, 5.7 | §5.2, §5.4 | 1.9 | `rule-engine` (skipped, override hash) | ✓ |
+| 6.1–6.6 | §6.2 | 1.13, 1.14, X.3 | `steps` (steps, `controlFor`), headless Chrome run, phone | ◐ renderer DOM has no unit test |
+| 7.1–7.5 | §6.3 | 1.15 | `steps` (review view-model), phone | ◐ provenance sheet manual only |
+| 8.1–8.5 | §6.4 | 1.10–1.12, 1.16, 1.17 | `prepare`, `browser-safety`, `app-build`, render check, `docs/adobe-check.md` | ✓ |
+| 9.1–9.5 | §8 | 3.5, 3.8 | engine/picture properties only | ◐ no seeded harness, no coverage gate |
+| 10.1–10.4 | §9 | 0.1 | hook file | ◐ manual check in Kiro (3.9) open |
+| 11.1–11.5 | §9 | 0.2 | `summon-plugin` | ✓ |
+| MCP server | §10 | M2.A–M2.D | none | ✗ |
 
 ---
 
