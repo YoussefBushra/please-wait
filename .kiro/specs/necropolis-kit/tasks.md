@@ -27,7 +27,7 @@ Trailers: `Kiro-Task: necropolis-kit#<id>`, `Kiro-Mode: spec`.
   - Test first: only `<value>` spans change; read-back; unknown field rejected; XML escaping;
     radio on/off; property test over random values
   - _Requirements: K3.4, K3.5_
-- [ ] **K.8** `apps/xfdl-demo` using `core/ui`; build test with CSP
+- [x] **K.8** `apps/xfdl-demo` using `core/ui`; build test with CSP
   - _Requirements: K4_
 - [ ] **K.9** IMM 5257 model scope page 1 + page 2; page-2 steps in `steps.json`
   - _Requirements: K5.1_

@@ -152,6 +152,15 @@ function fieldBlock(
       label = h("p", { class: "legend" }, caption, " ", star);
       break;
     }
+    case "check": {
+      const el = h("input", {
+        id, type: "checkbox", checked: current === control.on,
+        onchange: () => { onInput(f.somPath, el.checked ? control.on : control.off); onBlur(f.somPath); },
+      });
+      input = h("label", { class: "radio", for: id }, el, " ", caption);
+      label = h("span", {}, star);
+      break;
+    }
     default: {
       input = h("p", { class: "note" }, control.kind === "unavailable" ? control.reason + " This question is left blank." : "");
       label = h("p", { class: "legend" }, caption);

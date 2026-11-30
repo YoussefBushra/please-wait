@@ -6,6 +6,8 @@ export type Control =
   | { kind: "date" }
   | { kind: "select"; options: Option[] }
   | { kind: "radio"; options: Option[] }
+  /** Checkbox: options[0] is the "on" value, options[1] the "off" value (the order form technologies list them in). */
+  | { kind: "check"; on: string; off: string }
   /** Set by the form's own scripts or by the original software; the applicant is not asked. */
   | { kind: "derived" }
   /** We cannot offer a safe control (for example a list whose options we could not read). */
@@ -32,6 +34,10 @@ export function controlFor(field: Field): Control {
       return field.options?.length
         ? { kind: "radio", options: field.options }
         : { kind: "unavailable", reason: "The choices could not be read from the form." };
+    case "checkButton":
+      return field.options?.length === 2
+        ? { kind: "check", on: field.options[0].value, off: field.options[1].value }
+        : { kind: "unavailable", reason: "The on and off values of this checkbox could not be read from the form." };
     default:
       return { kind: "unavailable", reason: `This kind of field (${field.uiType}) is not supported.` };
   }

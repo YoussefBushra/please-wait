@@ -80,3 +80,9 @@ test("canDownload needs zero errors and the acknowledgement", () => {
   assert.equal(review(VALUES, false).canDownload, false);
   assert.equal(review({}, true).canDownload, false);
 });
+
+test("checkButton with two options is a checkbox (on = first option)", () => {
+  const f = { ...field("Name.FamilyName"), uiType: "checkButton" as const, options: [{ value: "on", label: "Yes" }, { value: "off", label: "No" }] };
+  assert.deepEqual(controlFor(f), { kind: "check", on: "on", off: "off" });
+  assert.equal(controlFor({ ...f, options: undefined }).kind, "unavailable");
+});
