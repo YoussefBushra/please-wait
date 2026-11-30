@@ -803,7 +803,7 @@ covered (gap named), ✗ open.
 | Req | Design § | Task IDs | Verified by | Status |
 |---|---|---|---|---|
 | 1.1–1.5 | §2 (existing `inspect.ts`) | 1.3–1.7 | `map-binding`, `map-fields`, `map-sources` on the real template | ◐ no P1.1 idempotence / P1.2 sum test for `inspect` |
-| 2.1 | §3.1, §4 | 1.6, 1.7 | `map-sources` (hashes), `map-cli` (determinism) | ◐ P2.1 re-check lives in `reviewed.test`; `verifyModel` (1.8) not built |
+| 2.1 | §3.1, §4 | 1.6–1.8 | `map-sources` (hashes), `map-cli` (determinism), `verify-model` (P2.1) | ✓ |
 | 2.2 | §4.3 | 2.1–2.3 | `map-tokens`, `map-extractor` | ✓ |
 | 2.3 | §4.5, §10 | X.2, 2.5, 2.6 | `reviewed.test` (cases through the engine, citations, hash binding) | ✓ (MCP path ✗) |
 | 2.4 | §4.4 | 2.1 | `map-tokens` blocklist with real snippets | ✓ |
@@ -811,7 +811,7 @@ covered (gap named), ✗ open.
 | 2.6 | §5.3 | 2.2 | `picture` incl. round-trip property | ✓ |
 | 2.7 | §3 `RuleStatus` | 1.6 | `schema`, `parseModel` | ✓ |
 | 2.8 | §4.7 | 3.3 | none; `dependencies` is `{}` | ✗ |
-| 3.1–3.5 | §3 | 1.2, 1.7 | `schema`, `map-cli` (output passes `parseModel`) | ◐ P3.2 duplicate check needs `verifyModel` |
+| 3.1–3.5 | §3 | 1.2, 1.7, 1.8 | `schema`, `map-cli` (output passes `parseModel`), `verify-model` (P3.2) | ✓ |
 | 4.1–4.3 | §7 (`verifyFill`) | — | `fill`, `prepare` | ✓ |
 | 4.4 | §7 revisions | 3.7 | `fill` "second fill keeps both revisions valid" | ◐ no `revisions()` API |
 | 5.1–5.5 | §5.2 | 1.9, X.1, 2.6 | `rule-engine`, `rule-engine-xfield`, `reviewed` | ✓ |

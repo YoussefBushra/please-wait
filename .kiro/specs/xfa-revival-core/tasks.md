@@ -127,7 +127,7 @@ without changing the flow. If time runs out, what ships is still truthful.
   - _Design: §4_
   - _Test: `tests/map-cli.test.ts`_
 
-- [ ] **1.8** `verifyModel` `plugins/xfa/src/verify-model.ts` (+ `npm run verify -- --model`)
+- [x] **1.8** `verifyModel` `plugins/xfa/src/verify-model.ts` (+ `npm run verify -- --model`)
   - Test first: passes on the committed model; fails when one `scriptHash` is altered (P2.1), a
     `dataPath` is altered (P2.2), or a duplicate (`somPath`, `event`) has another hash (P3.2)
   - _Requirements: 9.4, P2.1, P2.2, P3.2_
