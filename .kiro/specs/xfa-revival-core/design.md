@@ -820,7 +820,7 @@ covered (gap named), ✗ open.
 | 1.1–1.5 | §2 (existing `inspect.ts`) | 1.3–1.7, 3.5 | `map-binding`, `map-fields`, `map-sources`, `properties` (P1.1, P1.2) | ✓ |
 | 2.1 | §3.1, §4 | 1.6–1.8 | `map-sources` (hashes), `map-cli` (determinism), `verify-model` (P2.1) | ✓ |
 | 2.2 | §4.3 | 2.1–2.3 | `map-tokens`, `map-extractor` | ✓ |
-| 2.3 | §4.5, §10 | X.2, 2.5, 2.6 | `reviewed.test` (cases through the engine, citations, hash binding) | ✓ (MCP path ✗) |
+| 2.3 | §4.5, §10 | X.2, 2.5, 2.6, 2.11, 3.6 | `reviewed.test` (cases through the engine, citations, hash binding), `differential.test` (original util functions in node:vm vs the engine) | ✓ (MCP path ✗) |
 | 2.4 | §4.4 | 2.1 | `map-tokens` blocklist with real snippets | ✓ |
 | 2.5 | §4.3 formcalc | 2.8 | none (no FormCalc on page 1) | ✗ |
 | 2.6 | §5.3 | 2.2 | `picture` incl. round-trip property | ✓ |

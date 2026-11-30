@@ -422,7 +422,7 @@ before 2.3–2.6.
   - _Design: §8_
   - _Test: `tests/properties.test.ts`_
 
-- [ ] **3.6** Differential tests: run original `util.validateFormat` and `val.validateDOBYYYY` in
+- [x] **3.6** Differential tests: run original `util.validateFormat` and `val.validateDOBYYYY` in
   `node:vm` with stubs; compare accept/reject with our rules on generated inputs
   - _Requirements: 2.3 (evidence for translations)_
   - _Design: §8_

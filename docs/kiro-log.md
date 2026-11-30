@@ -39,3 +39,4 @@ One dated line per meaningful event: what was asked, what was produced, what was
 - 2026-11-30: Task 3.3 done: dependency graph built from translated rules only (untranslated scripts add no edges; design §4.7 asked for those too, not done).
 - 2026-11-30: Task 3.5 done: core/test-harness.ts (seeded, PBT_SEED replay) and tests/properties.test.ts (P1.1, P1.2, P4.1 x100 + x3 on IMM 5257, P4.2 x50, P5.1, P5.2, P6.1, P7.1, P7.2).
 - 2026-11-30: Task 3.8 done: npm run coverage gates 80% lines and branches on fill, datasets, rule-engine, picture (98.75% / 92.08%); a 99% branch threshold fails as expected.
+- 2026-11-30: Task 3.6 done: tests/differential.test.ts runs the form's own util object in node:vm (test only) and compares validateFormat Name/POB/Digits/Open Text/Date and validateField DOBYear/Month with the engine on ~1,900 generated inputs; all agree (seeds 20261130, 1, 99). Comparison excludes the display-picture warning, which is XFA formatTest, not util.
