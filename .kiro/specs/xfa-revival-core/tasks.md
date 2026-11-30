@@ -206,7 +206,7 @@ without changing the flow. If time runs out, what ships is still truthful.
   - _Design: §6.4_
   - _Test: manual_
 
-- [ ] **1.17 DEMO CHECKPOINT M1:** on a real phone over HTTPS, fill page 1 with fictional values →
+- [x] **1.17 DEMO CHECKPOINT M1:** on a real phone over HTTPS, fill page 1 with fictional values →
   download → move to desktop → Adobe Acrobat Reader: values visible, no usage-rights warning.
   Record in `docs/adobe-check.md` (Reader version, OS, file SHA-256, screenshot). Fix-forward only
   what blocks this.
