@@ -163,7 +163,7 @@ without changing the flow. If time runs out, what ships is still truthful.
 
 ### App v0
 
-- [ ] **1.12** `apps/ircc-visa` Vite scaffold: vite and `@vitejs/plugin-basic-ssl` pinned exact;
+- [x] **1.12** `apps/ircc-visa` Vite scaffold: vite and `@vitejs/plugin-basic-ssl` pinned exact;
   Vite plugin exposes the verified fixture PDF as the virtual module `virtual:official-pdf`
   (no runtime fetch); CSP meta (`connect-src 'none'`); loads model with `parseModel`; checks the
   PDF SHA-256, refusing on mismatch; "use my own copy" picker fallback
@@ -173,13 +173,13 @@ without changing the flow. If time runs out, what ships is still truthful.
   - _Design: §6.1_
   - _Test: `tests/app-build.test.ts`_
 
-- [ ] **1.13** `steps.ts` `buildSteps(model)` (pure) + section titles from the template
+- [x] **1.13** `steps.ts` `buildSteps(model)` (pure) + section titles from the template
   - Test first: every page-1 field appears in exactly one step (P6.1); steps in template order
   - _Requirements: 6.1, P6.1_
   - _Design: §6.2_
   - _Test: `tests/steps.test.ts`_
 
-- [ ] **1.14** Form renderer: one section per screen, progress, Back/Next, control mapping
+- [x] **1.14** Form renderer: one section per screen, progress, Back/Next, control mapping
   (`textEdit` → `input`, `dateTimeEdit` → `input type=date`, `choiceList` → `select`,
   `exclGroup` → radio group), `*` required marker from `fieldState`, inline issues on input
   (150 ms debounce) and blur
@@ -189,7 +189,7 @@ without changing the flow. If time runs out, what ships is still truthful.
   - _Design: §6.2_
   - _Test: `tests/form-renderer.test.ts`_
 
-- [ ] **1.15** Review screen view-model `review.ts` (pure) + screen + gate
+- [x] **1.15** Review screen view-model `review.ts` (pure) + screen + gate
   - Test first: lists every non-empty field (P7.1); lists every unsupported/needs-review rule,
     filled-field ones first (P7.2); `canDownload` false with an `error` issue or without
     acknowledgement; acknowledgement resets on value change
@@ -197,7 +197,7 @@ without changing the flow. If time runs out, what ships is still truthful.
   - _Design: §6.3_
   - _Test: `tests/review.test.ts`_
 
-- [ ] **1.16** Download: `prepareXfa` → Blob → `<a download>`; screen explains "open on a computer
+- [x] **1.16** Download: `prepareXfa` → Blob → `<a download>`; screen explains "open on a computer
   in Adobe Acrobat Reader and press Validate"
   - _Requirements: 8.2, 8.4_
   - _Design: §6.4_
