@@ -6,7 +6,8 @@
     "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview",
-    "demo": "vite build && vite preview --host"
+    "demo": "vite build && vite preview --host",
+    "build:pages": "EMBED_ORIGINAL=0 vite build --outDir dist-pages"
   },
   "devDependencies": {
     "@vitejs/plugin-basic-ssl": "2.3.0",

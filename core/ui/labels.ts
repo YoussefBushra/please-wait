@@ -10,6 +10,12 @@ export interface Labels {
   aboutFile: string;
   /** Footer disclaimer. */
   footer: string;
+  /** Why a check that was not translated does not run (plain words). */
+  notTranslated: string;
+  /** Why a translated check that a person has not reviewed yet does not run. */
+  notReviewed: string;
+  /** One line above the list of checks not run. */
+  skippedIntro: string;
 }
 
 let current: Labels = {
@@ -18,6 +24,9 @@ let current: Labels = {
   acknowledgement: "I understand some checks were not run, and I am responsible for my answers.",
   aboutFile: "The file is the original form with your answers written in.",
   footer: "Independent open-source project. Not legal advice. You are responsible for your answers.",
+  notTranslated: "The original form checks this; this app does not.",
+  notReviewed: "Translated, but not yet reviewed by a person, so it is not run.",
+  skippedIntro: "These checks come from the original form's own scripts.",
 };
 
 export function setLabels(l: Labels): void {

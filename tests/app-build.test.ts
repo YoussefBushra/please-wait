@@ -40,6 +40,17 @@ for (const app of ["ircc-visa", "xfdl-demo"]) {
   });
 }
 
+test("hosted IMM build (EMBED_ORIGINAL=0) does not contain the official PDF", () => {
+  execFileSync("npm", ["run", "build:pages", "-w", "apps/ircc-visa"], { stdio: "pipe" });
+  const js = files("apps/ircc-visa/dist-pages").filter((f) => f.endsWith(".js"));
+  assert.ok(js.length > 0);
+  for (const f of js) {
+    const text = readFileSync(f, "utf8");
+    assert.doesNotMatch(text, /JVBERi0/, `${f} embeds a PDF`); // base64 of "%PDF-"
+    assert.ok(text.length < 1_500_000, `${f} is ${text.length} bytes`);
+  }
+});
+
 test("the XFDL app does not bundle the PDF/XFA code", () => {
   for (const f of files("apps/xfdl-demo/dist")) if (f.endsWith(".js")) assert.doesNotMatch(readFileSync(f, "utf8"), /FlateDecode|AESV2|xfa:datasets/, f);
 });

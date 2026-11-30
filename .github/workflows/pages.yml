@@ -1,0 +1,48 @@
+# Builds the hosted apps for GitHub Pages. The IMM 5257 build does not contain the official PDF
+# (EMBED_ORIGINAL=0): visitors choose their own copy from canada.ca, and the app checks its
+# SHA-256. The XFDL demo embeds its synthetic form. No official form is downloaded here.
+name: pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm run build:pages -w apps/ircc-visa
+      - run: npm run build:pages -w apps/xfdl-demo
+      - run: |
+          mkdir -p site
+          cp -r apps/ircc-visa/dist-pages site/imm5257
+          cp -r apps/xfdl-demo/dist-pages site/xfdl
+          cat > site/index.html <<'HTML'
+          <!doctype html><meta charset="utf-8"><title>PLEASE WAIT… revival kit</title>
+          <h1>PLEASE WAIT…</h1>
+          <ul><li><a href="imm5257/">IRCC IMM 5257 (XFA), bring your own official PDF</a></li>
+          <li><a href="xfdl/">XFDL (IBM Lotus Forms), synthetic demo form</a></li></ul>
+          HTML
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

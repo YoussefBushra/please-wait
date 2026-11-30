@@ -33,12 +33,12 @@ Trailers: `Kiro-Task: necropolis-kit#<id>`, `Kiro-Mode: spec`.
   - _Requirements: K5.1_
 - [x] **K.10** Page-2 `validateForm` translations via `propose_rule`, `needs-review`
   - _Requirements: K5.2_
-- [ ] **K.11** Hosted build: `EMBED_ORIGINAL=0` makes `embedFile` export an empty string; apps
+- [x] **K.11** Hosted build: `EMBED_ORIGINAL=0` makes `embedFile` export an empty string; apps
   pass `null` and the welcome screen asks for the file; `npm run build:pages`; Pages workflow
   - Test first: hosted IMM bundle has no `%PDF` / base64 PDF header and is far smaller than the
     bundled build; welcome screen shown
   - _Requirements: K6.1, K6.5_
-- [ ] **K.12** Welcome screen + hash-mismatch message + design pass on `core/ui` (form-field
+- [x] **K.12** Welcome screen + hash-mismatch message + design pass on `core/ui` (form-field
   styling, section banner, fieldset radios, aria attributes, technical details behind a toggle)
   - Test first: `tests/ui-a11y.test.ts` (static checks of rendered markup via a minimal DOM is
     not available in node:test, so the renderer's attributes are checked through a pure helper)

@@ -1,4 +1,4 @@
-// Mobile-first step-by-step form (design §6.2). State lives in memory only.
+// Mobile-first step-by-step form (design §6.2, necropolis-kit K6.3). State lives in memory only.
 import { evaluate, type Evaluation, type ValueMap } from "../rule-engine.ts";
 import type { Field, InteractionModel, Rule } from "../schema.ts";
 import { controlFor } from "./controls.ts";
@@ -19,26 +19,37 @@ export interface FormContext {
 
 const DEBOUNCE_MS = 150;
 
+/** Stable element id for a field. */
+export const fieldId = (somPath: string) => "f-" + somPath.replace(/[^A-Za-z0-9]+/g, "-");
+
+interface Live {
+  issue: HTMLElement;
+  star: HTMLElement;
+  /** Elements that get aria-invalid. */
+  controls: HTMLElement[];
+  block: HTMLElement;
+  note: HTMLElement;
+}
+
 export function renderForm(root: HTMLElement, ctx: FormContext): void {
   const step = ctx.steps[ctx.stepIndex];
-  const now = new Date();
-  let evaluation = evaluate(ctx.model, ctx.values, { now });
-  const issueEls = new Map<string, HTMLElement>();
-  const starEls = new Map<string, HTMLElement>();
-  const blockEls = new Map<string, { block: HTMLElement; note: HTMLElement }>();
+  let evaluation = evaluate(ctx.model, ctx.values, { now: new Date() });
+  const live = new Map<string, Live>();
 
   const refresh = () => {
     evaluation = evaluate(ctx.model, ctx.values, { now: new Date() });
-    for (const [somPath, el] of issueEls) {
+    for (const [somPath, l] of live) {
       const issue = ctx.touched.has(somPath) ? evaluation.issues.find((i) => i.somPath === somPath) : undefined;
-      el.textContent = issue ? issue.message : "";
-    }
-    for (const [somPath, el] of starEls) el.hidden = !evaluation.fieldState[somPath]?.required;
-    // Fields the form's rules switch off are hidden; their answers are not exported.
-    for (const [somPath, { block, note }] of blockEls) {
+      l.issue.textContent = issue ? issue.message : "";
+      for (const c of l.controls) {
+        if (issue) c.setAttribute("aria-invalid", "true");
+        else c.removeAttribute("aria-invalid");
+      }
+      l.star.hidden = !evaluation.fieldState[somPath]?.required;
+      // Fields the form's rules switch off are hidden; their answers are not exported.
       const on = evaluation.fieldState[somPath]?.enabled !== false;
-      block.hidden = !on;
-      note.hidden = on;
+      l.block.hidden = !on;
+      l.note.hidden = on;
     }
   };
 
@@ -55,7 +66,7 @@ export function renderForm(root: HTMLElement, ctx: FormContext): void {
     refresh();
   };
 
-  const inputs: HTMLElement[] = [];
+  const blocks: HTMLElement[] = [];
   const derived: Field[] = [];
   for (const f of step.fields) {
     const control = controlFor(f);
@@ -64,30 +75,29 @@ export function renderForm(root: HTMLElement, ctx: FormContext): void {
       if (!["button", "barcode", "signature"].includes(f.uiType)) derived.push(f);
       continue;
     }
-    const block = fieldBlock(f, evaluation, ctx, issueEls, starEls, onInput, onBlur);
-    const note = h("p", { class: "note off", hidden: true }, `${f.caption || f.somPath.split(".").pop()}: not asked with your current answers.`);
-    blockEls.set(f.somPath, { block, note });
-    inputs.push(block, note);
+    const l = fieldBlock(f, evaluation, ctx, onInput, onBlur);
+    live.set(f.somPath, l);
+    blocks.push(l.block, l.note);
   }
 
   const last = ctx.stepIndex === ctx.steps.length - 1;
-  const parts: (Node | null)[] = [
-    h("header", { class: "top" },
-      h("p", { class: "progress-label" }, `Step ${ctx.stepIndex + 1} of ${ctx.steps.length}`),
-      h("progress", { max: ctx.steps.length, value: ctx.stepIndex + 1 }),
+  // Width is set through CSSOM: inline style attributes are blocked by the CSP (style-src 'self').
+  const fill = h("span", {});
+  fill.style.width = `${((ctx.stepIndex + 1) / ctx.steps.length) * 100}%`;
+  root.replaceChildren(
+    h("header", { class: "banner" },
+      h("p", { class: "eyebrow" }, `Section ${ctx.stepIndex + 1} of ${ctx.steps.length}`),
       h("h1", {}, step.title),
+      h("div", { class: "ruler", role: "progressbar", "aria-valuemin": 1, "aria-valuemax": ctx.steps.length, "aria-valuenow": ctx.stepIndex + 1, "aria-label": "Progress" },
+        fill),
     ),
-    ctx.stepIndex === 0
-      ? h("p", { class: "note" }, "Your answers stay in this browser tab and are never sent anywhere. Reloading the page clears them.")
-      : null,
-    h("main", {}, ...inputs, derivedList(derived)),
+    h("main", { class: "sheet" }, ...blocks, derivedList(derived) ?? ""),
     h("nav", { class: "bottom" },
       h("button", { type: "button", class: "secondary", disabled: ctx.stepIndex === 0, onclick: () => ctx.goto(ctx.stepIndex - 1) }, "Back"),
-      h("button", { type: "button", class: "primary", onclick: () => (last ? ctx.review() : ctx.goto(ctx.stepIndex + 1)) }, last ? "Review" : "Next"),
+      h("button", { type: "button", class: "primary", onclick: () => (last ? ctx.review() : ctx.goto(ctx.stepIndex + 1)) }, last ? "Review answers" : "Next section"),
     ),
     footer(),
-  ];
-  root.replaceChildren(...parts.filter((p): p is Node => p !== null));
+  );
   refresh();
 }
 
@@ -95,90 +105,100 @@ function fieldBlock(
   f: Field,
   evaluation: Evaluation,
   ctx: FormContext,
-  issueEls: Map<string, HTMLElement>,
-  starEls: Map<string, HTMLElement>,
   onInput: (somPath: string, value: string) => void,
   onBlur: (somPath: string) => void,
-): HTMLElement {
+): Live {
   const control = controlFor(f);
-  const id = "f-" + f.somPath.replace(/[^A-Za-z0-9]+/g, "-");
+  const id = fieldId(f.somPath);
+  const issueId = `${id}-issue`;
   const caption = f.caption || f.somPath.split(".").pop()!;
-  const star = h("span", { class: "star", hidden: !evaluation.fieldState[f.somPath]?.required }, "*", h("span", { class: "sr-only" }, " required"));
-  starEls.set(f.somPath, star);
-  const issue = h("p", { class: "issue", role: "alert" });
-  issueEls.set(f.somPath, issue);
+  const star = h("span", { class: "star", hidden: !evaluation.fieldState[f.somPath]?.required }, " *", h("span", { class: "sr-only" }, " required"));
+  const issue = h("p", { class: "issue", id: issueId, "aria-live": "polite" });
   const current = ctx.values[f.somPath] ?? "";
+  const described = { "aria-describedby": issueId };
+  const controls: HTMLElement[] = [];
 
-  let input: HTMLElement;
-  let label: HTMLElement;
+  let body: HTMLElement;
   switch (control.kind) {
-    case "text": {
-      const el = h("input", {
-        id, type: "text", value: current, inputmode: control.inputMode,
-        maxlength: control.maxLength ?? undefined, autocomplete: "off",
-        oninput: () => onInput(f.somPath, el.value), onblur: () => onBlur(f.somPath),
-      });
-      input = el;
-      label = h("label", { for: id }, caption, " ", star);
-      break;
-    }
+    case "text":
     case "date": {
       const el = h("input", {
-        id, type: "date", value: current,
+        id, type: control.kind === "date" ? "date" : "text", value: current, ...described,
+        inputmode: control.kind === "text" ? control.inputMode : undefined,
+        maxlength: control.kind === "text" ? control.maxLength ?? undefined : undefined, autocomplete: "off",
         oninput: () => onInput(f.somPath, el.value), onblur: () => onBlur(f.somPath),
       });
-      input = el;
-      label = h("label", { for: id }, caption, " ", star);
+      controls.push(el);
+      body = h("div", { class: "field" }, h("label", { for: id }, caption, star), el, issue);
       break;
     }
     case "select": {
-      const el = h("select", { id, onchange: () => { onInput(f.somPath, el.value); onBlur(f.somPath); }, onblur: () => onBlur(f.somPath) },
-        h("option", { value: "" }, "Select…"),
+      const el = h("select", { id, ...described, onchange: () => { onInput(f.somPath, el.value); onBlur(f.somPath); }, onblur: () => onBlur(f.somPath) },
+        h("option", { value: "" }, "Choose…"),
         ...control.options.map((o) => h("option", { value: o.value, selected: o.value === current }, o.label)),
       );
-      input = el;
-      label = h("label", { for: id }, caption, " ", star);
+      controls.push(el);
+      body = h("div", { class: "field" }, h("label", { for: id }, caption, star), el, issue);
       break;
     }
     case "radio": {
-      input = h("div", { class: "radios" }, ...control.options.map((o, i) => {
+      const radios = control.options.map((o, i) => {
         const rid = `${id}-${i}`;
         const el = h("input", {
-          id: rid, type: "radio", name: id, value: o.value, checked: o.value === current,
+          id: rid, type: "radio", name: id, value: o.value, checked: o.value === current, ...described,
           onchange: () => { onInput(f.somPath, o.value); onBlur(f.somPath); },
         });
-        return h("label", { class: "radio", for: rid }, el, " ", o.label);
-      }));
-      label = h("p", { class: "legend" }, caption, " ", star);
+        controls.push(el);
+        return h("label", { class: "choice", for: rid }, el, h("span", {}, o.label));
+      });
+      body = h("fieldset", { class: "field" }, h("legend", {}, caption, star), h("div", { class: "choices" }, ...radios), issue);
       break;
     }
     case "check": {
       const el = h("input", {
-        id, type: "checkbox", checked: current === control.on,
+        id, type: "checkbox", checked: current === control.on, ...described,
         onchange: () => { onInput(f.somPath, el.checked ? control.on : control.off); onBlur(f.somPath); },
       });
-      input = h("label", { class: "radio", for: id }, el, " ", caption);
-      label = h("span", {}, star);
+      controls.push(el);
+      body = h("div", { class: "field" }, h("label", { class: "choice", for: id }, el, h("span", {}, caption, star)), issue);
       break;
     }
     default: {
-      input = h("p", { class: "note" }, control.kind === "unavailable" ? control.reason + " This question is left blank." : "");
-      label = h("p", { class: "legend" }, caption);
+      body = h("div", { class: "field" }, h("p", { class: "legend" }, caption),
+        h("p", { class: "note" }, control.kind === "unavailable" ? `${control.reason} This question is left blank.` : ""));
     }
   }
-  return h("section", { class: "field" }, label, input, issue, skipNote(ctx.model.rules.filter((r) => r.somPath === f.somPath && r.status !== "supported")));
+  const skipped = skipNote(ctx.model.rules.filter((r) => r.somPath === f.somPath && r.status !== "supported"));
+  if (skipped) body.append(skipped);
+  const note = h("p", { class: "note off", hidden: true }, `${caption}: not asked with your current answers.`);
+  return { issue, star, controls, block: body, note };
 }
 
-/** ⓘ sheet: every check on this field we did not run, with its citation (R6.6). */
+/** Plain explanation of why a check does not run. */
+export function plainReason(r: Rule): string {
+  return r.status === "needs-review" ? labels().notReviewed : labels().notTranslated;
+}
+
+/** Per-field note on checks not run; citations stay behind "Technical details" (K6.4). */
 function skipNote(rules: Rule[]): HTMLElement | null {
   if (!rules.length) return null;
+  const n = rules.length;
   return h("details", { class: "skips" },
-    h("summary", {}, `ⓘ ${rules.length} check${rules.length === 1 ? "" : "s"} on this field not run`),
-    h("ul", {}, ...rules.map((r) => h("li", {},
-      h("strong", {}, r.reason ?? r.status),
-      h("div", { class: "cite" }, `${r.somPath} · ${r.eventOrElement} · ${r.provenance.translationMethod} · sha256 ${r.scriptHash.slice(0, 12)}…`),
-      r.provenance.excerpt ? h("pre", { class: "excerpt" }, r.provenance.excerpt) : null,
-    ))),
+    h("summary", {}, `${n} check${n === 1 ? "" : "s"} from the original form ${n === 1 ? "is" : "are"} not run here`),
+    h("ul", {}, ...rules.map((r) => h("li", {}, h("p", {}, plainReason(r)), technical(r)))),
+  );
+}
+
+export function technical(r: Rule): HTMLElement {
+  return h("details", { class: "tech" },
+    h("summary", {}, "Technical details"),
+    h("dl", {},
+      h("dt", {}, "Reason"), h("dd", {}, r.reason ?? r.status),
+      h("dt", {}, "Source"), h("dd", {}, `${r.somPath} · ${r.eventOrElement}`),
+      h("dt", {}, "Method"), h("dd", {}, r.provenance.translationMethod),
+      h("dt", {}, "SHA-256"), h("dd", {}, r.scriptHash),
+    ),
+    r.provenance.excerpt ? h("pre", { class: "excerpt" }, r.provenance.excerpt) : "",
   );
 }
 
@@ -197,6 +217,5 @@ export function setVersion(v: string): void {
 }
 
 export function footer(): HTMLElement {
-  return h("footer", {}, labels().footer,
-    version ? h("div", { class: "version" }, version) : null);
+  return h("footer", {}, labels().footer, version ? h("div", { class: "version" }, version) : "");
 }
