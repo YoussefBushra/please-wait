@@ -68,3 +68,18 @@ to revive old tech."
 1. The IMM 5257 model SHALL cover page 2 in addition to page 1, with steps from `steps.json`.
 2. Page-2 `validateForm` functions SHALL be translated through the Necropolis MCP server
    (`propose_rule`) and stay `needs-review` until a person signs them off.
+
+### K6: Hosted build and first-run experience (added 2026-12-01 after an independent review)
+
+1. A hosted build of each app SHALL be producible without the official file in the bundle
+   (`EMBED_ORIGINAL=0`); it SHALL then ask the user to choose their own copy and check its SHA-256.
+   The IMM 5257 hosted build SHALL NOT contain the official PDF.
+2. Every app SHALL open on a welcome screen (not an error screen) that says what the app does,
+   what the user needs, what happens to their data, and either starts or asks for the file.
+   A file whose hash does not match SHALL get a specific message (for IMM 5257: IRCC may have
+   published a newer version) and a way to try again.
+3. Field errors SHALL be announced: `aria-invalid` and `aria-describedby` on the control; radio
+   groups SHALL be a `fieldset` with a `legend`.
+4. The review screen SHALL summarize skipped checks in plain words and keep SOM paths and hashes
+   behind a "Technical details" disclosure.
+5. A GitHub Pages workflow SHALL build both hosted apps without downloading the official form.
