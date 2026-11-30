@@ -310,6 +310,17 @@ before 2.3–2.6.
   - _Design: §4.3, §5.2, §5.3_
   - _Test: `tests/rule-engine-xfield.test.ts`, `tests/reviewed.test.ts`_
 
+- [ ] **2.11** Whole DOB and duplicate names (added 2026-11-30): `val.checkDOBAsWhole`
+  (date ≤ today with star handling, `utilDates.validateDateOfBirth` star combinations) and
+  `val.validateDuplicateName` (alias = real name) → `datePartsCompare`, `forbidIf`, `notEqualFields`;
+  engine and schema get the new kinds (design §3); stored in `reviewed/imm5257/dob-whole.json`
+  and `duplicate-name.json`, needs review
+  - Test first: 2027-01-01 rejected, `1990/**/15` rejected, `****/**/**` accepted, alias equal to
+    the name (any case, extra spaces) rejected, alias differing in one part accepted
+  - _Requirements: 5.3, 5.4_
+  - _Design: §3_
+  - _Test: `tests/rule-engine-xfield.test.ts`, `tests/reviewed.test.ts`_
+
 - [ ] **2.7** Dates: `validateDateWithHiddenFields` → `dateCompare` + `splitDate` into
   `CORDates.*`, `PCRDatesR1/R2.*`, `CWADates.*`; prepare writes the derived parts. Page 1 has
   **9** exit scripts calling this function.

@@ -263,6 +263,21 @@ export interface InteractionModel {
 export interface Override { ruleId: string; scriptHash: string; by: string; at: string; note: string }
 ```
 
+**Additions 2026-11-30 (task 2.11), from the DOB and duplicate-name scripts:**
+
+- `Cond` gains `{ op: "matches"; field; source }`: the trimmed value matches the regex `source`
+  (same limits as `pattern`: no back-references or lookbehind). Needed for `util.hasAlphas`
+  (`!/^[0-9]*$/`).
+- `RuleImpl` gains `{ kind: "forbidIf"; when: Cond }`: an issue when `when` holds. Used for the
+  star combinations `utilDates.validateDateOfBirth` rejects.
+- `RuleImpl` gains `{ kind: "datePartsCompare"; year; month; day: Ref; op; right: { today: "date" } }`:
+  compares a date held in three boxes, following `utilDates.dateCompareWithStars`: a non-numeric
+  year passes; a non-numeric month compares the year only; a non-numeric day compares year and
+  month. Any part empty → not checked (the required rules report it).
+- `notEqualFields` semantics are fixed as: `fields` is `[a1…an, b1…bn]`; an issue when every
+  `ai` equals `bi` after trim + upper-case and the `b` values are not all empty
+  (`val.validateDuplicateName`).
+
 ### 3.1 Source text and hashing (R2.1, P2.1)
 
 `scriptHash = hex(SHA-256(UTF-8(sourceText)))`, computed with `crypto.subtle.digest` (browser-safe,
