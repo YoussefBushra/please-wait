@@ -41,11 +41,14 @@ export async function prepareXfa(
     throw new PdfError("invalid-values", `${blocking.length} issue(s) remain: ${blocking.map((i) => i.caption).join("; ")}`);
   }
 
-  // 4. SOM path → data path. Blank answers are not written.
+  // 4. SOM path → data path, from the engine's values: answers in disabled fields are already
+  //    dropped, and calculated parts (split dates) are added. Blank answers are not written.
   const dataValues: Record<string, string> = {};
-  for (const [key, value] of Object.entries(values)) {
+  for (const [key, value] of Object.entries(evaluation.values)) {
     if (value === "") continue;
-    const field = fields.get(key)!;
+    const field = fields.get(key);
+    if (!field || !field.dataPath) throw new PdfError("unknown-field", `engine produced a value for an unwritable field: ${key}`);
+    if (field.role === "derived" && key in values) throw new PdfError("derived-field", `field is not writable: ${key}`);
     const written = dataValue(model.rules.filter((r) => r.somPath === key), value.trim());
     if (written === null) throw new PdfError("invalid-values", `${field.caption}: does not fit the form's format`);
     dataValues[field.dataPath] = written;

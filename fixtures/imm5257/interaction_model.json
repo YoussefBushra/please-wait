@@ -5409,6 +5409,44 @@
       "caption": "Question 8 B Row 2 Status. Your immigration status in your previous country of residence",
       "dataPath": "form1/Page1/PersonalDetails/PreviousCOR/Row3/Status",
       "maxChars": null,
+      "options": [
+        {
+          "label": "Citizen",
+          "value": "01"
+        },
+        {
+          "label": "Permanent resident",
+          "value": "02"
+        },
+        {
+          "label": "Visitor",
+          "value": "03"
+        },
+        {
+          "label": "Worker",
+          "value": "04"
+        },
+        {
+          "label": "Student",
+          "value": "05"
+        },
+        {
+          "label": "Other",
+          "value": "06"
+        },
+        {
+          "label": "Protected Person",
+          "value": "07"
+        },
+        {
+          "label": "Refugee Claimant",
+          "value": "08"
+        },
+        {
+          "label": "Foreign National",
+          "value": "09"
+        }
+      ],
       "required": false,
       "role": "input",
       "section": "PersonalDetails.Fragment1.PreviousCOR.Row3",
@@ -8847,24 +8885,6 @@
       "reason": "no translator yet",
       "ruleType": "cross-field",
       "scriptHash": "6663d64ba7424ca61aab7a658f2960bc10d5445a7aa9a5c03dab5c6acbf04eac",
-      "severity": "error",
-      "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
-      "status": "unsupported"
-    },
-    {
-      "eventOrElement": "bindItems",
-      "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status|bindItems",
-      "implementation": null,
-      "provenance": {
-        "scriptHash": "2d28bd77e7a4beebc7aeddd9b5d80624a74631783f5e522b96806de0894b586c",
-        "sourceEvent": "bindItems",
-        "sourceKind": "bindItems",
-        "sourceSomPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
-        "translationMethod": "deterministic"
-      },
-      "reason": "list has bindItems and non-blank static items",
-      "ruleType": "format",
-      "scriptHash": "2d28bd77e7a4beebc7aeddd9b5d80624a74631783f5e522b96806de0894b586c",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
       "status": "unsupported"

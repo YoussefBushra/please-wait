@@ -243,7 +243,7 @@ before 2.3–2.6.
   - _Design: §4.5_
   - _Test: `tests/reviewed.test.ts`_
 
-- [ ] **X.3** App: hide disabled fields with a note; prepare writes `splitDate` outputs; the
+- [x] **X.3** App: hide disabled fields with a note; prepare writes `splitDate` outputs; the
   row-3 Status list is resolved or explained
   - _Requirements: 6.5, 8.1_
   - _Test: `tests/prepare.test.ts`, manual Adobe re-check_

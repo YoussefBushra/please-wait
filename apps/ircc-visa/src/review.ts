@@ -29,14 +29,15 @@ export interface Review {
 
 export function buildReview(
   model: InteractionModel,
-  values: ValueMap,
+  _values: ValueMap,
   evaluation: Evaluation,
   acknowledged: boolean,
 ): Review {
   const answers: Answer[] = [];
   for (const step of buildSteps(model)) {
     for (const f of step.fields) {
-      const v = values[f.somPath] ?? "";
+      // The engine's values: answers in fields switched off by the form's rules are dropped.
+      const v = evaluation.values[f.somPath] ?? "";
       if (f.role === "input" && v.trim() !== "") {
         answers.push({ somPath: f.somPath, stepId: step.id, caption: f.caption, display: displayValue(f, v) });
       }

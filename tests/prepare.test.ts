@@ -76,3 +76,27 @@ test("no network during export (P8.1)", async () => {
   }
   assert.equal(calls, 0);
 });
+
+// X.3: export follows the engine: disabled answers are dropped, split dates are written.
+test("with the validateForm rules active: alias names dropped when No, COR date parts written", async () => {
+  const active = structuredClone(model);
+  for (const r of active.rules) if (r.id.startsWith("validateForm#")) { r.status = "supported"; delete r.reason; }
+  const P = "form1.Page1.PersonalDetails.";
+  const v = {
+    ...VALUES,
+    [P + "AliasName.AliasFamilyName"]: "FICTIONAL",
+    [P + "CurrentCOR.Row2.FromDate"]: "2020-03-04", // overrides the fixture
+    [P + "CurrentCOR.Row2.ToDate"]: "2030-01-02",
+  };
+  const out = await prepareXfa(ORIGINAL, active, v, { now: NOW });
+  const { PdfDocument } = await import("../plugins/xfa/src/pdf/document.ts");
+  const { findPacket, packetText } = await import("../plugins/xfa/src/xfa.ts");
+  const { getDatasetValue } = await import("../plugins/xfa/src/datasets.ts");
+  const doc = await PdfDocument.load(out.pdf);
+  const xml = await packetText(doc, await findPacket(doc, "datasets"));
+  assert.equal(getDatasetValue(xml, "form1/Page1/PersonalDetails/AliasName/AliasFamilyName"), "");
+  assert.equal(getDatasetValue(xml, "form1/Page1/PersonalDetails/CORDates/FromYr"), "2020");
+  assert.equal(getDatasetValue(xml, "form1/Page1/PersonalDetails/CORDates/FromMM"), "03");
+  assert.equal(getDatasetValue(xml, "form1/Page1/PersonalDetails/CORDates/ToDD"), "02");
+  assert.equal(getDatasetValue(xml, "form1/Page1/PersonalDetails/CurrentCOR/Row2/FromDate"), "2020-03-04");
+});

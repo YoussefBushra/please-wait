@@ -80,11 +80,6 @@ test("mapping is deterministic", async () => {
   assert.equal(JSON.stringify(again.inert), JSON.stringify(result.inert));
 });
 
-test("an unresolved bindItems becomes an unsupported 'dynamic list source' rule", () => {
-  const r = result.rules.filter((x) => x.provenance.sourceKind === "bindItems");
-  assert.ok(r.length >= 1);
-  for (const x of r) {
-    assert.equal(x.status, "unsupported");
-    assert.equal(x.reason, "list has bindItems and non-blank static items");
-  }
+test("every page-1 bindItems list is resolved, so none is reported as unsupported", () => {
+  assert.equal(result.rules.filter((x) => x.provenance.sourceKind === "bindItems").length, 0);
 });

@@ -24,6 +24,7 @@ export function renderForm(root: HTMLElement, ctx: FormContext): void {
   let evaluation = evaluate(ctx.model, ctx.values, { now });
   const issueEls = new Map<string, HTMLElement>();
   const starEls = new Map<string, HTMLElement>();
+  const blockEls = new Map<string, { block: HTMLElement; note: HTMLElement }>();
 
   const refresh = () => {
     evaluation = evaluate(ctx.model, ctx.values, { now: new Date() });
@@ -32,6 +33,12 @@ export function renderForm(root: HTMLElement, ctx: FormContext): void {
       el.textContent = issue ? issue.message : "";
     }
     for (const [somPath, el] of starEls) el.hidden = !evaluation.fieldState[somPath]?.required;
+    // Fields the form's rules switch off are hidden; their answers are not exported.
+    for (const [somPath, { block, note }] of blockEls) {
+      const on = evaluation.fieldState[somPath]?.enabled !== false;
+      block.hidden = !on;
+      note.hidden = on;
+    }
   };
 
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -55,7 +62,10 @@ export function renderForm(root: HTMLElement, ctx: FormContext): void {
       derived.push(f);
       continue;
     }
-    inputs.push(fieldBlock(f, evaluation, ctx, issueEls, starEls, onInput, onBlur));
+    const block = fieldBlock(f, evaluation, ctx, issueEls, starEls, onInput, onBlur);
+    const note = h("p", { class: "note off", hidden: true }, `${f.caption || f.somPath.split(".").pop()}: not asked with your current answers.`);
+    blockEls.set(f.somPath, { block, note });
+    inputs.push(block, note);
   }
 
   const last = ctx.stepIndex === ctx.steps.length - 1;
@@ -120,7 +130,7 @@ function fieldBlock(
       break;
     }
     case "select": {
-      const el = h("select", { id, onchange: () => onInput(f.somPath, el.value), onblur: () => onBlur(f.somPath) },
+      const el = h("select", { id, onchange: () => { onInput(f.somPath, el.value); onBlur(f.somPath); }, onblur: () => onBlur(f.somPath) },
         h("option", { value: "" }, "Select…"),
         ...control.options.map((o) => h("option", { value: o.value, selected: o.value === current }, o.label)),
       );

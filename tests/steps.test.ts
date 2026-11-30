@@ -47,8 +47,8 @@ test("controlFor maps widgets to controls", () => {
 });
 
 test("a choiceList whose options could not be read is unavailable, never free text", () => {
-  const f = model.fields.find((x) => x.uiType === "choiceList" && x.options === undefined)!;
-  assert.equal(controlFor(f).kind, "unavailable");
+  const { options: _, ...noOptions } = field("Sex.Sex");
+  assert.equal(controlFor(noOptions).kind, "unavailable");
 });
 
 test("unknown widget kinds are unavailable", () => {

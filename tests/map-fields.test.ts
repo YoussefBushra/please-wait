@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { childElements, parseXml } from "../plugins/xfa/src/datasets.ts";
 import { extractFields } from "../plugins/xfa/src/map/fields.ts";
+import { choiceOptions, loadLov } from "../plugins/xfa/src/map/options.ts";
 
 const TEMPLATE = readFileSync("out/inspect/packet_template.xml", "utf8");
 const fields = await extractFields(TEMPLATE, ["form1.Page1"]);
@@ -107,15 +108,26 @@ test("static-only list (VisaType) pairs display and save items", () => {
   assert.ok(f.options.every((o) => o.value && o.label));
 });
 
-test("bindItems that also carry non-blank static items are left unresolved (fail closed)", () => {
-  // One PreviousCOR Status list has a static "Student"/"05" item next to bindItems.
-  const ambiguous = fields.filter((f) => f.uiType === "choiceList" && f.options === undefined);
-  assert.ok(ambiguous.length >= 1);
-  assert.ok(ambiguous.every((f) => f.somPath.endsWith(".Status")));
+test("Row3 Status: its static Student/05 item is in the LOV, so the LOV list is used", () => {
+  const f = bySom("form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status");
+  assert.ok(f.options && f.options.length > 5);
+  assert.ok(f.options.some((o) => o.value === "05" && o.label === "Student"));
 });
 
-test("every other choiceList on page 1 has options", () => {
-  for (const f of fields.filter((x) => x.uiType === "choiceList" && !x.somPath.endsWith(".Status"))) {
+test("bindItems plus a static item that is NOT in the LOV stays unresolved (fail closed)", () => {
+  const xml = `<template><subform name="form1"><subform name="Page1"><variables><script name="LOV">&lt;LOV&gt;&lt;AList&gt;&lt;A lic="1"&gt;One&lt;/A&gt;&lt;/AList&gt;&lt;/LOV&gt;</script></variables>
+    <field name="F"><ui><choiceList/></ui><items><text>Two</text></items><items save="1"><text>2</text></items>
+    <bindItems ref="xfa.datasets.LOVFile.LOV.AList.A[*]" labelRef="$" valueRef="lic"/></field>
+    <field name="G"><ui><choiceList/></ui><items><text>One</text></items><items save="1"><text>1</text></items>
+    <bindItems ref="xfa.datasets.LOVFile.LOV.AList.A[*]" labelRef="$" valueRef="lic"/></field></subform></subform></template>`;
+  const root = parseXml(xml).documentElement!;
+  const field = (n: string) => Array.from(root.getElementsByTagName("field")).find((e) => e.getAttribute("name") === n)!;
+  assert.equal(choiceOptions(field("F"), loadLov(root)), null);
+  assert.deepEqual(choiceOptions(field("G"), loadLov(root)), [{ value: "1", label: "One" }]);
+});
+
+test("every choiceList on page 1 has options", () => {
+  for (const f of fields.filter((x) => x.uiType === "choiceList")) {
     assert.ok(f.options && f.options.length > 0, f.somPath);
   }
 });

@@ -42,14 +42,20 @@ export function choiceOptions(field: Element, lov: LovTable): Option[] | null {
 
   if (bind.length > 1) return null;
   if (bind.length === 1) {
-    // Static items next to bindItems are ambiguous at runtime: only blank ones are accepted.
-    if (statics.some((s) => itemTexts(s).some((t) => t.trim() !== ""))) return null;
     const b = bind[0];
     if (b.getAttribute("labelRef") !== "$" || b.getAttribute("valueRef") !== "lic") return null;
     const m = LOV_REF.exec(b.getAttribute("ref") ?? "");
     if (!m) return null;
     const opts = lov.get(`${m[1]}.${m[2]}`);
-    return opts && opts.length ? opts.map((o) => ({ ...o })) : null;
+    if (!opts || !opts.length) return null;
+    // Static items next to bindItems are ambiguous at runtime. Accept them only when every
+    // non-blank static pair is also in the LOV list, so both readings allow the same answers.
+    const hasStatic = statics.some((s) => itemTexts(s).some((t) => t.trim() !== ""));
+    if (hasStatic) {
+      const pairs = staticOptions(statics);
+      if (!pairs || !pairs.every((p) => opts.some((o) => o.value === p.value && o.label === p.label))) return null;
+    }
+    return opts.map((o) => ({ ...o }));
   }
   return staticOptions(statics);
 }
