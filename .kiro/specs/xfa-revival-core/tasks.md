@@ -98,7 +98,10 @@ without changing the flow. If time runs out, what ships is still truthful.
     Sex options resolved from GenderMelList; AliasNameIndicator exclGroup →
     `[{N, "No"}, {Y, "Yes"}]` (any order) from each child field's `<items>` and caption; blank options (lic="" and empty label) dropped; static-only lists pair display/save `<items>`;
     a list with `bindItems` plus non-blank static items is left without options (fail closed;
-    1.6 reports it `unsupported`) — on page 1 that is the PreviousCOR `Status` list with "Student"/"05"
+    1.6 reports it `unsupported`), **unless every static value/label pair is also in the LOV list**:
+    then the LOV list is used (both readings allow the static items, and pdf.js 4.10.38 renders the
+    LOV list for that field). Changed 2026-11-30 (X.3): the PreviousCOR Row3 `Status` list
+    ("Student"/"05") was unanswerable in the app while row-3 rules require it
   - _Requirements: 6.4, 2.2_
   - _Design: §4.1, §1.5_
   - _Test: `tests/map-fields.test.ts`_
