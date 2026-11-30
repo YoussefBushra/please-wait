@@ -773,6 +773,24 @@ data files the map pipeline relies on.
 | `propose_rule` | `(entry: ReviewedEntry) → { valid: boolean; errors: string[] }` | Validates a proposed reviewed entry against the schema (hash matches template, citation is substring, cases non-empty, all RuleImpl kinds are known) and writes it to the appropriate `reviewed/` file on success. |
 | `run_rule_tests` | `(file?: string) → TestResults` | Runs `npm test -- --test-name-pattern reviewed` (or the full suite when `file` is omitted) and returns pass/fail counts and any failure messages. |
 
+**As built (2026-11-30).** The reviewed data that exists is file-shaped (`ReviewedFile`, §4.5),
+and most translations cite script-object functions rather than field scripts, so the tools are:
+
+| Tool | Input | Output |
+|---|---|---|
+| `inspect_form` | `{ pdfPath? }` (default `PDF_PATH`) | the `inspectXfa` report |
+| `get_script` | `{ somPath, event }` (field/subform event, e.g. `event:click`, `validate`) | `{ text, sha256, caption }` |
+| `get_function` | `{ script, fn }` (script object + function) | `{ text, sha256, objectSha256 }` |
+| `propose_rule` | `{ file, data: ReviewedFile }` | `{ valid, errors, written? }` |
+| `run_rule_tests` | `{}` | `{ pass, fail, failures }` from `tests/reviewed.test.ts` + `tests/differential.test.ts` |
+
+`propose_rule` rejects: a path outside `plugins/xfa/reviewed/`; `reviewed` not `null` (only a
+person signs off, by editing the file); any hash that does not match the current template; a
+citation that is not verbatim in its function or script; an entry with fewer than two cases or
+without both a positive and a negative case; any rule whose implementation `parseModel` rejects;
+any case whose expectations fail in the real engine. It never overwrites an existing file. The
+server speaks MCP (JSON-RPC 2.0, newline-delimited stdio) with no SDK dependency.
+
 ### 10.3 Workflow
 
 1. Run `npm run map -- fixtures/imm5257/imm5257e.pdf out/model.json`. The map report lists
