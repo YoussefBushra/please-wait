@@ -350,7 +350,7 @@ before 2.3–2.6.
 
 ### MCP server (Necropolis)
 
-- [ ] **M2.A** `tools/mcp-server/index.ts`: MCP server skeleton; registers the four tools;
+- [x] **M2.A** `tools/mcp-server/index.ts`: MCP server skeleton; registers the four tools;
   `inspect_form` calls the existing `inspectXfa` pipeline
   - Test first (`tests/mcp-server.test.ts`): server starts; `inspect_form` with the fixture PDF
     returns a report with the correct field count
@@ -358,7 +358,7 @@ before 2.3–2.6.
   - _Design: §10_
   - _Test: `tests/mcp-server.test.ts`_
 
-- [ ] **M2.B** `get_script(somPath, event)`: reads the last-loaded template, returns source text,
+- [x] **M2.B** `get_script(somPath, event)`: reads the last-loaded template, returns source text,
   SHA-256, and surrounding context (parent subform, field caption)
   - Test first: `get_script("form1.Page1.PersonalDetails.UCIClientID", "validate")` returns the
     correct text and hash matching the hash in `interaction_model.json`
@@ -366,7 +366,7 @@ before 2.3–2.6.
   - _Design: §10.2_
   - _Test: `tests/mcp-server.test.ts`_
 
-- [ ] **M2.C** `propose_rule(entry)`: validates against schema (hash matches template, citation is
+- [x] **M2.C** `propose_rule(entry)`: validates against schema (hash matches template, citation is
   substring of source, cases non-empty, all `RuleImpl` kinds known) and writes to `reviewed/` on
   success
   - Test first: valid entry is written; hash mismatch → error; missing citation → error; empty
@@ -375,7 +375,7 @@ before 2.3–2.6.
   - _Design: §10.2_
   - _Test: `tests/mcp-server.test.ts`_
 
-- [ ] **M2.D** `run_rule_tests()`: runs `npm test -- --test-name-pattern reviewed` and returns
+- [x] **M2.D** `run_rule_tests()`: runs `npm test -- --test-name-pattern reviewed` and returns
   pass/fail counts; `.kiro/settings/mcp.json` updated with the necropolis server entry
   - Test first: when reviewed tests pass, returns `{pass: n, fail: 0}`
   - _Requirements: 2.3_

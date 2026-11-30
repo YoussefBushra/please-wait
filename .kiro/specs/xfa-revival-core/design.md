@@ -838,7 +838,7 @@ covered (gap named), ✗ open.
 | 1.1–1.5 | §2 (existing `inspect.ts`) | 1.3–1.7, 3.5 | `map-binding`, `map-fields`, `map-sources`, `properties` (P1.1, P1.2) | ✓ |
 | 2.1 | §3.1, §4 | 1.6–1.8 | `map-sources` (hashes), `map-cli` (determinism), `verify-model` (P2.1) | ✓ |
 | 2.2 | §4.3 | 2.1–2.3 | `map-tokens`, `map-extractor` | ✓ |
-| 2.3 | §4.5, §10 | X.2, 2.5, 2.6, 2.11, 3.6 | `reviewed.test` (cases through the engine, citations, hash binding), `differential.test` (original util functions in node:vm vs the engine) | ✓ (MCP path ✗) |
+| 2.3 | §4.5, §10 | X.2, 2.5, 2.6, 2.11, 3.6 | `reviewed.test` (cases through the engine, citations, hash binding), `differential.test` (original util functions in node:vm vs the engine), `mcp-server` | ✓ |
 | 2.4 | §4.4 | 2.1 | `map-tokens` blocklist with real snippets | ✓ |
 | 2.5 | §4.3 formcalc | 2.8 | `map-formcalc` (the 5 real scripts; page-5 mapping fails closed) | ✓ |
 | 2.6 | §5.3 | 2.2 | `picture` incl. round-trip property | ✓ |
@@ -855,7 +855,7 @@ covered (gap named), ✗ open.
 | 9.1–9.5 | §8 | 3.5, 3.8 | `properties` (seeded harness, `PBT_SEED` replay), `picture` property, `npm run coverage` (80% lines + branches) | ✓ |
 | 10.1–10.4 | §9 | 0.1 | hook file | ◐ manual check in Kiro (3.9) open |
 | 11.1–11.5 | §9 | 0.2 | `summon-plugin` | ✓ |
-| MCP server | §10 | M2.A–M2.D | none | ✗ |
+| MCP server | §10 | M2.A–M2.D | `mcp-server` (stdio JSON-RPC: list, inspect, get_script hash = model hash, propose_rule rejections + one write, run_rule_tests) | ◐ not yet used from a Kiro session |
 
 ---
 
