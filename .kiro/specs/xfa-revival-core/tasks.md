@@ -277,7 +277,8 @@ before 2.3–2.6.
   - _Design: §4.3_
   - _Test: `tests/map-extractor.test.ts`_
 
-- [ ] **2.4** Library-call matcher + XFA implicit SOM scoping
+- [x] **2.4** Library-call matcher + XFA implicit SOM scoping
+  - Done 2026-11-30: superseded. Call sites are bound through the `validateForm` callers (`alsoFunctions`, tasks X.2, 2.5), not by a per-field matcher with implicit SOM scoping; the per-field exit scripts stay `unsupported`.
   - Test first: `val.validateDOBDD(DOBYear, DOBMonth, this, ButtonsHeader.Age)` at DOBDay binds 4
     absolute SOM paths; an ambiguous name → unsupported "ambiguous SOM reference"; extra statements
     → no match
@@ -321,7 +322,8 @@ before 2.3–2.6.
   - _Design: §3_
   - _Test: `tests/rule-engine-xfield.test.ts`, `tests/reviewed.test.ts`_
 
-- [ ] **2.7** Dates: `validateDateWithHiddenFields` → `dateCompare` + `splitDate` into
+- [x] **2.7** Dates: `validateDateWithHiddenFields` → `dateCompare` + `splitDate` into
+  - Done 2026-11-30: by X.1/X.2: `dateCompare` + `splitDate` from `validateCOR`/`PCOR`/`CWA`/`MaritalStatus`; prepare writes the parts (`tests/prepare.test.ts`). The 9 per-field exit scripts stay `unsupported`.
   `CORDates.*`, `PCRDatesR1/R2.*`, `CWADates.*`; prepare writes the derived parts. Page 1 has
   **9** exit scripts calling this function.
   - Test first: From after today → issue; valid From → `FromYr/FromMM/FromDD` in prepared datasets
@@ -336,7 +338,8 @@ before 2.3–2.6.
   - _Design: §4.3_
   - _Test: `tests/map-formcalc.test.ts`_
 
-- [ ] **2.9** Regenerate the model; coverage table in the commit description; phone re-check that
+- [x] **2.9** Regenerate the model; coverage table in the commit description; phone re-check that
+  - Done 2026-11-30: model regenerated after each step; coverage printed by `npm run map`; phone re-check is Adobe check 3.
   the new inline errors show
   - _Requirements: 2.7, 6.2_
 
@@ -381,7 +384,8 @@ before 2.3–2.6.
 
 ## M3: Cross-field rules, provenance UI, proof (Thu 11-26 → Sat 11-28)
 
-- [ ] **3.1** Engine: `Cond`, `enabledIf` (fixed point, `clearWhenDisabled`), `requiredIf`,
+- [x] **3.1** Engine: `Cond`, `enabledIf` (fixed point, `clearWhenDisabled`), `requiredIf`,
+  - Done 2026-11-30: as X.1 (`enabledIf` fixed point, `clearWhenDisabled`, `requiredIf`; calculations are `splitDate` only, so no topological order was needed).
   topological calculate order; cycle → map error
   - Test first: P5.2 (A filled and B required → issue when B empty); disabled field excluded from
     validation and export
@@ -389,7 +393,8 @@ before 2.3–2.6.
   - _Design: §5.2_
   - _Test: `tests/rule-engine.test.ts`_
 
-- [ ] **3.2** Reviewed site entries for page-1 behaviour (agent-assisted via MCP, each with
+- [x] **3.2** Reviewed site entries for page-1 behaviour (agent-assisted via MCP, each with
+  - Done 2026-11-30: as X.2 from the `validateForm` functions. VisaType "Transit" (targets page 3) is not translated and stays `unsupported`.
   citation and cases): AliasNameIndicator Yes/No, PCRIndicator Yes/No, SameAsCORIndicator Yes/No,
   CurrentCOR/PreviousCOR/CWA `Status` exit ("06" → Other required; "03–05" → dates required),
   PreviousCOR Row3 validate (any filled → all required), MaritalStatus exit ("01"/"03" → marriage
