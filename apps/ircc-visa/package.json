@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "demo": "vite build && vite preview --host"
   },
   "devDependencies": {
     "@vitejs/plugin-basic-ssl": "2.3.0",

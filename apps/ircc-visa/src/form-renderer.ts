@@ -59,7 +59,8 @@ export function renderForm(root: HTMLElement, ctx: FormContext): void {
   for (const f of step.fields) {
     const control = controlFor(f);
     if (control.kind === "derived") {
-      derived.push(f);
+      // Buttons, barcodes and signatures are Adobe Reader's job; only list data the form fills.
+      if (!["button", "barcode", "signature"].includes(f.uiType)) derived.push(f);
       continue;
     }
     const block = fieldBlock(f, evaluation, ctx, issueEls, starEls, onInput, onBlur);

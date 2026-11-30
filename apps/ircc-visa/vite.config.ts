@@ -23,10 +23,23 @@ function officialPdf(): Plugin {
   };
 }
 
+/** Dev server only: Vite injects CSS as inline <style> tags and talks to the page over a
+ *  WebSocket for hot reload, which the production CSP forbids. `vite build` keeps the strict CSP. */
+function devCsp(): Plugin {
+  return {
+    name: "dev-csp",
+    apply: "serve",
+    transformIndexHtml: (html) =>
+      html
+        .replace("style-src 'self'", "style-src 'self' 'unsafe-inline'")
+        .replace("connect-src 'none'", "connect-src 'self' wss: ws:"),
+  };
+}
+
 export default defineConfig({
   root: here,
   base: "./",
-  plugins: [basicSsl(), officialPdf()],
+  plugins: [basicSsl(), officialPdf(), devCsp()],
   server: { host: true, fs: { allow: [repo] } },
   build: { outDir: "dist", emptyOutDir: true, target: "es2022", sourcemap: false },
 });
