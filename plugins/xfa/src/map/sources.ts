@@ -110,6 +110,7 @@ function ownerSources(owner: Element, somPath: string): Omit<Source, "key">[] {
     });
   }
   const scriptTest = validate?.getAttribute("scriptTest");
+  const formatTest = validate?.getAttribute("formatTest");
   const validateSeverity: Severity = scriptTest === "warning" ? "warning" : "error";
 
   const visit = (el: Element) => {
@@ -135,7 +136,8 @@ function ownerSources(owner: Element, somPath: string): Omit<Source, "key">[] {
           eventOrElement: pictureLabel(el),
           kind: "picture",
           text: c.textContent ?? "",
-          severity: "error",
+          // The display-picture check is XFA's formatTest, whose default is "warning".
+          severity: formatTest === "error" ? "error" : "warning",
         });
       } else {
         visit(c);

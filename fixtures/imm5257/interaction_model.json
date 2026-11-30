@@ -7834,7 +7834,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.DOBMonth",
       "status": "supported"
     },
@@ -7877,7 +7877,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.DOBMonth",
       "status": "supported"
     },
@@ -7901,7 +7901,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.DOBMonth",
       "status": "supported"
     },
@@ -7947,7 +7947,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.DOBDay",
       "status": "supported"
     },
@@ -7971,7 +7971,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.DOBDay",
       "status": "supported"
     },
@@ -7995,7 +7995,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.DOBDay",
       "status": "supported"
     },
@@ -8294,7 +8294,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate",
       "status": "supported"
     },
@@ -8318,7 +8318,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate",
       "status": "supported"
     },
@@ -8342,7 +8342,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate",
       "status": "supported"
     },
@@ -8398,7 +8398,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate",
       "status": "supported"
     },
@@ -8422,7 +8422,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate",
       "status": "supported"
     },
@@ -8446,7 +8446,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate",
       "status": "supported"
     },
@@ -8657,7 +8657,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate",
       "status": "supported"
     },
@@ -8681,7 +8681,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate",
       "status": "supported"
     },
@@ -8705,7 +8705,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate",
       "status": "supported"
     },
@@ -8761,7 +8761,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate",
       "status": "supported"
     },
@@ -8785,7 +8785,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate",
       "status": "supported"
     },
@@ -8809,7 +8809,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate",
       "status": "supported"
     },
@@ -8960,7 +8960,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
       "status": "supported"
     },
@@ -8984,7 +8984,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
       "status": "supported"
     },
@@ -9008,7 +9008,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
       "status": "supported"
     },
@@ -9064,7 +9064,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate",
       "status": "supported"
     },
@@ -9088,7 +9088,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate",
       "status": "supported"
     },
@@ -9112,7 +9112,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate",
       "status": "supported"
     },
@@ -9323,7 +9323,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate",
       "status": "supported"
     },
@@ -9347,7 +9347,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate",
       "status": "supported"
     },
@@ -9371,7 +9371,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate",
       "status": "supported"
     },
@@ -9427,7 +9427,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate",
       "status": "supported"
     },
@@ -9451,7 +9451,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate",
       "status": "supported"
     },
@@ -9475,7 +9475,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate",
       "status": "supported"
     },
@@ -9610,7 +9610,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.MaritalStatus.SectionA.DateOfMarriage",
       "status": "supported"
     },
@@ -9634,7 +9634,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.MaritalStatus.SectionA.DateOfMarriage",
       "status": "supported"
     },
@@ -9658,7 +9658,7 @@
       },
       "ruleType": "picture",
       "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
-      "severity": "error",
+      "severity": "warning",
       "somPath": "form1.Page1.MaritalStatus.SectionA.DateOfMarriage",
       "status": "supported"
     },
@@ -9737,6 +9737,344 @@
       "severity": "error",
       "somPath": "form1.Page1.OfficeUseOnly",
       "status": "unsupported"
+    },
+    {
+      "eventOrElement": "variables:val#validateDOBYYYY",
+      "id": "val#validateDOBYYYY/year-format",
+      "implementation": {
+        "allowEmpty": true,
+        "flags": "",
+        "kind": "pattern",
+        "name": "util.validateFormat#Date",
+        "normalize": "trim",
+        "source": "^[0-9]+$|^[*]+$"
+      },
+      "message": "Use digits, or * if unknown",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateDOBYYYY",
+            "fnHash": "6b84e9596c24d3e399ef30a6fca46e1c561be8cc5fb403930ff55aebbe2e18a4",
+            "object": "val"
+          },
+          {
+            "fn": "validateFormat",
+            "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+            "object": "util"
+          },
+          {
+            "fn": "isStars",
+            "fnHash": "2e7484679da3af25d6d68c1d8840a2b9aadbe38bd8d793f02c93f85a077fa702",
+            "object": "util"
+          },
+          {
+            "fn": "validateField",
+            "fnHash": "d89e7dd61d25d1d3b544c329283ad9c69a4efc656e30622c0455490ddbf39aab",
+            "object": "util"
+          },
+          {
+            "fn": "validateGenderSection",
+            "fnHash": "8fdd06697cfda6988c7ba6d018772dfe4f7427c41db490ab2b6473889743e801",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "6b84e9596c24d3e399ef30a6fca46e1c561be8cc5fb403930ff55aebbe2e18a4",
+        "sourceEvent": "variables:val",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "format",
+      "scriptHash": "6b84e9596c24d3e399ef30a6fca46e1c561be8cc5fb403930ff55aebbe2e18a4",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.DOBYear",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:val#validateDOBYYYY",
+      "id": "val#validateDOBYYYY/year-range",
+      "implementation": {
+        "alsoAllow": "^\\*{1,4}$",
+        "kind": "range",
+        "max": {
+          "today": "year"
+        },
+        "min": {
+          "literal": "1900"
+        },
+        "numeric": true
+      },
+      "message": "Year must be between 1900 and this year, or * to **** if unknown",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateDOBYYYY",
+            "fnHash": "6b84e9596c24d3e399ef30a6fca46e1c561be8cc5fb403930ff55aebbe2e18a4",
+            "object": "val"
+          },
+          {
+            "fn": "validateFormat",
+            "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+            "object": "util"
+          },
+          {
+            "fn": "isStars",
+            "fnHash": "2e7484679da3af25d6d68c1d8840a2b9aadbe38bd8d793f02c93f85a077fa702",
+            "object": "util"
+          },
+          {
+            "fn": "validateField",
+            "fnHash": "d89e7dd61d25d1d3b544c329283ad9c69a4efc656e30622c0455490ddbf39aab",
+            "object": "util"
+          },
+          {
+            "fn": "validateGenderSection",
+            "fnHash": "8fdd06697cfda6988c7ba6d018772dfe4f7427c41db490ab2b6473889743e801",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "6b84e9596c24d3e399ef30a6fca46e1c561be8cc5fb403930ff55aebbe2e18a4",
+        "sourceEvent": "variables:val",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "range",
+      "scriptHash": "6b84e9596c24d3e399ef30a6fca46e1c561be8cc5fb403930ff55aebbe2e18a4",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.DOBYear",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:val#validateDOBMM",
+      "id": "val#validateDOBMM/month-format",
+      "implementation": {
+        "allowEmpty": true,
+        "flags": "",
+        "kind": "pattern",
+        "name": "util.validateFormat#Date",
+        "normalize": "trim",
+        "source": "^[0-9]+$|^[*]+$"
+      },
+      "message": "Use digits, or * if unknown",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateDOBMM",
+            "fnHash": "617663fe5f19b64c480ab3d91a7bd4aeabc6de3711a7a865bd54db09adb6c66d",
+            "object": "val"
+          },
+          {
+            "fn": "validateFormat",
+            "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+            "object": "util"
+          },
+          {
+            "fn": "isStars",
+            "fnHash": "2e7484679da3af25d6d68c1d8840a2b9aadbe38bd8d793f02c93f85a077fa702",
+            "object": "util"
+          },
+          {
+            "fn": "validateField",
+            "fnHash": "d89e7dd61d25d1d3b544c329283ad9c69a4efc656e30622c0455490ddbf39aab",
+            "object": "util"
+          },
+          {
+            "fn": "validateGenderSection",
+            "fnHash": "8fdd06697cfda6988c7ba6d018772dfe4f7427c41db490ab2b6473889743e801",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "617663fe5f19b64c480ab3d91a7bd4aeabc6de3711a7a865bd54db09adb6c66d",
+        "sourceEvent": "variables:val",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "format",
+      "scriptHash": "617663fe5f19b64c480ab3d91a7bd4aeabc6de3711a7a865bd54db09adb6c66d",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.DOBMonth",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:val#validateDOBMM",
+      "id": "val#validateDOBMM/month-range",
+      "implementation": {
+        "alsoAllow": "^\\*{1,4}$",
+        "kind": "range",
+        "max": {
+          "literal": "12"
+        },
+        "min": {
+          "literal": "1"
+        },
+        "numeric": true
+      },
+      "message": "Month must be 1 to 12, or * to **** if unknown",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateDOBMM",
+            "fnHash": "617663fe5f19b64c480ab3d91a7bd4aeabc6de3711a7a865bd54db09adb6c66d",
+            "object": "val"
+          },
+          {
+            "fn": "validateFormat",
+            "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+            "object": "util"
+          },
+          {
+            "fn": "isStars",
+            "fnHash": "2e7484679da3af25d6d68c1d8840a2b9aadbe38bd8d793f02c93f85a077fa702",
+            "object": "util"
+          },
+          {
+            "fn": "validateField",
+            "fnHash": "d89e7dd61d25d1d3b544c329283ad9c69a4efc656e30622c0455490ddbf39aab",
+            "object": "util"
+          },
+          {
+            "fn": "validateGenderSection",
+            "fnHash": "8fdd06697cfda6988c7ba6d018772dfe4f7427c41db490ab2b6473889743e801",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "617663fe5f19b64c480ab3d91a7bd4aeabc6de3711a7a865bd54db09adb6c66d",
+        "sourceEvent": "variables:val",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "range",
+      "scriptHash": "617663fe5f19b64c480ab3d91a7bd4aeabc6de3711a7a865bd54db09adb6c66d",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.DOBMonth",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:val#validateDOBDD",
+      "id": "val#validateDOBDD/day-format",
+      "implementation": {
+        "allowEmpty": true,
+        "flags": "",
+        "kind": "pattern",
+        "name": "util.validateFormat#Date",
+        "normalize": "trim",
+        "source": "^[0-9]+$|^[*]+$"
+      },
+      "message": "Use digits, or * if unknown",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateDOBDD",
+            "fnHash": "3a3af882a0c415a4bd11873798dc6f1ea8a45d0da7f05959f1305dd2996eb763",
+            "object": "val"
+          },
+          {
+            "fn": "validateFormat",
+            "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+            "object": "util"
+          },
+          {
+            "fn": "isStars",
+            "fnHash": "5c88ecc3232f6ed1ba06fce89aafb57da1918ccc022c59e5158677133665beda",
+            "object": "utilDates"
+          },
+          {
+            "fn": "validateDayRange",
+            "fnHash": "fcca3561c4ebf3bb93e44285ed2bfac676ec83356bf15b99c25eeee355e30780",
+            "object": "utilDates"
+          },
+          {
+            "fn": "validateGenderSection",
+            "fnHash": "8fdd06697cfda6988c7ba6d018772dfe4f7427c41db490ab2b6473889743e801",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "3a3af882a0c415a4bd11873798dc6f1ea8a45d0da7f05959f1305dd2996eb763",
+        "sourceEvent": "variables:val",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "format",
+      "scriptHash": "3a3af882a0c415a4bd11873798dc6f1ea8a45d0da7f05959f1305dd2996eb763",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.DOBDay",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:val#validateDOBDD",
+      "id": "val#validateDOBDD/day-of-month",
+      "implementation": {
+        "alsoAllow": "^(?:\\*|\\*\\*|\\*\\*\\*\\*|\\*\\*\\*\\*\\*)$",
+        "kind": "dayOfMonth",
+        "month": {
+          "field": "form1.Page1.PersonalDetails.DOBMonth"
+        },
+        "year": {
+          "field": "form1.Page1.PersonalDetails.DOBYear"
+        }
+      },
+      "message": "There is no such day in that month",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateDOBDD",
+            "fnHash": "3a3af882a0c415a4bd11873798dc6f1ea8a45d0da7f05959f1305dd2996eb763",
+            "object": "val"
+          },
+          {
+            "fn": "validateFormat",
+            "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+            "object": "util"
+          },
+          {
+            "fn": "isStars",
+            "fnHash": "5c88ecc3232f6ed1ba06fce89aafb57da1918ccc022c59e5158677133665beda",
+            "object": "utilDates"
+          },
+          {
+            "fn": "validateDayRange",
+            "fnHash": "fcca3561c4ebf3bb93e44285ed2bfac676ec83356bf15b99c25eeee355e30780",
+            "object": "utilDates"
+          },
+          {
+            "fn": "validateGenderSection",
+            "fnHash": "8fdd06697cfda6988c7ba6d018772dfe4f7427c41db490ab2b6473889743e801",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "3a3af882a0c415a4bd11873798dc6f1ea8a45d0da7f05959f1305dd2996eb763",
+        "sourceEvent": "variables:val",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "range",
+      "scriptHash": "3a3af882a0c415a4bd11873798dc6f1ea8a45d0da7f05959f1305dd2996eb763",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.DOBDay",
+      "status": "needs-review"
     },
     {
       "eventOrElement": "variables:util#validateFormat",

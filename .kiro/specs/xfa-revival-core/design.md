@@ -579,6 +579,9 @@ Changed 2026-11-30: a value that does not fit the **data** picture is not an err
 stores a value it cannot format with the bind picture unformatted, and IMM 5257 relies on that:
 the DOB month and day carry `num{99}` but the form's scripts accept `**` (unknown). Such values are
 written as entered; the translated script rules (e.g. DOB `range`) decide whether they are valid.
+The same holds for the edit picture. The only picture *check* is XFA's `formatTest`: the
+edit-normalised value must fit the **display** picture, with the severity of
+`<validate formatTest>` (XFA default `warning`, so it is shown but does not block download).
 
 ### 5.4 Fail-closed semantics
 

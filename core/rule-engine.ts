@@ -2,7 +2,7 @@
 // Pure and deterministic: no I/O, no clock reads, no randomness. Design §5.
 // Fail closed: a supported rule the engine cannot run throws instead of passing.
 import { matchPicture } from "./picture.ts";
-import type { Cond, Field, InteractionModel, PictureClause, Rule, RuleImpl, Severity } from "./schema.ts";
+import type { Cond, Field, InteractionModel, Operand, PictureClause, Rule, RuleImpl, Severity } from "./schema.ts";
 
 export type ValueMap = Record<string, string>;
 
@@ -147,11 +147,12 @@ export function evaluate(model: InteractionModel, input: ValueMap, opts: EngineO
       if (field.role === "derived") continue;
       if (impl.emptyValues.includes(value)) issue("required", `${field.caption} is required`);
     } else if (impl.kind === "picture") {
-      if (impl.role === "display" || field.role === "derived" || value === "") continue;
-      // A data picture applies to the value after the edit picture has normalised it.
+      // XFA formatTest: the (edit-normalised) value must fit the display picture. Edit and data
+      // pictures only convert; a value they cannot convert is kept as entered (design §5.3).
+      if (impl.role !== "display" || field.role === "derived" || value === "") continue;
       const edit = editPicture(model, r.somPath);
-      const candidate = impl.role === "data" && edit ? matchPicture(edit, value) : value;
-      if (candidate === null || matchPicture(impl.clause, candidate) === null) {
+      const candidate = (edit && matchPicture(edit, value)) ?? value;
+      if (matchPicture(impl.clause, candidate) === null) {
         issue("picture", `${field.caption}: this does not match the format the form expects`);
       }
     } else if (impl.kind === "pattern") {
@@ -159,6 +160,35 @@ export function evaluate(model: InteractionModel, input: ValueMap, opts: EngineO
       const v = impl.normalize === "trim" ? value : (values[r.somPath] ?? "");
       if (v === "" && impl.allowEmpty) continue; // emptiness is the required rule's business
       if (!new RegExp(impl.source, impl.flags).test(v)) issue("pattern", `${field.caption}: contains characters the form does not accept`);
+    } else if (impl.kind === "range") {
+      if (value === "" || field.role === "derived") continue;
+      if (impl.alsoAllow && new RegExp(impl.alsoAllow).test(value)) continue;
+      const n = /^\d+$/.test(value) ? Number(value) : NaN;
+      const bound = (o: Operand | undefined): number | null => {
+        if (!o) return null;
+        if ("literal" in o) return Number(o.literal);
+        if ("today" in o) {
+          if (o.today !== "year") throw new EngineError("unknown-rule", `rule ${r.id}: numeric range cannot use today's date`);
+          return opts.now.getFullYear();
+        }
+        const v = enabled.get(o.field) === false ? "" : (values[o.field] ?? "").trim();
+        return /^\d+$/.test(v) ? Number(v) : null;
+      };
+      const lo = bound(impl.min), hi = bound(impl.max);
+      if (Number.isNaN(n) || (lo !== null && n < lo) || (hi !== null && n > hi)) issue("range", `${field.caption}: out of range`);
+    } else if (impl.kind === "dayOfMonth") {
+      if (value === "" || field.role === "derived") continue;
+      if (impl.alsoAllow && new RegExp(impl.alsoAllow).test(value)) continue;
+      const read2 = (p: string) => (enabled.get(p) === false ? "" : (values[p] ?? "").trim());
+      const ys = read2(impl.year.field), ms = read2(impl.month.field);
+      // As utilDates.validateDayRange: unknown year → a non-leap year; unknown month → January.
+      const y = /^\d+$/.test(ys) ? Number(ys) : 2011;
+      const m = /^\d+$/.test(ms) ? Number(ms) : 1;
+      if (m < 1 || m > 12) continue; // the month's own range rule reports it
+      const d = /^\d+$/.test(value) ? Number(value) : NaN;
+      const leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+      const max = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+      if (Number.isNaN(d) || d < 1 || d > max) issue("dayOfMonth", `${field.caption}: there is no such day in that month`);
     } else if (impl.kind === "dateCompare") {
       const leftField = impl.left.field;
       if (enabled.get(leftField) === false) continue;
@@ -184,7 +214,7 @@ export function evaluate(model: InteractionModel, input: ValueMap, opts: EngineO
   return { values, issues, skipped, fieldState };
 }
 
-const IMPLEMENTED = new Set(["required", "picture", "pattern", "enabledIf", "requiredIf", "dateCompare", "splitDate"]);
+const IMPLEMENTED = new Set(["required", "picture", "pattern", "range", "dayOfMonth", "enabledIf", "requiredIf", "dateCompare", "splitDate"]);
 
 function test(c: Cond, read: (path: string) => string): boolean {
   switch (c.op) {

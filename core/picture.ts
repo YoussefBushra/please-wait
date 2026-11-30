@@ -96,21 +96,21 @@ function pictureOf(rules: Rule[], role: "edit" | "data"): PictureClause | undefi
 }
 
 /** What goes into the datasets for one field: edit picture normalises, data picture formats.
- *  null means the value does not fit (the caller must not write it). Values with no picture
+ *  Values no picture can convert are returned as entered (XFA stores them unformatted). Values with no picture
  *  rules pass through unchanged. `rules` are the field's rules (any kinds). */
-export function dataValue(rules: Rule[], value: string): string | null {
+export function dataValue(rules: Rule[], value: string): string {
   const edit = pictureOf(rules, "edit");
   const data = pictureOf(rules, "data");
   if (!edit && !data) return value;
   let canonical = value;
   if (edit) {
-    const c = matchPicture(edit, value);
-    if (c === null) return null;
-    canonical = c;
+    // Not parseable with the edit picture: XFA keeps the value as entered.
+    canonical = matchPicture(edit, value) ?? value;
   }
   if (data) {
+    // Not formattable with the bind picture: stored as entered (design §5.3).
     const c = matchPicture(data, canonical);
-    return c === null ? null : formatPicture(data, c);
+    return c === null ? canonical : formatPicture(data, c);
   }
   return canonical;
 }

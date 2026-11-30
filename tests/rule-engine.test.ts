@@ -83,7 +83,7 @@ test("a rule on an unknown owner throws EngineError(unknown-rule)", () => {
 test("a supported rule kind the engine cannot run yet fails closed", () => {
   const m = clone();
   const r = m.rules.find((x) => x.status === "supported")!;
-  r.implementation = { kind: "range", numeric: true };
+  r.implementation = { kind: "clearIf", when: { op: "empty", field: r.somPath }, target: r.somPath };
   assert.throws(() => evaluate(m, {}, opts), (e) => e instanceof EngineError && e.code === "unimplemented-rule");
 });
 

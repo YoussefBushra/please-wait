@@ -298,7 +298,7 @@ before 2.3–2.6.
   - _Design: §4.3, §4.5, §10_
   - _Test: `tests/reviewed.test.ts`_
 
-- [ ] **2.6** DOB: `validateDOBYYYY` / `MM` / `DD` (called from `validateForm.validateGenderSection`)
+- [x] **2.6** DOB: `validateDOBYYYY` / `MM` / `DD` (called from `validateForm.validateGenderSection`)
   → `pattern` (util.validateFormat "Date"), `range` (year 1900..this year, month 1..12, stars
   `*`, `**`, `****`, `*****` allowed as in `isStars`), `dayOfMonth` (utilDates.validateDayRange);
   engine gets `range` and `dayOfMonth`; data-picture mismatch is no longer an error (design §5.3).

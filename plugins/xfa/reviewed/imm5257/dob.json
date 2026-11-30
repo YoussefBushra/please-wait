@@ -1,0 +1,386 @@
+{
+  "source": {
+    "somPath": "form1",
+    "event": "variables",
+    "script": "val",
+    "scriptHash": "a25b00be6e0946126064f4d87df9ccc05723e3fb509186bb7d509c4564f3daee"
+  },
+  "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+  "method": "agent-assisted",
+  "reviewed": null,
+  "entries": [
+    {
+      "fn": "validateDOBYYYY",
+      "fnHash": "6b84e9596c24d3e399ef30a6fca46e1c561be8cc5fb403930ff55aebbe2e18a4",
+      "citation": "result[0] = util.validateField(\"DOBYear\", oYYYY.rawValue);",
+      "alsoFunctions": [
+        {
+          "script": "util",
+          "fn": "validateFormat",
+          "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+          "citation": "case \"Date\": //for date numeric and *"
+        },
+        {
+          "script": "util",
+          "fn": "isStars",
+          "fnHash": "2e7484679da3af25d6d68c1d8840a2b9aadbe38bd8d793f02c93f85a077fa702",
+          "citation": "var starsRegEx = /^\\*{1,4}$/;"
+        },
+        {
+          "script": "util",
+          "fn": "validateField",
+          "fnHash": "d89e7dd61d25d1d3b544c329283ad9c69a4efc656e30622c0455490ddbf39aab",
+          "citation": "if (numValue >= 1900 && numValue <= dteToday.getFullYear())"
+        },
+        {
+          "script": "validateForm",
+          "fn": "validateGenderSection",
+          "fnHash": "8fdd06697cfda6988c7ba6d018772dfe4f7427c41db490ab2b6473889743e801",
+          "citation": "val.validateDOBYYYY("
+        }
+      ],
+      "rules": [
+        {
+          "id": "year-format",
+          "owner": "form1.Page1.PersonalDetails.DOBYear",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Use digits, or * if unknown",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[0-9]+$|^[*]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#Date"
+          }
+        },
+        {
+          "id": "year-range",
+          "owner": "form1.Page1.PersonalDetails.DOBYear",
+          "ruleType": "range",
+          "severity": "error",
+          "message": "Year must be between 1900 and this year, or * to **** if unknown",
+          "impl": {
+            "kind": "range",
+            "min": {
+              "literal": "1900"
+            },
+            "max": {
+              "today": "year"
+            },
+            "numeric": true,
+            "alsoAllow": "^\\*{1,4}$"
+          }
+        }
+      ],
+      "ignored": [
+        "color.mark* and xfa.host.messageBox: UI; the app shows its own inline message",
+        "oAge.rawValue = null: Age is derived and is not written by the app"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.DOBYear": "1990"
+          },
+          "expect": {
+            "noIssues": [
+              "year-format",
+              "year-range"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.DOBYear": "****"
+          },
+          "expect": {
+            "noIssues": [
+              "year-format",
+              "year-range"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.DOBYear": "1899"
+          },
+          "expect": {
+            "issues": [
+              "year-range"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.DOBYear": "2027"
+          },
+          "expect": {
+            "issues": [
+              "year-range"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.DOBYear": "19a0"
+          },
+          "expect": {
+            "issues": [
+              "year-format"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fn": "validateDOBMM",
+      "fnHash": "617663fe5f19b64c480ab3d91a7bd4aeabc6de3711a7a865bd54db09adb6c66d",
+      "citation": "result[0] = util.validateField(\"Month\", oMM.rawValue);",
+      "alsoFunctions": [
+        {
+          "script": "util",
+          "fn": "validateFormat",
+          "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+          "citation": "case \"Date\": //for date numeric and *"
+        },
+        {
+          "script": "util",
+          "fn": "isStars",
+          "fnHash": "2e7484679da3af25d6d68c1d8840a2b9aadbe38bd8d793f02c93f85a077fa702",
+          "citation": "var starsRegEx = /^\\*{1,4}$/;"
+        },
+        {
+          "script": "util",
+          "fn": "validateField",
+          "fnHash": "d89e7dd61d25d1d3b544c329283ad9c69a4efc656e30622c0455490ddbf39aab",
+          "citation": "if (numValue <= 12 && numValue >= 1)"
+        },
+        {
+          "script": "validateForm",
+          "fn": "validateGenderSection",
+          "fnHash": "8fdd06697cfda6988c7ba6d018772dfe4f7427c41db490ab2b6473889743e801",
+          "citation": "val.validateDOBMM("
+        }
+      ],
+      "rules": [
+        {
+          "id": "month-format",
+          "owner": "form1.Page1.PersonalDetails.DOBMonth",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Use digits, or * if unknown",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[0-9]+$|^[*]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#Date"
+          }
+        },
+        {
+          "id": "month-range",
+          "owner": "form1.Page1.PersonalDetails.DOBMonth",
+          "ruleType": "range",
+          "severity": "error",
+          "message": "Month must be 1 to 12, or * to **** if unknown",
+          "impl": {
+            "kind": "range",
+            "min": {
+              "literal": "1"
+            },
+            "max": {
+              "literal": "12"
+            },
+            "numeric": true,
+            "alsoAllow": "^\\*{1,4}$"
+          }
+        }
+      ],
+      "ignored": [
+        "color.mark* and xfa.host.messageBox: UI; the app shows its own inline message",
+        "oAge.rawValue = null: Age is derived and is not written by the app",
+        "a leading '-' clears the month in the original; the app's numeric format check rejects it instead"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.DOBMonth": "7"
+          },
+          "expect": {
+            "noIssues": [
+              "month-format",
+              "month-range"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.DOBMonth": "**"
+          },
+          "expect": {
+            "noIssues": [
+              "month-format",
+              "month-range"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.DOBMonth": "13"
+          },
+          "expect": {
+            "issues": [
+              "month-range"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.DOBMonth": "*****"
+          },
+          "expect": {
+            "issues": [
+              "month-range"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fn": "validateDOBDD",
+      "fnHash": "3a3af882a0c415a4bd11873798dc6f1ea8a45d0da7f05959f1305dd2996eb763",
+      "citation": "result = utilDates.validateDayRange(oYYYY.rawValue, oMM.rawValue, oDD.rawValue);",
+      "alsoFunctions": [
+        {
+          "script": "util",
+          "fn": "validateFormat",
+          "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+          "citation": "case \"Date\": //for date numeric and *"
+        },
+        {
+          "script": "utilDates",
+          "fn": "isStars",
+          "fnHash": "5c88ecc3232f6ed1ba06fce89aafb57da1918ccc022c59e5158677133665beda",
+          "citation": "sNum == \"*\" || sNum == \"**\" || sNum == \"****\" ||sNum == \"*****\""
+        },
+        {
+          "script": "utilDates",
+          "fn": "validateDayRange",
+          "fnHash": "fcca3561c4ebf3bb93e44285ed2bfac676ec83356bf15b99c25eeee355e30780",
+          "citation": "numYr = \"2011\";  //use a non leap-year year."
+        },
+        {
+          "script": "validateForm",
+          "fn": "validateGenderSection",
+          "fnHash": "8fdd06697cfda6988c7ba6d018772dfe4f7427c41db490ab2b6473889743e801",
+          "citation": "val.validateDOBDD("
+        }
+      ],
+      "translationNote": "validateDayRange switches on the month text (\"1\"…\"12\"); a zero-padded month such as \"02\" falls to its default branch and is not checked. The app compares the month as a number, so 02 is checked like 2. This is stricter than the original only for impossible dates.",
+      "rules": [
+        {
+          "id": "day-format",
+          "owner": "form1.Page1.PersonalDetails.DOBDay",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Use digits, or * if unknown",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[0-9]+$|^[*]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#Date"
+          }
+        },
+        {
+          "id": "day-of-month",
+          "owner": "form1.Page1.PersonalDetails.DOBDay",
+          "ruleType": "range",
+          "severity": "error",
+          "message": "There is no such day in that month",
+          "impl": {
+            "kind": "dayOfMonth",
+            "year": {
+              "field": "form1.Page1.PersonalDetails.DOBYear"
+            },
+            "month": {
+              "field": "form1.Page1.PersonalDetails.DOBMonth"
+            },
+            "alsoAllow": "^(?:\\*|\\*\\*|\\*\\*\\*\\*|\\*\\*\\*\\*\\*)$"
+          }
+        }
+      ],
+      "ignored": [
+        "color.mark* and xfa.host.messageBox: UI; the app shows its own inline message",
+        "oAge.rawValue = null: Age is derived and is not written by the app",
+        "checkDOBAsWhole (whole date not after today, utilDates.validateDateOfBirth, Age): not translated yet"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.DOBYear": "2024",
+            "form1.Page1.PersonalDetails.DOBMonth": "2",
+            "form1.Page1.PersonalDetails.DOBDay": "29"
+          },
+          "expect": {
+            "noIssues": [
+              "day-of-month"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.DOBYear": "2026",
+            "form1.Page1.PersonalDetails.DOBMonth": "2",
+            "form1.Page1.PersonalDetails.DOBDay": "29"
+          },
+          "expect": {
+            "issues": [
+              "day-of-month"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.DOBYear": "2026",
+            "form1.Page1.PersonalDetails.DOBMonth": "04",
+            "form1.Page1.PersonalDetails.DOBDay": "31"
+          },
+          "expect": {
+            "issues": [
+              "day-of-month"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.DOBYear": "****",
+            "form1.Page1.PersonalDetails.DOBMonth": "**",
+            "form1.Page1.PersonalDetails.DOBDay": "31"
+          },
+          "expect": {
+            "noIssues": [
+              "day-of-month"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.DOBYear": "1990",
+            "form1.Page1.PersonalDetails.DOBMonth": "2",
+            "form1.Page1.PersonalDetails.DOBDay": "**"
+          },
+          "expect": {
+            "noIssues": [
+              "day-of-month",
+              "day-format"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

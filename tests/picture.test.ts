@@ -89,7 +89,7 @@ test("dataValue: pads the month, normalises the date", () => {
   const rules = (p: string) => model.rules.filter((r) => r.somPath === p && r.implementation?.kind === "picture");
   assert.equal(dataValue(rules(MONTH), "1"), "01");
   assert.equal(dataValue(rules(FROM), "20261121"), "2026-11-21");
-  assert.equal(dataValue(rules(MONTH), "x"), null);
+  assert.equal(dataValue(rules(MONTH), "x"), "x"); // not convertible: stored as entered
 });
 
 test("prepare writes the padded month into the datasets", async () => {
