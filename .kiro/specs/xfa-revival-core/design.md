@@ -825,7 +825,7 @@ covered (gap named), ✗ open.
 | 2.5 | §4.3 formcalc | 2.8 | none (no FormCalc on page 1) | ✗ |
 | 2.6 | §5.3 | 2.2 | `picture` incl. round-trip property | ✓ |
 | 2.7 | §3 `RuleStatus` | 1.6 | `schema`, `parseModel` | ✓ |
-| 2.8 | §4.7 | 3.3 | none; `dependencies` is `{}` | ✗ |
+| 2.8 | §4.7 | 3.3 | `dependencies` (PCRIndicator → PreviousCOR rows, dates → hidden parts) | ◐ untranslated scripts add no edges |
 | 3.1–3.5 | §3 | 1.2, 1.7, 1.8 | `schema`, `map-cli` (output passes `parseModel`), `verify-model` (P3.2) | ✓ |
 | 4.1–4.3 | §7 (`verifyFill`) | — | `fill`, `prepare` | ✓ |
 | 4.4 | §7 revisions | 3.7 | `fill` "second fill keeps both revisions valid" | ◐ no `revisions()` API |

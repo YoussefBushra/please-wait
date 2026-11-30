@@ -36,3 +36,4 @@ One dated line per meaningful event: what was asked, what was produced, what was
 - 2026-11-30: User (youssefbushra) approved format-checks.json and dob.json; model regenerated (109 supported, 59 unsupported), verify --model PASS. Headless check: bad UCI, name, month and city each show an inline error and block download. Prepare XML-escaping test moved to the Other text field, since names now reject & and <.
 - 2026-11-30: Adobe check 3 (docs/adobe-check.md): with 109 rules active, Validate reports only the page-2 question 11; page 1 clean.
 - 2026-11-30: Task 2.11 code: dob-whole-and-duplicate-name.json (6 rules: whole DOB not after today with star handling, 4 forbidden star combinations, alias ≠ real name); engine/schema gained forbidIf, datePartsCompare, matches; notEqualFields defined. Needs review.
+- 2026-11-30: Task 3.3 done: dependency graph built from translated rules only (untranslated scripts add no edges; design §4.7 asked for those too, not done).

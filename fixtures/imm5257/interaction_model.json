@@ -8,7 +8,139 @@
     "form1.Page1.PersonalDetails.SameAsCORIndicator.Yes",
     "form1.Page1.OfficeUseOnly"
   ],
-  "dependencies": {},
+  "dependencies": {
+    "form1.Page1.MaritalStatus.SectionA.DateOfMarriage": [
+      "form1.Page1.MaritalStatus.SectionA.MarriageDate.FromDD",
+      "form1.Page1.MaritalStatus.SectionA.MarriageDate.FromMM",
+      "form1.Page1.MaritalStatus.SectionA.MarriageDate.FromYr"
+    ],
+    "form1.Page1.MaritalStatus.SectionA.MaritalStatus": [
+      "form1.Page1.MaritalStatus.SectionA.DateOfMarriage",
+      "form1.Page1.MaritalStatus.SectionA.FamilyName",
+      "form1.Page1.MaritalStatus.SectionA.GivenName"
+    ],
+    "form1.Page1.PersonalDetails.AliasName.AliasGivenName": [
+      "form1.Page1.PersonalDetails.AliasName.AliasFamilyName"
+    ],
+    "form1.Page1.PersonalDetails.AliasName.AliasNameIndicator.AliasNameIndicator": [
+      "form1.Page1.PersonalDetails.AliasName.AliasFamilyName",
+      "form1.Page1.PersonalDetails.AliasName.AliasGivenName"
+    ],
+    "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate": [
+      "form1.Page1.PersonalDetails.CWADates.FromDD",
+      "form1.Page1.PersonalDetails.CWADates.FromMM",
+      "form1.Page1.PersonalDetails.CWADates.FromYr"
+    ],
+    "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Status": [
+      "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate",
+      "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Other",
+      "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate"
+    ],
+    "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate": [
+      "form1.Page1.PersonalDetails.CWADates.ToDD",
+      "form1.Page1.PersonalDetails.CWADates.ToMM",
+      "form1.Page1.PersonalDetails.CWADates.ToYr"
+    ],
+    "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate": [
+      "form1.Page1.PersonalDetails.CORDates.FromDD",
+      "form1.Page1.PersonalDetails.CORDates.FromMM",
+      "form1.Page1.PersonalDetails.CORDates.FromYr"
+    ],
+    "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status": [
+      "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate",
+      "form1.Page1.PersonalDetails.CurrentCOR.Row2.Other",
+      "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate"
+    ],
+    "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate": [
+      "form1.Page1.PersonalDetails.CORDates.ToDD",
+      "form1.Page1.PersonalDetails.CORDates.ToMM",
+      "form1.Page1.PersonalDetails.CORDates.ToYr"
+    ],
+    "form1.Page1.PersonalDetails.DOBDay": [
+      "form1.Page1.PersonalDetails.DOBYear"
+    ],
+    "form1.Page1.PersonalDetails.DOBMonth": [
+      "form1.Page1.PersonalDetails.DOBDay",
+      "form1.Page1.PersonalDetails.DOBYear"
+    ],
+    "form1.Page1.PersonalDetails.DOBYear": [
+      "form1.Page1.PersonalDetails.DOBDay"
+    ],
+    "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate": [
+      "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.FromDD",
+      "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.FromMM",
+      "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.FromYr",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate"
+    ],
+    "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Status": [
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Other",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate"
+    ],
+    "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate": [
+      "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.ToDD",
+      "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.ToMM",
+      "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.ToYr"
+    ],
+    "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Country": [
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate"
+    ],
+    "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate": [
+      "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.FromDD",
+      "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.FromMM",
+      "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.FromYr",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Country",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate"
+    ],
+    "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Other": [
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Country",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate"
+    ],
+    "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status": [
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Country",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Other",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate"
+    ],
+    "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate": [
+      "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.ToDD",
+      "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.ToMM",
+      "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.ToYr",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Country",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status"
+    ],
+    "form1.Page1.PersonalDetails.Name.FamilyName": [
+      "form1.Page1.PersonalDetails.AliasName.AliasFamilyName"
+    ],
+    "form1.Page1.PersonalDetails.Name.GivenName": [
+      "form1.Page1.PersonalDetails.AliasName.AliasFamilyName"
+    ],
+    "form1.Page1.PersonalDetails.PCRIndicator": [
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Country",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Other",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Status",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Country",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Other",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
+      "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate"
+    ],
+    "form1.Page1.PersonalDetails.SameAsCORIndicator": [
+      "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Country",
+      "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate",
+      "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Other",
+      "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Status",
+      "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate"
+    ]
+  },
   "fields": [
     {
       "caption": "console",

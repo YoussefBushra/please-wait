@@ -399,7 +399,7 @@ before 2.3–2.6.
   - _Design: §4.5_
   - _Test: `tests/reviewed.test.ts`_
 
-- [ ] **3.3** Dependency graph `dependencies` + tests (PCRIndicator → PreviousCOR row fields)
+- [x] **3.3** Dependency graph `dependencies` + tests (PCRIndicator → PreviousCOR row fields)
   - _Requirements: 2.8, 3.4_
   - _Design: §4.7_
   - _Test: `tests/map-deps.test.ts`_

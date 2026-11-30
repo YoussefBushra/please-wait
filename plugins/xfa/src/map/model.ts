@@ -3,6 +3,7 @@ import { sha256Hex } from "../../../../core/provenance.ts";
 import { SCHEMA_VERSION, type InteractionModel } from "../../../../core/schema.ts";
 import { PdfDocument } from "../pdf/document.ts";
 import { findPacket, packetText } from "../xfa.ts";
+import { buildDependencies } from "./dependencies.ts";
 import { extractFields } from "./fields.ts";
 import { parseXml } from "../datasets.ts";
 import { bindReviewed, type ReviewedFile } from "./reviewed.ts";
@@ -55,7 +56,7 @@ export async function buildModel(pdf: Uint8Array, opts: MapOptions): Promise<Int
     fields,
     rules,
     inert,
-    dependencies: {},
+    dependencies: buildDependencies({ rules }),
     sections,
     overrides: [],
     containers,
