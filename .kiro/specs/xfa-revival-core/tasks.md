@@ -285,7 +285,7 @@ before 2.3–2.6.
   - _Design: §4.3_
   - _Test: `tests/map-library.test.ts`_
 
-- [ ] **2.5** Reviewed format checks (agent-assisted, each with ≥ 2 cases) in
+- [x] **2.5** Reviewed format checks (agent-assisted, each with ≥ 2 cases) in
   `plugins/xfa/reviewed/imm5257/format-checks.json`: `util.validateFormat` cases Name, POB, Digits
   and the default (Open Text), bound to the fields that `val.validateName` / `validatePOBText` /
   `validateUCI` / `validateOpenText` are called on from `validateForm` (`alsoFunctions` hashes);
