@@ -9779,6 +9779,11 @@
             "object": "validateForm"
           }
         ],
+        "reviewed": {
+          "at": "2026-11-30",
+          "by": "youssefbushra",
+          "file": "plugins/xfa/reviewed/imm5257/dob.json"
+        },
         "scriptHash": "6b84e9596c24d3e399ef30a6fca46e1c561be8cc5fb403930ff55aebbe2e18a4",
         "sourceEvent": "variables:val",
         "sourceKind": "script",
@@ -9786,12 +9791,11 @@
         "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
         "translationMethod": "agent-assisted"
       },
-      "reason": "translation not yet reviewed by a person",
       "ruleType": "format",
       "scriptHash": "6b84e9596c24d3e399ef30a6fca46e1c561be8cc5fb403930ff55aebbe2e18a4",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.DOBYear",
-      "status": "needs-review"
+      "status": "supported"
     },
     {
       "eventOrElement": "variables:val#validateDOBYYYY",
@@ -9837,6 +9841,11 @@
             "object": "validateForm"
           }
         ],
+        "reviewed": {
+          "at": "2026-11-30",
+          "by": "youssefbushra",
+          "file": "plugins/xfa/reviewed/imm5257/dob.json"
+        },
         "scriptHash": "6b84e9596c24d3e399ef30a6fca46e1c561be8cc5fb403930ff55aebbe2e18a4",
         "sourceEvent": "variables:val",
         "sourceKind": "script",
@@ -9844,12 +9853,11 @@
         "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
         "translationMethod": "agent-assisted"
       },
-      "reason": "translation not yet reviewed by a person",
       "ruleType": "range",
       "scriptHash": "6b84e9596c24d3e399ef30a6fca46e1c561be8cc5fb403930ff55aebbe2e18a4",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.DOBYear",
-      "status": "needs-review"
+      "status": "supported"
     },
     {
       "eventOrElement": "variables:val#validateDOBMM",
@@ -9892,6 +9900,11 @@
             "object": "validateForm"
           }
         ],
+        "reviewed": {
+          "at": "2026-11-30",
+          "by": "youssefbushra",
+          "file": "plugins/xfa/reviewed/imm5257/dob.json"
+        },
         "scriptHash": "617663fe5f19b64c480ab3d91a7bd4aeabc6de3711a7a865bd54db09adb6c66d",
         "sourceEvent": "variables:val",
         "sourceKind": "script",
@@ -9899,12 +9912,11 @@
         "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
         "translationMethod": "agent-assisted"
       },
-      "reason": "translation not yet reviewed by a person",
       "ruleType": "format",
       "scriptHash": "617663fe5f19b64c480ab3d91a7bd4aeabc6de3711a7a865bd54db09adb6c66d",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.DOBMonth",
-      "status": "needs-review"
+      "status": "supported"
     },
     {
       "eventOrElement": "variables:val#validateDOBMM",
@@ -9950,6 +9962,11 @@
             "object": "validateForm"
           }
         ],
+        "reviewed": {
+          "at": "2026-11-30",
+          "by": "youssefbushra",
+          "file": "plugins/xfa/reviewed/imm5257/dob.json"
+        },
         "scriptHash": "617663fe5f19b64c480ab3d91a7bd4aeabc6de3711a7a865bd54db09adb6c66d",
         "sourceEvent": "variables:val",
         "sourceKind": "script",
@@ -9957,12 +9974,11 @@
         "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
         "translationMethod": "agent-assisted"
       },
-      "reason": "translation not yet reviewed by a person",
       "ruleType": "range",
       "scriptHash": "617663fe5f19b64c480ab3d91a7bd4aeabc6de3711a7a865bd54db09adb6c66d",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.DOBMonth",
-      "status": "needs-review"
+      "status": "supported"
     },
     {
       "eventOrElement": "variables:val#validateDOBDD",
@@ -10005,6 +10021,11 @@
             "object": "validateForm"
           }
         ],
+        "reviewed": {
+          "at": "2026-11-30",
+          "by": "youssefbushra",
+          "file": "plugins/xfa/reviewed/imm5257/dob.json"
+        },
         "scriptHash": "3a3af882a0c415a4bd11873798dc6f1ea8a45d0da7f05959f1305dd2996eb763",
         "sourceEvent": "variables:val",
         "sourceKind": "script",
@@ -10012,12 +10033,11 @@
         "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
         "translationMethod": "agent-assisted"
       },
-      "reason": "translation not yet reviewed by a person",
       "ruleType": "format",
       "scriptHash": "3a3af882a0c415a4bd11873798dc6f1ea8a45d0da7f05959f1305dd2996eb763",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.DOBDay",
-      "status": "needs-review"
+      "status": "supported"
     },
     {
       "eventOrElement": "variables:val#validateDOBDD",
@@ -10062,6 +10082,11 @@
             "object": "validateForm"
           }
         ],
+        "reviewed": {
+          "at": "2026-11-30",
+          "by": "youssefbushra",
+          "file": "plugins/xfa/reviewed/imm5257/dob.json"
+        },
         "scriptHash": "3a3af882a0c415a4bd11873798dc6f1ea8a45d0da7f05959f1305dd2996eb763",
         "sourceEvent": "variables:val",
         "sourceKind": "script",
@@ -10069,12 +10094,11 @@
         "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
         "translationMethod": "agent-assisted"
       },
-      "reason": "translation not yet reviewed by a person",
       "ruleType": "range",
       "scriptHash": "3a3af882a0c415a4bd11873798dc6f1ea8a45d0da7f05959f1305dd2996eb763",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.DOBDay",
-      "status": "needs-review"
+      "status": "supported"
     },
     {
       "eventOrElement": "variables:util#validateFormat",
@@ -10112,6 +10136,11 @@
             "object": "validateForm"
           }
         ],
+        "reviewed": {
+          "at": "2026-11-30",
+          "by": "youssefbushra",
+          "file": "plugins/xfa/reviewed/imm5257/format-checks.json"
+        },
         "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
         "sourceEvent": "variables:util",
         "sourceKind": "script",
@@ -10119,12 +10148,11 @@
         "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
         "translationMethod": "agent-assisted"
       },
-      "reason": "translation not yet reviewed by a person",
       "ruleType": "format",
       "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.Name.FamilyName",
-      "status": "needs-review"
+      "status": "supported"
     },
     {
       "eventOrElement": "variables:util#validateFormat",
@@ -10162,6 +10190,11 @@
             "object": "validateForm"
           }
         ],
+        "reviewed": {
+          "at": "2026-11-30",
+          "by": "youssefbushra",
+          "file": "plugins/xfa/reviewed/imm5257/format-checks.json"
+        },
         "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
         "sourceEvent": "variables:util",
         "sourceKind": "script",
@@ -10169,12 +10202,11 @@
         "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
         "translationMethod": "agent-assisted"
       },
-      "reason": "translation not yet reviewed by a person",
       "ruleType": "format",
       "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.Name.GivenName",
-      "status": "needs-review"
+      "status": "supported"
     },
     {
       "eventOrElement": "variables:util#validateFormat",
@@ -10212,6 +10244,11 @@
             "object": "validateForm"
           }
         ],
+        "reviewed": {
+          "at": "2026-11-30",
+          "by": "youssefbushra",
+          "file": "plugins/xfa/reviewed/imm5257/format-checks.json"
+        },
         "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
         "sourceEvent": "variables:util",
         "sourceKind": "script",
@@ -10219,12 +10256,11 @@
         "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
         "translationMethod": "agent-assisted"
       },
-      "reason": "translation not yet reviewed by a person",
       "ruleType": "format",
       "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.AliasName.AliasFamilyName",
-      "status": "needs-review"
+      "status": "supported"
     },
     {
       "eventOrElement": "variables:util#validateFormat",
@@ -10262,6 +10298,11 @@
             "object": "validateForm"
           }
         ],
+        "reviewed": {
+          "at": "2026-11-30",
+          "by": "youssefbushra",
+          "file": "plugins/xfa/reviewed/imm5257/format-checks.json"
+        },
         "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
         "sourceEvent": "variables:util",
         "sourceKind": "script",
@@ -10269,12 +10310,11 @@
         "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
         "translationMethod": "agent-assisted"
       },
-      "reason": "translation not yet reviewed by a person",
       "ruleType": "format",
       "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.AliasName.AliasGivenName",
-      "status": "needs-review"
+      "status": "supported"
     },
     {
       "eventOrElement": "variables:util#validateFormat",
@@ -10312,6 +10352,11 @@
             "object": "validateForm"
           }
         ],
+        "reviewed": {
+          "at": "2026-11-30",
+          "by": "youssefbushra",
+          "file": "plugins/xfa/reviewed/imm5257/format-checks.json"
+        },
         "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
         "sourceEvent": "variables:util",
         "sourceKind": "script",
@@ -10319,12 +10364,11 @@
         "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
         "translationMethod": "agent-assisted"
       },
-      "reason": "translation not yet reviewed by a person",
       "ruleType": "format",
       "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
       "severity": "error",
       "somPath": "form1.Page1.MaritalStatus.SectionA.FamilyName",
-      "status": "needs-review"
+      "status": "supported"
     },
     {
       "eventOrElement": "variables:util#validateFormat",
@@ -10362,6 +10406,11 @@
             "object": "validateForm"
           }
         ],
+        "reviewed": {
+          "at": "2026-11-30",
+          "by": "youssefbushra",
+          "file": "plugins/xfa/reviewed/imm5257/format-checks.json"
+        },
         "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
         "sourceEvent": "variables:util",
         "sourceKind": "script",
@@ -10369,12 +10418,11 @@
         "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
         "translationMethod": "agent-assisted"
       },
-      "reason": "translation not yet reviewed by a person",
       "ruleType": "format",
       "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
       "severity": "error",
       "somPath": "form1.Page1.MaritalStatus.SectionA.GivenName",
-      "status": "needs-review"
+      "status": "supported"
     },
     {
       "eventOrElement": "variables:util#validateFormat",
@@ -10417,6 +10465,11 @@
             "object": "validateForm"
           }
         ],
+        "reviewed": {
+          "at": "2026-11-30",
+          "by": "youssefbushra",
+          "file": "plugins/xfa/reviewed/imm5257/format-checks.json"
+        },
         "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
         "sourceEvent": "variables:util",
         "sourceKind": "script",
@@ -10424,12 +10477,11 @@
         "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
         "translationMethod": "agent-assisted"
       },
-      "reason": "translation not yet reviewed by a person",
       "ruleType": "format",
       "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.CurrentCOR.Row2.Other",
-      "status": "needs-review"
+      "status": "supported"
     },
     {
       "eventOrElement": "variables:util#validateFormat",
@@ -10472,6 +10524,11 @@
             "object": "validateForm"
           }
         ],
+        "reviewed": {
+          "at": "2026-11-30",
+          "by": "youssefbushra",
+          "file": "plugins/xfa/reviewed/imm5257/format-checks.json"
+        },
         "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
         "sourceEvent": "variables:util",
         "sourceKind": "script",
@@ -10479,12 +10536,11 @@
         "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
         "translationMethod": "agent-assisted"
       },
-      "reason": "translation not yet reviewed by a person",
       "ruleType": "format",
       "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Other",
-      "status": "needs-review"
+      "status": "supported"
     },
     {
       "eventOrElement": "variables:util#validateFormat",
@@ -10527,6 +10583,11 @@
             "object": "validateForm"
           }
         ],
+        "reviewed": {
+          "at": "2026-11-30",
+          "by": "youssefbushra",
+          "file": "plugins/xfa/reviewed/imm5257/format-checks.json"
+        },
         "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
         "sourceEvent": "variables:util",
         "sourceKind": "script",
@@ -10534,12 +10595,11 @@
         "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
         "translationMethod": "agent-assisted"
       },
-      "reason": "translation not yet reviewed by a person",
       "ruleType": "format",
       "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Other",
-      "status": "needs-review"
+      "status": "supported"
     },
     {
       "eventOrElement": "variables:util#validateFormat",
@@ -10582,6 +10642,11 @@
             "object": "validateForm"
           }
         ],
+        "reviewed": {
+          "at": "2026-11-30",
+          "by": "youssefbushra",
+          "file": "plugins/xfa/reviewed/imm5257/format-checks.json"
+        },
         "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
         "sourceEvent": "variables:util",
         "sourceKind": "script",
@@ -10589,12 +10654,11 @@
         "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
         "translationMethod": "agent-assisted"
       },
-      "reason": "translation not yet reviewed by a person",
       "ruleType": "format",
       "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Other",
-      "status": "needs-review"
+      "status": "supported"
     },
     {
       "eventOrElement": "variables:util#validateFormat",
@@ -10627,6 +10691,11 @@
             "object": "validateForm"
           }
         ],
+        "reviewed": {
+          "at": "2026-11-30",
+          "by": "youssefbushra",
+          "file": "plugins/xfa/reviewed/imm5257/format-checks.json"
+        },
         "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
         "sourceEvent": "variables:util",
         "sourceKind": "script",
@@ -10634,12 +10703,11 @@
         "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
         "translationMethod": "agent-assisted"
       },
-      "reason": "translation not yet reviewed by a person",
       "ruleType": "format",
       "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.PlaceBirthCity",
-      "status": "needs-review"
+      "status": "supported"
     },
     {
       "eventOrElement": "variables:util#validateFormat",
@@ -10672,6 +10740,11 @@
             "object": "validateForm"
           }
         ],
+        "reviewed": {
+          "at": "2026-11-30",
+          "by": "youssefbushra",
+          "file": "plugins/xfa/reviewed/imm5257/format-checks.json"
+        },
         "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
         "sourceEvent": "variables:util",
         "sourceKind": "script",
@@ -10679,12 +10752,11 @@
         "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
         "translationMethod": "agent-assisted"
       },
-      "reason": "translation not yet reviewed by a person",
       "ruleType": "format",
       "scriptHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
       "severity": "error",
       "somPath": "form1.Page1.PersonalDetails.UCIClientID",
-      "status": "needs-review"
+      "status": "supported"
     },
     {
       "eventOrElement": "variables:validateForm#validateNames",

@@ -57,9 +57,13 @@ test("a remaining error issue → throws", async () => {
 });
 
 test("characters XML cannot hold are rejected, & and < are escaped (R8.3)", async () => {
-  await assert.rejects(prepareXfa(ORIGINAL, model, { ...VALUES, [FAMILY]: "A\u0001B" }, { now: NOW }));
-  const out = await prepareXfa(ORIGINAL, model, { ...VALUES, [FAMILY]: "NEFERTARI & <SONS>" }, { now: NOW });
+  // The "Other" status text accepts & and < under the form's own Open Text rule (status 06).
+  const P = "form1.Page1.PersonalDetails.CurrentCOR.Row2.";
+  const other = { ...VALUES, [P + "Status"]: "06" };
+  await assert.rejects(prepareXfa(ORIGINAL, model, { ...other, [P + "Other"]: "A\u0001B" }, { now: NOW }));
+  const out = await prepareXfa(ORIGINAL, model, { ...other, [P + "Other"]: "NEFERTARI & <SONS>" }, { now: NOW });
   assert.ok(out.checks.every((c) => c.ok));
+  assert.ok(out.checks.some((c) => c.name.endsWith("/Other") && c.detail === JSON.stringify("NEFERTARI & <SONS>")));
 });
 
 test("no network during export (P8.1)", async () => {
