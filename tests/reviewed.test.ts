@@ -8,7 +8,7 @@ import { evaluate } from "../core/rule-engine.ts";
 import { parseModel, type InteractionModel } from "../core/schema.ts";
 import { parseXml } from "../plugins/xfa/src/datasets.ts";
 import { cutFunction } from "../plugins/xfa/src/map/js-tokens.ts";
-import { bindReviewed, type ReviewedFile } from "../plugins/xfa/src/map/reviewed.ts";
+import { bindReviewed, casesDate, type ReviewedFile } from "../plugins/xfa/src/map/reviewed.ts";
 
 const DIR = "plugins/xfa/reviewed/imm5257";
 const FILES = readdirSync(DIR).filter((n) => n.endsWith(".json")).sort().map((n) => `${DIR}/${n}`);
@@ -45,7 +45,7 @@ for (const file of FILES) {
       m.rules.push(...rules.map((r) => ({ ...r, status: "supported" as const })));
       const id = (local: string) => `${d.source.script}#${entry.fn}/${local}`;
       for (const [n, c] of entry.cases.entries()) {
-        const ev = evaluate(m, c.values, opts);
+        const ev = evaluate(m, c.values, { now: casesDate(d) });
         const ids = new Set(ev.issues.map((i) => i.ruleId));
         const where = `entry ${k} case ${n}`;
         for (const [f, on] of Object.entries(c.expect.enabled ?? {})) assert.equal(ev.fieldState[f]?.enabled, on, `${where}: enabled ${f}`);

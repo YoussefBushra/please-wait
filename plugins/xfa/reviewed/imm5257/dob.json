@@ -1,4 +1,5 @@
 {
+  "casesAsOf": "2026-11-30",
   "source": {
     "somPath": "form1",
     "event": "variables",
@@ -281,7 +282,7 @@
           "citation": "val.validateDOBDD("
         }
       ],
-      "translationNote": "validateDayRange switches on the month text (\"1\"\u2026\"12\"); a zero-padded month such as \"02\" falls to its default branch and is not checked. The app compares the month as a number, so 02 is checked like 2. This is stricter than the original only for impossible dates.",
+      "translationNote": "validateDayRange switches on the month text (\"1\"…\"12\"); a zero-padded month such as \"02\" falls to its default branch and is not checked. The app compares the month as a number, so 02 is checked like 2. This is stricter than the original only for impossible dates.",
       "rules": [
         {
           "id": "day-format",

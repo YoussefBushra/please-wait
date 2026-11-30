@@ -43,6 +43,9 @@ export interface ReviewedEntry {
 }
 
 export interface ReviewedFile {
+  /** Calendar date (YYYY-MM-DD) the test cases are written for; "today" in date rules means this
+   *  day when the cases run, so the cases do not change meaning as time passes. */
+  casesAsOf?: string;
   source: { somPath: string; event: string; script: string; scriptHash: string };
   translatedBy: string;
   method: "agent-assisted" | "manual";
@@ -163,7 +166,7 @@ export async function checkReviewed(
   base: { fields: { somPath: string }[] },
   run: {
     validate(rules: Rule[]): void;
-    evaluate(rules: Rule[], values: Record<string, string>): {
+    evaluate(rules: Rule[], values: Record<string, string>, now: Date): {
       issues: { ruleId: string }[]; fieldState: Record<string, { enabled: boolean }>; values: Record<string, string>;
     };
   },
@@ -230,7 +233,7 @@ export async function checkReviewed(
     for (const [n, c] of e.cases.entries()) {
       let ev;
       try {
-        ev = run.evaluate(mine, c.values);
+        ev = run.evaluate(mine, c.values, casesDate(data));
       } catch (err) {
         errors.push(`entries[${k}] case ${n}: engine error: ${(err as Error).message}`);
         continue;
@@ -244,4 +247,10 @@ export async function checkReviewed(
     }
   }
   return errors;
+}
+
+/** The date test cases are evaluated at: `casesAsOf` at local noon, else now. */
+export function casesDate(data: Pick<ReviewedFile, "casesAsOf">): Date {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(data.casesAsOf ?? "");
+  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12) : new Date();
 }

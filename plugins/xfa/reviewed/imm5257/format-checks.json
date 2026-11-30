@@ -1,4 +1,5 @@
 {
+  "casesAsOf": "2026-11-30",
   "source": {
     "somPath": "form1",
     "event": "variables",
@@ -45,7 +46,7 @@
           "message": "Use letters, spaces, hyphens and apostrophes only",
           "impl": {
             "kind": "pattern",
-            "source": "^[a-zA-Za-z\u00e9\u00e0\u00e8\u00f9\u00e2\u00ea\u00ee\u00f4\u00fb\u00eb\u00ef\u00f6\u00fc\u00e6\u00e7\u0153\u00c9\u00c0\u00c8\u00d9\u00c2\u00ca\u00ce\u00d4\u00db\u00cb\u00cf\u00d6\u00dc\u00c6\u00c7\u0152\\r\\s][a-zA-Z-'a-z\u00e9\u00e0\u00e8\u00f9\u00e2\u00ea\u00ee\u00f4\u00fb\u00eb\u00ef\u00f6\u00fc\u00e6\u00e7\u0153\u00c9\u00c0\u00c8\u00d9\u00c2\u00ca\u00ce\u00d4\u00db\u00cb\u00cf\u00d6\u00dc\u00c6\u00c7\u0152\\r\\s]*$",
+            "source": "^[a-zA-Za-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s][a-zA-Z-'a-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s]*$",
             "flags": "",
             "normalize": "trim",
             "allowEmpty": true,
@@ -60,7 +61,7 @@
           "message": "Use letters, spaces, hyphens and apostrophes only",
           "impl": {
             "kind": "pattern",
-            "source": "^[a-zA-Za-z\u00e9\u00e0\u00e8\u00f9\u00e2\u00ea\u00ee\u00f4\u00fb\u00eb\u00ef\u00f6\u00fc\u00e6\u00e7\u0153\u00c9\u00c0\u00c8\u00d9\u00c2\u00ca\u00ce\u00d4\u00db\u00cb\u00cf\u00d6\u00dc\u00c6\u00c7\u0152\\r\\s][a-zA-Z-'a-z\u00e9\u00e0\u00e8\u00f9\u00e2\u00ea\u00ee\u00f4\u00fb\u00eb\u00ef\u00f6\u00fc\u00e6\u00e7\u0153\u00c9\u00c0\u00c8\u00d9\u00c2\u00ca\u00ce\u00d4\u00db\u00cb\u00cf\u00d6\u00dc\u00c6\u00c7\u0152\\r\\s]*$",
+            "source": "^[a-zA-Za-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s][a-zA-Z-'a-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s]*$",
             "flags": "",
             "normalize": "trim",
             "allowEmpty": true,
@@ -75,7 +76,7 @@
           "message": "Use letters, spaces, hyphens and apostrophes only",
           "impl": {
             "kind": "pattern",
-            "source": "^[a-zA-Za-z\u00e9\u00e0\u00e8\u00f9\u00e2\u00ea\u00ee\u00f4\u00fb\u00eb\u00ef\u00f6\u00fc\u00e6\u00e7\u0153\u00c9\u00c0\u00c8\u00d9\u00c2\u00ca\u00ce\u00d4\u00db\u00cb\u00cf\u00d6\u00dc\u00c6\u00c7\u0152\\r\\s][a-zA-Z-'a-z\u00e9\u00e0\u00e8\u00f9\u00e2\u00ea\u00ee\u00f4\u00fb\u00eb\u00ef\u00f6\u00fc\u00e6\u00e7\u0153\u00c9\u00c0\u00c8\u00d9\u00c2\u00ca\u00ce\u00d4\u00db\u00cb\u00cf\u00d6\u00dc\u00c6\u00c7\u0152\\r\\s]*$",
+            "source": "^[a-zA-Za-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s][a-zA-Z-'a-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s]*$",
             "flags": "",
             "normalize": "trim",
             "allowEmpty": true,
@@ -90,7 +91,7 @@
           "message": "Use letters, spaces, hyphens and apostrophes only",
           "impl": {
             "kind": "pattern",
-            "source": "^[a-zA-Za-z\u00e9\u00e0\u00e8\u00f9\u00e2\u00ea\u00ee\u00f4\u00fb\u00eb\u00ef\u00f6\u00fc\u00e6\u00e7\u0153\u00c9\u00c0\u00c8\u00d9\u00c2\u00ca\u00ce\u00d4\u00db\u00cb\u00cf\u00d6\u00dc\u00c6\u00c7\u0152\\r\\s][a-zA-Z-'a-z\u00e9\u00e0\u00e8\u00f9\u00e2\u00ea\u00ee\u00f4\u00fb\u00eb\u00ef\u00f6\u00fc\u00e6\u00e7\u0153\u00c9\u00c0\u00c8\u00d9\u00c2\u00ca\u00ce\u00d4\u00db\u00cb\u00cf\u00d6\u00dc\u00c6\u00c7\u0152\\r\\s]*$",
+            "source": "^[a-zA-Za-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s][a-zA-Z-'a-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s]*$",
             "flags": "",
             "normalize": "trim",
             "allowEmpty": true,
@@ -105,7 +106,7 @@
           "message": "Use letters, spaces, hyphens and apostrophes only",
           "impl": {
             "kind": "pattern",
-            "source": "^[a-zA-Za-z\u00e9\u00e0\u00e8\u00f9\u00e2\u00ea\u00ee\u00f4\u00fb\u00eb\u00ef\u00f6\u00fc\u00e6\u00e7\u0153\u00c9\u00c0\u00c8\u00d9\u00c2\u00ca\u00ce\u00d4\u00db\u00cb\u00cf\u00d6\u00dc\u00c6\u00c7\u0152\\r\\s][a-zA-Z-'a-z\u00e9\u00e0\u00e8\u00f9\u00e2\u00ea\u00ee\u00f4\u00fb\u00eb\u00ef\u00f6\u00fc\u00e6\u00e7\u0153\u00c9\u00c0\u00c8\u00d9\u00c2\u00ca\u00ce\u00d4\u00db\u00cb\u00cf\u00d6\u00dc\u00c6\u00c7\u0152\\r\\s]*$",
+            "source": "^[a-zA-Za-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s][a-zA-Z-'a-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s]*$",
             "flags": "",
             "normalize": "trim",
             "allowEmpty": true,
@@ -120,7 +121,7 @@
           "message": "Use letters, spaces, hyphens and apostrophes only",
           "impl": {
             "kind": "pattern",
-            "source": "^[a-zA-Za-z\u00e9\u00e0\u00e8\u00f9\u00e2\u00ea\u00ee\u00f4\u00fb\u00eb\u00ef\u00f6\u00fc\u00e6\u00e7\u0153\u00c9\u00c0\u00c8\u00d9\u00c2\u00ca\u00ce\u00d4\u00db\u00cb\u00cf\u00d6\u00dc\u00c6\u00c7\u0152\\r\\s][a-zA-Z-'a-z\u00e9\u00e0\u00e8\u00f9\u00e2\u00ea\u00ee\u00f4\u00fb\u00eb\u00ef\u00f6\u00fc\u00e6\u00e7\u0153\u00c9\u00c0\u00c8\u00d9\u00c2\u00ca\u00ce\u00d4\u00db\u00cb\u00cf\u00d6\u00dc\u00c6\u00c7\u0152\\r\\s]*$",
+            "source": "^[a-zA-Za-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s][a-zA-Z-'a-zéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\r\\s]*$",
             "flags": "",
             "normalize": "trim",
             "allowEmpty": true,
@@ -137,7 +138,7 @@
       "cases": [
         {
           "values": {
-            "form1.Page1.PersonalDetails.Name.FamilyName": "O'NEIL-R\u00c9E"
+            "form1.Page1.PersonalDetails.Name.FamilyName": "O'NEIL-RÉE"
           },
           "expect": {
             "noIssues": [
@@ -206,7 +207,7 @@
           "message": "Contains a character the form does not accept",
           "impl": {
             "kind": "pattern",
-            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/\u00e9\u00e0\u00e8\u00f9\u00e2\u00ea\u00ee\u00f4\u00fb\u00eb\u00ef\u00f6\u00fc\u00e6\u00e7\u0153\u00c9\u00c0\u00c8\u00d9\u00c2\u00ca\u00ce\u00d4\u00db\u00cb\u00cf\u00d6\u00dc\u00c6\u00c7\u0152    ]+$",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
             "flags": "",
             "normalize": "trim",
             "allowEmpty": true,
@@ -221,7 +222,7 @@
           "message": "Contains a character the form does not accept",
           "impl": {
             "kind": "pattern",
-            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/\u00e9\u00e0\u00e8\u00f9\u00e2\u00ea\u00ee\u00f4\u00fb\u00eb\u00ef\u00f6\u00fc\u00e6\u00e7\u0153\u00c9\u00c0\u00c8\u00d9\u00c2\u00ca\u00ce\u00d4\u00db\u00cb\u00cf\u00d6\u00dc\u00c6\u00c7\u0152    ]+$",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
             "flags": "",
             "normalize": "trim",
             "allowEmpty": true,
@@ -236,7 +237,7 @@
           "message": "Contains a character the form does not accept",
           "impl": {
             "kind": "pattern",
-            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/\u00e9\u00e0\u00e8\u00f9\u00e2\u00ea\u00ee\u00f4\u00fb\u00eb\u00ef\u00f6\u00fc\u00e6\u00e7\u0153\u00c9\u00c0\u00c8\u00d9\u00c2\u00ca\u00ce\u00d4\u00db\u00cb\u00cf\u00d6\u00dc\u00c6\u00c7\u0152    ]+$",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
             "flags": "",
             "normalize": "trim",
             "allowEmpty": true,
@@ -251,7 +252,7 @@
           "message": "Contains a character the form does not accept",
           "impl": {
             "kind": "pattern",
-            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/\u00e9\u00e0\u00e8\u00f9\u00e2\u00ea\u00ee\u00f4\u00fb\u00eb\u00ef\u00f6\u00fc\u00e6\u00e7\u0153\u00c9\u00c0\u00c8\u00d9\u00c2\u00ca\u00ce\u00d4\u00db\u00cb\u00cf\u00d6\u00dc\u00c6\u00c7\u0152    ]+$",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
             "flags": "",
             "normalize": "trim",
             "allowEmpty": true,
@@ -279,7 +280,7 @@
         {
           "values": {
             "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status": "06",
-            "form1.Page1.PersonalDetails.CurrentCOR.Row2.Other": "Visitor \u2713"
+            "form1.Page1.PersonalDetails.CurrentCOR.Row2.Other": "Visitor ✓"
           },
           "expect": {
             "issues": [
@@ -316,7 +317,7 @@
           "message": "Use letters, spaces and . , ' - / & only",
           "impl": {
             "kind": "pattern",
-            "source": "^[a-zA-Z\u00e9\u00e0\u00e8\u00f9\u00e2\u00ea\u00ee\u00f4\u00fb\u00eb\u00ef\u00f6\u00fc\u00e6\u00e7\u0153\u00c9\u00c0\u00c8\u00d9\u00c2\u00ca\u00ce\u00d4\u00db\u00cb\u00cf\u00d6\u00dc\u00c6\u00c7\u0152\\'\\-\\s\\,\\.\\/\\&\"\"]*$",
+            "source": "^[a-zA-ZéàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ\\'\\-\\s\\,\\.\\/\\&\"\"]*$",
             "flags": "",
             "normalize": "trim",
             "allowEmpty": true,

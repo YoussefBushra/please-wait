@@ -76,7 +76,7 @@ export const TOOLS = [
       const withRules = (rules: Rule[]): InteractionModel => ({ ...model, rules });
       const errors = await checkReviewed(await template(pdfOf(a)), a.data, file, model, {
         validate: (rules) => { parseModel(withRules(rules)); },
-        evaluate: (rules, values) => evaluate(withRules(rules), values, { now: new Date() }),
+        evaluate: (rules, values, now) => evaluate(withRules(rules), values, { now }),
       });
       const abs = inWorkspace(file);
       if (!errors.length && existsSync(abs)) errors.push(`${file} already exists; propose a new file name`);
