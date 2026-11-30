@@ -86,11 +86,47 @@ export function maskCode(src: string): string {
       while (j < src.length && src[j] !== c) j += src[j] === "\\" ? 2 : 1;
       blank(i + 1, Math.min(j, src.length));
       i = j + 1;
+    } else if (c === "/" && regexAllowedAt(out, i)) {
+      const end = regexEnd(src, i);
+      if (end < 0) {
+        i++; // not a regex after all: division
+      } else {
+        blank(i + 1, end);
+        i = end + 1;
+      }
     } else {
       i++;
     }
   }
   return out.join("");
+}
+
+const REGEX_PREFIX = "(,=:[!&|?{};+-*%<>~^";
+const REGEX_KEYWORDS = ["return", "typeof", "case", "in", "of", "new", "delete", "void", "throw"];
+
+/** A "/" starts a regex literal when what precedes it cannot end an expression. */
+function regexAllowedAt(mask: string[], i: number): boolean {
+  let k = i - 1;
+  while (k >= 0 && /\s/.test(mask[k])) k--;
+  if (k < 0) return true;
+  if (REGEX_PREFIX.includes(mask[k])) return true;
+  let w = "";
+  while (k >= 0 && /[A-Za-z_$]/.test(mask[k])) w = mask[k--] + w;
+  return REGEX_KEYWORDS.includes(w);
+}
+
+/** Index of the closing "/" of a regex literal starting at `i`, or -1 if the line ends first. */
+function regexEnd(src: string, i: number): number {
+  let inClass = false;
+  for (let j = i + 1; j < src.length; j++) {
+    const ch = src[j];
+    if (ch === "\n" || ch === "\r") return -1;
+    if (ch === "\\") j++;
+    else if (ch === "[") inClass = true;
+    else if (ch === "]") inClass = false;
+    else if (ch === "/" && !inClass) return j;
+  }
+  return -1;
 }
 
 /** Cuts `function name(...) { ... }` out of a script object by brace matching on the mask. */

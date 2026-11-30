@@ -41,3 +41,16 @@ test("hash is stable across runs", async () => {
   const b = await sha256Hex(cutFunction(object("validateForm"), "validateCOR"));
   assert.equal(a, b);
 });
+
+test("regex literals are masked: braces, quotes and slashes inside them do not count", () => {
+  const src = `function f(){ r = /^[}"'\\/]+$/; if (a / b > 1) { x(); } return /{/.test(s); }\nfunction g(){}`;
+  assert.equal(cutFunction(src, "f"), src.slice(0, src.indexOf("\nfunction g")));
+  assert.equal(maskCode("x = a / b / c;"), "x = a / b / c;");
+});
+
+test("cuts util.validateFormat, whose regexes contain quotes and braces", () => {
+  const vf = cutFunction(object("util"), "validateFormat");
+  assert.ok(vf.includes('case "Name":'));
+  assert.ok(vf.trimEnd().endsWith("}"));
+  assert.ok(vf.includes("r = null;"));
+});
