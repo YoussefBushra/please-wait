@@ -15,6 +15,7 @@ const { values, positionals } = parseArgs({
     "form-name": { type: "string" },
     version: { type: "string" },
     reviewed: { type: "string", default: "plugins/xfa/reviewed/imm5257" },
+    steps: { type: "string", default: "plugins/xfa/forms/imm5257/steps.json" },
   },
 });
 const [pdf, out] = positionals;
@@ -36,6 +37,7 @@ const model = parseModel(await buildModel(new Uint8Array(readFileSync(pdf)), {
   version: values.version,
   now: values.now ?? new Date().toISOString(),
   reviewed,
+  ...(existsSync(values.steps!) ? { steps: JSON.parse(readFileSync(values.steps!, "utf8")).steps } : {}),
 }));
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, stableStringify(model));

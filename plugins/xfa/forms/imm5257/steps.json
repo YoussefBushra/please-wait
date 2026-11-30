@@ -1,0 +1,134 @@
+{
+  "form": "IMM 5257 E",
+  "note": "Presentation only: groups fields into screens. Titles follow the form's section headings. Does not affect validation or export.",
+  "steps": [
+    {
+      "id": "application",
+      "title": "Application details",
+      "prefixes": [
+        "form1.Page1.Header.",
+        "form1.Page1.ButtonsHeader.",
+        "form1.Page1.PersonalDetails.ServiceIn.",
+        "form1.Page1.PersonalDetails.VisaType."
+      ],
+      "fields": [
+        "form1.Page1.PersonalDetails.UCIClientID",
+        "form1.Page1.PersonalDetails.ApplicationValidatedFlag"
+      ]
+    },
+    {
+      "id": "names",
+      "title": "Name and other names",
+      "prefixes": [
+        "form1.Page1.PersonalDetails.Name.",
+        "form1.Page1.PersonalDetails.AliasName."
+      ]
+    },
+    {
+      "id": "birth",
+      "title": "Sex, date and place of birth",
+      "prefixes": [
+        "form1.Page1.PersonalDetails.Sex.",
+        "form1.Page1.PersonalDetails.DOB",
+        "form1.Page1.PersonalDetails.PlaceBirth"
+      ]
+    },
+    {
+      "id": "citizenship",
+      "title": "Citizenship and current residence",
+      "prefixes": [
+        "form1.Page1.PersonalDetails.Citizenship.",
+        "form1.Page1.PersonalDetails.CurrentCOR.",
+        "form1.Page1.PersonalDetails.CORDates."
+      ]
+    },
+    {
+      "id": "previous",
+      "title": "Previous residence",
+      "prefixes": [
+        "form1.Page1.PersonalDetails.Fragment1."
+      ],
+      "fields": [
+        "form1.Page1.PersonalDetails.PCRIndicator"
+      ]
+    },
+    {
+      "id": "applying",
+      "title": "Country where applying",
+      "prefixes": [
+        "form1.Page1.PersonalDetails.CountryWhereApplying.",
+        "form1.Page1.PersonalDetails.CWADates."
+      ],
+      "fields": [
+        "form1.Page1.PersonalDetails.SameAsCORIndicator"
+      ]
+    },
+    {
+      "id": "marital",
+      "title": "Marital status",
+      "prefixes": [
+        "form1.Page1.MaritalStatus."
+      ]
+    },
+    {
+      "id": "previous-marriage",
+      "title": "Previous marriage or common-law relationship",
+      "prefixes": [
+        "form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator",
+        "form1.Page2.MaritalStatus.SectionA.DateLastValidated.",
+        "form1.Page2.MaritalStatus.SectionA.PMFamilyName",
+        "form1.Page2.MaritalStatus.SectionA.GivenName.",
+        "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.",
+        "form1.Page2.MaritalStatus.SectionA.TypeOfRelationship",
+        "form1.Page2.MaritalStatus.SectionA.FromDate",
+        "form1.Page2.MaritalStatus.SectionA.ToDate.",
+        "form1.Page2.MaritalStatus.SectionA.PreviouslyMarriedDates."
+      ]
+    },
+    {
+      "id": "languages",
+      "title": "Languages",
+      "prefixes": [
+        "form1.Page2.MaritalStatus.SectionA.Languages."
+      ]
+    },
+    {
+      "id": "passport",
+      "title": "Passport",
+      "prefixes": [
+        "form1.Page2.MaritalStatus.SectionA.Passport."
+      ]
+    },
+    {
+      "id": "national-id",
+      "title": "National identity document",
+      "prefixes": [
+        "form1.Page2.natID."
+      ]
+    },
+    {
+      "id": "us-card",
+      "title": "US PR card",
+      "prefixes": [
+        "form1.Page2.USCard."
+      ]
+    },
+    {
+      "id": "address",
+      "title": "Mailing and residential address",
+      "prefixes": [
+        "form1.Page2.ContactInformation.contact.AddressRow",
+        "form1.Page2.ContactInformation.contact.SameAsMailingIndicator",
+        "form1.Page2.ContactInformation.contact.ResidentialAddressRow"
+      ]
+    },
+    {
+      "id": "phone",
+      "title": "Telephone, fax and email",
+      "prefixes": [
+        "form1.Page2.ContactInformation.contact.PhoneNumbers.",
+        "form1.Page2.ContactInformation.contact.FaxEmail."
+      ]
+    }
+  ]
+}

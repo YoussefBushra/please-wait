@@ -1,8 +1,9 @@
 // Mobile-first step-by-step form (design §6.2). State lives in memory only.
-import { evaluate, type Evaluation, type ValueMap } from "../../../core/rule-engine.ts";
-import type { Field, InteractionModel, Rule } from "../../../core/schema.ts";
+import { evaluate, type Evaluation, type ValueMap } from "../rule-engine.ts";
+import type { Field, InteractionModel, Rule } from "../schema.ts";
 import { controlFor } from "./controls.ts";
 import { h } from "./dom.ts";
+import { labels } from "./labels.ts";
 import type { Step } from "./steps.ts";
 
 export interface FormContext {
@@ -59,7 +60,7 @@ export function renderForm(root: HTMLElement, ctx: FormContext): void {
   for (const f of step.fields) {
     const control = controlFor(f);
     if (control.kind === "derived") {
-      // Buttons, barcodes and signatures are Adobe Reader's job; only list data the form fills.
+      // Buttons, barcodes and signatures belong to the original software; list only data the form fills.
       if (!["button", "barcode", "signature"].includes(f.uiType)) derived.push(f);
       continue;
     }
@@ -187,6 +188,6 @@ export function setVersion(v: string): void {
 }
 
 export function footer(): HTMLElement {
-  return h("footer", {}, "Independent open-source project. Not affiliated with IRCC. Not legal advice. You are responsible for your answers.",
+  return h("footer", {}, labels().footer,
     version ? h("div", { class: "version" }, version) : null);
 }

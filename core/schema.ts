@@ -15,6 +15,13 @@ export type Severity = "error" | "warning";
 export type SourceKind = "script" | "picture" | "attribute" | "bindItems";
 export type InertWhy = "empty" | "comments-only" | "ui-only" | "out-of-scope-target";
 
+/** One structural or behavioural check reported by a plugin's verify or prepare verb. */
+export interface Check {
+  name: string;
+  ok: boolean;
+  detail: string;
+}
+
 export interface FormMetadata {
   formName: string;
   version: string;

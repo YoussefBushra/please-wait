@@ -2,8 +2,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { buildReview } from "../apps/ircc-visa/src/review.ts";
-import { buildSteps } from "../apps/ircc-visa/src/steps.ts";
+import { buildReview } from "../core/ui/review.ts";
+import { buildSteps } from "../core/ui/steps.ts";
 import { evaluate } from "../core/rule-engine.ts";
 import { parseModel, type InteractionModel } from "../core/schema.ts";
 import { forAll, gen } from "../core/test-harness.ts";

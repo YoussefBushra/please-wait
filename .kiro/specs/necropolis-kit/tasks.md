@@ -2,16 +2,16 @@
 
 Trailers: `Kiro-Task: necropolis-kit#<id>`, `Kiro-Mode: spec`.
 
-- [ ] **K.1** `core/plugin.ts` (`RevivalPlugin`, `Prepared`); move `Check` to `core/schema.ts`;
+- [x] **K.1** `core/plugin.ts` (`RevivalPlugin`, `Prepared`); move `Check` to `core/schema.ts`;
   `plugins/xfa/src/plugin.ts` exports `xfaPlugin`
   - Test first: `tests/plugin-contract.test.ts` checks both plugins expose the verbs;
     `tests/core-isolation.test.ts`: no file in `core/` imports `plugins/` or `apps/`
   - _Requirements: K1_
-- [ ] **K.2** Steps as data: `plugins/xfa/forms/imm5257/steps.json`; map applies it to
+- [x] **K.2** Steps as data: `plugins/xfa/forms/imm5257/steps.json`; map applies it to
   `model.sections`; `core/ui/steps.ts` reads `model.sections`
   - Test first: same 7 page-1 steps and field order as before; unmatched field → "Other fields"
   - _Requirements: K2.2, K2.3_
-- [ ] **K.3** Move controls, review, renderer, review screen, export, dom to `core/ui/`;
+- [x] **K.3** Move controls, review, renderer, review screen, export, dom to `core/ui/`;
   `core/ui/app.ts` `startRevival`; `apps/ircc-visa/src/main.ts` becomes configuration
   - Test first: existing app tests pass from the new paths; app build test passes
   - _Requirements: K2.1, K2.4_

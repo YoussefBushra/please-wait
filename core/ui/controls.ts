@@ -1,12 +1,12 @@
 // Pure: which HTML control a model field gets (design §6.2, R6.4).
-import type { Field, Option } from "../../../core/schema.ts";
+import type { Field, Option } from "../schema.ts";
 
 export type Control =
   | { kind: "text"; maxLength: number | null; inputMode: "text" | "numeric" | "decimal" }
   | { kind: "date" }
   | { kind: "select"; options: Option[] }
   | { kind: "radio"; options: Option[] }
-  /** Set by the form's own scripts or by Adobe Reader; the applicant is not asked. */
+  /** Set by the form's own scripts or by the original software; the applicant is not asked. */
   | { kind: "derived" }
   /** We cannot offer a safe control (for example a list whose options we could not read). */
   | { kind: "unavailable"; reason: string };

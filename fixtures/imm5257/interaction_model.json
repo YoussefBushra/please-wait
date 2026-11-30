@@ -13400,102 +13400,52 @@
     {
       "fields": [
         "form1.Page1.Header.Button1",
-        "form1.Page1.Header.CRCNum"
-      ],
-      "id": "Header",
-      "title": "Header"
-    },
-    {
-      "fields": [
+        "form1.Page1.Header.CRCNum",
         "form1.Page1.ButtonsHeader.ValidateButton",
         "form1.Page1.ButtonsHeader.ValidateButton[1]",
         "form1.Page1.ButtonsHeader.Age",
         "form1.Page1.ButtonsHeader.AdultFlag",
         "form1.Page1.ButtonsHeader.FormVersion",
-        "form1.Page1.ButtonsHeader.PrevSpouseAge"
-      ],
-      "id": "ButtonsHeader",
-      "title": "ButtonsHeader"
-    },
-    {
-      "fields": [
+        "form1.Page1.ButtonsHeader.PrevSpouseAge",
         "form1.Page1.PersonalDetails.UCIClientID",
-        "form1.Page1.PersonalDetails.DOBYear",
-        "form1.Page1.PersonalDetails.DOBMonth",
-        "form1.Page1.PersonalDetails.DOBDay",
-        "form1.Page1.PersonalDetails.PlaceBirthCity",
-        "form1.Page1.PersonalDetails.PlaceBirthCountry",
-        "form1.Page1.PersonalDetails.PCRIndicator",
-        "form1.Page1.PersonalDetails.SameAsCORIndicator",
+        "form1.Page1.PersonalDetails.ServiceIn.ServiceIn",
+        "form1.Page1.PersonalDetails.VisaType.VisaType",
         "form1.Page1.PersonalDetails.ApplicationValidatedFlag"
       ],
-      "id": "PersonalDetails",
-      "title": "PersonalDetails"
-    },
-    {
-      "fields": [
-        "form1.Page1.PersonalDetails.ServiceIn.ServiceIn"
-      ],
-      "id": "PersonalDetails.ServiceIn",
-      "title": "PersonalDetails.ServiceIn"
-    },
-    {
-      "fields": [
-        "form1.Page1.PersonalDetails.VisaType.VisaType"
-      ],
-      "id": "PersonalDetails.VisaType",
-      "title": "PersonalDetails.VisaType"
+      "id": "application",
+      "title": "Application details"
     },
     {
       "fields": [
         "form1.Page1.PersonalDetails.Name.FamilyName",
-        "form1.Page1.PersonalDetails.Name.GivenName"
-      ],
-      "id": "PersonalDetails.Name",
-      "title": "PersonalDetails.Name"
-    },
-    {
-      "fields": [
+        "form1.Page1.PersonalDetails.Name.GivenName",
         "form1.Page1.PersonalDetails.AliasName.AliasFamilyName",
-        "form1.Page1.PersonalDetails.AliasName.AliasGivenName"
-      ],
-      "id": "PersonalDetails.AliasName",
-      "title": "PersonalDetails.AliasName"
-    },
-    {
-      "fields": [
+        "form1.Page1.PersonalDetails.AliasName.AliasGivenName",
         "form1.Page1.PersonalDetails.AliasName.AliasNameIndicator.AliasNameIndicator"
       ],
-      "id": "PersonalDetails.AliasName.AliasNameIndicator",
-      "title": "PersonalDetails.AliasName.AliasNameIndicator"
+      "id": "names",
+      "title": "Name and other names"
     },
     {
       "fields": [
-        "form1.Page1.PersonalDetails.Sex.Sex"
+        "form1.Page1.PersonalDetails.Sex.Sex",
+        "form1.Page1.PersonalDetails.DOBYear",
+        "form1.Page1.PersonalDetails.DOBMonth",
+        "form1.Page1.PersonalDetails.DOBDay",
+        "form1.Page1.PersonalDetails.PlaceBirthCity",
+        "form1.Page1.PersonalDetails.PlaceBirthCountry"
       ],
-      "id": "PersonalDetails.Sex",
-      "title": "PersonalDetails.Sex"
+      "id": "birth",
+      "title": "Sex, date and place of birth"
     },
     {
       "fields": [
-        "form1.Page1.PersonalDetails.Citizenship.Citizenship"
-      ],
-      "id": "PersonalDetails.Citizenship",
-      "title": "PersonalDetails.Citizenship"
-    },
-    {
-      "fields": [
+        "form1.Page1.PersonalDetails.Citizenship.Citizenship",
         "form1.Page1.PersonalDetails.CurrentCOR.Row2.Country",
         "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status",
         "form1.Page1.PersonalDetails.CurrentCOR.Row2.Other",
         "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate",
-        "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate"
-      ],
-      "id": "PersonalDetails.CurrentCOR.Row2",
-      "title": "PersonalDetails.CurrentCOR.Row2"
-    },
-    {
-      "fields": [
+        "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate",
         "form1.Page1.PersonalDetails.CORDates.FromYr",
         "form1.Page1.PersonalDetails.CORDates.FromMM",
         "form1.Page1.PersonalDetails.CORDates.FromDD",
@@ -13503,45 +13453,28 @@
         "form1.Page1.PersonalDetails.CORDates.ToMM",
         "form1.Page1.PersonalDetails.CORDates.ToDD"
       ],
-      "id": "PersonalDetails.CORDates",
-      "title": "PersonalDetails.CORDates"
+      "id": "citizenship",
+      "title": "Citizenship and current residence"
     },
     {
       "fields": [
+        "form1.Page1.PersonalDetails.PCRIndicator",
         "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Country",
         "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Status",
         "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Other",
         "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate",
-        "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate"
-      ],
-      "id": "PersonalDetails.Fragment1.PreviousCOR.Row2",
-      "title": "PersonalDetails.Fragment1.PreviousCOR.Row2"
-    },
-    {
-      "fields": [
+        "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate",
         "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Country",
         "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status",
         "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Other",
         "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate",
-        "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate"
-      ],
-      "id": "PersonalDetails.Fragment1.PreviousCOR.Row3",
-      "title": "PersonalDetails.Fragment1.PreviousCOR.Row3"
-    },
-    {
-      "fields": [
+        "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate",
         "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.FromYr",
         "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.FromMM",
         "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.FromDD",
         "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.ToYr",
         "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.ToMM",
-        "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.ToDD"
-      ],
-      "id": "PersonalDetails.Fragment1.PCRDatesR1",
-      "title": "PersonalDetails.Fragment1.PCRDatesR1"
-    },
-    {
-      "fields": [
+        "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.ToDD",
         "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.FromYr",
         "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.FromMM",
         "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.FromDD",
@@ -13549,22 +13482,17 @@
         "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.ToMM",
         "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.ToDD"
       ],
-      "id": "PersonalDetails.Fragment1.PCRDatesR2",
-      "title": "PersonalDetails.Fragment1.PCRDatesR2"
+      "id": "previous",
+      "title": "Previous residence"
     },
     {
       "fields": [
+        "form1.Page1.PersonalDetails.SameAsCORIndicator",
         "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Country",
         "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Status",
         "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Other",
         "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate",
-        "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate"
-      ],
-      "id": "PersonalDetails.CountryWhereApplying.Row2",
-      "title": "PersonalDetails.CountryWhereApplying.Row2"
-    },
-    {
-      "fields": [
+        "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate",
         "form1.Page1.PersonalDetails.CWADates.FromYr",
         "form1.Page1.PersonalDetails.CWADates.FromMM",
         "form1.Page1.PersonalDetails.CWADates.FromDD",
@@ -13572,27 +13500,21 @@
         "form1.Page1.PersonalDetails.CWADates.ToMM",
         "form1.Page1.PersonalDetails.CWADates.ToDD"
       ],
-      "id": "PersonalDetails.CWADates",
-      "title": "PersonalDetails.CWADates"
+      "id": "applying",
+      "title": "Country where applying"
     },
     {
       "fields": [
         "form1.Page1.MaritalStatus.SectionA.MaritalStatus",
         "form1.Page1.MaritalStatus.SectionA.DateOfMarriage",
+        "form1.Page1.MaritalStatus.SectionA.MarriageDate.FromYr",
+        "form1.Page1.MaritalStatus.SectionA.MarriageDate.FromMM",
+        "form1.Page1.MaritalStatus.SectionA.MarriageDate.FromDD",
         "form1.Page1.MaritalStatus.SectionA.FamilyName",
         "form1.Page1.MaritalStatus.SectionA.GivenName"
       ],
-      "id": "MaritalStatus.SectionA",
-      "title": "MaritalStatus.SectionA"
-    },
-    {
-      "fields": [
-        "form1.Page1.MaritalStatus.SectionA.MarriageDate.FromYr",
-        "form1.Page1.MaritalStatus.SectionA.MarriageDate.FromMM",
-        "form1.Page1.MaritalStatus.SectionA.MarriageDate.FromDD"
-      ],
-      "id": "MaritalStatus.SectionA.MarriageDate",
-      "title": "MaritalStatus.SectionA.MarriageDate"
+      "id": "marital",
+      "title": "Marital status"
     }
   ]
 }

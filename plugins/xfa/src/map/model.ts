@@ -1,4 +1,5 @@
 // map verb: PDF bytes → InteractionModel. Design §4. Browser-compatible, no node: imports.
+import { assignSteps, type MapOptions as CoreMapOptions } from "../../../../core/plugin.ts";
 import { sha256Hex } from "../../../../core/provenance.ts";
 import { SCHEMA_VERSION, type InteractionModel } from "../../../../core/schema.ts";
 import { PdfDocument } from "../pdf/document.ts";
@@ -9,13 +10,7 @@ import { parseXml } from "../datasets.ts";
 import { bindReviewed, type ReviewedFile } from "./reviewed.ts";
 import { mapSources } from "./sources.ts";
 
-export interface MapOptions {
-  scope: string[];
-  /** Taken from the caller, never guessed from the PDF. */
-  formName: string;
-  version: string;
-  /** ISO 8601. Tests pass a fixed value so output is byte-stable. */
-  now: string;
+export interface MapOptions extends Omit<CoreMapOptions, "reviewed"> {
   /** Reviewed translation files with their repo paths, read by the caller. */
   reviewed?: { file: string; data: ReviewedFile }[];
 }
@@ -38,12 +33,11 @@ export async function buildModel(pdf: Uint8Array, opts: MapOptions): Promise<Int
     }
   }
 
-  const sections: InteractionModel["sections"] = [];
-  for (const f of fields) {
-    let s = sections.find((x) => x.id === f.section);
-    if (!s) sections.push((s = { id: f.section, title: f.section, fields: [] }));
-    s.fields.push(f.somPath);
-  }
+  const sections: InteractionModel["sections"] = assignSteps(
+    fields.map((f) => f.somPath),
+    opts.steps,
+    (p) => fields.find((f) => f.somPath === p)!.section,
+  );
 
   return {
     form: {

@@ -1,8 +1,10 @@
 // Review screen with provenance and the download gate (design §6.3).
-import { evaluate, type ValueMap } from "../../../core/rule-engine.ts";
-import type { InteractionModel } from "../../../core/schema.ts";
+import { evaluate, type ValueMap } from "../rule-engine.ts";
+import type { InteractionModel } from "../schema.ts";
 import { h } from "./dom.ts";
+import type { RuntimePlugin } from "../plugin.ts";
 import { downloadFilled } from "./export.ts";
+import { labels } from "./labels.ts";
 import { footer } from "./form-renderer.ts";
 import { buildReview } from "./review.ts";
 import type { Step } from "./steps.ts";
@@ -11,7 +13,8 @@ export interface ReviewContext {
   model: InteractionModel;
   steps: Step[];
   values: ValueMap;
-  pdf: Uint8Array;
+  original: Uint8Array;
+  plugin: RuntimePlugin;
   acknowledged: boolean;
   edit(stepIndex: number): void;
   setAcknowledged(v: boolean): void;
@@ -27,16 +30,16 @@ export function renderReview(root: HTMLElement, ctx: ReviewContext): void {
     type: "button", class: "primary", disabled: !r.canDownload,
     onclick: async () => {
       download.disabled = true;
-      status.textContent = "Preparing your PDF…";
+      status.textContent = `Preparing your ${labels().fileNoun}…`;
       try {
-        const out = await downloadFilled(ctx.pdf, ctx.model, ctx.values);
-        status.textContent = `Saved ${out.filename} (${out.bytes.toLocaleString()} bytes, SHA-256 ${out.sha256.slice(0, 8)}). Next: open it on a computer in Adobe Acrobat Reader and press Validate.`;
+        const out = await downloadFilled(ctx.plugin, ctx.original, ctx.model, ctx.values);
+        status.textContent = `Saved ${out.filename} (${out.bytes.toLocaleString()} bytes, SHA-256 ${out.sha256.slice(0, 8)}). ${labels().nextStep}`;
       } catch (e) {
-        status.textContent = `Could not prepare the PDF: ${(e as Error).message}`;
+        status.textContent = `Could not prepare the ${labels().fileNoun}: ${(e as Error).message}`;
       }
       download.disabled = !r.canDownload;
     },
-  }, "Download PDF");
+  }, `Download ${labels().fileNoun}`);
 
   const ack = h("input", { id: "ack", type: "checkbox", checked: ctx.acknowledged, onchange: () => ctx.setAcknowledged(ack.checked) });
 
@@ -60,10 +63,10 @@ export function renderReview(root: HTMLElement, ctx: ReviewContext): void {
       skippedSection("Checks we could not run on your answers", r.skippedFilled),
       skippedSection("Other checks on this page we did not run", r.skippedOther),
       h("section", { class: "gate" },
-        h("label", { class: "radio", for: "ack" }, ack, " I understand some checks were not run. Adobe Reader will do its own validation when I press Validate, and I am responsible for my answers."),
+        h("label", { class: "radio", for: "ack" }, ack, " ", labels().acknowledgement),
         download,
         status,
-        h("p", { class: "note" }, "The PDF is the original official form with your answers written in. Open it on a computer in Adobe Acrobat Reader and press Validate to generate the barcodes."),
+        h("p", { class: "note" }, labels().aboutFile),
       ),
     ),
     h("nav", { class: "bottom" }, h("button", { type: "button", class: "secondary", onclick: () => ctx.edit(ctx.steps.length - 1) }, "Back to form")),

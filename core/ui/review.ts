@@ -1,6 +1,6 @@
 // Pure review view-model (design §6.3, R7). No DOM.
-import type { Evaluation, Issue, ValueMap } from "../../../core/rule-engine.ts";
-import type { Field, InteractionModel, Rule } from "../../../core/schema.ts";
+import type { Evaluation, Issue, ValueMap } from "../rule-engine.ts";
+import type { Field, InteractionModel, Rule } from "../schema.ts";
 import { buildSteps } from "./steps.ts";
 
 export interface Answer {

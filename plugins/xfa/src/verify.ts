@@ -4,11 +4,8 @@ import { PdfDocument } from "./pdf/document.ts";
 import { PdfDict } from "./pdf/objects.ts";
 import { findPacket, packetText } from "./xfa.ts";
 
-export interface Check {
-  name: string;
-  ok: boolean;
-  detail: string;
-}
+import type { Check } from "../../../core/schema.ts";
+export type { Check };
 
 export async function verifyFill(original: Uint8Array, filled: Uint8Array, values: Record<string, string>): Promise<Check[]> {
   const checks: Check[] = [];
