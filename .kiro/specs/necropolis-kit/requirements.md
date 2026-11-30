@@ -1,0 +1,70 @@
+# Requirements: Necropolis Kit (generic revival core + second plugin)
+
+## Introduction
+
+`xfa-revival-core` proved one revival end to end: IRCC IMM 5257 page 1, filled on a phone, written
+back into the original official PDF, accepted by Adobe Reader's Validate. This spec turns that
+proof into a kit: the browser-side core (model, engine, step form, review gate) must work for any
+dead form technology that has a plugin, and a second plugin must prove it.
+
+The second technology is **XFDL** (Extensible Forms Description Language, PureEdge, later IBM
+Lotus Forms / IBM Forms). IBM stopped developing the IBM Forms Viewer; the viewer no longer embeds
+in current browsers. The plugin is built from the public W3C Note *XFDL Version 4.0* (the only
+public specification). No real government XFDL form is used: the fixture is a synthetic form
+written from the Note, and the README says so.
+
+Decided 2026-11-30 by the user: "I want that to be proof of a more generic thing that can be used
+to revive old tech."
+
+## Requirements
+
+### K1: Plugin contract
+
+1. `core/plugin.ts` SHALL define `RevivalPlugin` with `id`, `technology`, and the four verbs
+   `inspect`, `map`, `verify`, `prepare`, plus a browser-safe `prepare` entry point.
+2. `Check` SHALL live in `core/` and be re-exported from `plugins/xfa/src/verify.ts`.
+3. The XFA plugin SHALL export an object satisfying `RevivalPlugin`; so SHALL the XFDL plugin.
+4. A test SHALL assert that `core/` imports nothing from `plugins/` or `apps/`.
+
+### K2: Generic browser UI in `core/ui/`
+
+1. The step form, controls, review view-model, review screen and download SHALL live in
+   `core/ui/` and import only `core/` plus a `prepare` function passed in by the app.
+2. Steps SHALL come from `model.sections` (`id`, `title`, `fields`), in model order. No
+   form-specific table SHALL live in `core/`.
+3. Step titles and groupings for a form SHALL be data next to the plugin's reviewed files
+   (`steps.json`), applied at map time; a field not covered SHALL land in an "Other fields" step,
+   never be dropped.
+4. An app SHALL be configuration: model, original file, file name, plugin `prepare`. Each app's
+   `main.ts` SHALL stay under 80 lines.
+
+### K3: XFDL plugin (`plugins/xfdl/`)
+
+1. **inspect** SHALL list pages, items by type (field, popup, list, combobox, check, radio,
+   cell, button, label, signature), format options, computes and signatures.
+2. **map** SHALL translate the declarative `format` option deterministically:
+   `mandatory` → `required`; `length` → `pattern` on length; `range` on integer/float/dollar →
+   `range`; `template` (wildcards `? * # % @ !`) → `pattern`; data types integer/float/dollar →
+   `pattern`. Anything else (computes, `ae content="compute"` flags, other data types, `void`)
+   SHALL become `unsupported` with a reason and the SHA-256 of the item's XML.
+3. Popups and lists SHALL get options from the cells of their `group`; radios with one `group`
+   SHALL become one field whose options are the radio sids.
+4. **prepare** SHALL write values by replacing only the text of each item's `<value>` element
+   (or inserting one), leaving every other byte unchanged; it SHALL reject unknown fields,
+   derived fields and remaining errors, as XFA prepare does. Popups store the selected cell sid;
+   radios and checks store `on`/`off`.
+5. **verify** SHALL check that outside the replaced `<value>` spans the output equals the
+   original byte for byte, and that every written value reads back.
+6. The plugin SHALL be scaffolded with `tools/summon-plugin.ts` (the summon-plugin hook) and its
+   generated failing test SHALL be made to pass, not deleted.
+
+### K4: Second app
+
+1. `apps/xfdl-demo` SHALL render the synthetic XFDL form with the same `core/ui` and download the
+   filled `.xfdl`, with the same CSP (`connect-src 'none'`) and no network calls.
+
+### K5: IMM 5257 page 2 (from xfa-revival-core M5)
+
+1. The IMM 5257 model SHALL cover page 2 in addition to page 1, with steps from `steps.json`.
+2. Page-2 `validateForm` functions SHALL be translated through the Necropolis MCP server
+   (`propose_rule`) and stay `needs-review` until a person signs them off.

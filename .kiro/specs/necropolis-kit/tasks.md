@@ -1,0 +1,35 @@
+# Tasks: Necropolis Kit
+
+Trailers: `Kiro-Task: necropolis-kit#<id>`, `Kiro-Mode: spec`.
+
+- [ ] **K.1** `core/plugin.ts` (`RevivalPlugin`, `Prepared`); move `Check` to `core/schema.ts`;
+  `plugins/xfa/src/plugin.ts` exports `xfaPlugin`
+  - Test first: `tests/plugin-contract.test.ts` checks both plugins expose the verbs;
+    `tests/core-isolation.test.ts`: no file in `core/` imports `plugins/` or `apps/`
+  - _Requirements: K1_
+- [ ] **K.2** Steps as data: `plugins/xfa/forms/imm5257/steps.json`; map applies it to
+  `model.sections`; `core/ui/steps.ts` reads `model.sections`
+  - Test first: same 7 page-1 steps and field order as before; unmatched field → "Other fields"
+  - _Requirements: K2.2, K2.3_
+- [ ] **K.3** Move controls, review, renderer, review screen, export, dom to `core/ui/`;
+  `core/ui/app.ts` `startRevival`; `apps/ircc-visa/src/main.ts` becomes configuration
+  - Test first: existing app tests pass from the new paths; app build test passes
+  - _Requirements: K2.1, K2.4_
+- [ ] **K.4** Scaffold `plugins/xfdl` with `node tools/summon-plugin.ts xfdl`; synthetic fixture
+  `fixtures/xfdl/leave-request.xfdl` written from the W3C XFDL 4.0 Note
+  - _Requirements: K3.6_
+- [ ] **K.5** XFDL reader + inspect; the scaffolded failing test passes
+  - _Requirements: K3.1_
+- [ ] **K.6** XFDL map (format → rules, cells → options, radio groups, computes → unsupported)
+  - Test first: each row of design §4 table on the fixture
+  - _Requirements: K3.2, K3.3_
+- [ ] **K.7** XFDL prepare + verify (byte-preserving `<value>` splice)
+  - Test first: only `<value>` spans change; read-back; unknown field rejected; XML escaping;
+    radio on/off; property test over random values
+  - _Requirements: K3.4, K3.5_
+- [ ] **K.8** `apps/xfdl-demo` using `core/ui`; build test with CSP
+  - _Requirements: K4_
+- [ ] **K.9** IMM 5257 model scope page 1 + page 2; page-2 steps in `steps.json`
+  - _Requirements: K5.1_
+- [ ] **K.10** Page-2 `validateForm` translations via `propose_rule`, `needs-review`
+  - _Requirements: K5.2_
