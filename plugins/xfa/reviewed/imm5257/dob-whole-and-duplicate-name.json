@@ -1,0 +1,441 @@
+{
+  "source": {
+    "somPath": "form1",
+    "event": "variables",
+    "script": "val",
+    "scriptHash": "a25b00be6e0946126064f4d87df9ccc05723e3fb509186bb7d509c4564f3daee"
+  },
+  "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+  "method": "agent-assisted",
+  "reviewed": null,
+  "entries": [
+    {
+      "fn": "checkDOBAsWhole",
+      "fnHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
+      "citation": "result = utilDates.XRefValidate(myDate, \"<=\", utilDates.getToday());",
+      "alsoFunctions": [
+        {
+          "script": "val",
+          "fn": "validateDOBDD",
+          "fnHash": "3a3af882a0c415a4bd11873798dc6f1ea8a45d0da7f05959f1305dd2996eb763",
+          "citation": "result = checkDOBAsWhole(oYYYY, oMM, oDD, oAge);"
+        },
+        {
+          "script": "utilDates",
+          "fn": "XRefValidate",
+          "fnHash": "9bfb746ba2bdbc1a8fb6a731e4fc56b0671afae18b4c1b2c1b67755abdecd741",
+          "citation": "sResult = dateCompareWithStars(dateA, sOperator, dateB);"
+        },
+        {
+          "script": "utilDates",
+          "fn": "dateCompareWithStars",
+          "fnHash": "e43169548229fc8d105441c7a2e5c381203edd501f7ac4f683e01b3a13c90bcd",
+          "citation": "if  ((isStars(oDateA.year) || isStars(oDateB.year)) )"
+        },
+        {
+          "script": "utilDates",
+          "fn": "validateDateOfBirth",
+          "fnHash": "eb2d08ef5d702e70ac444fa307e9cf33a740d78b05fcd567153787e5d3359e93",
+          "citation": "//check for special case YYYY/**/DD, this is not allowed. Chan Chac"
+        },
+        {
+          "script": "util",
+          "fn": "hasAlphas",
+          "fnHash": "e4397fc5b1c75b6087c873f5a8e2f8fe867bd2c65f4c258768a8a5f756d29476",
+          "citation": "var re = /^[0-9]*$/;"
+        }
+      ],
+      "translationNote": "dateCompareWithStars: an unknown (starred) year passes; an unknown month compares the year only; an unknown day compares year and month. The four validateDateOfBirth star combinations are translated as forbidden combinations. The original runs this only when year, month and day each passed their own checks; the app runs it whenever all three are filled, so a date with an invalid part can show two messages.",
+      "rules": [
+        {
+          "id": "dob-not-future",
+          "owner": "form1.Page1.PersonalDetails.DOBYear",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "Date of birth cannot be after today",
+          "impl": {
+            "kind": "datePartsCompare",
+            "year": {
+              "field": "form1.Page1.PersonalDetails.DOBYear"
+            },
+            "month": {
+              "field": "form1.Page1.PersonalDetails.DOBMonth"
+            },
+            "day": {
+              "field": "form1.Page1.PersonalDetails.DOBDay"
+            },
+            "op": "<=",
+            "right": {
+              "today": "date"
+            }
+          }
+        },
+        {
+          "id": "dob-yyyy-stars-dd",
+          "owner": "form1.Page1.PersonalDetails.DOBYear",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "If the month is unknown, the day must be unknown too",
+          "impl": {
+            "kind": "forbidIf",
+            "when": {
+              "op": "all",
+              "of": [
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page1.PersonalDetails.DOBYear"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page1.PersonalDetails.DOBMonth"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page1.PersonalDetails.DOBDay"
+                },
+                {
+                  "op": "matches",
+                  "field": "form1.Page1.PersonalDetails.DOBYear",
+                  "source": "^[0-9]*$"
+                },
+                {
+                  "op": "in",
+                  "field": "form1.Page1.PersonalDetails.DOBMonth",
+                  "values": [
+                    "*",
+                    "**"
+                  ]
+                },
+                {
+                  "op": "matches",
+                  "field": "form1.Page1.PersonalDetails.DOBDay",
+                  "source": "^[0-9]*$"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "dob-stars-stars-dd",
+          "owner": "form1.Page1.PersonalDetails.DOBYear",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "If the year and month are unknown, the day must be unknown too",
+          "impl": {
+            "kind": "forbidIf",
+            "when": {
+              "op": "all",
+              "of": [
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page1.PersonalDetails.DOBYear"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page1.PersonalDetails.DOBMonth"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page1.PersonalDetails.DOBDay"
+                },
+                {
+                  "op": "in",
+                  "field": "form1.Page1.PersonalDetails.DOBYear",
+                  "values": [
+                    "*",
+                    "**",
+                    "***",
+                    "****"
+                  ]
+                },
+                {
+                  "op": "in",
+                  "field": "form1.Page1.PersonalDetails.DOBMonth",
+                  "values": [
+                    "*",
+                    "**"
+                  ]
+                },
+                {
+                  "op": "matches",
+                  "field": "form1.Page1.PersonalDetails.DOBDay",
+                  "source": "^[0-9]*$"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "dob-stars-mm-dd",
+          "owner": "form1.Page1.PersonalDetails.DOBYear",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "The year must be a number when the month and day are known",
+          "impl": {
+            "kind": "forbidIf",
+            "when": {
+              "op": "all",
+              "of": [
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page1.PersonalDetails.DOBYear"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page1.PersonalDetails.DOBMonth"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page1.PersonalDetails.DOBDay"
+                },
+                {
+                  "op": "in",
+                  "field": "form1.Page1.PersonalDetails.DOBYear",
+                  "values": [
+                    "*",
+                    "**",
+                    "***",
+                    "****"
+                  ]
+                },
+                {
+                  "op": "matches",
+                  "field": "form1.Page1.PersonalDetails.DOBMonth",
+                  "source": "^[0-9]*$"
+                },
+                {
+                  "op": "matches",
+                  "field": "form1.Page1.PersonalDetails.DOBDay",
+                  "source": "^[0-9]*$"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "dob-stars-mm-stars",
+          "owner": "form1.Page1.PersonalDetails.DOBYear",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "If the year is unknown, the month must be unknown too",
+          "impl": {
+            "kind": "forbidIf",
+            "when": {
+              "op": "all",
+              "of": [
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page1.PersonalDetails.DOBYear"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page1.PersonalDetails.DOBMonth"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page1.PersonalDetails.DOBDay"
+                },
+                {
+                  "op": "in",
+                  "field": "form1.Page1.PersonalDetails.DOBYear",
+                  "values": [
+                    "*",
+                    "**",
+                    "***",
+                    "****"
+                  ]
+                },
+                {
+                  "op": "matches",
+                  "field": "form1.Page1.PersonalDetails.DOBMonth",
+                  "source": "^[0-9]*$"
+                },
+                {
+                  "op": "in",
+                  "field": "form1.Page1.PersonalDetails.DOBDay",
+                  "values": [
+                    "*",
+                    "**"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "ignored": [
+        "validateForm.updateAge / util.calculateAge: Age is derived and is not written by the app",
+        "color.mark* and xfa.host.messageBox: the app shows its own inline message"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.DOBYear": "1990",
+            "form1.Page1.PersonalDetails.DOBMonth": "10",
+            "form1.Page1.PersonalDetails.DOBDay": "31"
+          },
+          "expect": {
+            "noIssues": [
+              "dob-not-future",
+              "dob-yyyy-stars-dd",
+              "dob-stars-mm-dd"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.DOBYear": "2026",
+            "form1.Page1.PersonalDetails.DOBMonth": "12",
+            "form1.Page1.PersonalDetails.DOBDay": "01"
+          },
+          "expect": {
+            "issues": [
+              "dob-not-future"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.DOBYear": "****",
+            "form1.Page1.PersonalDetails.DOBMonth": "**",
+            "form1.Page1.PersonalDetails.DOBDay": "**"
+          },
+          "expect": {
+            "noIssues": [
+              "dob-not-future",
+              "dob-stars-stars-dd",
+              "dob-stars-mm-stars"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.DOBYear": "1990",
+            "form1.Page1.PersonalDetails.DOBMonth": "**",
+            "form1.Page1.PersonalDetails.DOBDay": "15"
+          },
+          "expect": {
+            "issues": [
+              "dob-yyyy-stars-dd"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.DOBYear": "1990",
+            "form1.Page1.PersonalDetails.DOBMonth": "**",
+            "form1.Page1.PersonalDetails.DOBDay": "**"
+          },
+          "expect": {
+            "noIssues": [
+              "dob-yyyy-stars-dd"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.DOBYear": "****",
+            "form1.Page1.PersonalDetails.DOBMonth": "**",
+            "form1.Page1.PersonalDetails.DOBDay": "15"
+          },
+          "expect": {
+            "issues": [
+              "dob-stars-stars-dd"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.DOBYear": "****",
+            "form1.Page1.PersonalDetails.DOBMonth": "05",
+            "form1.Page1.PersonalDetails.DOBDay": "15"
+          },
+          "expect": {
+            "issues": [
+              "dob-stars-mm-dd"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.DOBYear": "****",
+            "form1.Page1.PersonalDetails.DOBMonth": "05",
+            "form1.Page1.PersonalDetails.DOBDay": "**"
+          },
+          "expect": {
+            "issues": [
+              "dob-stars-mm-stars"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fn": "validateDuplicateName",
+      "fnHash": "5174b17a4e9d6e6e47ea8220c353f041992a4af7ba0d5bba616844b3764ca129",
+      "citation": "if( (givenName == aliasGivenName) && (familyName == aliasFamilyName) && ( (aliasFamilyName+aliasGivenName) != \"\" )){  //incorrect",
+      "alsoFunctions": [
+        {
+          "script": "validateForm",
+          "fn": "validateNames",
+          "fnHash": "3358ac8bcdfd3a20dade27ebee05910d81d273978cfea096ae125a660d17b12a",
+          "citation": "processField(oAliasFamilyName, validateDuplicateName, oGivenName, oFamilyName, oAliasGivenName, oAliasFamilyName);"
+        }
+      ],
+      "translationNote": "The original clears the alias names (\"make user re-do indicator\") when they equal the real name. The app shows an error on the alias family name instead and keeps what was typed.",
+      "rules": [
+        {
+          "id": "alias-not-same-as-name",
+          "owner": "form1.Page1.PersonalDetails.AliasName.AliasFamilyName",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "The other name must differ from your name",
+          "impl": {
+            "kind": "notEqualFields",
+            "fields": [
+              "form1.Page1.PersonalDetails.Name.GivenName",
+              "form1.Page1.PersonalDetails.Name.FamilyName",
+              "form1.Page1.PersonalDetails.AliasName.AliasGivenName",
+              "form1.Page1.PersonalDetails.AliasName.AliasFamilyName"
+            ],
+            "normalize": "trim-casefold"
+          }
+        }
+      ],
+      "ignored": [
+        "validateName on the alias names (inside the else branch): already translated in format-checks.json",
+        "xfa.host.messageBox: the app shows its own inline message"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.AliasName.AliasNameIndicator.AliasNameIndicator": "Y",
+            "form1.Page1.PersonalDetails.Name.FamilyName": "FICTIONAL",
+            "form1.Page1.PersonalDetails.Name.GivenName": "ANNA",
+            "form1.Page1.PersonalDetails.AliasName.AliasFamilyName": "fictional",
+            "form1.Page1.PersonalDetails.AliasName.AliasGivenName": "Anna "
+          },
+          "expect": {
+            "issues": [
+              "alias-not-same-as-name"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.AliasName.AliasNameIndicator.AliasNameIndicator": "Y",
+            "form1.Page1.PersonalDetails.Name.FamilyName": "FICTIONAL",
+            "form1.Page1.PersonalDetails.Name.GivenName": "ANNA",
+            "form1.Page1.PersonalDetails.AliasName.AliasFamilyName": "FICTIONAL",
+            "form1.Page1.PersonalDetails.AliasName.AliasGivenName": "MARIE"
+          },
+          "expect": {
+            "noIssues": [
+              "alias-not-same-as-name"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

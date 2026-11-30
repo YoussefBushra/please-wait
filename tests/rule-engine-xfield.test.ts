@@ -145,3 +145,42 @@ test("pattern: trimmed value tested; empty allowed; failure is a 'pattern' issue
   assert.equal(has("R2D2"), true);
   assert.equal(has(""), false);
 });
+
+test("datePartsCompare: whole DOB not after today, with dateCompareWithStars star handling", () => {
+  const Yp = P + "DOBYear", Mp = P + "DOBMonth", Dp = P + "DOBDay";
+  const m = withRules(rule("dob", Yp, { kind: "datePartsCompare", year: { field: Yp }, month: { field: Mp }, day: { field: Dp }, op: "<=", right: { today: "date" } }));
+  const bad = (y: string, mo: string, d: string) => evaluate(m, { [Yp]: y, [Mp]: mo, [Dp]: d }, opts).issues.some((i) => i.ruleId === "dob");
+  assert.equal(bad("2026", "11", "30"), false); // today
+  assert.equal(bad("2026", "12", "1"), true);
+  assert.equal(bad("2027", "1", "1"), true);
+  assert.equal(bad("****", "12", "31"), false); // unknown year passes
+  assert.equal(bad("2026", "**", "**"), false); // same year, month unknown
+  assert.equal(bad("2027", "**", "**"), true);
+  assert.equal(bad("2026", "12", "**"), true); // year-month after today
+  assert.equal(bad("2026", "11", "**"), false);
+  assert.equal(bad("2026", "", "1"), false); // empty part: required rule's business
+});
+
+test("forbidIf with matches: an issue when the condition holds", () => {
+  const Yp = P + "DOBYear", Mp = P + "DOBMonth";
+  const m = withRules(rule("f", Mp, { kind: "forbidIf", when: { op: "all", of: [{ op: "matches", field: Yp, source: "^[0-9]+$" }, { op: "in", field: Mp, values: ["*", "**"] }] } }));
+  const has = (v: Record<string, string>) => evaluate(m, v, opts).issues.some((i) => i.ruleId === "f");
+  assert.equal(has({ [Yp]: "1990", [Mp]: "**" }), true);
+  assert.equal(has({ [Yp]: "****", [Mp]: "**" }), false);
+  assert.equal(has({ [Yp]: "1990", [Mp]: "02" }), false);
+});
+
+test("notEqualFields: alias equal to the real name (case and spaces ignored) is an issue", () => {
+  const F = P + "Name.FamilyName", G = P + "Name.GivenName";
+  const m = withRules(rule("dup", AF, { kind: "notEqualFields", fields: [G, F, AG, AF], normalize: "trim-casefold" }));
+  const has = (v: Record<string, string>) => evaluate(m, { [IND]: "Y", ...v }, opts).issues.some((i) => i.ruleId === "dup");
+  assert.equal(has({ [F]: "SMITH", [G]: "ANNA", [AF]: "smith ", [AG]: " Anna" }), true);
+  assert.equal(has({ [F]: "SMITH", [G]: "ANNA", [AF]: "SMITH", [AG]: "ANN" }), false);
+  assert.equal(has({ [F]: "", [G]: "", [AF]: "", [AG]: "" }), false);
+});
+
+test("parseModel rejects a matches condition with a back-reference", async () => {
+  const { parseModel } = await import("../core/schema.ts");
+  const m = withRules(rule("bad", IND, { kind: "forbidIf", when: { op: "matches", field: IND, source: "(a)\\1" } }));
+  assert.throws(() => parseModel(m), /back-references/);
+});

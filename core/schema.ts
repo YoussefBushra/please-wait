@@ -63,6 +63,7 @@ export type Cond =
   | { op: "empty" | "notEmpty"; field: string }
   | { op: "equals" | "notEquals"; field: string; value: string }
   | { op: "in"; field: string; values: string[] }
+  | { op: "matches"; field: string; source: string }
   | { op: "all" | "any"; of: Cond[] }
   | { op: "not"; cond: Cond };
 
@@ -84,7 +85,9 @@ export type RuleImpl =
   | { kind: "notEqualFields"; fields: string[]; normalize: "trim-casefold" }
   | { kind: "picture"; role: "edit" | "display" | "data"; clause: PictureClause }
   | { kind: "splitDate"; source: Ref; format: string; year: string; month: string; day: string }
-  | { kind: "clearIf"; when: Cond; target: string };
+  | { kind: "clearIf"; when: Cond; target: string }
+  | { kind: "forbidIf"; when: Cond }
+  | { kind: "datePartsCompare"; year: Ref; month: Ref; day: Ref; op: "<" | "<=" | ">" | ">="; right: { today: "date" } };
 
 export interface Rule {
   id: string;
@@ -148,11 +151,29 @@ const KNOWN_RULE_TYPES = new Set<RuleType>([
 const KNOWN_IMPL_KINDS = new Set([
   "required", "pattern", "range", "dayOfMonth", "dateCompare",
   "requiredIf", "enabledIf", "notEqualFields", "picture", "splitDate", "clearIf",
+  "forbidIf", "datePartsCompare",
 ]);
+
+function checkRegex(source: string, path: string): void {
+  if (source.length > 2048) fail(`${path}: regex too long (${source.length} chars, max 2048)`);
+  if (/\\[1-9]/.test(source)) fail(`${path}: back-references are not allowed`);
+  if (/\(\?<[=!]/.test(source)) fail(`${path}: lookbehind assertions are not allowed`);
+  try { new RegExp(source); } catch (e) { fail(`${path}: invalid regex: ${(e as Error).message}`); }
+}
+
+function validateCond(c: Cond, path: string): void {
+  if (c.op === "matches") checkRegex(c.source, `${path}.source`);
+  else if (c.op === "all" || c.op === "any") c.of.forEach((x, i) => validateCond(x, `${path}.of[${i}]`));
+  else if (c.op === "not") validateCond(c.cond, `${path}.cond`);
+}
 
 function validateImpl(impl: RuleImpl | null, path: string): void {
   if (impl === null) return; // callers check support status separately
   if (!KNOWN_IMPL_KINDS.has(impl.kind)) fail(`${path}.kind: unknown implementation kind "${impl.kind}"`);
+  if ("when" in impl) validateCond(impl.when, `${path}.when`);
+  if (impl.kind === "notEqualFields" && (impl.fields.length === 0 || impl.fields.length % 2 !== 0)) {
+    fail(`${path}.fields: must be two halves of equal length`);
+  }
   if (impl.kind === "pattern") {
     if (impl.source.length > 2048) fail(`${path}.source: too long (${impl.source.length} chars, max 2048)`);
     // Reject back-references (\1–\9) and lookbehind (?<=…) (?<!…)

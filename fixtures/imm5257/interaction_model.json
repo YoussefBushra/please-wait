@@ -9739,6 +9739,488 @@
       "status": "unsupported"
     },
     {
+      "eventOrElement": "variables:val#checkDOBAsWhole",
+      "id": "val#checkDOBAsWhole/dob-not-future",
+      "implementation": {
+        "day": {
+          "field": "form1.Page1.PersonalDetails.DOBDay"
+        },
+        "kind": "datePartsCompare",
+        "month": {
+          "field": "form1.Page1.PersonalDetails.DOBMonth"
+        },
+        "op": "<=",
+        "right": {
+          "today": "date"
+        },
+        "year": {
+          "field": "form1.Page1.PersonalDetails.DOBYear"
+        }
+      },
+      "message": "Date of birth cannot be after today",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "checkDOBAsWhole",
+            "fnHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
+            "object": "val"
+          },
+          {
+            "fn": "validateDOBDD",
+            "fnHash": "3a3af882a0c415a4bd11873798dc6f1ea8a45d0da7f05959f1305dd2996eb763",
+            "object": "val"
+          },
+          {
+            "fn": "XRefValidate",
+            "fnHash": "9bfb746ba2bdbc1a8fb6a731e4fc56b0671afae18b4c1b2c1b67755abdecd741",
+            "object": "utilDates"
+          },
+          {
+            "fn": "dateCompareWithStars",
+            "fnHash": "e43169548229fc8d105441c7a2e5c381203edd501f7ac4f683e01b3a13c90bcd",
+            "object": "utilDates"
+          },
+          {
+            "fn": "validateDateOfBirth",
+            "fnHash": "eb2d08ef5d702e70ac444fa307e9cf33a740d78b05fcd567153787e5d3359e93",
+            "object": "utilDates"
+          },
+          {
+            "fn": "hasAlphas",
+            "fnHash": "e4397fc5b1c75b6087c873f5a8e2f8fe867bd2c65f4c258768a8a5f756d29476",
+            "object": "util"
+          }
+        ],
+        "scriptHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
+        "sourceEvent": "variables:val",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.DOBYear",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:val#checkDOBAsWhole",
+      "id": "val#checkDOBAsWhole/dob-yyyy-stars-dd",
+      "implementation": {
+        "kind": "forbidIf",
+        "when": {
+          "of": [
+            {
+              "field": "form1.Page1.PersonalDetails.DOBYear",
+              "op": "notEmpty"
+            },
+            {
+              "field": "form1.Page1.PersonalDetails.DOBMonth",
+              "op": "notEmpty"
+            },
+            {
+              "field": "form1.Page1.PersonalDetails.DOBDay",
+              "op": "notEmpty"
+            },
+            {
+              "field": "form1.Page1.PersonalDetails.DOBYear",
+              "op": "matches",
+              "source": "^[0-9]*$"
+            },
+            {
+              "field": "form1.Page1.PersonalDetails.DOBMonth",
+              "op": "in",
+              "values": [
+                "*",
+                "**"
+              ]
+            },
+            {
+              "field": "form1.Page1.PersonalDetails.DOBDay",
+              "op": "matches",
+              "source": "^[0-9]*$"
+            }
+          ],
+          "op": "all"
+        }
+      },
+      "message": "If the month is unknown, the day must be unknown too",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "checkDOBAsWhole",
+            "fnHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
+            "object": "val"
+          },
+          {
+            "fn": "validateDOBDD",
+            "fnHash": "3a3af882a0c415a4bd11873798dc6f1ea8a45d0da7f05959f1305dd2996eb763",
+            "object": "val"
+          },
+          {
+            "fn": "XRefValidate",
+            "fnHash": "9bfb746ba2bdbc1a8fb6a731e4fc56b0671afae18b4c1b2c1b67755abdecd741",
+            "object": "utilDates"
+          },
+          {
+            "fn": "dateCompareWithStars",
+            "fnHash": "e43169548229fc8d105441c7a2e5c381203edd501f7ac4f683e01b3a13c90bcd",
+            "object": "utilDates"
+          },
+          {
+            "fn": "validateDateOfBirth",
+            "fnHash": "eb2d08ef5d702e70ac444fa307e9cf33a740d78b05fcd567153787e5d3359e93",
+            "object": "utilDates"
+          },
+          {
+            "fn": "hasAlphas",
+            "fnHash": "e4397fc5b1c75b6087c873f5a8e2f8fe867bd2c65f4c258768a8a5f756d29476",
+            "object": "util"
+          }
+        ],
+        "scriptHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
+        "sourceEvent": "variables:val",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.DOBYear",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:val#checkDOBAsWhole",
+      "id": "val#checkDOBAsWhole/dob-stars-stars-dd",
+      "implementation": {
+        "kind": "forbidIf",
+        "when": {
+          "of": [
+            {
+              "field": "form1.Page1.PersonalDetails.DOBYear",
+              "op": "notEmpty"
+            },
+            {
+              "field": "form1.Page1.PersonalDetails.DOBMonth",
+              "op": "notEmpty"
+            },
+            {
+              "field": "form1.Page1.PersonalDetails.DOBDay",
+              "op": "notEmpty"
+            },
+            {
+              "field": "form1.Page1.PersonalDetails.DOBYear",
+              "op": "in",
+              "values": [
+                "*",
+                "**",
+                "***",
+                "****"
+              ]
+            },
+            {
+              "field": "form1.Page1.PersonalDetails.DOBMonth",
+              "op": "in",
+              "values": [
+                "*",
+                "**"
+              ]
+            },
+            {
+              "field": "form1.Page1.PersonalDetails.DOBDay",
+              "op": "matches",
+              "source": "^[0-9]*$"
+            }
+          ],
+          "op": "all"
+        }
+      },
+      "message": "If the year and month are unknown, the day must be unknown too",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "checkDOBAsWhole",
+            "fnHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
+            "object": "val"
+          },
+          {
+            "fn": "validateDOBDD",
+            "fnHash": "3a3af882a0c415a4bd11873798dc6f1ea8a45d0da7f05959f1305dd2996eb763",
+            "object": "val"
+          },
+          {
+            "fn": "XRefValidate",
+            "fnHash": "9bfb746ba2bdbc1a8fb6a731e4fc56b0671afae18b4c1b2c1b67755abdecd741",
+            "object": "utilDates"
+          },
+          {
+            "fn": "dateCompareWithStars",
+            "fnHash": "e43169548229fc8d105441c7a2e5c381203edd501f7ac4f683e01b3a13c90bcd",
+            "object": "utilDates"
+          },
+          {
+            "fn": "validateDateOfBirth",
+            "fnHash": "eb2d08ef5d702e70ac444fa307e9cf33a740d78b05fcd567153787e5d3359e93",
+            "object": "utilDates"
+          },
+          {
+            "fn": "hasAlphas",
+            "fnHash": "e4397fc5b1c75b6087c873f5a8e2f8fe867bd2c65f4c258768a8a5f756d29476",
+            "object": "util"
+          }
+        ],
+        "scriptHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
+        "sourceEvent": "variables:val",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.DOBYear",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:val#checkDOBAsWhole",
+      "id": "val#checkDOBAsWhole/dob-stars-mm-dd",
+      "implementation": {
+        "kind": "forbidIf",
+        "when": {
+          "of": [
+            {
+              "field": "form1.Page1.PersonalDetails.DOBYear",
+              "op": "notEmpty"
+            },
+            {
+              "field": "form1.Page1.PersonalDetails.DOBMonth",
+              "op": "notEmpty"
+            },
+            {
+              "field": "form1.Page1.PersonalDetails.DOBDay",
+              "op": "notEmpty"
+            },
+            {
+              "field": "form1.Page1.PersonalDetails.DOBYear",
+              "op": "in",
+              "values": [
+                "*",
+                "**",
+                "***",
+                "****"
+              ]
+            },
+            {
+              "field": "form1.Page1.PersonalDetails.DOBMonth",
+              "op": "matches",
+              "source": "^[0-9]*$"
+            },
+            {
+              "field": "form1.Page1.PersonalDetails.DOBDay",
+              "op": "matches",
+              "source": "^[0-9]*$"
+            }
+          ],
+          "op": "all"
+        }
+      },
+      "message": "The year must be a number when the month and day are known",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "checkDOBAsWhole",
+            "fnHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
+            "object": "val"
+          },
+          {
+            "fn": "validateDOBDD",
+            "fnHash": "3a3af882a0c415a4bd11873798dc6f1ea8a45d0da7f05959f1305dd2996eb763",
+            "object": "val"
+          },
+          {
+            "fn": "XRefValidate",
+            "fnHash": "9bfb746ba2bdbc1a8fb6a731e4fc56b0671afae18b4c1b2c1b67755abdecd741",
+            "object": "utilDates"
+          },
+          {
+            "fn": "dateCompareWithStars",
+            "fnHash": "e43169548229fc8d105441c7a2e5c381203edd501f7ac4f683e01b3a13c90bcd",
+            "object": "utilDates"
+          },
+          {
+            "fn": "validateDateOfBirth",
+            "fnHash": "eb2d08ef5d702e70ac444fa307e9cf33a740d78b05fcd567153787e5d3359e93",
+            "object": "utilDates"
+          },
+          {
+            "fn": "hasAlphas",
+            "fnHash": "e4397fc5b1c75b6087c873f5a8e2f8fe867bd2c65f4c258768a8a5f756d29476",
+            "object": "util"
+          }
+        ],
+        "scriptHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
+        "sourceEvent": "variables:val",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.DOBYear",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:val#checkDOBAsWhole",
+      "id": "val#checkDOBAsWhole/dob-stars-mm-stars",
+      "implementation": {
+        "kind": "forbidIf",
+        "when": {
+          "of": [
+            {
+              "field": "form1.Page1.PersonalDetails.DOBYear",
+              "op": "notEmpty"
+            },
+            {
+              "field": "form1.Page1.PersonalDetails.DOBMonth",
+              "op": "notEmpty"
+            },
+            {
+              "field": "form1.Page1.PersonalDetails.DOBDay",
+              "op": "notEmpty"
+            },
+            {
+              "field": "form1.Page1.PersonalDetails.DOBYear",
+              "op": "in",
+              "values": [
+                "*",
+                "**",
+                "***",
+                "****"
+              ]
+            },
+            {
+              "field": "form1.Page1.PersonalDetails.DOBMonth",
+              "op": "matches",
+              "source": "^[0-9]*$"
+            },
+            {
+              "field": "form1.Page1.PersonalDetails.DOBDay",
+              "op": "in",
+              "values": [
+                "*",
+                "**"
+              ]
+            }
+          ],
+          "op": "all"
+        }
+      },
+      "message": "If the year is unknown, the month must be unknown too",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "checkDOBAsWhole",
+            "fnHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
+            "object": "val"
+          },
+          {
+            "fn": "validateDOBDD",
+            "fnHash": "3a3af882a0c415a4bd11873798dc6f1ea8a45d0da7f05959f1305dd2996eb763",
+            "object": "val"
+          },
+          {
+            "fn": "XRefValidate",
+            "fnHash": "9bfb746ba2bdbc1a8fb6a731e4fc56b0671afae18b4c1b2c1b67755abdecd741",
+            "object": "utilDates"
+          },
+          {
+            "fn": "dateCompareWithStars",
+            "fnHash": "e43169548229fc8d105441c7a2e5c381203edd501f7ac4f683e01b3a13c90bcd",
+            "object": "utilDates"
+          },
+          {
+            "fn": "validateDateOfBirth",
+            "fnHash": "eb2d08ef5d702e70ac444fa307e9cf33a740d78b05fcd567153787e5d3359e93",
+            "object": "utilDates"
+          },
+          {
+            "fn": "hasAlphas",
+            "fnHash": "e4397fc5b1c75b6087c873f5a8e2f8fe867bd2c65f4c258768a8a5f756d29476",
+            "object": "util"
+          }
+        ],
+        "scriptHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
+        "sourceEvent": "variables:val",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "e5d86bcffa2c25ff880dd184f981bda44ee1d9c4af4cab1631115ca634369c27",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.DOBYear",
+      "status": "needs-review"
+    },
+    {
+      "eventOrElement": "variables:val#validateDuplicateName",
+      "id": "val#validateDuplicateName/alias-not-same-as-name",
+      "implementation": {
+        "fields": [
+          "form1.Page1.PersonalDetails.Name.GivenName",
+          "form1.Page1.PersonalDetails.Name.FamilyName",
+          "form1.Page1.PersonalDetails.AliasName.AliasGivenName",
+          "form1.Page1.PersonalDetails.AliasName.AliasFamilyName"
+        ],
+        "kind": "notEqualFields",
+        "normalize": "trim-casefold"
+      },
+      "message": "The other name must differ from your name",
+      "provenance": {
+        "language": "javascript",
+        "library": [
+          {
+            "fn": "validateDuplicateName",
+            "fnHash": "5174b17a4e9d6e6e47ea8220c353f041992a4af7ba0d5bba616844b3764ca129",
+            "object": "val"
+          },
+          {
+            "fn": "validateNames",
+            "fnHash": "3358ac8bcdfd3a20dade27ebee05910d81d273978cfea096ae125a660d17b12a",
+            "object": "validateForm"
+          }
+        ],
+        "scriptHash": "5174b17a4e9d6e6e47ea8220c353f041992a4af7ba0d5bba616844b3764ca129",
+        "sourceEvent": "variables:val",
+        "sourceKind": "script",
+        "sourceSomPath": "form1",
+        "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-11-30",
+        "translationMethod": "agent-assisted"
+      },
+      "reason": "translation not yet reviewed by a person",
+      "ruleType": "cross-field",
+      "scriptHash": "5174b17a4e9d6e6e47ea8220c353f041992a4af7ba0d5bba616844b3764ca129",
+      "severity": "error",
+      "somPath": "form1.Page1.PersonalDetails.AliasName.AliasFamilyName",
+      "status": "needs-review"
+    },
+    {
       "eventOrElement": "variables:val#validateDOBYYYY",
       "id": "val#validateDOBYYYY/year-format",
       "implementation": {

@@ -37,7 +37,7 @@ export class EngineError extends Error {
 
 const KNOWN_KINDS = new Set([
   "required", "pattern", "range", "dayOfMonth", "dateCompare",
-  "requiredIf", "enabledIf", "notEqualFields", "picture", "splitDate", "clearIf",
+  "requiredIf", "enabledIf", "notEqualFields", "picture", "splitDate", "clearIf", "forbidIf", "datePartsCompare",
 ]);
 
 export function evaluate(model: InteractionModel, input: ValueMap, opts: EngineOptions): Evaluation {
@@ -189,6 +189,25 @@ export function evaluate(model: InteractionModel, input: ValueMap, opts: EngineO
       const leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
       const max = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
       if (Number.isNaN(d) || d < 1 || d > max) issue("dayOfMonth", `${field.caption}: there is no such day in that month`);
+    } else if (impl.kind === "forbidIf") {
+      if (test(impl.when, read)) issue("forbidIf", `${field.caption}: this combination is not accepted`);
+    } else if (impl.kind === "notEqualFields") {
+      const half = impl.fields.length / 2;
+      const norm = (p: string) => read(p).replace(/\s+/g, " ").toUpperCase();
+      for (const p of impl.fields) needField(r, p, "operand");
+      const a = impl.fields.slice(0, half).map(norm), b = impl.fields.slice(half).map(norm);
+      if (b.some((x) => x !== "") && a.every((x, i) => x === b[i])) issue("notEqualFields", `${field.caption}: must differ from the other name`);
+    } else if (impl.kind === "datePartsCompare") {
+      const parts = [impl.year.field, impl.month.field, impl.day.field].map((p) => { needField(r, p, "operand"); return read(p); });
+      if (parts.some((p) => p === "")) continue; // the required rules report empty parts
+      const [y, m, d] = parts;
+      const num = (x: string) => /^\d+$/.test(x);
+      if (!num(y)) continue; // dateCompareWithStars: an unknown year always passes
+      const [ty, tm, td] = today.split("-");
+      const pad = (x: string) => x.padStart(2, "0");
+      const left = !num(m) ? y.padStart(4, "0") : !num(d) ? `${y.padStart(4, "0")}-${pad(m)}` : `${y.padStart(4, "0")}-${pad(m)}-${pad(d)}`;
+      const right = !num(m) ? ty : !num(d) ? `${ty}-${tm}` : `${ty}-${tm}-${td}`;
+      if (!compare(left, impl.op, right)) issue("datePartsCompare", `${field.caption}: date is out of range`);
     } else if (impl.kind === "dateCompare") {
       const leftField = impl.left.field;
       if (enabled.get(leftField) === false) continue;
@@ -214,7 +233,7 @@ export function evaluate(model: InteractionModel, input: ValueMap, opts: EngineO
   return { values, issues, skipped, fieldState };
 }
 
-const IMPLEMENTED = new Set(["required", "picture", "pattern", "range", "dayOfMonth", "enabledIf", "requiredIf", "dateCompare", "splitDate"]);
+const IMPLEMENTED = new Set(["required", "picture", "pattern", "range", "dayOfMonth", "forbidIf", "notEqualFields", "datePartsCompare", "enabledIf", "requiredIf", "dateCompare", "splitDate"]);
 
 function test(c: Cond, read: (path: string) => string): boolean {
   switch (c.op) {
@@ -223,6 +242,7 @@ function test(c: Cond, read: (path: string) => string): boolean {
     case "equals": return read(c.field) === c.value;
     case "notEquals": return read(c.field) !== c.value;
     case "in": return c.values.includes(read(c.field));
+    case "matches": return new RegExp(c.source).test(read(c.field));
     case "all": return c.of.every((x) => test(x, read));
     case "any": return c.of.some((x) => test(x, read));
     case "not": return !test(c.cond, read);
