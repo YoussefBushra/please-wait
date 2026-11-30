@@ -428,7 +428,7 @@ before 2.3–2.6.
   - _Design: §8_
   - _Test: `tests/differential.test.ts`_
 
-- [ ] **3.7** Verify R4.4: `PdfDocument.revisions()`; double fill → each `startxref` ≥ previous
+- [x] **3.7** Verify R4.4: `PdfDocument.revisions()`; double fill → each `startxref` ≥ previous
   revision length
   - _Requirements: 4.4, P4.2_
   - _Design: §7_

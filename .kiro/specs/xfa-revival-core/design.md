@@ -828,7 +828,7 @@ covered (gap named), ✗ open.
 | 2.8 | §4.7 | 3.3 | `dependencies` (PCRIndicator → PreviousCOR rows, dates → hidden parts) | ◐ untranslated scripts add no edges |
 | 3.1–3.5 | §3 | 1.2, 1.7, 1.8 | `schema`, `map-cli` (output passes `parseModel`), `verify-model` (P3.2) | ✓ |
 | 4.1–4.3 | §7 (`verifyFill`) | — | `fill`, `prepare` | ✓ |
-| 4.4 | §7 revisions | 3.7 | `fill` "second fill keeps both revisions valid" | ◐ no `revisions()` API |
+| 4.4 | §7 revisions | 3.7 | `verify` (`PdfDocument.revisions()`, double fill on both forms), `fill` | ✓ |
 | 5.1–5.5 | §5.2 | 1.9, X.1, 2.6 | `rule-engine`, `rule-engine-xfield`, `reviewed` | ✓ |
 | 5.6, 5.7 | §5.2, §5.4 | 1.9 | `rule-engine` (skipped, override hash) | ✓ |
 | 6.1–6.6 | §6.2 | 1.13, 1.14, X.3 | `steps` (steps, `controlFor`), headless Chrome run, phone | ◐ renderer DOM has no unit test |

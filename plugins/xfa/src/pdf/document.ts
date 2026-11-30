@@ -17,6 +17,8 @@ export class PdfDocument {
   trailer = new PdfDict();
   /** Offset of the latest cross-reference section. */
   startxref = 0;
+  /** Offsets of every xref section in the /Prev chain, newest first. */
+  private xrefChain: number[] = [];
   xrefKind: "table" | "stream" = "table";
   security: StandardSecurity | null = null;
   private encryptNum = -1;
@@ -42,6 +44,11 @@ export class PdfDocument {
     return doc;
   }
 
+  /** xref offsets of each revision, oldest first (the last one is `startxref`). */
+  revisions(): number[] {
+    return [...this.xrefChain].reverse();
+  }
+
   private findStartxref(): number {
     const tail = latin1(this.bytes.subarray(Math.max(0, this.bytes.length - 2048)));
     const m = [...tail.matchAll(/startxref\s+(\d+)/g)].pop();
@@ -59,6 +66,7 @@ export class PdfDocument {
     let first = true;
     while (offset !== null && !seen.has(offset)) {
       seen.add(offset);
+      this.xrefChain.push(offset);
       const p = new Parser(this.bytes, offset);
       let trailer: PdfDict;
       let kind: "table" | "stream";
