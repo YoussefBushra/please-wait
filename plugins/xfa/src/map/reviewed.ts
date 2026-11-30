@@ -7,6 +7,7 @@ import { sha256Hex } from "../../../../core/provenance.ts";
 import type { Rule, RuleImpl, RuleType, Severity } from "../../../../core/schema.ts";
 import { childElements } from "../datasets.ts";
 import { cutFunction } from "./js-tokens.ts";
+import { excerptOf } from "./sources.ts";
 
 export interface ReviewedRule {
   id: string;
@@ -136,6 +137,7 @@ export async function bindReviewed(root: Element, data: ReviewedFile, file: stri
           sourceEvent: `${data.source.event}:${data.source.script}`,
           sourceKind: "script",
           scriptHash: entry.fnHash,
+          excerpt: excerptOf(entry.citation),
           language: "javascript",
           library: [
             { object: data.source.script, fn: entry.fn, fnHash: entry.fnHash },

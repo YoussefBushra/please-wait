@@ -832,7 +832,7 @@ covered (gap named), ✗ open.
 | 5.1–5.5 | §5.2 | 1.9, X.1, 2.6 | `rule-engine`, `rule-engine-xfield`, `reviewed` | ✓ |
 | 5.6, 5.7 | §5.2, §5.4 | 1.9 | `rule-engine` (skipped, override hash) | ✓ |
 | 6.1–6.6 | §6.2 | 1.13, 1.14, X.3 | `steps` (steps, `controlFor`), headless Chrome run, phone | ◐ renderer DOM has no unit test |
-| 7.1–7.5 | §6.3 | 1.15 | `steps` (review view-model), phone | ◐ provenance sheet manual only |
+| 7.1–7.5 | §6.3 | 1.15, 3.4 | `steps` (review view-model), `review` (verbatim excerpts), `properties` (P7), phone | ✓ |
 | 8.1–8.5 | §6.4 | 1.10–1.12, 1.16, 1.17 | `prepare`, `browser-safety`, `app-build`, render check, `docs/adobe-check.md` | ✓ |
 | 9.1–9.5 | §8 | 3.5, 3.8 | `properties` (seeded harness, `PBT_SEED` replay), `picture` property, `npm run coverage` (80% lines + branches) | ✓ |
 | 10.1–10.4 | §9 | 0.1 | hook file | ◐ manual check in Kiro (3.9) open |

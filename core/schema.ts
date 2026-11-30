@@ -50,6 +50,8 @@ export interface Provenance {
   language?: "javascript" | "formcalc";
   library?: { object: string; fn: string; fnHash: string }[];
   translationMethod: TranslationMethod;
+  /** Verbatim start of the source (at most 400 chars), shown on the review screen. */
+  excerpt?: string;
   /** Tool or model that produced an agent-assisted translation. */
   translatedBy?: string;
   reviewed?: { by: string; at: string; file: string };

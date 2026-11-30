@@ -411,7 +411,7 @@ before 2.3–2.6.
   - _Design: §4.7_
   - _Test: `tests/map-deps.test.ts`_
 
-- [ ] **3.4** UI: hide/show on `fieldState.enabled` with the condition note; ⓘ skip-reason sheet;
+- [x] **3.4** UI: hide/show on `fieldState.enabled` with the condition note; ⓘ skip-reason sheet;
   provenance detail on review (full hash, method, reason, ≤ 400-char excerpt stored at map time)
   - _Requirements: 6.5, 6.6, 7.3_
   - _Design: §6.2, §6.3_

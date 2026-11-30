@@ -7493,6 +7493,7 @@
       "id": "form1.Page1.Header.Button1|event:click",
       "implementation": null,
       "provenance": {
+        "excerpt": "console.show();\n",
         "language": "javascript",
         "scriptHash": "69dbdcb39df62ed179c29998d4c30d8c15f96e464f5d9f1400a5aebc91dc4f21",
         "sourceEvent": "event:click",
@@ -7512,6 +7513,7 @@
       "id": "form1.Page1.ButtonsHeader.ValidateButton|event:click",
       "implementation": null,
       "provenance": {
+        "excerpt": "//This flag highlights all required fields to red box\nglobValidatePressed.value = \"true\";\n//toggle the acrobat highlight button off\napp.runtimeHighlight = false;\n\n\nvar complete = validateForm.validateCompletedForm();\n//xfa.host.messageBox(\"complete is \" + complete);\n\nif (!complete ){\n\t\n\tPersonalDetails.ApplicationValidatedFlag.rawValue = messages.getMessage(\"No\");\n\t\n\t//reset date last validated f…",
         "language": "javascript",
         "scriptHash": "ab0d974b82449327e2762fbb34049e90973b3e4d4cf4d364a7352d2204b1f8c8",
         "sourceEvent": "event:click",
@@ -7531,6 +7533,7 @@
       "id": "form1.Page1.ButtonsHeader.ValidateButton[1]|event:click",
       "implementation": null,
       "provenance": {
+        "excerpt": "var button = xfa.host.messageBox(messages.getMessage(\"Clear_Form\"), messages.getMessage(\"Confirmation\"), 2, 1);\nif (button == 1){ //1 is the OK Button\n\n\n\t//reset the Pressed Once flag and validated flag\n\tglobValidatePressed.value = \"false\";\n\n\t//reset mandatory status of fields that are dynamically driven.\n\t\n\t\n\t///////////////////////////////////////Reset Alias Name////////////////////////////////…",
         "language": "javascript",
         "scriptHash": "55c5a68209d1669b31bc41174395efb5cc7b52cf59df9beed0f29a7aca4e1556",
         "sourceEvent": "event:click",
@@ -7550,6 +7553,7 @@
       "id": "form1.Page1.ButtonsHeader.ValidateButton[1]|event:initialize",
       "implementation": null,
       "provenance": {
+        "excerpt": "//Restores the state of the barcode page when run through output service on the server.\nif (PersonalDetails.ApplicationValidatedFlag.rawValue == messages.getMessage(\"Yes\")){\n\tBC.showBarcodes();\n}\n",
         "language": "javascript",
         "scriptHash": "249f330c7accfb0f4047987587b21b46dc741e9d908755f7a4a51c9337c205bb",
         "sourceEvent": "event:initialize",
@@ -7569,6 +7573,7 @@
       "id": "form1.Page1.PersonalDetails.UCIClientID|validate",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateUCI(this);\n\n",
         "language": "javascript",
         "scriptHash": "f6a416aa8c56178c00001502b06395da3a59680422a2faf47a5d5f1a42409c96",
         "sourceEvent": "validate",
@@ -7588,6 +7593,7 @@
       "id": "form1.Page1.PersonalDetails.UCIClientID|event:initialize",
       "implementation": null,
       "provenance": {
+        "excerpt": "//hide the javascript warning\nJavaScriptMessage.presence = \"hidden\";\n\n",
         "language": "javascript",
         "scriptHash": "e217959f153e87cce06d9df42e2b8f08b91b84915a35ee2f9d3d932168df4ca2",
         "sourceEvent": "event:initialize",
@@ -7612,6 +7618,7 @@
         "kind": "required"
       },
       "provenance": {
+        "excerpt": "validate@nullTest=error",
         "scriptHash": "08805eb1b41f019bc29bb93776db21584eda0c19954d6ca8f08bf6919b4e3d20",
         "sourceEvent": "validate@nullTest",
         "sourceKind": "attribute",
@@ -7629,6 +7636,7 @@
       "id": "form1.Page1.PersonalDetails.ServiceIn.ServiceIn|validate",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateDropDown(this);\n\n",
         "language": "javascript",
         "scriptHash": "a48b5af4e0344abef4353840e09c5c3aa9080fa2410465277600aac378fc5a28",
         "sourceEvent": "validate",
@@ -7653,6 +7661,7 @@
         "kind": "required"
       },
       "provenance": {
+        "excerpt": "validate@nullTest=error",
         "scriptHash": "08805eb1b41f019bc29bb93776db21584eda0c19954d6ca8f08bf6919b4e3d20",
         "sourceEvent": "validate@nullTest",
         "sourceKind": "attribute",
@@ -7670,6 +7679,7 @@
       "id": "form1.Page1.PersonalDetails.VisaType.VisaType|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "//Disable 'purpose of visit, other, and funds for stay' when Transit is selected\nif(this.rawValue == \"Transit\"){\t\n\tutil.enableField(Page3.DetailsOfVisit.PurposeRow1.PurposeOfVisit.PurposeOfVisit.somExpression, false);\n\tutil.enableField(Page3.DetailsOfVisit.PurposeRow1.Funds.Funds.somExpression, false);\n\tutil.enableField(Page3.DetailsOfVisit.PurposeRow1.Other.Other.somExpression, false);\n\t\n\tcolor.…",
         "language": "javascript",
         "scriptHash": "bab8d99edd3ec3ccf28b0e2f251366897860ebaec7d395446e3671bb3a0b2f42",
         "sourceEvent": "event:exit",
@@ -7694,6 +7704,7 @@
         "kind": "required"
       },
       "provenance": {
+        "excerpt": "validate@nullTest=error",
         "scriptHash": "08805eb1b41f019bc29bb93776db21584eda0c19954d6ca8f08bf6919b4e3d20",
         "sourceEvent": "validate@nullTest",
         "sourceKind": "attribute",
@@ -7711,6 +7722,7 @@
       "id": "form1.Page1.PersonalDetails.Name.FamilyName|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "//For family Name\nvar result = val.validateName(this);\nif (result[0]){\n\tval.validateDuplicateName(GivenName, this, AliasName.AliasGivenName, AliasName.AliasFamilyName);\n}\n\n",
         "language": "javascript",
         "scriptHash": "e8bdce0c756193982587e574fc586f17a1d1f9e32bf343503f839f9db7958cbd",
         "sourceEvent": "event:exit",
@@ -7730,6 +7742,7 @@
       "id": "form1.Page1.PersonalDetails.Name.GivenName|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "//For given Name\nvar isValid = val.validateName(this);\nif(isValid[0]){\n\tval.validateDuplicateName(this, FamilyName, AliasName.AliasGivenName, AliasName.AliasFamilyName);\n}\n\n",
         "language": "javascript",
         "scriptHash": "3a1c69e2d1e36d8e0972957f8d99f16c9f402bcaeac9d38efb27f1ed60aa7dcf",
         "sourceEvent": "event:exit",
@@ -7749,6 +7762,7 @@
       "id": "form1.Page1.PersonalDetails.AliasName.AliasFamilyName|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "//For Alias family Name\nvar result = val.validateName(this);\nif (result[0]){\n\tval.validateDuplicateName(Name.GivenName, Name.FamilyName, AliasGivenName, this);\n}\n\n",
         "language": "javascript",
         "scriptHash": "fe342a6bdb39dde06572f13eaf63c1ef489f16e7a4cc4659bd95579cf6ac5890",
         "sourceEvent": "event:exit",
@@ -7768,6 +7782,7 @@
       "id": "form1.Page1.PersonalDetails.AliasName.AliasGivenName|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "//For Alias given Name\nvar isValid = val.validateName(this);\nif(isValid[0]){\n\tval.validateDuplicateName(Name.GivenName, Name.FamilyName, this, AliasFamilyName);\n}\n\n",
         "language": "javascript",
         "scriptHash": "c7eb9f7f65c0006cadcb9c2b797664f60b2cf0776207787b15042cb1edf3b939",
         "sourceEvent": "event:exit",
@@ -7792,6 +7807,7 @@
         "kind": "required"
       },
       "provenance": {
+        "excerpt": "validate@nullTest=error",
         "scriptHash": "08805eb1b41f019bc29bb93776db21584eda0c19954d6ca8f08bf6919b4e3d20",
         "sourceEvent": "validate@nullTest",
         "sourceKind": "attribute",
@@ -7809,6 +7825,7 @@
       "id": "form1.Page1.PersonalDetails.AliasName.AliasNameIndicator.AliasNameIndicator.No|event:click",
       "implementation": null,
       "provenance": {
+        "excerpt": "color.markCorrect(this);\ncolor.markCorrect(Yes);\ncolor.markUnRequired(this);\ncolor.markUnRequired(Yes);\n\n\nif(!this.isNull){\n//enable the table\nutil.enableField(AliasFamilyName.somExpression, false);\nutil.enableField(AliasGivenName.somExpression, false);\n//reset mandatory fields\ncolor.markUnRequired(AliasFamilyName);\ncolor.markUnRequired(AliasGivenName);\n}\n",
         "language": "javascript",
         "scriptHash": "89945ede039b40ae19cae0fa04b5fb2a35de97658d09ef33c2732dbfe1eeead4",
         "sourceEvent": "event:click",
@@ -7828,6 +7845,7 @@
       "id": "form1.Page1.PersonalDetails.AliasName.AliasNameIndicator.AliasNameIndicator.Yes|event:click",
       "implementation": null,
       "provenance": {
+        "excerpt": "color.markCorrect(this);\ncolor.markCorrect(No);\ncolor.markUnRequired(this);\ncolor.markUnRequired(No);\n\nif(!this.isNull){\n//enable the table\nutil.enableField(AliasFamilyName.somExpression, true);\nutil.enableField(AliasGivenName.somExpression, true);\n\nAliasFamilyName.execEvent(\"validate\");\nAliasGivenName.execEvent(\"validate\");\n\n//reset mandatory fields\ncolor.markRequired(AliasFamilyName);\n}\n",
         "language": "javascript",
         "scriptHash": "10b2e1ad42c4c08335bf00624f2bba4b9ab074c36a51eb956a1f439c128948b1",
         "sourceEvent": "event:click",
@@ -7852,6 +7870,7 @@
         "kind": "required"
       },
       "provenance": {
+        "excerpt": "validate@nullTest=error",
         "scriptHash": "08805eb1b41f019bc29bb93776db21584eda0c19954d6ca8f08bf6919b4e3d20",
         "sourceEvent": "validate@nullTest",
         "sourceKind": "attribute",
@@ -7869,6 +7888,7 @@
       "id": "form1.Page1.PersonalDetails.Sex.Sex|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateDropDown(this);\n\n",
         "language": "javascript",
         "scriptHash": "a48b5af4e0344abef4353840e09c5c3aa9080fa2410465277600aac378fc5a28",
         "sourceEvent": "event:exit",
@@ -7893,6 +7913,7 @@
         "kind": "required"
       },
       "provenance": {
+        "excerpt": "validate@nullTest=error",
         "scriptHash": "08805eb1b41f019bc29bb93776db21584eda0c19954d6ca8f08bf6919b4e3d20",
         "sourceEvent": "validate@nullTest",
         "sourceKind": "attribute",
@@ -7910,6 +7931,7 @@
       "id": "form1.Page1.PersonalDetails.DOBYear|validate",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateDOBYYYY(this, ButtonsHeader.Age);\n",
         "language": "javascript",
         "scriptHash": "5534aeccb113c48758961d6ca025ad9805899086271d44492d8d8bae7f91d599",
         "sourceEvent": "validate",
@@ -7934,6 +7956,7 @@
         "kind": "required"
       },
       "provenance": {
+        "excerpt": "validate@nullTest=error",
         "scriptHash": "08805eb1b41f019bc29bb93776db21584eda0c19954d6ca8f08bf6919b4e3d20",
         "sourceEvent": "validate@nullTest",
         "sourceKind": "attribute",
@@ -7958,6 +7981,7 @@
         "role": "edit"
       },
       "provenance": {
+        "excerpt": "num{99}",
         "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
         "sourceEvent": "picture:edit",
         "sourceKind": "picture",
@@ -7975,6 +7999,7 @@
       "id": "form1.Page1.PersonalDetails.DOBMonth|validate",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateDOBMM(this, ButtonsHeader.Age);\n\n",
         "language": "javascript",
         "scriptHash": "70009feb0d152e9f390d776ef54af5baef46f00c5b913bc65eb4e65b778f4c28",
         "sourceEvent": "validate",
@@ -8001,6 +8026,7 @@
         "role": "display"
       },
       "provenance": {
+        "excerpt": "num{99}",
         "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
         "sourceEvent": "picture:display",
         "sourceKind": "picture",
@@ -8025,6 +8051,7 @@
         "role": "data"
       },
       "provenance": {
+        "excerpt": "num{99}",
         "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
         "sourceEvent": "picture:data",
         "sourceKind": "picture",
@@ -8047,6 +8074,7 @@
         "kind": "required"
       },
       "provenance": {
+        "excerpt": "validate@nullTest=error",
         "scriptHash": "08805eb1b41f019bc29bb93776db21584eda0c19954d6ca8f08bf6919b4e3d20",
         "sourceEvent": "validate@nullTest",
         "sourceKind": "attribute",
@@ -8071,6 +8099,7 @@
         "role": "edit"
       },
       "provenance": {
+        "excerpt": "num{99}",
         "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
         "sourceEvent": "picture:edit",
         "sourceKind": "picture",
@@ -8095,6 +8124,7 @@
         "role": "display"
       },
       "provenance": {
+        "excerpt": "num{99}",
         "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
         "sourceEvent": "picture:display",
         "sourceKind": "picture",
@@ -8119,6 +8149,7 @@
         "role": "data"
       },
       "provenance": {
+        "excerpt": "num{99}",
         "scriptHash": "1edb550265dd8a41f3689a6a475198b976d6ee49aecfc1d75688ed2aadd31717",
         "sourceEvent": "picture:data",
         "sourceKind": "picture",
@@ -8136,6 +8167,7 @@
       "id": "form1.Page1.PersonalDetails.DOBDay|validate",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateDOBDD(DOBYear, DOBMonth, this, ButtonsHeader.Age);\t\n\n",
         "language": "javascript",
         "scriptHash": "bb521e82abb2cd472a3bb6da2ef9235b9d015ac542d8c302b01b7cea9c51aa28",
         "sourceEvent": "validate",
@@ -8160,6 +8192,7 @@
         "kind": "required"
       },
       "provenance": {
+        "excerpt": "validate@nullTest=error",
         "scriptHash": "08805eb1b41f019bc29bb93776db21584eda0c19954d6ca8f08bf6919b4e3d20",
         "sourceEvent": "validate@nullTest",
         "sourceKind": "attribute",
@@ -8177,6 +8210,7 @@
       "id": "form1.Page1.PersonalDetails.PlaceBirthCity|validate",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validatePOBText(this);\n",
         "language": "javascript",
         "scriptHash": "e14597d63248e362022517ce249266a3ffa0a3b960caf11a48cb77c71b20d590",
         "sourceEvent": "validate",
@@ -8201,6 +8235,7 @@
         "kind": "required"
       },
       "provenance": {
+        "excerpt": "validate@nullTest=error",
         "scriptHash": "08805eb1b41f019bc29bb93776db21584eda0c19954d6ca8f08bf6919b4e3d20",
         "sourceEvent": "validate@nullTest",
         "sourceKind": "attribute",
@@ -8218,6 +8253,7 @@
       "id": "form1.Page1.PersonalDetails.PlaceBirthCountry|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateDropDown(this);\n\n",
         "language": "javascript",
         "scriptHash": "a48b5af4e0344abef4353840e09c5c3aa9080fa2410465277600aac378fc5a28",
         "sourceEvent": "event:exit",
@@ -8242,6 +8278,7 @@
         "kind": "required"
       },
       "provenance": {
+        "excerpt": "validate@nullTest=error",
         "scriptHash": "08805eb1b41f019bc29bb93776db21584eda0c19954d6ca8f08bf6919b4e3d20",
         "sourceEvent": "validate@nullTest",
         "sourceKind": "attribute",
@@ -8259,6 +8296,7 @@
       "id": "form1.Page1.PersonalDetails.Citizenship.Citizenship|validate",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateDropDown(this);\n",
         "language": "javascript",
         "scriptHash": "03150669e6cd12bd71378948f59d8a0c066cd32447e22f4dfcdd0119774b2044",
         "sourceEvent": "validate",
@@ -8283,6 +8321,7 @@
         "kind": "required"
       },
       "provenance": {
+        "excerpt": "validate@nullTest=error",
         "scriptHash": "08805eb1b41f019bc29bb93776db21584eda0c19954d6ca8f08bf6919b4e3d20",
         "sourceEvent": "validate@nullTest",
         "sourceKind": "attribute",
@@ -8300,6 +8339,7 @@
       "id": "form1.Page1.PersonalDetails.CurrentCOR.Row2.Country|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateDropDown(this);\n\n",
         "language": "javascript",
         "scriptHash": "a48b5af4e0344abef4353840e09c5c3aa9080fa2410465277600aac378fc5a28",
         "sourceEvent": "event:exit",
@@ -8324,6 +8364,7 @@
         "kind": "required"
       },
       "provenance": {
+        "excerpt": "validate@nullTest=error",
         "scriptHash": "08805eb1b41f019bc29bb93776db21584eda0c19954d6ca8f08bf6919b4e3d20",
         "sourceEvent": "validate@nullTest",
         "sourceKind": "attribute",
@@ -8341,6 +8382,7 @@
       "id": "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "var strStat = this.rawValue;\nif (strStat == \"03\"|| strStat == \"04\"|| strStat == \"05\") {  //Temporary Resident = 03, Worker = 04, Student = 05\n\tutil.enableField(FromDate.somExpression, true);\n\tutil.enableField(ToDate.somExpression, true);\n\tcolor.markRequired(ToDate);\n\tcolor.markRequired(FromDate);\n\n}\nelse{ \n\tutil.enableField(FromDate.somExpression, false);\n\tutil.enableField(ToDate.somExpression, f…",
         "language": "javascript",
         "scriptHash": "cf2f75ec192a40c14263161db2921281bffa4bfa2046111ea91e330c0269faa9",
         "sourceEvent": "event:exit",
@@ -8360,6 +8402,7 @@
       "id": "form1.Page1.PersonalDetails.CurrentCOR.Row2.Other|validate",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateOpenText(this);\n",
         "language": "javascript",
         "scriptHash": "27b16beaee4c0f2a394d0f5dee01d213c79e05b394bbb985135328fb61cc732b",
         "sourceEvent": "validate",
@@ -8379,6 +8422,7 @@
       "id": "form1.Page1.PersonalDetails.CurrentCOR.Row2.Other|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "if ((Status.rawValue == \"06\" )  && (this.rawValue == null)){   //getDisplayItem 06 is Other\n\tif (globValidatePressed.value == \"true\")\n\t\tcolor.markIncorrect(this);\n}  \n\n",
         "language": "javascript",
         "scriptHash": "9575ffd5e4315ace4e5ab82264514dcfe18e4aaa6d9c0c34ba3070ddc7fb660c",
         "sourceEvent": "event:exit",
@@ -8418,6 +8462,7 @@
         "role": "edit"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}|date{YYYYMMDD}|date{YYYY/MM/DD}",
         "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
         "sourceEvent": "picture:edit",
         "sourceKind": "picture",
@@ -8442,6 +8487,7 @@
         "role": "display"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}",
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:display",
         "sourceKind": "picture",
@@ -8466,6 +8512,7 @@
         "role": "data"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}",
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:data",
         "sourceKind": "picture",
@@ -8483,6 +8530,7 @@
       "id": "form1.Page1.PersonalDetails.CurrentCOR.Row2.FromDate|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateDateWithHiddenFields(this, \"<=\", utilDates.getToday(), CORDates.FromYr, CORDates.FromMM, CORDates.FromDD);\n",
         "language": "javascript",
         "scriptHash": "6d23a0095068955ca3fff3e38a793911783becacaad0cd96735b878702707c77",
         "sourceEvent": "event:exit",
@@ -8522,6 +8570,7 @@
         "role": "edit"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}|date{YYYYMMDD}|date{YYYY/MM/DD}",
         "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
         "sourceEvent": "picture:edit",
         "sourceKind": "picture",
@@ -8546,6 +8595,7 @@
         "role": "display"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}",
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:display",
         "sourceKind": "picture",
@@ -8570,6 +8620,7 @@
         "role": "data"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}",
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:data",
         "sourceKind": "picture",
@@ -8587,6 +8638,7 @@
       "id": "form1.Page1.PersonalDetails.CurrentCOR.Row2.ToDate|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "var result = val.validateDateWithHiddenFields(this, \">\", utilDates.getToday(), CORDates.ToYr, CORDates.ToMM, CORDates.ToDD);\n\n\n",
         "language": "javascript",
         "scriptHash": "707c63f1529c0af060edc2a7e7e54a10db6bc3f02c1f1a411b795c3530181334",
         "sourceEvent": "event:exit",
@@ -8611,6 +8663,7 @@
         "kind": "required"
       },
       "provenance": {
+        "excerpt": "validate@nullTest=error",
         "scriptHash": "08805eb1b41f019bc29bb93776db21584eda0c19954d6ca8f08bf6919b4e3d20",
         "sourceEvent": "validate@nullTest",
         "sourceKind": "attribute",
@@ -8628,6 +8681,7 @@
       "id": "form1.Page1.PersonalDetails.PCRIndicator.No|event:click",
       "implementation": null,
       "provenance": {
+        "excerpt": "color.markCorrect( this);\ncolor.markCorrect( Yes);\ncolor.markUnRequired(this);\ncolor.markUnRequired(Yes);\n\n\nif(!this.isNull){\n//enable the table\nutil.enableField(Fragment1.PreviousCOR.Row2.Country.somExpression, false);\nutil.enableField(Fragment1.PreviousCOR.Row2.Status.somExpression, false);\nutil.enableField(Fragment1.PreviousCOR.Row2.Other.somExpression, false);\nutil.enableField(Fragment1.Previ…",
         "language": "javascript",
         "scriptHash": "df051629da03e7fd88501013aa5b3075e045c5869f8d4b2cb9f1e3c5a0bf1f10",
         "sourceEvent": "event:click",
@@ -8647,6 +8701,7 @@
       "id": "form1.Page1.PersonalDetails.PCRIndicator.Yes|event:click",
       "implementation": null,
       "provenance": {
+        "excerpt": "color.markCorrect(this);\ncolor.markCorrect(No);\ncolor.markUnRequired(this);\ncolor.markUnRequired(No);\n\n\nif(!this.isNull){\n\n//enable the table\nutil.enableField(Fragment1.PreviousCOR.Row2.Country.somExpression, true);\nutil.enableField(Fragment1.PreviousCOR.Row2.Status.somExpression, true);\nutil.enableField(Fragment1.PreviousCOR.Row2.Other.somExpression, true);\nutil.enableField(Fragment1.PreviousCOR…",
         "language": "javascript",
         "scriptHash": "5f75c2c9a22eb4dea31b789281a90285351c308104aa78af920591ad19180fd9",
         "sourceEvent": "event:click",
@@ -8666,6 +8721,7 @@
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Country|validate",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateDropDown(this);\n\n",
         "language": "javascript",
         "scriptHash": "062879ae4f691b59a74ef1d5ef2a637b740777adea7deb0d4b17309dbb13f7db",
         "sourceEvent": "validate",
@@ -8685,6 +8741,7 @@
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Status|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "var strStat = this.rawValue;\nif (strStat == \"06\" ){  //\"06\" is Other\n\tutil.enableField(Other.somExpression, true);\n\tcolor.markRequired(Other);\n\t\n\tutil.enableField(FromDate.somExpression, true);\n\tutil.enableField(ToDate.somExpression, true);\n\t\n\tcolor.markRequired(FromDate);\n\tcolor.markRequired(ToDate);\n\n}\nelse{ \n\tutil.enableField(Other.somExpression, false);\n\tcolor.markUnRequired(Other);\n}\t\n\n\n\n\n\n",
         "language": "javascript",
         "scriptHash": "d9c17f4fd0c1755dbee6c28acee8f32a1b7c4e6b7b1394625963567d91246a02",
         "sourceEvent": "event:exit",
@@ -8704,6 +8761,7 @@
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Status|validate",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateDropDown(this);\n",
         "language": "javascript",
         "scriptHash": "e8d524fa6d1c0711b376ac8cb75d47980e57ef0f893b99fafef3afee799d2e82",
         "sourceEvent": "validate",
@@ -8723,6 +8781,7 @@
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Other|validate",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateOpenText(this);\n\n",
         "language": "javascript",
         "scriptHash": "24745bb2ccaba4c8c047c9fe83fb07308fcbc1dead09cd8c90180f6e1d80358e",
         "sourceEvent": "validate",
@@ -8742,6 +8801,7 @@
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.Other|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "if (!this.isNull)\n    \tthis.rawValue = util.trim(this.rawValue);\n\n\nif ((Status.rawValue == \"06\" )  && (this.rawValue == null)){   //getDisplayItem 06 is Other\n\tif (globValidatePressed.value == \"true\")\n\t\tcolor.markIncorrect(this);\n}  \n\n",
         "language": "javascript",
         "scriptHash": "456ef6659a276725711e0c8e3770b483a5089db9a43f73ede70ef30686d24121",
         "sourceEvent": "event:exit",
@@ -8781,6 +8841,7 @@
         "role": "edit"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}|date{YYYYMMDD}|date{YYYY/MM/DD}",
         "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
         "sourceEvent": "picture:edit",
         "sourceKind": "picture",
@@ -8805,6 +8866,7 @@
         "role": "display"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}",
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:display",
         "sourceKind": "picture",
@@ -8829,6 +8891,7 @@
         "role": "data"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}",
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:data",
         "sourceKind": "picture",
@@ -8846,6 +8909,7 @@
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.FromDate|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateDateWithHiddenFields(this, \"<\", utilDates.getToday(), PCRDatesR1.FromYr, PCRDatesR1.FromMM, PCRDatesR1.FromDD);\n\n",
         "language": "javascript",
         "scriptHash": "a63c851150b00da52b061ec5ae0942b543b5bcbf729cfbff55e87c4f0c30249c",
         "sourceEvent": "event:exit",
@@ -8885,6 +8949,7 @@
         "role": "edit"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}|date{YYYYMMDD}|date{YYYY/MM/DD}",
         "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
         "sourceEvent": "picture:edit",
         "sourceKind": "picture",
@@ -8909,6 +8974,7 @@
         "role": "display"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}",
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:display",
         "sourceKind": "picture",
@@ -8933,6 +8999,7 @@
         "role": "data"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}",
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:data",
         "sourceKind": "picture",
@@ -8950,6 +9017,7 @@
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row2.ToDate|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "var result = val.validateDateWithHiddenFields(this, \"<=\", utilDates.getToday(), PCRDatesR1.ToYr, PCRDatesR1.ToMM, PCRDatesR1.ToDD);\nif (result[0]){\n\tif (!FromDate.isNull && !this.isNull){\t\n\tval.validateDateWithHiddenFields(this, \">\", FromDate.rawValue, PCRDatesR1.ToYr, PCRDatesR1.ToMM, PCRDatesR1.ToDD);\n\t}\n}\n",
         "language": "javascript",
         "scriptHash": "9d4bedaca5398a126d02285d61c6e4fe4df8738d0af1fdad773b50430febae86",
         "sourceEvent": "event:exit",
@@ -8969,6 +9037,7 @@
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Country|validate",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateDropDown(this);\n\n\t//If any one field has data make Country, Status, from to date required required\n\tif (!Country.isNull || !Status.isNull || !Other.isNull || !FromDate.isNull || !ToDate.isNull){\n\t\tcolor.markRequired(Country);\n\t    color.markRequired(Status);\n\t    color.markRequired(FromDate);\n\t    color.markRequired(ToDate);\n\t}\n\telse{\n\t\tcolor.markUnRequired(Country);\n\t    color.markUn…",
         "language": "javascript",
         "scriptHash": "2a9385ab20270edc1cd889ab9d527fe5caf85306deaccc46499f1092ecbb57a8",
         "sourceEvent": "validate",
@@ -8988,6 +9057,7 @@
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status|validate",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateDropDown(this);\n\t\n\t\n",
         "language": "javascript",
         "scriptHash": "cf0a66a98c763ce21819ff0f109953c0e1d99f89d946bbdd8eb349e65eb01880",
         "sourceEvent": "validate",
@@ -9007,6 +9077,7 @@
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Status|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "var strStat = this.rawValue;\nif (strStat == \"06\" ){  //\"06\" is Other\n\tutil.enableField(Other.somExpression, true);\n\tcolor.markRequired(Other);\n\t\n\tutil.enableField(FromDate.somExpression, true);\n\tutil.enableField(ToDate.somExpression, true);\n\t\n\tcolor.markRequired(FromDate);\n\tcolor.markRequired(ToDate);\n\n}\nelse{ \n\tutil.enableField(Other.somExpression, false);\n\tcolor.markUnRequired(Other);\n}\t\n",
         "language": "javascript",
         "scriptHash": "6663d64ba7424ca61aab7a658f2960bc10d5445a7aa9a5c03dab5c6acbf04eac",
         "sourceEvent": "event:exit",
@@ -9026,6 +9097,7 @@
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Other|validate",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateOpenText(this);\n",
         "language": "javascript",
         "scriptHash": "27b16beaee4c0f2a394d0f5dee01d213c79e05b394bbb985135328fb61cc732b",
         "sourceEvent": "validate",
@@ -9045,6 +9117,7 @@
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.Other|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "if ((Status.rawValue == \"06\" )  && (this.rawValue == null)){   //getDisplayItem 06 is Other\n\tif (globValidatePressed.value == \"true\")\n\t\tcolor.markIncorrect(this);\n}  \n\n",
         "language": "javascript",
         "scriptHash": "41e1216216c71faffb1902e0fd1e1ad6226b68781b036e50427f9f0e808c67b5",
         "sourceEvent": "event:exit",
@@ -9084,6 +9157,7 @@
         "role": "edit"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}|date{YYYYMMDD}|date{YYYY/MM/DD}",
         "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
         "sourceEvent": "picture:edit",
         "sourceKind": "picture",
@@ -9108,6 +9182,7 @@
         "role": "display"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}",
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:display",
         "sourceKind": "picture",
@@ -9132,6 +9207,7 @@
         "role": "data"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}",
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:data",
         "sourceKind": "picture",
@@ -9149,6 +9225,7 @@
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.FromDate|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateDateWithHiddenFields(this, \"<\", utilDates.getToday(), PCRDatesR2.FromYr, PCRDatesR2.FromMM, PCRDatesR2.FromDD);\n\n",
         "language": "javascript",
         "scriptHash": "463a08108be9a574db820560d9b65d64f31b234fb355e07e0605c0fecbe3a4de",
         "sourceEvent": "event:exit",
@@ -9188,6 +9265,7 @@
         "role": "edit"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}|date{YYYYMMDD}|date{YYYY/MM/DD}",
         "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
         "sourceEvent": "picture:edit",
         "sourceKind": "picture",
@@ -9212,6 +9290,7 @@
         "role": "display"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}",
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:display",
         "sourceKind": "picture",
@@ -9236,6 +9315,7 @@
         "role": "data"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}",
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:data",
         "sourceKind": "picture",
@@ -9253,6 +9333,7 @@
       "id": "form1.Page1.PersonalDetails.Fragment1.PreviousCOR.Row3.ToDate|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "var result = val.validateDateWithHiddenFields(this, \"<=\", utilDates.getToday(), PCRDatesR2.ToYr, PCRDatesR2.ToMM, PCRDatesR2.ToDD);\nif (result[0]){\n\tif (!FromDate.isNull && !this.isNull){\t\n\tval.validateDateWithHiddenFields(this, \">\", FromDate.rawValue, PCRDatesR2.ToYr, PCRDatesR2.ToMM, PCRDatesR2.ToDD);\n\t}\n}\n",
         "language": "javascript",
         "scriptHash": "cc9278d30071eb438d528b47575a69dddc91ed602fbff98425fd3c038ea654a5",
         "sourceEvent": "event:exit",
@@ -9277,6 +9358,7 @@
         "kind": "required"
       },
       "provenance": {
+        "excerpt": "validate@nullTest=error",
         "scriptHash": "08805eb1b41f019bc29bb93776db21584eda0c19954d6ca8f08bf6919b4e3d20",
         "sourceEvent": "validate@nullTest",
         "sourceKind": "attribute",
@@ -9294,6 +9376,7 @@
       "id": "form1.Page1.PersonalDetails.SameAsCORIndicator.No|event:click",
       "implementation": null,
       "provenance": {
+        "excerpt": "color.markCorrect( this);\ncolor.markCorrect( Yes);\ncolor.markUnRequired(this);\ncolor.markUnRequired(Yes);\nif (!this.isNull){\n\n//enable fields\nutil.enableField(CountryWhereApplying.Row2.Country.somExpression, true);\nutil.enableField(CountryWhereApplying.Row2.Status.somExpression, true);\nutil.enableField(CountryWhereApplying.Row2.Other.somExpression, true);\nutil.enableField(CountryWhereApplying.Row…",
         "language": "javascript",
         "scriptHash": "5d591426a3780a7f97d9458e939d48e6b74d60660ea70f5d0089d15ecf676b16",
         "sourceEvent": "event:click",
@@ -9313,6 +9396,7 @@
       "id": "form1.Page1.PersonalDetails.SameAsCORIndicator.Yes|event:click",
       "implementation": null,
       "provenance": {
+        "excerpt": "color.markCorrect(this);\ncolor.markCorrect(No);\ncolor.markUnRequired(this);\ncolor.markUnRequired(No);\n\nif (!this.isNull){\n//disable fields\nutil.enableField(CountryWhereApplying.Row2.Country.somExpression, false);\nutil.enableField(CountryWhereApplying.Row2.Status.somExpression, false);\nutil.enableField(CountryWhereApplying.Row2.Other.somExpression, false);\nutil.enableField(CountryWhereApplying.Row…",
         "language": "javascript",
         "scriptHash": "fa53f1d5f8a7d0edf8a4f3a2577edb8e6b6aeaf861bf067bafcecbe2dda26b95",
         "sourceEvent": "event:click",
@@ -9332,6 +9416,7 @@
       "id": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Country|validate",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateDropDown(this);\n\n\n\n",
         "language": "javascript",
         "scriptHash": "148e8dbf18cc8550b287a9d96a227345fb702abd35fae7a065964e67ac0b95f0",
         "sourceEvent": "validate",
@@ -9351,6 +9436,7 @@
       "id": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Status|validate",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateDropDown(this);\n",
         "language": "javascript",
         "scriptHash": "03150669e6cd12bd71378948f59d8a0c066cd32447e22f4dfcdd0119774b2044",
         "sourceEvent": "validate",
@@ -9370,6 +9456,7 @@
       "id": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Status|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "var strStat = this.rawValue;\n\nif (strStat == \"06\" ){  //\"06\" is Other\n\tutil.enableField(Other.somExpression, true);\n\tcolor.markRequired(Other);\n\t\n\n}\nelse{ \n\tutil.enableField(Other.somExpression, false);\n\tcolor.markUnRequired(Other);\n}\t\n\n\n\n\n",
         "language": "javascript",
         "scriptHash": "e5004bb4a21502bbf8e66ebcdb42c1ca041b385c896529e8077058a5e3d948f7",
         "sourceEvent": "event:exit",
@@ -9389,6 +9476,7 @@
       "id": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Other|validate",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateOpenText(this);\n",
         "language": "javascript",
         "scriptHash": "27b16beaee4c0f2a394d0f5dee01d213c79e05b394bbb985135328fb61cc732b",
         "sourceEvent": "validate",
@@ -9408,6 +9496,7 @@
       "id": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.Other|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "if (!this.isNull)\n    \tthis.rawValue = util.trim(this.rawValue);\n\n\nif ((Status.rawValue == \"06\" )  && (this.rawValue == null)){   //getDisplayItem 06 is Other\n\tif (globValidatePressed.value  == \"true\")\n\t\tcolor.markIncorrect(this);\n}  \n\n",
         "language": "javascript",
         "scriptHash": "37110f3b4fa1393ab91688be8cfcb22004db637ddc5c55172497017ea2887467",
         "sourceEvent": "event:exit",
@@ -9447,6 +9536,7 @@
         "role": "edit"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}|date{YYYYMMDD}|date{YYYY/MM/DD}",
         "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
         "sourceEvent": "picture:edit",
         "sourceKind": "picture",
@@ -9471,6 +9561,7 @@
         "role": "display"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}",
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:display",
         "sourceKind": "picture",
@@ -9495,6 +9586,7 @@
         "role": "data"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}",
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:data",
         "sourceKind": "picture",
@@ -9512,6 +9604,7 @@
       "id": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.FromDate|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateDateWithHiddenFields(this, \"<=\", utilDates.getToday(), CWADates.FromYr, CWADates.FromMM, CWADates.FromDD);\n\n",
         "language": "javascript",
         "scriptHash": "e3be5774ce5459dee9859be7f34d27e759c411c3bccb3a9d181f7702fe6740de",
         "sourceEvent": "event:exit",
@@ -9551,6 +9644,7 @@
         "role": "edit"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}|date{YYYYMMDD}|date{YYYY/MM/DD}",
         "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
         "sourceEvent": "picture:edit",
         "sourceKind": "picture",
@@ -9575,6 +9669,7 @@
         "role": "display"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}",
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:display",
         "sourceKind": "picture",
@@ -9599,6 +9694,7 @@
         "role": "data"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}",
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:data",
         "sourceKind": "picture",
@@ -9616,6 +9712,7 @@
       "id": "form1.Page1.PersonalDetails.CountryWhereApplying.Row2.ToDate|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateDateWithHiddenFields(this, \">\", utilDates.getToday(), CWADates.ToYr, CWADates.ToMM, CWADates.ToDD);\n\n",
         "language": "javascript",
         "scriptHash": "b742ffd5b8297d2c9cf16426ffc80af9a3c0018837ad7ee3a47ee514549f089c",
         "sourceEvent": "event:exit",
@@ -9635,6 +9732,7 @@
       "id": "form1.Page1.PersonalDetails.ApplicationValidatedFlag|event:initialize",
       "implementation": null,
       "provenance": {
+        "excerpt": "//set the globValidatePresses flag\nif (!this.isNull)\t\n\tglobValidatePressed.value = \"true\";\nelse\n\tglobValidatePressed.value = null;\n\n\n\n",
         "language": "javascript",
         "scriptHash": "a6049f869e7edd743ec97687660301ecc70aabafd0ecca51847ee0b7113ed064",
         "sourceEvent": "event:initialize",
@@ -9659,6 +9757,7 @@
         "kind": "required"
       },
       "provenance": {
+        "excerpt": "validate@nullTest=error",
         "scriptHash": "08805eb1b41f019bc29bb93776db21584eda0c19954d6ca8f08bf6919b4e3d20",
         "sourceEvent": "validate@nullTest",
         "sourceKind": "attribute",
@@ -9676,6 +9775,7 @@
       "id": "form1.Page1.MaritalStatus.SectionA.MaritalStatus|validate",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateDropDown(this);\n",
         "language": "javascript",
         "scriptHash": "03150669e6cd12bd71378948f59d8a0c066cd32447e22f4dfcdd0119774b2044",
         "sourceEvent": "validate",
@@ -9695,6 +9795,7 @@
       "id": "form1.Page1.MaritalStatus.SectionA.MaritalStatus|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "if (this.rawValue == \"01\"  || this.rawValue == \"03\" ) {  //01, and 03 are LIC codes for and married and common-law marriage\n\n\tutil.enableField(DateOfMarriage.somExpression, true);\n\tutil.enableField(FamilyName.somExpression, true);\n\tutil.enableField(GivenName.somExpression, true);\n\tcolor.markRequired(DateOfMarriage);\t\n\tcolor.markRequired(FamilyName);\n\t\n}\t\nelse{ \n \n\tcolor.markUnRequired(DateOfMarri…",
         "language": "javascript",
         "scriptHash": "0d9e2cf7c486eaa1accbc750838798bb026c93987e69a6680a0328aa803d3248",
         "sourceEvent": "event:exit",
@@ -9734,6 +9835,7 @@
         "role": "edit"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}|date{YYYYMMDD}|date{YYYY/MM/DD}",
         "scriptHash": "6297996930699d0e12b5ab1ee3a94a5ba3e678c0d82e70666d807d262333d6a5",
         "sourceEvent": "picture:edit",
         "sourceKind": "picture",
@@ -9758,6 +9860,7 @@
         "role": "display"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}",
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:display",
         "sourceKind": "picture",
@@ -9782,6 +9885,7 @@
         "role": "data"
       },
       "provenance": {
+        "excerpt": "date{YYYY-MM-DD}",
         "scriptHash": "4ab03ed331cfb83a03b953dcc168695ddb7f129fb161e0abae676b2266eae591",
         "sourceEvent": "picture:data",
         "sourceKind": "picture",
@@ -9799,6 +9903,7 @@
       "id": "form1.Page1.MaritalStatus.SectionA.DateOfMarriage|event:exit",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateDateWithHiddenFields(this, \"<=\", utilDates.getToday(), MarriageDate.FromYr, MarriageDate.FromMM, MarriageDate.FromDD);\n\n",
         "language": "javascript",
         "scriptHash": "cbd498d776423763eacf55412ee2dae0473c800c498a7015867954b0e0c1514a",
         "sourceEvent": "event:exit",
@@ -9818,6 +9923,7 @@
       "id": "form1.Page1.MaritalStatus.SectionA.FamilyName|validate",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateName(this);\n\n\n\n",
         "language": "javascript",
         "scriptHash": "b9fbb3dac4af575bfacccf534c70de15df088415a1b0cf9ac1c4ca12667097b7",
         "sourceEvent": "validate",
@@ -9837,6 +9943,7 @@
       "id": "form1.Page1.MaritalStatus.SectionA.GivenName|validate",
       "implementation": null,
       "provenance": {
+        "excerpt": "val.validateName(this);\n\n\n\n",
         "language": "javascript",
         "scriptHash": "b9fbb3dac4af575bfacccf534c70de15df088415a1b0cf9ac1c4ca12667097b7",
         "sourceEvent": "validate",
@@ -9856,6 +9963,7 @@
       "id": "form1.Page1.OfficeUseOnly|event:initialize",
       "implementation": null,
       "provenance": {
+        "excerpt": "this.h = '1.3071in';\nText6.h = '1.3071in';\n\n",
         "language": "javascript",
         "scriptHash": "535d9c1f17c307ff3b61b0a055d55be9d761ccef9d10fa2591ab222a89f3d4e0",
         "sourceEvent": "event:initialize",
@@ -9891,6 +9999,7 @@
       },
       "message": "Date of birth cannot be after today",
       "provenance": {
+        "excerpt": "result = utilDates.XRefValidate(myDate, \"<=\", utilDates.getToday());",
         "language": "javascript",
         "library": [
           {
@@ -9981,6 +10090,7 @@
       },
       "message": "If the month is unknown, the day must be unknown too",
       "provenance": {
+        "excerpt": "result = utilDates.XRefValidate(myDate, \"<=\", utilDates.getToday());",
         "language": "javascript",
         "library": [
           {
@@ -10076,6 +10186,7 @@
       },
       "message": "If the year and month are unknown, the day must be unknown too",
       "provenance": {
+        "excerpt": "result = utilDates.XRefValidate(myDate, \"<=\", utilDates.getToday());",
         "language": "javascript",
         "library": [
           {
@@ -10168,6 +10279,7 @@
       },
       "message": "The year must be a number when the month and day are known",
       "provenance": {
+        "excerpt": "result = utilDates.XRefValidate(myDate, \"<=\", utilDates.getToday());",
         "language": "javascript",
         "library": [
           {
@@ -10263,6 +10375,7 @@
       },
       "message": "If the year is unknown, the month must be unknown too",
       "provenance": {
+        "excerpt": "result = utilDates.XRefValidate(myDate, \"<=\", utilDates.getToday());",
         "language": "javascript",
         "library": [
           {
@@ -10325,6 +10438,7 @@
       },
       "message": "The other name must differ from your name",
       "provenance": {
+        "excerpt": "if( (givenName == aliasGivenName) && (familyName == aliasFamilyName) && ( (aliasFamilyName+aliasGivenName) != \"\" )){  //incorrect",
         "language": "javascript",
         "library": [
           {
@@ -10365,6 +10479,7 @@
       },
       "message": "Use digits, or * if unknown",
       "provenance": {
+        "excerpt": "result[0] = util.validateField(\"DOBYear\", oYYYY.rawValue);",
         "language": "javascript",
         "library": [
           {
@@ -10427,6 +10542,7 @@
       },
       "message": "Year must be between 1900 and this year, or * to **** if unknown",
       "provenance": {
+        "excerpt": "result[0] = util.validateField(\"DOBYear\", oYYYY.rawValue);",
         "language": "javascript",
         "library": [
           {
@@ -10486,6 +10602,7 @@
       },
       "message": "Use digits, or * if unknown",
       "provenance": {
+        "excerpt": "result[0] = util.validateField(\"Month\", oMM.rawValue);",
         "language": "javascript",
         "library": [
           {
@@ -10548,6 +10665,7 @@
       },
       "message": "Month must be 1 to 12, or * to **** if unknown",
       "provenance": {
+        "excerpt": "result[0] = util.validateField(\"Month\", oMM.rawValue);",
         "language": "javascript",
         "library": [
           {
@@ -10607,6 +10725,7 @@
       },
       "message": "Use digits, or * if unknown",
       "provenance": {
+        "excerpt": "result = utilDates.validateDayRange(oYYYY.rawValue, oMM.rawValue, oDD.rawValue);",
         "language": "javascript",
         "library": [
           {
@@ -10668,6 +10787,7 @@
       },
       "message": "There is no such day in that month",
       "provenance": {
+        "excerpt": "result = utilDates.validateDayRange(oYYYY.rawValue, oMM.rawValue, oDD.rawValue);",
         "language": "javascript",
         "library": [
           {
@@ -10727,6 +10847,7 @@
       },
       "message": "Use letters, spaces, hyphens and apostrophes only",
       "provenance": {
+        "excerpt": "case \"Name\":",
         "language": "javascript",
         "library": [
           {
@@ -10781,6 +10902,7 @@
       },
       "message": "Use letters, spaces, hyphens and apostrophes only",
       "provenance": {
+        "excerpt": "case \"Name\":",
         "language": "javascript",
         "library": [
           {
@@ -10835,6 +10957,7 @@
       },
       "message": "Use letters, spaces, hyphens and apostrophes only",
       "provenance": {
+        "excerpt": "case \"Name\":",
         "language": "javascript",
         "library": [
           {
@@ -10889,6 +11012,7 @@
       },
       "message": "Use letters, spaces, hyphens and apostrophes only",
       "provenance": {
+        "excerpt": "case \"Name\":",
         "language": "javascript",
         "library": [
           {
@@ -10943,6 +11067,7 @@
       },
       "message": "Use letters, spaces, hyphens and apostrophes only",
       "provenance": {
+        "excerpt": "case \"Name\":",
         "language": "javascript",
         "library": [
           {
@@ -10997,6 +11122,7 @@
       },
       "message": "Use letters, spaces, hyphens and apostrophes only",
       "provenance": {
+        "excerpt": "case \"Name\":",
         "language": "javascript",
         "library": [
           {
@@ -11051,6 +11177,7 @@
       },
       "message": "Contains a character the form does not accept",
       "provenance": {
+        "excerpt": "default:",
         "language": "javascript",
         "library": [
           {
@@ -11110,6 +11237,7 @@
       },
       "message": "Contains a character the form does not accept",
       "provenance": {
+        "excerpt": "default:",
         "language": "javascript",
         "library": [
           {
@@ -11169,6 +11297,7 @@
       },
       "message": "Contains a character the form does not accept",
       "provenance": {
+        "excerpt": "default:",
         "language": "javascript",
         "library": [
           {
@@ -11228,6 +11357,7 @@
       },
       "message": "Contains a character the form does not accept",
       "provenance": {
+        "excerpt": "default:",
         "language": "javascript",
         "library": [
           {
@@ -11287,6 +11417,7 @@
       },
       "message": "Use letters, spaces and . , ' - / & only",
       "provenance": {
+        "excerpt": "case \"POB\":",
         "language": "javascript",
         "library": [
           {
@@ -11336,6 +11467,7 @@
       },
       "message": "Use digits only",
       "provenance": {
+        "excerpt": "case \"Digits\":",
         "language": "javascript",
         "library": [
           {
@@ -11389,6 +11521,7 @@
         }
       },
       "provenance": {
+        "excerpt": "if ((oAliasIndicator.rawValue == \"N\" && (!oAliasFamilyName.isNull || !oAliasGivenName.isNull))){",
         "language": "javascript",
         "library": [
           {
@@ -11430,6 +11563,7 @@
         }
       },
       "provenance": {
+        "excerpt": "if ((oAliasIndicator.rawValue == \"N\" && (!oAliasFamilyName.isNull || !oAliasGivenName.isNull))){",
         "language": "javascript",
         "library": [
           {
@@ -11472,6 +11606,7 @@
         }
       },
       "provenance": {
+        "excerpt": "else if ((oStatus.rawValue == \"01\"|| oStatus.rawValue== \"02\"|| oStatus.rawValue== \"07\" || oStatus.rawValue== \"08\" )){",
         "language": "javascript",
         "library": [
           {
@@ -11513,6 +11648,7 @@
         }
       },
       "provenance": {
+        "excerpt": "else if ((oStatus.rawValue == \"01\"|| oStatus.rawValue== \"02\"|| oStatus.rawValue== \"07\" || oStatus.rawValue== \"08\" )){",
         "language": "javascript",
         "library": [
           {
@@ -11564,6 +11700,7 @@
         }
       },
       "provenance": {
+        "excerpt": "else if ((oStatus.rawValue == \"01\"|| oStatus.rawValue== \"02\"|| oStatus.rawValue== \"07\" || oStatus.rawValue== \"08\" )){",
         "language": "javascript",
         "library": [
           {
@@ -11610,6 +11747,7 @@
         }
       },
       "provenance": {
+        "excerpt": "else if ((oStatus.rawValue == \"01\"|| oStatus.rawValue== \"02\"|| oStatus.rawValue== \"07\" || oStatus.rawValue== \"08\" )){",
         "language": "javascript",
         "library": [
           {
@@ -11652,6 +11790,7 @@
       },
       "message": "From date cannot be after today",
       "provenance": {
+        "excerpt": "else if ((oStatus.rawValue == \"01\"|| oStatus.rawValue== \"02\"|| oStatus.rawValue== \"07\" || oStatus.rawValue== \"08\" )){",
         "language": "javascript",
         "library": [
           {
@@ -11694,6 +11833,7 @@
       },
       "message": "To date must be after today",
       "provenance": {
+        "excerpt": "else if ((oStatus.rawValue == \"01\"|| oStatus.rawValue== \"02\"|| oStatus.rawValue== \"07\" || oStatus.rawValue== \"08\" )){",
         "language": "javascript",
         "library": [
           {
@@ -11734,6 +11874,7 @@
         "year": "form1.Page1.PersonalDetails.CORDates.FromYr"
       },
       "provenance": {
+        "excerpt": "else if ((oStatus.rawValue == \"01\"|| oStatus.rawValue== \"02\"|| oStatus.rawValue== \"07\" || oStatus.rawValue== \"08\" )){",
         "language": "javascript",
         "library": [
           {
@@ -11774,6 +11915,7 @@
         "year": "form1.Page1.PersonalDetails.CORDates.ToYr"
       },
       "provenance": {
+        "excerpt": "else if ((oStatus.rawValue == \"01\"|| oStatus.rawValue== \"02\"|| oStatus.rawValue== \"07\" || oStatus.rawValue== \"08\" )){",
         "language": "javascript",
         "library": [
           {
@@ -11825,6 +11967,7 @@
         }
       },
       "provenance": {
+        "excerpt": "if ((oPCORInd.rawValue == \"N\" && (!oCountry1.isNull || !oStatus1.isNull || !oOther1.isNull || !oFrom1.isNull || !oTo1.isNull ))){",
         "language": "javascript",
         "library": [
           {
@@ -11869,6 +12012,7 @@
         }
       },
       "provenance": {
+        "excerpt": "if ((oPCORInd.rawValue == \"N\" && (!oCountry1.isNull || !oStatus1.isNull || !oOther1.isNull || !oFrom1.isNull || !oTo1.isNull ))){",
         "language": "javascript",
         "library": [
           {
@@ -11933,6 +12077,7 @@
         }
       },
       "provenance": {
+        "excerpt": "if ((oPCORInd.rawValue == \"N\" && (!oCountry1.isNull || !oStatus1.isNull || !oOther1.isNull || !oFrom1.isNull || !oTo1.isNull ))){",
         "language": "javascript",
         "library": [
           {
@@ -11975,6 +12120,7 @@
         }
       },
       "provenance": {
+        "excerpt": "if ((oPCORInd.rawValue == \"N\" && (!oCountry1.isNull || !oStatus1.isNull || !oOther1.isNull || !oFrom1.isNull || !oTo1.isNull ))){",
         "language": "javascript",
         "library": [
           {
@@ -12016,6 +12162,7 @@
         }
       },
       "provenance": {
+        "excerpt": "if ((oPCORInd.rawValue == \"N\" && (!oCountry1.isNull || !oStatus1.isNull || !oOther1.isNull || !oFrom1.isNull || !oTo1.isNull ))){",
         "language": "javascript",
         "library": [
           {
@@ -12062,6 +12209,7 @@
         }
       },
       "provenance": {
+        "excerpt": "if ((oPCORInd.rawValue == \"N\" && (!oCountry1.isNull || !oStatus1.isNull || !oOther1.isNull || !oFrom1.isNull || !oTo1.isNull ))){",
         "language": "javascript",
         "library": [
           {
@@ -12104,6 +12252,7 @@
       },
       "message": "From date must be before today",
       "provenance": {
+        "excerpt": "if ((oPCORInd.rawValue == \"N\" && (!oCountry1.isNull || !oStatus1.isNull || !oOther1.isNull || !oFrom1.isNull || !oTo1.isNull ))){",
         "language": "javascript",
         "library": [
           {
@@ -12146,6 +12295,7 @@
       },
       "message": "To date cannot be after today",
       "provenance": {
+        "excerpt": "if ((oPCORInd.rawValue == \"N\" && (!oCountry1.isNull || !oStatus1.isNull || !oOther1.isNull || !oFrom1.isNull || !oTo1.isNull ))){",
         "language": "javascript",
         "library": [
           {
@@ -12188,6 +12338,7 @@
       },
       "message": "To date must be after the From date",
       "provenance": {
+        "excerpt": "if ((oPCORInd.rawValue == \"N\" && (!oCountry1.isNull || !oStatus1.isNull || !oOther1.isNull || !oFrom1.isNull || !oTo1.isNull ))){",
         "language": "javascript",
         "library": [
           {
@@ -12228,6 +12379,7 @@
         "year": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.FromYr"
       },
       "provenance": {
+        "excerpt": "if ((oPCORInd.rawValue == \"N\" && (!oCountry1.isNull || !oStatus1.isNull || !oOther1.isNull || !oFrom1.isNull || !oTo1.isNull ))){",
         "language": "javascript",
         "library": [
           {
@@ -12268,6 +12420,7 @@
         "year": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR1.ToYr"
       },
       "provenance": {
+        "excerpt": "if ((oPCORInd.rawValue == \"N\" && (!oCountry1.isNull || !oStatus1.isNull || !oOther1.isNull || !oFrom1.isNull || !oTo1.isNull ))){",
         "language": "javascript",
         "library": [
           {
@@ -12310,6 +12463,7 @@
         }
       },
       "provenance": {
+        "excerpt": "if ((oPCORInd.rawValue == \"N\" && (!oCountry1.isNull || !oStatus1.isNull || !oOther1.isNull || !oFrom1.isNull || !oTo1.isNull ))){",
         "language": "javascript",
         "library": [
           {
@@ -12351,6 +12505,7 @@
         }
       },
       "provenance": {
+        "excerpt": "if ((oPCORInd.rawValue == \"N\" && (!oCountry1.isNull || !oStatus1.isNull || !oOther1.isNull || !oFrom1.isNull || !oTo1.isNull ))){",
         "language": "javascript",
         "library": [
           {
@@ -12397,6 +12552,7 @@
         }
       },
       "provenance": {
+        "excerpt": "if ((oPCORInd.rawValue == \"N\" && (!oCountry1.isNull || !oStatus1.isNull || !oOther1.isNull || !oFrom1.isNull || !oTo1.isNull ))){",
         "language": "javascript",
         "library": [
           {
@@ -12439,6 +12595,7 @@
       },
       "message": "From date must be before today",
       "provenance": {
+        "excerpt": "if ((oPCORInd.rawValue == \"N\" && (!oCountry1.isNull || !oStatus1.isNull || !oOther1.isNull || !oFrom1.isNull || !oTo1.isNull ))){",
         "language": "javascript",
         "library": [
           {
@@ -12481,6 +12638,7 @@
       },
       "message": "To date cannot be after today",
       "provenance": {
+        "excerpt": "if ((oPCORInd.rawValue == \"N\" && (!oCountry1.isNull || !oStatus1.isNull || !oOther1.isNull || !oFrom1.isNull || !oTo1.isNull ))){",
         "language": "javascript",
         "library": [
           {
@@ -12523,6 +12681,7 @@
       },
       "message": "To date must be after the From date",
       "provenance": {
+        "excerpt": "if ((oPCORInd.rawValue == \"N\" && (!oCountry1.isNull || !oStatus1.isNull || !oOther1.isNull || !oFrom1.isNull || !oTo1.isNull ))){",
         "language": "javascript",
         "library": [
           {
@@ -12563,6 +12722,7 @@
         "year": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.FromYr"
       },
       "provenance": {
+        "excerpt": "if ((oPCORInd.rawValue == \"N\" && (!oCountry1.isNull || !oStatus1.isNull || !oOther1.isNull || !oFrom1.isNull || !oTo1.isNull ))){",
         "language": "javascript",
         "library": [
           {
@@ -12603,6 +12763,7 @@
         "year": "form1.Page1.PersonalDetails.Fragment1.PCRDatesR2.ToYr"
       },
       "provenance": {
+        "excerpt": "if ((oPCORInd.rawValue == \"N\" && (!oCountry1.isNull || !oStatus1.isNull || !oOther1.isNull || !oFrom1.isNull || !oTo1.isNull ))){",
         "language": "javascript",
         "library": [
           {
@@ -12649,6 +12810,7 @@
         }
       },
       "provenance": {
+        "excerpt": "if (!oCountry.isNull || !oStatus.isNull ||  !oOther.isNull || !oFrom.isNull || !oTo.isNull){",
         "language": "javascript",
         "library": [
           {
@@ -12693,6 +12855,7 @@
         }
       },
       "provenance": {
+        "excerpt": "if (!oCountry.isNull || !oStatus.isNull ||  !oOther.isNull || !oFrom.isNull || !oTo.isNull){",
         "language": "javascript",
         "library": [
           {
@@ -12735,6 +12898,7 @@
         }
       },
       "provenance": {
+        "excerpt": "if (!oCountry.isNull || !oStatus.isNull ||  !oOther.isNull || !oFrom.isNull || !oTo.isNull){",
         "language": "javascript",
         "library": [
           {
@@ -12776,6 +12940,7 @@
         }
       },
       "provenance": {
+        "excerpt": "if (!oCountry.isNull || !oStatus.isNull ||  !oOther.isNull || !oFrom.isNull || !oTo.isNull){",
         "language": "javascript",
         "library": [
           {
@@ -12822,6 +12987,7 @@
         }
       },
       "provenance": {
+        "excerpt": "if (!oCountry.isNull || !oStatus.isNull ||  !oOther.isNull || !oFrom.isNull || !oTo.isNull){",
         "language": "javascript",
         "library": [
           {
@@ -12864,6 +13030,7 @@
       },
       "message": "From date cannot be after today",
       "provenance": {
+        "excerpt": "if (!oCountry.isNull || !oStatus.isNull ||  !oOther.isNull || !oFrom.isNull || !oTo.isNull){",
         "language": "javascript",
         "library": [
           {
@@ -12906,6 +13073,7 @@
       },
       "message": "To date must be after today",
       "provenance": {
+        "excerpt": "if (!oCountry.isNull || !oStatus.isNull ||  !oOther.isNull || !oFrom.isNull || !oTo.isNull){",
         "language": "javascript",
         "library": [
           {
@@ -12946,6 +13114,7 @@
         "year": "form1.Page1.PersonalDetails.CWADates.FromYr"
       },
       "provenance": {
+        "excerpt": "if (!oCountry.isNull || !oStatus.isNull ||  !oOther.isNull || !oFrom.isNull || !oTo.isNull){",
         "language": "javascript",
         "library": [
           {
@@ -12986,6 +13155,7 @@
         "year": "form1.Page1.PersonalDetails.CWADates.ToYr"
       },
       "provenance": {
+        "excerpt": "if (!oCountry.isNull || !oStatus.isNull ||  !oOther.isNull || !oFrom.isNull || !oTo.isNull){",
         "language": "javascript",
         "library": [
           {
@@ -13033,6 +13203,7 @@
         }
       },
       "provenance": {
+        "excerpt": "if (oMaritalStatus.rawValue == \"01\"  || oMaritalStatus.rawValue == \"03\" ) {",
         "language": "javascript",
         "library": [
           {
@@ -13078,6 +13249,7 @@
         }
       },
       "provenance": {
+        "excerpt": "if (oMaritalStatus.rawValue == \"01\"  || oMaritalStatus.rawValue == \"03\" ) {",
         "language": "javascript",
         "library": [
           {
@@ -13120,6 +13292,7 @@
       },
       "message": "Date of marriage cannot be after today",
       "provenance": {
+        "excerpt": "if (oMaritalStatus.rawValue == \"01\"  || oMaritalStatus.rawValue == \"03\" ) {",
         "language": "javascript",
         "library": [
           {
@@ -13160,6 +13333,7 @@
         "year": "form1.Page1.MaritalStatus.SectionA.MarriageDate.FromYr"
       },
       "provenance": {
+        "excerpt": "if (oMaritalStatus.rawValue == \"01\"  || oMaritalStatus.rawValue == \"03\" ) {",
         "language": "javascript",
         "library": [
           {

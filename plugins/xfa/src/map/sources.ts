@@ -198,6 +198,7 @@ function translate(s: Source, scriptHash: string): Rule {
     sourceEvent: s.eventOrElement,
     sourceKind: s.kind,
     scriptHash,
+    excerpt: excerptOf(s.text),
     ...(s.language ? { language: s.language } : {}),
     translationMethod: "deterministic" as const,
   };
@@ -270,4 +271,11 @@ export function classifyFormCalc(src: string): { kind: "unsupported"; reason: st
   const t = src.trim();
   if (SOM_REF.test(t)) return { kind: "unsupported", reason: `FormCalc calculate copying ${t}; FormCalc is not run by the app (Adobe Reader computes it)` };
   return { kind: "unsupported", reason: "FormCalc script; FormCalc is not run by the app" };
+}
+
+export const EXCERPT_MAX = 400;
+/** Verbatim excerpt for display; only cut, never rewritten. */
+export function excerptOf(text: string): string {
+  const t = text.replace(/^\s+/, "");
+  return t.length <= EXCERPT_MAX ? t : t.slice(0, EXCERPT_MAX - 1) + "…";
 }

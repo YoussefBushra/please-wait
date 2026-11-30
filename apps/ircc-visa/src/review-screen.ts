@@ -84,7 +84,9 @@ function skippedSection(title: string, rows: ReturnType<typeof buildReview>["ski
           `Event: ${s.rule.eventOrElement}`, h("br"),
           `Status: ${s.rule.status} · method: ${s.rule.provenance.translationMethod}`, h("br"),
           `Script SHA-256: ${s.rule.scriptHash}`,
+          s.rule.reason ? h("br") : null, s.rule.reason ? `Reason: ${s.rule.reason}` : null,
         ),
+        s.rule.provenance.excerpt ? h("pre", { class: "excerpt" }, s.rule.provenance.excerpt) : null,
       ),
     ))),
   );

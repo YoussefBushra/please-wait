@@ -167,6 +167,7 @@ function skipNote(rules: Rule[]): HTMLElement | null {
     h("ul", {}, ...rules.map((r) => h("li", {},
       h("strong", {}, r.reason ?? r.status),
       h("div", { class: "cite" }, `${r.somPath} · ${r.eventOrElement} · ${r.provenance.translationMethod} · sha256 ${r.scriptHash.slice(0, 12)}…`),
+      r.provenance.excerpt ? h("pre", { class: "excerpt" }, r.provenance.excerpt) : null,
     ))),
   );
 }
