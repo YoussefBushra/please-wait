@@ -143,18 +143,19 @@ without changing the flow. If time runs out, what ships is still truthful.
   - _Design: §5.1, §5.2_
   - _Test: `tests/rule-engine.test.ts`_
 
-- [ ] **1.10** `plugins/xfa/src/prepare.ts` `prepareXfa(original, model, values, {now})`
+- [x] **1.10** `plugins/xfa/src/prepare.ts` `prepareXfa(original, model, values, {now})`
   - Test first (`tests/prepare.test.ts`): wrong PDF hash → `form-mismatch`; unknown key → throws;
     remaining `error` issue → throws; synthetic page-1 values → `verifyFill` all ok and
     `renderCheck` shows the text values; first `len(original)` bytes unchanged (P8.2);
     `globalThis.fetch` and `XMLHttpRequest` replaced by throwing stubs during the call (P8.1);
     filename `imm5257-filled-2026-11-23.pdf` for that `now`
-  - Extend `fixtures/imm5257/synthetic_values.json` with fictional page-1 values (SOM-keyed)
+  - Fictional page-1 values (SOM-keyed) live in `fixtures/imm5257/synthetic_page1.json`; the old
+    data-path-keyed `synthetic_values.json` stays for `tests/fill.test.ts`
   - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, P8.1, P8.2_
   - _Design: §6.4_
   - _Test: `tests/prepare.test.ts`_
 
-- [ ] **1.11** Browser-safety test: static import walk confirms no `node:` import is reachable from
+- [x] **1.11** Browser-safety test: static import walk confirms no `node:` import is reachable from
   `core/` or `plugins/xfa/src/prepare.ts`
   - _Requirements: 8.1_
   - _Design: §6.1_

@@ -1,0 +1,19 @@
+{
+  "form1.Page1.PersonalDetails.ServiceIn.ServiceIn": "02",
+  "form1.Page1.PersonalDetails.VisaType.VisaType": "Transit",
+  "form1.Page1.PersonalDetails.Name.FamilyName": "SPIKETEST",
+  "form1.Page1.PersonalDetails.Name.GivenName": "AMUNET",
+  "form1.Page1.PersonalDetails.AliasName.AliasNameIndicator.AliasNameIndicator": "N",
+  "form1.Page1.PersonalDetails.Sex.Sex": "Unknown",
+  "form1.Page1.PersonalDetails.DOBYear": "1990",
+  "form1.Page1.PersonalDetails.DOBMonth": "10",
+  "form1.Page1.PersonalDetails.DOBDay": "31",
+  "form1.Page1.PersonalDetails.PlaceBirthCity": "LUXOR",
+  "form1.Page1.PersonalDetails.PlaceBirthCountry": "081",
+  "form1.Page1.PersonalDetails.Citizenship.Citizenship": "131",
+  "form1.Page1.PersonalDetails.CurrentCOR.Row2.Country": "131",
+  "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status": "03",
+  "form1.Page1.PersonalDetails.PCRIndicator": "N",
+  "form1.Page1.PersonalDetails.SameAsCORIndicator": "N",
+  "form1.Page1.MaritalStatus.SectionA.MaritalStatus": "04"
+}
