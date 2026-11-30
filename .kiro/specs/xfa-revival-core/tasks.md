@@ -133,7 +133,7 @@ without changing the flow. If time runs out, what ships is still truthful.
 
 ### Engine v0 + prepare
 
-- [ ] **1.9** `core/rule-engine.ts` v0: load gate, status gate, `required`, `fieldState`
+- [x] **1.9** `core/rule-engine.ts` v0: load gate, status gate, `required`, `fieldState`
   - Test first (`tests/rule-engine.test.ts`): blank required field → issue with `somPath` and
     `caption`; `unsupported` rule not executed and listed in `skipped`; `needs-review` skipped
     unless an override with matching `ruleId`+`scriptHash` exists; override with a stale hash is
