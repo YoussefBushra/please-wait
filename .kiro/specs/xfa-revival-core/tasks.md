@@ -393,7 +393,7 @@ without changing the flow. If time runs out, what ships is still truthful.
   record the Validate result as observed in `docs/adobe-check.md`
   - _Requirements: 8.2_
 
-- [ ] **4.2** README: phone demo steps, honest scope ("IMM 5257 page 1"), unsupported-rule count,
+- [x] **4.2** README: phone demo steps, honest scope ("IMM 5257 page 1"), unsupported-rule count,
   not-affiliated notice
 
 - [ ] **4.3 Feature freeze 2026-11-30:** tag `freeze-2026-11-30`; from here, only fixes for red

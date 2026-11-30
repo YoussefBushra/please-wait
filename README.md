@@ -4,9 +4,26 @@
 
 Government forms built on **XFA**, a dead Adobe PDF technology removed from PDF 2.0, show only that message on phones, in browsers and in most PDF apps. PLEASE WAIT… revives them: it reads the form's fields and embedded validation scripts, turns the scripts into cited rules, gives people a mobile-friendly form, and writes their answers back into the **original official PDF**, leaving its usage-rights signature intact.
 
-**Status:** early build for Kiroween 2026 (Resurrection category). The core write-back is proven on IRCC IMM 5257: the filled file opens in Adobe Reader with the values intact.
+**Status:** early build for Kiroween 2026 (Resurrection category). Scope is **IMM 5257, page 1 only** (English, IRCC version 01-11-2026). The phone app fills page 1 and downloads the original official PDF with the answers written in; the filled file has been opened in Adobe Reader with the values intact. Other pages and other forms are not mapped.
+
+**Validation coverage on page 1:** 77 fields (74 plus 3 yes/no groups). Of 111 rules found in the form's scripts, **16 are translated and run** (the "required" checks) and **95 are marked `unsupported`**: they are listed on the review screen with their source path, event and script SHA-256, and are not executed. 69 further scripts are empty or comments only. Adobe Reader runs the form's own validation when you press Validate, so nothing is skipped silently, but this app does not check most of what the form checks. Review everything yourself.
 
 Not affiliated with IRCC or any government. Not legal or immigration advice.
+
+## Phone demo (page 1)
+
+```sh
+npm install
+npm run fixtures                    # downloads the official blank form, checks its pinned SHA-256
+npm run dev -w apps/ircc-visa       # prints a https://<your-LAN-address>:5173 URL
+```
+
+1. Open the printed network URL on a phone on the same Wi-Fi and accept the self-signed certificate warning (WebCrypto needs HTTPS).
+2. Answer the 7 steps. Nothing leaves the browser: the page's Content-Security-Policy forbids all network requests, and answers are kept in memory only.
+3. On the review screen, read the list of checks that were not run, tick the acknowledgement and press **Download PDF**.
+4. Move the file to a desktop, open it in **Adobe Acrobat Reader**, check your answers and press **Validate** (Adobe creates the barcodes; this project never does).
+
+Regenerate the interaction model with `npm run map -- fixtures/imm5257/imm5257e.pdf fixtures/imm5257/interaction_model.json --form-name "IMM 5257 E" --version 01-11-2026`.
 
 ## Try it
 
