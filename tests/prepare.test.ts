@@ -27,12 +27,12 @@ test("original bytes are an untouched prefix and every check passes (P8.2)", asy
   assert.ok(out.checks.length > 0 && out.checks.every((c) => c.ok), JSON.stringify(out.checks.filter((c) => !c.ok)));
 });
 
-test("pdf.js shows the text values written", async () => {
+test("pdf.js shows every value written, Yes/No groups included", async () => {
   const out = await prepareXfa(ORIGINAL, model, VALUES, { now: NOW });
-  const checks = await renderCheck(out.pdf, {
-    "form1/Page1/PersonalDetails/Name/FamilyName": VALUES[FAMILY],
-    "form1/Page1/PersonalDetails/Name/GivenName": VALUES["form1.Page1.PersonalDetails.Name.GivenName"],
-  });
+  // Every answered page-1 field, including the Yes/No groups.
+  const want: Record<string, string> = {};
+  for (const [k, v] of Object.entries(VALUES)) want[model.fields.find((f) => f.somPath === k)!.dataPath] = v;
+  const checks = await renderCheck(out.pdf, want);
   assert.ok(checks.every((c) => c.ok), JSON.stringify(checks.filter((c) => !c.ok)));
 });
 
@@ -99,4 +99,11 @@ test("with the validateForm rules active: alias names dropped when No, COR date 
   assert.equal(getDatasetValue(xml, "form1/Page1/PersonalDetails/CORDates/FromMM"), "03");
   assert.equal(getDatasetValue(xml, "form1/Page1/PersonalDetails/CORDates/ToDD"), "02");
   assert.equal(getDatasetValue(xml, "form1/Page1/PersonalDetails/CurrentCOR/Row2/FromDate"), "2020-03-04");
+});
+
+test("negative control: render check notices a Yes/No group that was not written", async () => {
+  const P = "form1.Page1.PersonalDetails.";
+  const out = await prepareXfa(ORIGINAL, model, VALUES, { now: NOW });
+  const checks = await renderCheck(out.pdf, { "form1/Page1/PersonalDetails/PCRIndicator": VALUES[P + "PCRIndicator"] === "N" ? "Y" : "N" });
+  assert.ok(checks.some((c) => !c.ok));
 });

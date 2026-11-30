@@ -27,6 +27,17 @@ function controlValue(node: XfaNode | undefined): string | undefined {
   return undefined;
 }
 
+function checkedRadio(node: XfaNode | undefined): string {
+  if (!node || typeof node !== "object") return "";
+  const a = node.attributes ?? {};
+  if (node.name === "input" && a.type === "radio" && a.checked) return String(a.xfaOn ?? "");
+  for (const c of node.children ?? []) {
+    const v = checkedRadio(c);
+    if (v) return v;
+  }
+  return "";
+}
+
 export async function renderCheck(pdf: Uint8Array, values: Record<string, string>): Promise<Check[]> {
   // pdf.js may transfer (detach) the buffer it is given, so pass a copy.
   const doc = await pdfjs.getDocument({ data: pdf.slice(), enableXfa: true, verbosity: 0 }).promise;
@@ -36,6 +47,10 @@ export async function renderCheck(pdf: Uint8Array, values: Record<string, string
     const a = node.attributes ?? {};
     if (a.xfaName && (a.class ?? []).includes("xfaField")) {
       fields.set(a.xfaName, [...(fields.get(a.xfaName) ?? []), controlValue(node)]);
+    }
+    // An exclusion group (Yes/No radios) shows the "on" value of its checked radio.
+    if (a.xfaName && (a.class ?? []).includes("xfaExclgroup")) {
+      fields.set(a.xfaName, [...(fields.get(a.xfaName) ?? []), checkedRadio(node)]);
     }
     (node.children ?? []).forEach(walk);
   })((doc as unknown as { allXfaHtml: XfaNode }).allXfaHtml);
