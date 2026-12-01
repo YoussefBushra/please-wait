@@ -47,4 +47,6 @@ Trailers: `Kiro-Task: necropolis-kit#<id>`, `Kiro-Mode: spec`.
   `forms/imm5645/steps.json`; `apps/imm5645` (configuration only); timed in the log
   - Test first: 5645 picture:validate rules supported; an exclusive-click script on the real
     template becomes a supported `forbidIf`; a look-alike with another statement stays unsupported
+  - Also: unnamed wrapper subforms seen through by the binding resolver (K8.5); app copy for a
+    static XFA form (K8.6); fictional values fixture; app in the build test and Pages workflow
   - _Requirements: K8_

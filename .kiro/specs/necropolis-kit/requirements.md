@@ -105,3 +105,12 @@ to revive old tech."
    sibling checkboxes SHALL translate deterministically to "at most one of these is checked"
    (it is what the script enforces by unchecking the others).
 4. The time from download to a working app SHALL be logged.
+5. (added during K.13) Data binding and SOM SHALL see through unnamed subforms: IMM 5645 puts
+   its signature-date fields in an unnamed wrapper subform, and the resolver found no data path
+   for them, so the export would have refused a value the applicant typed.
+6. (added during K.13) IMM 5645 is a static XFA form: it carries an AcroForm copy of its fields,
+   so other viewers show its pages (no "Please wait…") but read the AcroForm values, which the
+   writer does not change (pdf-rules: only the datasets object is replaced). The app SHALL NOT
+   show the "Please wait…" message for it, SHALL quote canada.ca's own warning instead, and SHALL
+   tell the applicant that other viewers show the form's fields empty. pdf.js cannot be the
+   independent render check for a static form; the Adobe Reader check is the only one.
