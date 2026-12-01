@@ -38,7 +38,7 @@ Kiroween 2026, Resurrection category. Independent open-source project. Not affil
 | IMM 5257 page 2 (not yet checked in Adobe) | 91 | 43 | 52 | 115 |
 | XFDL synthetic form | 13 | 12 | 0 | 4 |
 
-IMM 5257 pages 3–5 are not mapped. On page 2, the province/postal-code and phone-number format scripts are not translated. Differential tests run the form's original `util` JavaScript in a sandbox and compare it with the engine on about 1,900 generated inputs.
+IMM 5257 pages 3–5 are not mapped. The same plugin, unchanged, maps 5 of 10 official IRCC forms tried and stops with a stated reason on the other 5 (see [docs/form-survey.md](docs/form-survey.md)); only IMM 5257 has been filled and checked in Adobe. On page 2, the province/postal-code and phone-number format scripts are not translated. Differential tests run the form's original `util` JavaScript in a sandbox and compare it with the engine on about 1,900 generated inputs.
 
 ## Phone demo (IMM 5257)
 

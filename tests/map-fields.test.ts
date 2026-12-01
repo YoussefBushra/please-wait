@@ -131,3 +131,12 @@ test("every choiceList on page 1 has options", () => {
     assert.ok(f.options && f.options.length > 0, f.somPath);
   }
 });
+
+test("a repeating subform (<occur max=-1>) fails closed; same-named static copies get [n]", async () => {
+  const tpl = (occur: string) => `<template><subform name="form1"><subform name="P">
+    <subform name="Row">${occur}<field name="A"><ui><textEdit/></ui></field></subform>
+    <subform name="Row"><field name="A"><ui><textEdit/></ui></field></subform></subform></subform></template>`;
+  await assert.rejects(extractFields(tpl('<occur max="-1"/>'), ["form1.P"]), /repeating subform form1\.P\.Row/);
+  const f = await extractFields(tpl(""), ["form1.P"]);
+  assert.deepEqual(f.map((x) => [x.somPath, x.dataPath]), [["form1.P.Row.A", "form1/P/Row/A"], ["form1.P.Row[1].A", "form1/P/Row[1]/A"]]);
+});

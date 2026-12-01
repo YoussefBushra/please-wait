@@ -51,7 +51,10 @@ export function collectScope(root: Element, scope: string[]): ScopeNode[] {
       const somPath = own.join(".");
       const prefix = scope.find((p) => somPath === p || somPath.startsWith(p + "."));
       const isContainer = kind === "subform" || kind === "area";
-      if (isContainer && duplicate && name) throw new Error(`duplicate-named container ${somPath}`);
+      // Same-named static copies are told apart by SOM index (binding.ts resolves Name[n] to the
+      // n-th data group). A repeating subform (<occur max> other than 1) has instances that exist
+      // only at run time, which a static model cannot address: fail closed.
+      if (isContainer && repeats(el)) throw new Error(`repeating subform ${somPath} (occur max ${occurMax(el)}) is not supported`);
       if (prefix !== undefined && (name || isContainer)) {
         out.push({ el, kind, somPath, chain, prefix, inExclGroup, duplicate });
       }
@@ -69,4 +72,14 @@ export function collectScope(root: Element, scope: string[]): ScopeNode[] {
 /** A path matters when it is on the way to a scope prefix or inside one. */
 function relevant(path: string, scope: string[]): boolean {
   return scope.some((p) => p === path || p.startsWith(path + ".") || path.startsWith(p + "."));
+}
+
+function occurMax(el: Element): string {
+  const occur = childElements(el).find((c) => c.localName === "occur");
+  return occur?.getAttribute("max") ?? "1";
+}
+
+/** XFA <occur>: max defaults to 1; -1 means unlimited. */
+function repeats(el: Element): boolean {
+  return occurMax(el) !== "1";
 }
