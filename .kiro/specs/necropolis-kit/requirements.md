@@ -92,3 +92,16 @@ to revive old tech."
 2. The default look SHALL be the Kiroween theme (dark surroundings, lantern accent); the form
    sheet SHALL stay paper-white for readability. A footer control SHALL switch to the plain look.
    The choice SHALL NOT be stored on the device.
+
+### K8: Onboard a second XFA form (IMM 5645), timed (added 2026-12-01)
+
+1. The IMM 5645 official PDF SHALL be SHA-256 pinned in `tools/fetch-fixtures.ts` and never
+   committed; its model SHALL be produced by the same `map` with only form data added
+   (`plugins/xfa/forms/imm5645/steps.json`, reviewed files if any).
+2. XFA validation pictures (`<validate><picture>`) SHALL be translated: XFA's formatTest checks
+   the value against the validation picture when there is one, else the display picture; the
+   message is `<message><text name="formatTest">`.
+3. A click script whose only statements are `this.resolveNode("<Sibling>").rawValue = "0";` for
+   sibling checkboxes SHALL translate deterministically to "at most one of these is checked"
+   (it is what the script enforces by unchecking the others).
+4. The time from download to a working app SHALL be logged.

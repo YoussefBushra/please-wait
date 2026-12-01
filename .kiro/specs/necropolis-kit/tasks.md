@@ -43,3 +43,8 @@ Trailers: `Kiro-Task: necropolis-kit#<id>`, `Kiro-Mode: spec`.
   - Test first: `tests/ui-a11y.test.ts` (static checks of rendered markup via a minimal DOM is
     not available in node:test, so the renderer's attributes are checked through a pure helper)
   - _Requirements: K6.2–K6.4_
+- [ ] **K.13** Pin IMM 5645; validation pictures (role `validate`); exclusive-checkbox translator;
+  `forms/imm5645/steps.json`; `apps/imm5645` (configuration only); timed in the log
+  - Test first: 5645 picture:validate rules supported; an exclusive-click script on the real
+    template becomes a supported `forbidIf`; a look-alike with another statement stays unsupported
+  - _Requirements: K8_
