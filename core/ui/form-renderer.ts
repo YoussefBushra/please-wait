@@ -4,6 +4,7 @@ import type { Field, InteractionModel, Rule } from "../schema.ts";
 import { controlFor } from "./controls.ts";
 import { h } from "./dom.ts";
 import { labels } from "./labels.ts";
+import { setTheme, theme } from "./theme.ts";
 import type { Step } from "./steps.ts";
 
 export interface FormContext {
@@ -217,5 +218,10 @@ export function setVersion(v: string): void {
 }
 
 export function footer(): HTMLElement {
-  return h("footer", {}, labels().footer, version ? h("div", { class: "version" }, version) : "");
+  const toggle = h("button", { type: "button", class: "link theme-toggle" }, theme() === "kiroween" ? "Use the plain look" : "Use the Kiroween look");
+  toggle.addEventListener("click", () => {
+    setTheme(theme() === "kiroween" ? "plain" : "kiroween");
+    toggle.textContent = theme() === "kiroween" ? "Use the plain look" : "Use the Kiroween look";
+  });
+  return h("footer", {}, labels().footer, h("div", {}, toggle), version ? h("div", { class: "version" }, version) : "");
 }

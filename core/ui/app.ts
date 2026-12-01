@@ -6,11 +6,23 @@ import { sha256Hex } from "../provenance.ts";
 import { parseModel, type InteractionModel } from "../schema.ts";
 import { h } from "./dom.ts";
 import { footer, renderForm, setVersion, type FormContext } from "./form-renderer.ts";
+import { initTheme } from "./theme.ts";
 import { setLabels, type Labels } from "./labels.ts";
 import { renderReview } from "./review-screen.ts";
 import { buildSteps } from "./steps.ts";
 
+/** The themed entrance: the dead form as a headstone, and a button that revives it. */
+export interface Entrance {
+  /** Large name on the stone: the dead format. */
+  name: string;
+  /** Small line under the name: what it was and when it died. */
+  epitaph: string;
+  /** Text carved into the stone: what the form shows in today's viewers, if known. */
+  inscription?: string;
+}
+
 export interface Welcome {
+  entrance?: Entrance;
   eyebrow: string;
   title: string;
   /** What the original shows in today's viewers, quoted on the welcome screen. */
@@ -49,7 +61,39 @@ export async function startRevival(c: RevivalConfig): Promise<void> {
     return;
   }
   const bundled = c.original && (await sha256Hex(c.original)) === model.form.sha256 ? c.original : null;
-  welcome(c, model, bundled);
+  initTheme();
+  if (c.welcome.entrance) entrance(c, c.welcome.entrance, () => welcome(c, model, bundled));
+  else welcome(c, model, bundled);
+}
+
+const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Kiroween entrance: a headstone for the dead format. "Revive it" plays a short rising animation
+ *  (skipped with reduced motion), then shows the welcome screen. Purely presentational. */
+function entrance(c: RevivalConfig, e: Entrance, next: () => void): void {
+  const revive = h("button", { type: "button", class: "primary wide revive" }, "Revive it");
+  const stone = h("figure", { class: "stone", "aria-label": `Headstone: ${e.name}, ${e.epitaph}` },
+    h("p", { class: "rip", "aria-hidden": "true" }, "R.I.P."),
+    h("p", { class: "stone-name" }, e.name),
+    h("p", { class: "stone-epitaph" }, e.epitaph),
+    e.inscription ? h("blockquote", { class: "stone-inscription" }, e.inscription) : "",
+  );
+  const scene = h("main", { class: "entrance" },
+    h("div", { class: "sky", "aria-hidden": "true" }, h("span", { class: "moon" })),
+    stone,
+    h("div", { class: "ground", "aria-hidden": "true" }),
+    h("p", { class: "entrance-line" }, "Some forms never died. Their viewers did."),
+    revive,
+    h("button", { type: "button", class: "link skip", onclick: next }, "Skip"),
+  );
+  revive.addEventListener("click", () => {
+    if (reducedMotion()) { next(); return; }
+    revive.disabled = true;
+    scene.classList.add("rising");
+    setTimeout(next, 1400);
+  });
+  c.root.replaceChildren(scene, footer());
+  revive.focus();
 }
 
 function welcome(c: RevivalConfig, model: InteractionModel, bundled: Uint8Array | null, problem?: string): void {
@@ -74,8 +118,8 @@ function welcome(c: RevivalConfig, model: InteractionModel, bundled: Uint8Array 
         h("label", { class: "button primary wide", for: "original" }, "Choose the file"),
       );
   c.root.replaceChildren(
-    h("main", { class: "welcome" },
-      w.deadMessage ? h("figure", { class: "dead" },
+    h("main", { class: "welcome risen" },
+      w.deadMessage && !w.entrance ? h("figure", { class: "dead" },
         h("blockquote", {}, w.deadMessage),
         h("figcaption", {}, "What this form shows in most viewers today")) : "",
       h("p", { class: "eyebrow" }, w.eyebrow),

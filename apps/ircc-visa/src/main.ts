@@ -12,6 +12,11 @@ startRevival({
   plugin: xfaRuntime,
   accept: "application/pdf,.pdf",
   welcome: {
+    entrance: {
+      name: "XFA",
+      epitaph: "Adobe LiveCycle forms · deprecated in PDF 2.0 (2017)",
+      inscription: "Please wait… If this message is not eventually replaced by the proper contents of the document, your PDF viewer may not be able to display this type of document.",
+    },
     eyebrow: "IRCC IMM 5257 · Application for visitor visa",
     title: "Fill the official form on your phone",
     deadMessage: "Please wait… If this message is not eventually replaced by the proper contents of the document, your PDF viewer may not be able to display this type of document.",

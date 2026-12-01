@@ -83,3 +83,12 @@ to revive old tech."
 4. The review screen SHALL summarize skipped checks in plain words and keep SOM paths and hashes
    behind a "Technical details" disclosure.
 5. A GitHub Pages workflow SHALL build both hosted apps without downloading the official form.
+
+### K7: Kiroween entrance and theme (added 2026-12-01, user request)
+
+1. Each app SHALL open, by default, on an entrance: the dead format as a headstone (name, what it
+   was and when it died, and the message today's viewers show, when known), with "Revive it"
+   and "Skip". Revive plays a short rising animation, skipped under `prefers-reduced-motion`.
+2. The default look SHALL be the Kiroween theme (dark surroundings, lantern accent); the form
+   sheet SHALL stay paper-white for readability. A footer control SHALL switch to the plain look.
+   The choice SHALL NOT be stored on the device.

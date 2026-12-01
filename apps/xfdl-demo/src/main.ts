@@ -13,6 +13,10 @@ startRevival({
   plugin: xfdlRuntime,
   accept: ".xfdl,application/vnd.xfdl",
   welcome: {
+    entrance: {
+      name: "XFDL",
+      epitaph: "PureEdge / IBM Lotus Forms · its viewer is no longer developed",
+    },
     eyebrow: "XFDL · IBM Lotus Forms · synthetic demo",
     title: "The same kit, a different dead format",
     intro: "XFDL forms needed the IBM Forms Viewer, which IBM no longer develops. This demo form was written from the public W3C XFDL 4.0 Note; it is not a real form. Fill it here and get the original XFDL back with your answers in it.",
