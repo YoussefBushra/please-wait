@@ -10,7 +10,7 @@ const USAGE = "map.ts <form.pdf> <out.json> --form-name <name> --version <v> [--
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
-    scope: { type: "string", default: "form1.Page1,form1.Page2" },
+    scope: { type: "string", default: "form1.Page1,form1.Page2,form1.Page3,form1.Page4,form1.Page5" },
     now: { type: "string" },
     "form-name": { type: "string" },
     version: { type: "string" },

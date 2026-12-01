@@ -129,6 +129,53 @@
         "form1.Page2.ContactInformation.contact.PhoneNumbers.",
         "form1.Page2.ContactInformation.contact.FaxEmail."
       ]
+    },
+    {
+      "id": "visit",
+      "title": "Details of visit",
+      "prefixes": [
+        "form1.Page3.DetailsOfVisit.",
+        "form1.Page3.Contacts_Row2."
+      ]
+    },
+    {
+      "id": "education",
+      "title": "Education",
+      "prefixes": [
+        "form1.Page3.Education."
+      ]
+    },
+    {
+      "id": "employment",
+      "title": "Employment",
+      "prefixes": [
+        "form1.Page3.Occupation."
+      ]
+    },
+    {
+      "id": "background",
+      "title": "Background information",
+      "prefixes": [
+        "form1.Page3.BackgroundInfo.",
+        "form1.Page3.BackgroundInfo2.",
+        "form1.Page3.PageWrapper.",
+        "form1.Page3.BackgroundInfo_SectionHeader."
+      ]
+    },
+    {
+      "id": "consent",
+      "title": "Consent and declaration",
+      "prefixes": [
+        "form1.Page3.Consent1.",
+        "form1.Page3.ButtonsFooter."
+      ]
+    },
+    {
+      "id": "barcodes",
+      "title": "Barcodes (created by Adobe Reader)",
+      "prefixes": [
+        "form1.Page5."
+      ]
     }
   ]
 }

@@ -57,7 +57,7 @@ export async function renderCheck(pdf: Uint8Array, values: Record<string, string
 
   const checks: Check[] = [{ name: "pdf.js renders it as XFA", ok: doc.isPureXfa === true, detail: `${doc.numPages} pages, ${fields.size} fields` }];
   for (const [path, want] of Object.entries(values)) {
-    const name = path.split("/").pop()!;
+    const name = path.split("/").pop()!.replace(/\[\d+\]$/, ""); // pdf.js names same-named siblings alike
     const got = fields.get(name) ?? [];
     checks.push({ name: `pdf.js shows ${name}`, ok: got.includes(want), detail: JSON.stringify(got) });
   }

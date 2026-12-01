@@ -1,6 +1,6 @@
 {
   "form1.Page1.PersonalDetails.ServiceIn.ServiceIn": "02",
-  "form1.Page1.PersonalDetails.VisaType.VisaType": "Transit",
+  "form1.Page1.PersonalDetails.VisaType.VisaType": "VisitorVisa",
   "form1.Page1.PersonalDetails.Name.FamilyName": "SPIKETEST",
   "form1.Page1.PersonalDetails.Name.GivenName": "AMUNET",
   "form1.Page1.PersonalDetails.AliasName.AliasNameIndicator.AliasNameIndicator": "N",

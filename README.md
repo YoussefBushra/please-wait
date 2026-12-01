@@ -8,7 +8,7 @@ The kit has one technology-agnostic core and one plugin per dead technology. Two
 
 | Plugin | Technology | Proof |
 |---|---|---|
-| `plugins/xfa` | **XFA** (Adobe LiveCycle), removed from PDF 2.0 | IRCC **IMM 5257** visitor-visa form, pages 1–2, official file (SHA-256 pinned). Page 1 filled on a phone passed Adobe Reader's Validate (`docs/adobe-check.md`). |
+| `plugins/xfa` | **XFA** (Adobe LiveCycle), removed from PDF 2.0 | IRCC **IMM 5257** visitor-visa form, all pages, official file (SHA-256 pinned). Page 1 filled on a phone passed Adobe Reader's Validate (`docs/adobe-check.md`). |
 | `plugins/xfdl` | **XFDL** (PureEdge / IBM Lotus Forms); the IBM Forms Viewer is discontinued | A **synthetic** form written from the W3C *XFDL 4.0* Note. Not tested on a real XFDL form. |
 
 Both apps (`apps/ircc-visa`, `apps/xfdl-demo`) are configuration files of under 30 lines around the same `core/ui`.
@@ -34,11 +34,13 @@ Kiroween 2026, Resurrection category. Independent open-source project. Not affil
 
 | Form | Fields | Rules run | Waiting for review | Unsupported (shown, not run) |
 |---|---|---|---|---|
-| IMM 5257 page 1 (Adobe Validate clean, check 3) | 77 | 115 | 0 | 59 |
+| IMM 5257 page 1 (Adobe Validate clean, check 3) | 77 | 115 | 1 | 59 |
 | IMM 5257 page 2 (not yet checked in Adobe) | 91 | 43 | 52 | 115 |
+| IMM 5257 page 3 (not yet checked in Adobe) | 74 | 47 | 48 | 87 |
+| IMM 5257 pages 4–5 (no applicant fields; page 5 is barcodes Adobe creates) | 6 | 0 | 0 | 6 |
 | XFDL synthetic form | 13 | 12 | 0 | 4 |
 
-IMM 5257 pages 3–5 are not mapped. The same plugin, unchanged, maps 5 of 10 official IRCC forms tried and stops with a stated reason on the other 5 (see [docs/form-survey.md](docs/form-survey.md)); only IMM 5257 has been filled and checked in Adobe. On page 2, the province/postal-code and phone-number format scripts are not translated. Differential tests run the form's original `util` JavaScript in a sandbox and compare it with the engine on about 1,900 generated inputs.
+Every page of IMM 5257 is in the app; translations for pages 2–3 wait for human review, and only page 1 has passed Adobe's Validate. On pages 2–3, province/postal-code, phone-number and education/employment year-month scripts are not translated. The same plugin, unchanged, maps 5 of 10 official IRCC forms tried and stops with a stated reason on the other 5 (see [docs/form-survey.md](docs/form-survey.md)); only IMM 5257 has been filled and checked in Adobe. Differential tests run the form's original `util` JavaScript in a sandbox and compare it with the engine on about 1,900 generated inputs.
 
 ## Phone demo (IMM 5257)
 

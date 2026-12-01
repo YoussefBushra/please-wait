@@ -21,10 +21,11 @@ test("every field is in exactly one step (P6.1)", () => {
   assert.equal(new Set(all).size, model.fields.length);
 });
 
-test("pages 1-2 become the steps of steps.json, in order, with no 'Other fields'", () => {
+test("pages 1-5 become the steps of steps.json, in order, with no 'Other fields'", () => {
   assert.deepEqual(buildSteps(model).map((s) => s.id), [
     "application", "names", "birth", "citizenship", "previous", "applying", "marital",
     "previous-marriage", "languages", "passport", "national-id", "us-card", "address", "phone",
+    "visit", "education", "employment", "background", "consent", "barcodes",
   ]);
 });
 

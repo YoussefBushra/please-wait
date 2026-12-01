@@ -1,0 +1,515 @@
+{
+  "casesAsOf": "2026-12-01",
+  "source": {
+    "somPath": "form1",
+    "event": "variables",
+    "script": "util",
+    "scriptHash": "b5956957a4785ee177bda7a493e946629c5f5182fef34542d9e7ccebe1045503"
+  },
+  "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-12-01, via Necropolis MCP propose_rule tool code",
+  "method": "agent-assisted",
+  "reviewed": null,
+  "entries": [
+    {
+      "fn": "validateFormat",
+      "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+      "citation": "default:",
+      "alsoFunctions": [
+        {
+          "script": "val",
+          "fn": "validateOpenText",
+          "fnHash": "6b5f1637bf8fc72eb915194bd3c1bf965bdf2f34f58b1d5adb9fa79787a43d2c",
+          "citation": "util.validateFormat(\"Open Text\", oField.rawValue)"
+        },
+        {
+          "script": "validateForm",
+          "fn": "validateDetailsOfVisit",
+          "fnHash": "a41785fe7eb3a909ef430938c107282627f730ac76eba7c83cbd72b7b6ddd857",
+          "citation": "processField(oOther, validateOpenText, oOther );"
+        },
+        {
+          "script": "validateForm",
+          "fn": "validateEducation",
+          "fnHash": "946541f515478b27bbc6987a481f069fa761e0ac13a50c775e927faf3ca7d813",
+          "citation": "processField(School, validateOpenText, School);"
+        },
+        {
+          "script": "validateForm",
+          "fn": "validateEmployment",
+          "fnHash": "60d3edaf0849f85e27930a432a3f2727326b02fc8496f965638abfeb21998076",
+          "citation": "processField(Company1, validateOpenText, Company1);"
+        },
+        {
+          "script": "validateForm",
+          "fn": "validateBackGroundInformation",
+          "fnHash": "597a60f654bb50b66db063ea589a874f549d8cb47cf3df5ec25f8512576a1cb9",
+          "citation": "processField(q1C, validateOpenText, q1C);"
+        }
+      ],
+      "rules": [
+        {
+          "id": "open-visit-other",
+          "owner": "form1.Page3.DetailsOfVisit.PurposeRow1.Other.Other",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-contact1-name",
+          "owner": "form1.Page3.DetailsOfVisit.Contacts_Row1.Name.Name",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-contact1-rel",
+          "owner": "form1.Page3.DetailsOfVisit.Contacts_Row1.RelationshipToMe.RelationshipToMe",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-contact1-addr",
+          "owner": "form1.Page3.DetailsOfVisit.Contacts_Row1.AddressInCanada.AddressInCanada",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-contact2-name",
+          "owner": "form1.Page3.Contacts_Row2.Name.Name",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-contact2-rel",
+          "owner": "form1.Page3.Contacts_Row2.Relationship.RelationshipToMe",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-contact2-addr",
+          "owner": "form1.Page3.Contacts_Row2.AddressInCanada.AddressInCanada",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-edu-field",
+          "owner": "form1.Page3.Education.Edu_Row1.FieldOfStudy",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-edu-school",
+          "owner": "form1.Page3.Education.Edu_Row1.School",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-edu-city",
+          "owner": "form1.Page3.Education.Edu_Row1.CityTown",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-occ1-occupation",
+          "owner": "form1.Page3.Occupation.OccupationRow1.Occupation.Occupation",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-occ1-employer",
+          "owner": "form1.Page3.Occupation.OccupationRow1.Employer",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-occ1-city",
+          "owner": "form1.Page3.Occupation.OccupationRow1.CityTown.CityTown",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-occ2-occupation",
+          "owner": "form1.Page3.Occupation.OccupationRow2.Occupation.Occupation",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-occ2-employer",
+          "owner": "form1.Page3.Occupation.OccupationRow2.Employer",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-occ2-city",
+          "owner": "form1.Page3.Occupation.OccupationRow2.CityTown.CityTown",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-occ3-occupation",
+          "owner": "form1.Page3.Occupation.OccupationRow3.Occupation.Occupation",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-occ3-employer",
+          "owner": "form1.Page3.Occupation.OccupationRow3.Employer",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-occ3-city",
+          "owner": "form1.Page3.Occupation.OccupationRow3.CityTown.CityTown",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-bg1-details",
+          "owner": "form1.Page3.BackgroundInfo.Details.MedicalDetails",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-bg2-details",
+          "owner": "form1.Page3.BackgroundInfo2.Details.refusedDetails",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-bg3-details",
+          "owner": "form1.Page3.PageWrapper.BackgroundInfo3.details",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        },
+        {
+          "id": "open-bg4-details",
+          "owner": "form1.Page3.PageWrapper.Military.militaryServiceDetails",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Contains a character the form does not accept",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[\"\"a-zA-Z0-9\\s\\r\\~\\!\\@\\#\\$\\%\\^\\&\\*\\(\\)\\_\\+\\{\\}\\:\\<\\>\\?\\`\\-\\=\\[\\]\\\\\\;\\'\\,\\.\\/éàèùâêîôûëïöüæçœÉÀÈÙÂÊÎÔÛËÏÖÜÆÇŒ    ]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#default (Open Text)"
+          }
+        }
+      ],
+      "ignored": [
+        "util.trim also replaces carriage returns; the app trims leading/trailing whitespace only",
+        "findInvalidCharacters and xfa.host.messageBox: the app shows its own inline message"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page3.Occupation.OccupationRow1.Employer": "Fictional & Co. (Ltd.)"
+          },
+          "expect": {
+            "noIssues": [
+              "open-occ1-employer"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page3.Occupation.OccupationRow1.Employer": "Fictional ✓"
+          },
+          "expect": {
+            "issues": [
+              "open-occ1-employer"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fn": "validateFormat",
+      "fnHash": "fd654a5df2e52fa482372784a27151b20a03b19bf011dc210ba75e8d22f0dd98",
+      "citation": "case \"Funds\":",
+      "alsoFunctions": [
+        {
+          "script": "val",
+          "fn": "validateFunds",
+          "fnHash": "f7d0f7b60e8858afb8dd7f5959fe876f417c8b04a30403fab3f3f66f37af48a3",
+          "citation": "if(oField.rawValue < 0 || oField.rawValue > 999999999999){"
+        },
+        {
+          "script": "validateForm",
+          "fn": "validateDetailsOfVisit",
+          "fnHash": "a41785fe7eb3a909ef430938c107282627f730ac76eba7c83cbd72b7b6ddd857",
+          "citation": "processField(oFunds, validateFunds, oFunds);"
+        }
+      ],
+      "translationNote": "Funds: digits only (util Funds case) and at most 999999999999 (val.validateFunds); written as a 12-digit maximum.",
+      "rules": [
+        {
+          "id": "funds-digits",
+          "owner": "form1.Page3.DetailsOfVisit.PurposeRow1.Funds.Funds",
+          "ruleType": "format",
+          "severity": "error",
+          "message": "Enter whole Canadian dollars, digits only",
+          "impl": {
+            "kind": "pattern",
+            "source": "^[0-9]+$",
+            "flags": "",
+            "normalize": "trim",
+            "allowEmpty": true,
+            "name": "util.validateFormat#Funds"
+          }
+        },
+        {
+          "id": "funds-max",
+          "owner": "form1.Page3.DetailsOfVisit.PurposeRow1.Funds.Funds",
+          "ruleType": "range",
+          "severity": "error",
+          "message": "Enter an amount up to 999,999,999,999",
+          "impl": {
+            "kind": "range",
+            "min": {
+              "literal": "0"
+            },
+            "max": {
+              "literal": "999999999999"
+            },
+            "numeric": true
+          }
+        }
+      ],
+      "ignored": [
+        "util.trim also replaces carriage returns; the app trims leading/trailing whitespace only",
+        "findInvalidCharacters and xfa.host.messageBox: the app shows its own inline message"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page3.DetailsOfVisit.PurposeRow1.Funds.Funds": "5000"
+          },
+          "expect": {
+            "noIssues": [
+              "funds-digits",
+              "funds-max"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page3.DetailsOfVisit.PurposeRow1.Funds.Funds": "5,000"
+          },
+          "expect": {
+            "issues": [
+              "funds-digits"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page3.DetailsOfVisit.PurposeRow1.Funds.Funds": "1000000000000"
+          },
+          "expect": {
+            "issues": [
+              "funds-max"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

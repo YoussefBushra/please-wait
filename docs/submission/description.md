@@ -20,7 +20,7 @@ PLEASE WAIT… revives the form instead of replacing it.
 
 1. The applicant chooses the official PDF they downloaded from canada.ca. The app checks it
    byte for byte against the version it was built for.
-2. They answer one section at a time on their phone: 168 fields across pages 1 and 2, with the
+2. They answer one section at a time on their phone: every page of the form (248 fields), with the
    form's own checks running as they type (alias names hidden when you say you have none,
    passport expiry in the future, a date of birth that exists).
 3. A review screen lists every answer and every check from the original form that the app does
@@ -60,7 +60,7 @@ apps, pdf.js for independent render checks, `node:test` for 256 tests.
 
 ## What's next
 
-Repeating sections (rows you can add), the remaining pages of IMM 5257, and the other IRCC forms
+Repeating sections (rows you can add), human review of the page 2–3 translations, and the other IRCC forms
 the survey stopped on. Not affiliated with IRCC, IBM or Adobe. Not legal advice.
 
 ## Built with

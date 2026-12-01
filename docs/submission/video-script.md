@@ -18,5 +18,5 @@ is licensed for this use.
 | 2:45–2:50 | README coverage table and the survey table | "Two pages, one form, honestly. Ten forms surveyed. Many more waiting." |
 
 Before recording: run `npm test` (green), use the hosted build or `npm run demo -w apps/ircc-visa`,
-check the footer shows "pages 1-2" model and the checks count, and clear old downloads so the file
+check the footer shows the model and the checks count, and clear old downloads so the file
 shown is the new one.

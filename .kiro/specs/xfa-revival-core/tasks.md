@@ -470,8 +470,18 @@ question 11, so page 2 is the next scope. The app keeps page 1 only until P2.4 p
   `validateEmail` (+ util.validateFormat Phone, AreaCode, Email, PostalCode cases)
 - [ ] **P2.4** Phone fill of pages 1–2 → Adobe Validate; record as check 4. Pass = first message
   is on page 3
-- [ ] **P2.5** `validateDetailsOfVisit` and the VisaType "Transit" rule that targets page 3: either
+- [x] **P2.5** `validateDetailsOfVisit` and the VisaType "Transit" rule that targets page 3: either
+  - 2026-12-01: done with page 3: the Transit rule hides purpose, Other and funds (page3-validate-form.json, needs review).
   translated or listed with reason "targets outside scope"
+
+## M6: Pages 3-5 (added 2026-12-01)
+
+- [x] **P3.1** Scope pages 1-5; page-3 steps (visit, education, employment, background, consent);
+  page 4 has no fields; page 5 (barcodes) is derived and listed as created by Adobe Reader
+- [x] **P3.2** Page-3 translations through the MCP propose_rule tool code (needs review):
+  validateDetailsOfVisit, validateEducation, validateEmployment, validateBackGroundInformation;
+  open-text and funds checks
+- [ ] **P3.3** Human review of the page 2-3 files, then Adobe check on all pages
 
 ## M4: Freeze (Sun 11-29 → Wed 12-02)
 

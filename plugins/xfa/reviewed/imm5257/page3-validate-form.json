@@ -1,0 +1,905 @@
+{
+  "casesAsOf": "2026-12-01",
+  "source": {
+    "somPath": "form1",
+    "event": "variables",
+    "script": "validateForm",
+    "scriptHash": "7c000989dad2436c42affe035e71ca544f5a5a3a3efa4a4ac86cb19ac95d39df"
+  },
+  "translatedBy": "Kiro (agent-assisted, model selected by Kiro Auto), 2026-12-01, via Necropolis MCP propose_rule tool code",
+  "method": "agent-assisted",
+  "reviewed": null,
+  "entries": [
+    {
+      "fn": "validateDetailsOfVisit",
+      "fnHash": "a41785fe7eb3a909ef430938c107282627f730ac76eba7c83cbd72b7b6ddd857",
+      "citation": "if (oPurpose.rawValue == \"03\" ) {  //03 is LIC code other",
+      "translationNote": "Purpose 'Other' (03) asks for the Other text. A Transit visa (page 1) must leave purpose, Other and funds empty: the original clears the visa type when they are filled; the app hides them instead. Stay dates: From not before today, To not before From. The second contact row is all-or-nothing. The source checks oRelativity2 against the Name field (a copy-paste slip); the app uses the relationship field.",
+      "rules": [
+        {
+          "id": "visit-other-shown",
+          "owner": "form1.Page3.DetailsOfVisit.PurposeRow1.PurposeOfVisit.PurposeOfVisit",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page3.DetailsOfVisit.PurposeRow1.PurposeOfVisit.PurposeOfVisit",
+              "value": "03"
+            },
+            "targets": [
+              "form1.Page3.DetailsOfVisit.PurposeRow1.Other.Other"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "visit-other-required",
+          "owner": "form1.Page3.DetailsOfVisit.PurposeRow1.PurposeOfVisit.PurposeOfVisit",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page3.DetailsOfVisit.PurposeRow1.PurposeOfVisit.PurposeOfVisit",
+              "value": "03"
+            },
+            "targets": [
+              "form1.Page3.DetailsOfVisit.PurposeRow1.Other.Other"
+            ]
+          }
+        },
+        {
+          "id": "visit-transit-hides",
+          "owner": "form1.Page1.PersonalDetails.VisaType.VisaType",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "notEquals",
+              "field": "form1.Page1.PersonalDetails.VisaType.VisaType",
+              "value": "Transit"
+            },
+            "targets": [
+              "form1.Page3.DetailsOfVisit.PurposeRow1.PurposeOfVisit.PurposeOfVisit",
+              "form1.Page3.DetailsOfVisit.PurposeRow1.Other.Other",
+              "form1.Page3.DetailsOfVisit.PurposeRow1.Funds.Funds"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "visit-from-not-past",
+          "owner": "form1.Page3.DetailsOfVisit.PurposeRow1.HowLongStay.FromDate",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "Your visit cannot start before today",
+          "impl": {
+            "kind": "dateCompare",
+            "left": {
+              "field": "form1.Page3.DetailsOfVisit.PurposeRow1.HowLongStay.FromDate"
+            },
+            "op": ">=",
+            "right": {
+              "today": "date"
+            },
+            "format": "YYYY-MM-DD"
+          }
+        },
+        {
+          "id": "visit-to-after-from",
+          "owner": "form1.Page3.DetailsOfVisit.PurposeRow1.HowLongStay.ToDate",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "message": "The end of your visit cannot be before its start",
+          "impl": {
+            "kind": "dateCompare",
+            "left": {
+              "field": "form1.Page3.DetailsOfVisit.PurposeRow1.HowLongStay.ToDate"
+            },
+            "op": ">=",
+            "right": {
+              "field": "form1.Page3.DetailsOfVisit.PurposeRow1.HowLongStay.FromDate"
+            },
+            "format": "YYYY-MM-DD"
+          }
+        },
+        {
+          "id": "visit-from-split",
+          "owner": "form1.Page3.DetailsOfVisit.PurposeRow1.HowLongStay.FromDate",
+          "ruleType": "calculate",
+          "severity": "error",
+          "impl": {
+            "kind": "splitDate",
+            "source": {
+              "field": "form1.Page3.DetailsOfVisit.PurposeRow1.HowLongStay.FromDate"
+            },
+            "format": "YYYY-MM-DD",
+            "year": "form1.Page3.DetailsOfVisit.PurposeRow1.HowLongStay.StayDates.FromYr",
+            "month": "form1.Page3.DetailsOfVisit.PurposeRow1.HowLongStay.StayDates.FromMM",
+            "day": "form1.Page3.DetailsOfVisit.PurposeRow1.HowLongStay.StayDates.FromDD"
+          }
+        },
+        {
+          "id": "visit-to-split",
+          "owner": "form1.Page3.DetailsOfVisit.PurposeRow1.HowLongStay.ToDate",
+          "ruleType": "calculate",
+          "severity": "error",
+          "impl": {
+            "kind": "splitDate",
+            "source": {
+              "field": "form1.Page3.DetailsOfVisit.PurposeRow1.HowLongStay.ToDate"
+            },
+            "format": "YYYY-MM-DD",
+            "year": "form1.Page3.DetailsOfVisit.PurposeRow1.HowLongStay.StayDates.ToYr",
+            "month": "form1.Page3.DetailsOfVisit.PurposeRow1.HowLongStay.StayDates.ToMM",
+            "day": "form1.Page3.DetailsOfVisit.PurposeRow1.HowLongStay.StayDates.ToDD"
+          }
+        },
+        {
+          "id": "visit-contact2-complete",
+          "owner": "form1.Page3.Contacts_Row2.Name.Name",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "any",
+              "of": [
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Contacts_Row2.Name.Name"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Contacts_Row2.Relationship.RelationshipToMe"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Contacts_Row2.AddressInCanada.AddressInCanada"
+                }
+              ]
+            },
+            "targets": [
+              "form1.Page3.Contacts_Row2.Name.Name",
+              "form1.Page3.Contacts_Row2.AddressInCanada.AddressInCanada"
+            ]
+          }
+        }
+      ],
+      "ignored": [
+        "color.mark*: UI colouring (requiredness itself is translated)",
+        "xfa.host.messageBox and setFocus/setGlobFirstField: the app shows its own inline message",
+        "processField(validateDropDown): mandatory + empty, already enforced by the required rules",
+        "processField(validateOpenText): in page3-format-checks.json",
+        "validateFunds: in page3-format-checks.json"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page3.DetailsOfVisit.PurposeRow1.PurposeOfVisit.PurposeOfVisit": "03"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page3.DetailsOfVisit.PurposeRow1.Other.Other": true
+            },
+            "issues": [
+              "visit-other-required"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page3.DetailsOfVisit.PurposeRow1.PurposeOfVisit.PurposeOfVisit": "01",
+            "form1.Page3.DetailsOfVisit.PurposeRow1.Other.Other": "X"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page3.DetailsOfVisit.PurposeRow1.Other.Other": false
+            },
+            "cleared": [
+              "form1.Page3.DetailsOfVisit.PurposeRow1.Other.Other"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page1.PersonalDetails.VisaType.VisaType": "Transit",
+            "form1.Page3.DetailsOfVisit.PurposeRow1.Funds.Funds": "500"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page3.DetailsOfVisit.PurposeRow1.Funds.Funds": false,
+              "form1.Page3.DetailsOfVisit.PurposeRow1.PurposeOfVisit.PurposeOfVisit": false
+            },
+            "cleared": [
+              "form1.Page3.DetailsOfVisit.PurposeRow1.Funds.Funds"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page3.DetailsOfVisit.PurposeRow1.HowLongStay.FromDate": "2026-11-30",
+            "form1.Page3.DetailsOfVisit.PurposeRow1.HowLongStay.ToDate": "2026-12-20"
+          },
+          "expect": {
+            "issues": [
+              "visit-from-not-past"
+            ],
+            "noIssues": [
+              "visit-to-after-from"
+            ],
+            "derived": {
+              "form1.Page3.DetailsOfVisit.PurposeRow1.HowLongStay.StayDates.ToDD": "20"
+            }
+          }
+        },
+        {
+          "values": {
+            "form1.Page3.DetailsOfVisit.PurposeRow1.HowLongStay.FromDate": "2026-12-10",
+            "form1.Page3.DetailsOfVisit.PurposeRow1.HowLongStay.ToDate": "2026-12-05"
+          },
+          "expect": {
+            "issues": [
+              "visit-to-after-from"
+            ],
+            "noIssues": [
+              "visit-from-not-past"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page3.Contacts_Row2.Relationship.RelationshipToMe": "FRIEND"
+          },
+          "expect": {
+            "issues": [
+              "visit-contact2-complete"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fn": "validateEducation",
+      "fnHash": "946541f515478b27bbc6987a481f069fa761e0ac13a50c775e927faf3ca7d813",
+      "citation": "if (oEduInd.rawValue == \"Y\"){",
+      "translationNote": "The education row is asked unless the answer is No, and its start, field, school, city and country are required when Yes. The original clears the Yes/No answer when it is No and the row has data; the app hides and clears the row instead. If an end year or month is given, both are required.",
+      "rules": [
+        {
+          "id": "edu-row-shown",
+          "owner": "form1.Page3.Education.EducationIndicator",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "notEquals",
+              "field": "form1.Page3.Education.EducationIndicator",
+              "value": "N"
+            },
+            "targets": [
+              "form1.Page3.Education.Edu_Row1.FromYear",
+              "form1.Page3.Education.Edu_Row1.FromMonth",
+              "form1.Page3.Education.Edu_Row1.ToYear",
+              "form1.Page3.Education.Edu_Row1.ToMonth",
+              "form1.Page3.Education.Edu_Row1.FieldOfStudy",
+              "form1.Page3.Education.Edu_Row1.School",
+              "form1.Page3.Education.Edu_Row1.CityTown",
+              "form1.Page3.Education.Edu_Row1.Country.Country",
+              "form1.Page3.Education.Edu_Row1.ProvState"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "edu-row-required",
+          "owner": "form1.Page3.Education.EducationIndicator",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page3.Education.EducationIndicator",
+              "value": "Y"
+            },
+            "targets": [
+              "form1.Page3.Education.Edu_Row1.FromYear",
+              "form1.Page3.Education.Edu_Row1.FromMonth",
+              "form1.Page3.Education.Edu_Row1.FieldOfStudy",
+              "form1.Page3.Education.Edu_Row1.School",
+              "form1.Page3.Education.Edu_Row1.CityTown",
+              "form1.Page3.Education.Edu_Row1.Country.Country"
+            ]
+          }
+        },
+        {
+          "id": "edu-to-both",
+          "owner": "form1.Page3.Education.Edu_Row1.ToYear",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "any",
+              "of": [
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Education.Edu_Row1.ToYear"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Education.Edu_Row1.ToMonth"
+                }
+              ]
+            },
+            "targets": [
+              "form1.Page3.Education.Edu_Row1.ToYear",
+              "form1.Page3.Education.Edu_Row1.ToMonth"
+            ]
+          }
+        }
+      ],
+      "ignored": [
+        "color.mark*: UI colouring (requiredness itself is translated)",
+        "xfa.host.messageBox and setFocus/setGlobFirstField: the app shows its own inline message",
+        "processField(validateDropDown): mandatory + empty, already enforced by the required rules",
+        "province/state checks (util.setProvinceBasedOnCountry and the province-versus-country negative cases): not translated, still unsupported",
+        "validateEduFromYear / validateEduToYear / validateEduMonth / validateEduDateInPresentOrPast / validateEduCrossRef: year and month checks, not translated yet",
+        "processField(validateOpenText): in page3-format-checks.json"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page3.Education.EducationIndicator": "N",
+            "form1.Page3.Education.Edu_Row1.School": "FICTIONAL COLLEGE"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page3.Education.Edu_Row1.School": false
+            },
+            "cleared": [
+              "form1.Page3.Education.Edu_Row1.School"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page3.Education.EducationIndicator": "Y"
+          },
+          "expect": {
+            "issues": [
+              "edu-row-required"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page3.Education.EducationIndicator": "Y",
+            "form1.Page3.Education.Edu_Row1.ToYear": "2020"
+          },
+          "expect": {
+            "issues": [
+              "edu-to-both"
+            ],
+            "enabled": {
+              "form1.Page3.Education.Edu_Row1.FromYear": true
+            }
+          }
+        },
+        {
+          "values": {
+            "form1.Page3.Education.EducationIndicator": "Y",
+            "form1.Page3.Education.Edu_Row1.ToYear": "2020",
+            "form1.Page3.Education.Edu_Row1.ToMonth": "06"
+          },
+          "expect": {
+            "noIssues": [
+              "edu-to-both"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fn": "validateEmployment",
+      "fnHash": "60d3edaf0849f85e27930a432a3f2727326b02fc8496f965638abfeb21998076",
+      "citation": "if (!oFromYYYY2.isNull || !oFromMM2.isNull || !Occupation2.isNull || !Company2.isNull || !oToYYYY2.isNull || !oToMM2.isNull || !City2.isNull || !Country2.isNull  || !Prov2.isNull){",
+      "translationNote": "Rows 2 and 3 are all-or-nothing: once any part is filled, start, occupation, employer, city and country are required. In every row, an end year or month requires both.",
+      "rules": [
+        {
+          "id": "occ2-complete",
+          "owner": "form1.Page3.Occupation.OccupationRow2.Occupation.Occupation",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "any",
+              "of": [
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Occupation.OccupationRow2.FromYear"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Occupation.OccupationRow2.FromMonth"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Occupation.OccupationRow2.ToYear"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Occupation.OccupationRow2.ToMonth"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Occupation.OccupationRow2.Occupation.Occupation"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Occupation.OccupationRow2.Employer"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Occupation.OccupationRow2.CityTown.CityTown"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Occupation.OccupationRow2.Country.Country"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Occupation.OccupationRow2.ProvState"
+                }
+              ]
+            },
+            "targets": [
+              "form1.Page3.Occupation.OccupationRow2.FromYear",
+              "form1.Page3.Occupation.OccupationRow2.FromMonth",
+              "form1.Page3.Occupation.OccupationRow2.Occupation.Occupation",
+              "form1.Page3.Occupation.OccupationRow2.Employer",
+              "form1.Page3.Occupation.OccupationRow2.CityTown.CityTown",
+              "form1.Page3.Occupation.OccupationRow2.Country.Country"
+            ]
+          }
+        },
+        {
+          "id": "occ3-complete",
+          "owner": "form1.Page3.Occupation.OccupationRow3.Occupation.Occupation",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "any",
+              "of": [
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Occupation.OccupationRow3.FromYear"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Occupation.OccupationRow3.FromMonth"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Occupation.OccupationRow3.ToYear"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Occupation.OccupationRow3.ToMonth"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Occupation.OccupationRow3.Occupation.Occupation"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Occupation.OccupationRow3.Employer"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Occupation.OccupationRow3.CityTown.CityTown"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Occupation.OccupationRow3.Country.Country"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Occupation.OccupationRow3.ProvState"
+                }
+              ]
+            },
+            "targets": [
+              "form1.Page3.Occupation.OccupationRow3.FromYear",
+              "form1.Page3.Occupation.OccupationRow3.FromMonth",
+              "form1.Page3.Occupation.OccupationRow3.Occupation.Occupation",
+              "form1.Page3.Occupation.OccupationRow3.Employer",
+              "form1.Page3.Occupation.OccupationRow3.CityTown.CityTown",
+              "form1.Page3.Occupation.OccupationRow3.Country.Country"
+            ]
+          }
+        },
+        {
+          "id": "occ1-to-both",
+          "owner": "form1.Page3.Occupation.OccupationRow1.ToYear",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "any",
+              "of": [
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Occupation.OccupationRow1.ToYear"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Occupation.OccupationRow1.ToMonth"
+                }
+              ]
+            },
+            "targets": [
+              "form1.Page3.Occupation.OccupationRow1.ToYear",
+              "form1.Page3.Occupation.OccupationRow1.ToMonth"
+            ]
+          }
+        },
+        {
+          "id": "occ2-to-both",
+          "owner": "form1.Page3.Occupation.OccupationRow2.ToYear",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "any",
+              "of": [
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Occupation.OccupationRow2.ToYear"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Occupation.OccupationRow2.ToMonth"
+                }
+              ]
+            },
+            "targets": [
+              "form1.Page3.Occupation.OccupationRow2.ToYear",
+              "form1.Page3.Occupation.OccupationRow2.ToMonth"
+            ]
+          }
+        },
+        {
+          "id": "occ3-to-both",
+          "owner": "form1.Page3.Occupation.OccupationRow3.ToYear",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "any",
+              "of": [
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Occupation.OccupationRow3.ToYear"
+                },
+                {
+                  "op": "notEmpty",
+                  "field": "form1.Page3.Occupation.OccupationRow3.ToMonth"
+                }
+              ]
+            },
+            "targets": [
+              "form1.Page3.Occupation.OccupationRow3.ToYear",
+              "form1.Page3.Occupation.OccupationRow3.ToMonth"
+            ]
+          }
+        }
+      ],
+      "ignored": [
+        "color.mark*: UI colouring (requiredness itself is translated)",
+        "xfa.host.messageBox and setFocus/setGlobFirstField: the app shows its own inline message",
+        "processField(validateDropDown): mandatory + empty, already enforced by the required rules",
+        "province/state checks (util.setProvinceBasedOnCountry and the province-versus-country negative cases): not translated, still unsupported",
+        "validateEduFromYear / validateEduToYear / validateEduMonth / validateEduDateInPresentOrPast / validateEduCrossRef: year and month checks, not translated yet",
+        "processField(validateOpenText): in page3-format-checks.json"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page3.Occupation.OccupationRow2.Employer": "FICTIONAL LTD"
+          },
+          "expect": {
+            "issues": [
+              "occ2-complete"
+            ]
+          }
+        },
+        {
+          "values": {},
+          "expect": {
+            "noIssues": [
+              "occ2-complete",
+              "occ3-complete"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page3.Occupation.OccupationRow1.ToMonth": "05"
+          },
+          "expect": {
+            "issues": [
+              "occ1-to-both"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fn": "validateBackGroundInformation",
+      "fnHash": "597a60f654bb50b66db063ea589a874f549d8cb47cf3df5ec25f8512576a1cb9",
+      "citation": "if ((q1A.rawValue == \"Y\" || q1B.rawValue == \"Y\") && q1C.isNull){",
+      "translationNote": "Each details box is asked, and required, only when one of its questions is answered Yes. The original clears the Yes/No answers when details are given but every answer is No; the app hides and clears the details instead. Questions 5 and 6 have no details box.",
+      "rules": [
+        {
+          "id": "bg1-details-shown",
+          "owner": "form1.Page3.BackgroundInfo.Choice",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "any",
+              "of": [
+                {
+                  "op": "equals",
+                  "field": "form1.Page3.BackgroundInfo.Choice",
+                  "value": "Y"
+                },
+                {
+                  "op": "equals",
+                  "field": "form1.Page3.BackgroundInfo.Choice[1]",
+                  "value": "Y"
+                }
+              ]
+            },
+            "targets": [
+              "form1.Page3.BackgroundInfo.Details.MedicalDetails"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "bg1-details-required",
+          "owner": "form1.Page3.BackgroundInfo.Choice",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "any",
+              "of": [
+                {
+                  "op": "equals",
+                  "field": "form1.Page3.BackgroundInfo.Choice",
+                  "value": "Y"
+                },
+                {
+                  "op": "equals",
+                  "field": "form1.Page3.BackgroundInfo.Choice[1]",
+                  "value": "Y"
+                }
+              ]
+            },
+            "targets": [
+              "form1.Page3.BackgroundInfo.Details.MedicalDetails"
+            ]
+          }
+        },
+        {
+          "id": "bg2-details-shown",
+          "owner": "form1.Page3.BackgroundInfo2.VisaChoice1",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "any",
+              "of": [
+                {
+                  "op": "equals",
+                  "field": "form1.Page3.BackgroundInfo2.VisaChoice1",
+                  "value": "Y"
+                },
+                {
+                  "op": "equals",
+                  "field": "form1.Page3.BackgroundInfo2.VisaChoice2",
+                  "value": "Y"
+                },
+                {
+                  "op": "equals",
+                  "field": "form1.Page3.BackgroundInfo2.Details.VisaChoice3",
+                  "value": "Y"
+                }
+              ]
+            },
+            "targets": [
+              "form1.Page3.BackgroundInfo2.Details.refusedDetails"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "bg2-details-required",
+          "owner": "form1.Page3.BackgroundInfo2.VisaChoice1",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "any",
+              "of": [
+                {
+                  "op": "equals",
+                  "field": "form1.Page3.BackgroundInfo2.VisaChoice1",
+                  "value": "Y"
+                },
+                {
+                  "op": "equals",
+                  "field": "form1.Page3.BackgroundInfo2.VisaChoice2",
+                  "value": "Y"
+                },
+                {
+                  "op": "equals",
+                  "field": "form1.Page3.BackgroundInfo2.Details.VisaChoice3",
+                  "value": "Y"
+                }
+              ]
+            },
+            "targets": [
+              "form1.Page3.BackgroundInfo2.Details.refusedDetails"
+            ]
+          }
+        },
+        {
+          "id": "bg3-details-shown",
+          "owner": "form1.Page3.PageWrapper.BackgroundInfo3.Choice",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page3.PageWrapper.BackgroundInfo3.Choice",
+              "value": "Y"
+            },
+            "targets": [
+              "form1.Page3.PageWrapper.BackgroundInfo3.details"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "bg3-details-required",
+          "owner": "form1.Page3.PageWrapper.BackgroundInfo3.Choice",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page3.PageWrapper.BackgroundInfo3.Choice",
+              "value": "Y"
+            },
+            "targets": [
+              "form1.Page3.PageWrapper.BackgroundInfo3.details"
+            ]
+          }
+        },
+        {
+          "id": "bg4-details-shown",
+          "owner": "form1.Page3.PageWrapper.Military.Choice",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "enabledIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page3.PageWrapper.Military.Choice",
+              "value": "Y"
+            },
+            "targets": [
+              "form1.Page3.PageWrapper.Military.militaryServiceDetails"
+            ],
+            "clearWhenDisabled": true
+          }
+        },
+        {
+          "id": "bg4-details-required",
+          "owner": "form1.Page3.PageWrapper.Military.Choice",
+          "ruleType": "cross-field",
+          "severity": "error",
+          "impl": {
+            "kind": "requiredIf",
+            "when": {
+              "op": "equals",
+              "field": "form1.Page3.PageWrapper.Military.Choice",
+              "value": "Y"
+            },
+            "targets": [
+              "form1.Page3.PageWrapper.Military.militaryServiceDetails"
+            ]
+          }
+        }
+      ],
+      "ignored": [
+        "color.mark*: UI colouring (requiredness itself is translated)",
+        "xfa.host.messageBox and setFocus/setGlobFirstField: the app shows its own inline message",
+        "processField(validateOpenText): in page3-format-checks.json",
+        "requiredness of the Yes/No answers themselves depends on each field's run-time mandatory setting, which the app does not read; not translated"
+      ],
+      "cases": [
+        {
+          "values": {
+            "form1.Page3.BackgroundInfo.Choice": "N",
+            "form1.Page3.BackgroundInfo.Choice[1]": "N",
+            "form1.Page3.BackgroundInfo.Details.MedicalDetails": "x"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page3.BackgroundInfo.Details.MedicalDetails": false
+            },
+            "cleared": [
+              "form1.Page3.BackgroundInfo.Details.MedicalDetails"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page3.BackgroundInfo.Choice[1]": "Y"
+          },
+          "expect": {
+            "enabled": {
+              "form1.Page3.BackgroundInfo.Details.MedicalDetails": true
+            },
+            "issues": [
+              "bg1-details-required"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page3.BackgroundInfo2.Details.VisaChoice3": "Y",
+            "form1.Page3.BackgroundInfo2.Details.refusedDetails": "Refused once, fictional"
+          },
+          "expect": {
+            "noIssues": [
+              "bg2-details-required"
+            ]
+          }
+        },
+        {
+          "values": {
+            "form1.Page3.PageWrapper.Military.Choice": "Y"
+          },
+          "expect": {
+            "issues": [
+              "bg4-details-required"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

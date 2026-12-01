@@ -1,4 +1,4 @@
-// IRCC IMM 5257 pages 1-2 (XFA). Configuration only: the UI is core/ui, the writer is the XFA plugin.
+// IRCC IMM 5257, all pages (XFA). Configuration only: the UI is core/ui, the writer is the XFA plugin.
 import originalBase64 from "virtual:official-pdf";
 import { decodeBase64, startRevival } from "../../../core/ui/app.ts";
 import "../../../core/ui/style.css";
@@ -15,10 +15,10 @@ startRevival({
     eyebrow: "IRCC IMM 5257 · Application for visitor visa",
     title: "Fill the official form on your phone",
     deadMessage: "Please wait… If this message is not eventually replaced by the proper contents of the document, your PDF viewer may not be able to display this type of document.",
-    intro: "Answer pages 1 and 2 here, one section at a time. Your answers are written into IRCC's own PDF, which you then open in Adobe Acrobat Reader on a computer to check and validate.",
+    intro: "Answer the whole form here, one section at a time. Your answers are written into IRCC's own PDF, which you then open in Adobe Acrobat Reader on a computer to check and validate.",
     needs: [
       "The official English IMM 5257 PDF (version 01-11-2026)",
-      "About 15 minutes",
+      "About 30 minutes",
       "A computer with Adobe Acrobat Reader for the last step",
     ],
     privacy: "Your answers stay in this browser tab. Nothing is uploaded, nothing is stored, and reloading the page clears them.",
