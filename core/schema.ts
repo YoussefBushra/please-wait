@@ -92,7 +92,7 @@ export type RuleImpl =
   | { kind: "requiredIf"; when: Cond; targets: string[] }
   | { kind: "enabledIf"; when: Cond; targets: string[]; clearWhenDisabled: boolean }
   | { kind: "notEqualFields"; fields: string[]; normalize: "trim-casefold" }
-  | { kind: "picture"; role: "edit" | "display" | "data"; clause: PictureClause }
+  | { kind: "picture"; role: "edit" | "display" | "data" | "validate"; clause: PictureClause }
   | { kind: "splitDate"; source: Ref; format: string; year: string; month: string; day: string }
   | { kind: "clearIf"; when: Cond; target: string }
   | { kind: "forbidIf"; when: Cond }

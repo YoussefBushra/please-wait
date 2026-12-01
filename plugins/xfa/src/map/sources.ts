@@ -8,7 +8,7 @@ import type { Element } from "@xmldom/xmldom";
 import { compilePicture } from "../../../../core/picture.ts";
 import { sha256Hex } from "../../../../core/provenance.ts";
 import type {
-  InertSource, InertWhy, Rule, RuleType, Severity, SourceKind,
+  Field, InertSource, InertWhy, Rule, RuleType, Severity, SourceKind,
 } from "../../../../core/schema.ts";
 import { childElements, parseXml } from "../datasets.ts";
 import { extractFields } from "./fields.ts";
@@ -83,7 +83,7 @@ export async function mapSources(templateXml: string, scope: string[]): Promise<
         ...(dead.detail ? { detail: dead.detail } : {}),
       });
     } else {
-      rules.push(translate(s, hash));
+      rules.push(exclusiveClick(s, hash, fields) ?? translate(s, hash));
     }
   }
   assertCoverage(sources, rules, inert);
@@ -132,7 +132,9 @@ function ownerSources(owner: Element, somPath: string): Omit<Source, "key">[] {
           severity: parent === "validate" ? validateSeverity : "error",
         });
       } else if (name === "picture") {
+        const ft = el.localName === "validate" ? formatTestMessage(el) : undefined;
         out.push({
+          ...(ft ? { message: ft } : {}),
           somPath,
           eventOrElement: pictureLabel(el),
           kind: "picture",
@@ -163,6 +165,7 @@ function pictureLabel(parent: Element): string {
   if (name === "ui" || grand === "ui") return "picture:edit";
   if (name === "format") return "picture:display";
   if (name === "bind") return "picture:data";
+  if (name === "validate") return "picture:validate";
   return `picture:${name}`;
 }
 
@@ -212,8 +215,8 @@ function translate(s: Source, scriptHash: string): Rule {
     };
   }
   if (s.kind === "picture") {
-    const role = { "picture:edit": "edit", "picture:display": "display", "picture:data": "data" }[s.eventOrElement.replace(/#\d+$/, "")] as
-      | "edit" | "display" | "data" | undefined;
+    const role = { "picture:edit": "edit", "picture:display": "display", "picture:data": "data", "picture:validate": "validate" }[s.eventOrElement.replace(/#\d+$/, "")] as
+      | "edit" | "display" | "data" | "validate" | undefined;
     const clause = role ? compilePicture(s.text) : null;
     if (role && clause) {
       return {
@@ -278,4 +281,45 @@ export const EXCERPT_MAX = 400;
 export function excerptOf(text: string): string {
   const t = text.replace(/^\s+/, "");
   return t.length <= EXCERPT_MAX ? t : t.slice(0, EXCERPT_MAX - 1) + "…";
+}
+
+/** <validate><message><text name="formatTest">: the form's own wording for a format error. */
+function formatTestMessage(validate: Element): string | undefined {
+  const msg = childElements(validate).find((c) => c.localName === "message");
+  const t = msg && childElements(msg).find((c) => c.localName === "text" && c.getAttribute("name") === "formatTest");
+  const text = t?.textContent?.replace(/\s+/g, " ").trim();
+  return text || undefined;
+}
+
+const EXCLUSIVE_STMT = /^this\.resolveNode\("([A-Za-z_][\w]*)"\)\.rawValue = "0";$/;
+
+/** Deterministic translator (necropolis-kit K8.3): a checkbox click script whose only statements
+ *  uncheck sibling checkboxes, `this.resolveNode("Sibling").rawValue = "0";`, means "at most one
+ *  of these is checked". Anything else in the script, a sibling that is not a checkbox field, or
+ *  an off value other than "0" leaves the script to the other translators. */
+function exclusiveClick(s: Source, scriptHash: string, fields: Field[]): Rule | null {
+  if (s.kind !== "script" || s.language !== "javascript" || !s.eventOrElement.startsWith("event:click")) return null;
+  // Comments removed; any string containing "//" or "/*" simply fails the exact match below.
+  const raw = s.text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n\r]*/g, "");
+  const stmts = raw.split(/\r?\n|(?<=;)/).map((x) => x.trim()).filter(Boolean);
+  if (!stmts.length) return null;
+  const self = fields.find((f) => f.somPath === s.somPath);
+  if (!self || self.uiType !== "checkButton" || self.options?.length !== 2) return null;
+  const parent = s.somPath.slice(0, s.somPath.lastIndexOf("."));
+  const siblings: Field[] = [];
+  for (const st of stmts) {
+    const m = EXCLUSIVE_STMT.exec(st.replace(/\s+/g, " ").replace(/ ;$/, ";"));
+    if (!m) return null;
+    const sib = fields.find((f) => f.somPath === `${parent}.${m[1]}`);
+    if (!sib || sib.uiType !== "checkButton" || sib.options?.[1]?.value !== "0") return null;
+    siblings.push(sib);
+  }
+  const on = (f: Field) => ({ op: "equals" as const, field: f.somPath, value: f.options![0].value });
+  return {
+    id: s.key, somPath: s.somPath, eventOrElement: s.eventOrElement, scriptHash,
+    status: "supported", ruleType: "cross-field", severity: "error",
+    message: `Choose only one of: ${[self, ...siblings].map((f) => f.caption || f.somPath.split(".").pop()).join(", ")}`,
+    implementation: { kind: "forbidIf", when: { op: "all", of: [on(self), { op: "any", of: siblings.map(on) }] } },
+    provenance: { sourceSomPath: s.somPath, sourceEvent: s.eventOrElement, sourceKind: "script", scriptHash, excerpt: excerptOf(s.text), language: "javascript", translationMethod: "deterministic" },
+  };
 }

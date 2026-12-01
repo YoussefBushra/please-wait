@@ -42,3 +42,11 @@ could not stand behind, at developer time, rather than letting the applicant's e
 Changes made because of this survey: same-named static subforms are now addressed by SOM index
 (IMM 5645 and IMM 5409 depended on it); a repeating subform now stops `map` with a clear
 reason; `map` now checks every data path against the datasets packet.
+
+Update, later on 2026-12-01 (task K.13): IMM 5645 was onboarded as a second app. With two
+deterministic translators added (validation pictures, exclusive checkboxes) and unnamed
+subforms seen through by the binding resolver, its model has 139 fields and 104 rules, all
+supported. IMM 5645, IMM 5409 and IMM 5476 turned out to be **static** XFA forms (pdf.js
+`isPureXfa` false): other viewers show their pages from an AcroForm copy of the fields, so they
+do not show "Please wait…", and they do not show values written into the XFA data. The other
+seven are dynamic XFA, like IMM 5257.

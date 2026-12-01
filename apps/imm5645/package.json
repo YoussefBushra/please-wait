@@ -1,0 +1,16 @@
+{
+  "name": "imm5645",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview",
+    "demo": "vite build && vite preview --host",
+    "build:pages": "EMBED_ORIGINAL=0 vite build --outDir dist-pages"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-basic-ssl": "2.3.0",
+    "vite": "8.4.0"
+  }
+}

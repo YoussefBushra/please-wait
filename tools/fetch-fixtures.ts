@@ -8,6 +8,11 @@ import { dirname } from "node:path";
 
 const FIXTURES = [
   {
+    out: "fixtures/imm5645/imm5645e.pdf",
+    url: "https://www.canada.ca/content/dam/ircc/documents/pdf/english/kits/forms/imm5645/01-01-2021/imm5645e.pdf",
+    sha256: "d6ba4cab0363c22135d4a28e6f8d7bc08814827f3bfb3fdb25a4d944ffac7096",
+  },
+  {
     out: "fixtures/imm5257/imm5257e.pdf",
     url: "https://www.canada.ca/content/dam/ircc/documents/pdf/english/kits/forms/imm5257/01-11-2026/imm5257e.pdf",
     sha256: "0dc03b24e7914a178ad29e2cfae811045835a1d36d7a3c35f040251d0aca562e",

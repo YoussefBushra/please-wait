@@ -1,0 +1,44 @@
+// IRCC IMM 5645, Family Information (XFA). Configuration only: the UI is core/ui, the writer is
+// the XFA plugin. Onboarded with no new UI or writer code (necropolis-kit K8).
+import originalBase64 from "virtual:official-pdf";
+import { decodeBase64, startRevival } from "../../../core/ui/app.ts";
+import "../../../core/ui/style.css";
+import modelJson from "../../../fixtures/imm5645/interaction_model.json" with { type: "json" };
+import { xfaRuntime } from "../../../plugins/xfa/src/runtime.ts";
+
+// IMM 5645 is a static XFA form, so other viewers show its pages (no "Please wait…"), but its
+// scripts and checks only run in Adobe Reader. The warning quoted is canada.ca's own.
+const WARNING = "Use your computer. The form may not open on tablets or mobile phones.";
+
+startRevival({
+  root: document.getElementById("app")!,
+  model: modelJson,
+  original: decodeBase64(originalBase64), // empty in the hosted build: the user picks their own copy
+  plugin: xfaRuntime,
+  accept: "application/pdf,.pdf",
+  welcome: {
+    entrance: { name: "XFA", epitaph: "Adobe LiveCycle forms · deprecated in PDF 2.0 (2017)", inscription: WARNING },
+    eyebrow: "IRCC IMM 5645 · Family information",
+    title: "Fill the official form on your phone",
+    deadMessage: WARNING,
+    intro: "Answer the form here, one section at a time: you, your spouse, your parents, your children and your siblings. Your answers are written into IRCC's own PDF, which you then open in Adobe Acrobat Reader on a computer to check and validate.",
+    needs: [
+      "The official English IMM 5645 PDF (version 01-01-2021)",
+      "About 15 minutes",
+      "A computer with Adobe Acrobat Reader for the last step",
+    ],
+    privacy: "Your answers stay in this browser tab. Nothing is uploaded, nothing is stored, and reloading the page clears them.",
+    getOriginal: { text: "Download IMM 5645 from canada.ca", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5645.html" },
+    wrongFile: "That file is not the English IMM 5645 this app was built for (version 01-01-2021). IRCC may have published a newer version, which this app has not been checked against yet.",
+  },
+  labels: {
+    fileNoun: "PDF",
+    nextStep: "Next: open it on a computer in Adobe Acrobat Reader, check it, then sign it.",
+    acknowledgement: "I understand Adobe Reader runs the form's own checks in the PDF itself, and I am responsible for my answers.",
+    aboutFile: "The PDF is IRCC's original form with your answers written into its form data. Adobe Reader shows them; other PDF viewers show this form's backup fields, which stay empty.",
+    footer: "Independent open-source project. Not affiliated with IRCC. Not legal advice. You are responsible for your answers.",
+    notTranslated: "The official form checks this; this app does not. Adobe Reader runs it in the PDF itself.",
+    notReviewed: "Translated from the official form, but not yet reviewed by a person, so it is not run here.",
+    skippedIntro: "These come from the official form's own scripts. Adobe Reader runs them in the PDF itself.",
+  },
+});

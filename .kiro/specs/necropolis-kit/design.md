@@ -86,7 +86,7 @@ written.
 
 ## 5. Apps
 
-`apps/ircc-visa/src/main.ts` and `apps/xfdl-demo/src/main.ts` both call
+`apps/ircc-visa/src/main.ts`, `apps/imm5645/src/main.ts` and `apps/xfdl-demo/src/main.ts` all call
 `startRevival({ root, model, original, plugin, labels })` from `core/ui/app.ts`.
 The XFDL demo embeds its synthetic form through the same virtual-module pattern.
 
@@ -99,3 +99,4 @@ The XFDL demo embeds its synthetic form through the same virtual-module pattern.
 | K3 | §4 | K.4–K.7 | `tests/xfdl.test.ts` |
 | K4 | §5 | K.8 | `tests/app-build.test.ts` |
 | K5 | xfa-revival-core M5 | K.9, K.10 | `tests/steps.test.ts`, `tests/reviewed.test.ts` |
+| K8 | §5 | K.13 | `tests/imm5645.test.ts`, `tests/app-build.test.ts` |

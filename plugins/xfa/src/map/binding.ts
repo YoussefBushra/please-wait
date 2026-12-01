@@ -59,13 +59,24 @@ export function resolveDataPathIn(root: Element, somPath: string): string | null
   return dataParts.join("/");
 }
 
+/** SOM and normal data binding both see through unnamed subforms (and area/subformSet
+ *  wrappers), so their children are searched as if they were the parent's own, in template order. */
 function findChildByName(parent: Element, name: string, index = 0): Element | null {
   let seen = 0;
-  for (const c of childElements(parent)) {
-    if (c.getAttribute("name") === name && seen++ === index) return c;
-  }
-  return null;
+  const walk = (el: Element): Element | null => {
+    for (const c of childElements(el)) {
+      if (c.getAttribute("name") === name && seen++ === index) return c;
+      if (!c.getAttribute("name") && SEE_THROUGH.has(c.localName ?? "")) {
+        const found = walk(c);
+        if (found) return found;
+      }
+    }
+    return null;
+  };
+  return walk(parent);
 }
+
+const SEE_THROUGH = new Set(["subform", "area", "subformSet"]);
 
 /** A subform is transparent when it has bind match="none". */
 function isTransparent(el: Element): boolean {

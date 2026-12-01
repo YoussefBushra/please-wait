@@ -1,0 +1,62 @@
+{
+  "form": "IMM 5645 E",
+  "note": "Presentation only: groups fields into screens. Titles follow the form's sections. Does not affect validation or export.",
+  "steps": [
+    {
+      "id": "type",
+      "title": "Type of application",
+      "prefixes": [
+        "IMM_5645.page1.Subform1."
+      ]
+    },
+    {
+      "id": "applicant",
+      "title": "You",
+      "prefixes": [
+        "IMM_5645.page1.SectionA.Applicant."
+      ]
+    },
+    {
+      "id": "spouse",
+      "title": "Spouse or common-law partner",
+      "prefixes": [
+        "IMM_5645.page1.SectionA.Spouse."
+      ]
+    },
+    {
+      "id": "mother",
+      "title": "Mother",
+      "prefixes": [
+        "IMM_5645.page1.SectionA.Mother."
+      ]
+    },
+    {
+      "id": "father",
+      "title": "Father",
+      "prefixes": [
+        "IMM_5645.page1.SectionA.Father."
+      ]
+    },
+    {
+      "id": "section-a-date",
+      "title": "Section A: date",
+      "prefixes": [
+        "IMM_5645.page1.SectionA."
+      ]
+    },
+    {
+      "id": "children",
+      "title": "Children",
+      "prefixes": [
+        "IMM_5645.page1.SectionB."
+      ]
+    },
+    {
+      "id": "siblings",
+      "title": "Brothers and sisters",
+      "prefixes": [
+        "IMM_5645.page1.SectionC."
+      ]
+    }
+  ]
+}

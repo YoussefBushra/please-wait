@@ -147,9 +147,11 @@ export function evaluate(model: InteractionModel, input: ValueMap, opts: EngineO
       if (field.role === "derived") continue;
       if (impl.emptyValues.includes(value)) issue("required", `${field.caption} is required`);
     } else if (impl.kind === "picture") {
-      // XFA formatTest: the (edit-normalised) value must fit the display picture. Edit and data
-      // pictures only convert; a value they cannot convert is kept as entered (design §5.3).
-      if (impl.role !== "display" || field.role === "derived" || value === "") continue;
+      // XFA formatTest: the (edit-normalised) value must fit the validation picture, or the
+      // display picture when there is none. Edit and data pictures only convert; a value they
+      // cannot convert is kept as entered (design §5.3).
+      if (field.role === "derived" || value === "") continue;
+      if (impl.role === "display" ? hasValidatePicture(model, r.somPath) : impl.role !== "validate") continue;
       const edit = editPicture(model, r.somPath);
       const candidate = (edit && matchPicture(edit, value)) ?? value;
       if (matchPicture(impl.clause, candidate) === null) {
@@ -279,4 +281,8 @@ function compare(a: string, op: "<" | "<=" | ">" | ">=", b: string): boolean {
 function localIsoDate(d: Date): string {
   const p = (n: number) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+function hasValidatePicture(model: InteractionModel, somPath: string): boolean {
+  return model.rules.some((r) => r.somPath === somPath && r.status === "supported" && r.implementation?.kind === "picture" && r.implementation.role === "validate");
 }
