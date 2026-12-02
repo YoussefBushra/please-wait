@@ -55,7 +55,7 @@ Applicant files are not kept in the repo; only their hash and the observed resul
   `0f0287e6044275d9f3ab7d961285e94aa989faf4e5d8f7c273e34bfb8f8dee02` (unchanged since it was
   written at 13:44, before the pack was handed over). The answers are the fictional
   `fixtures/imm5257/synthetic_page{1,2,3}.json`; it was not filled through the app or on a phone.
-- Observed (user, Adobe Acrobat Reader on a computer): pressing **Validate** showed
+- Observed (user, Adobe Acrobat Reader V2026.003.22110 on macOS, the free Reader; confirmed 2026-12-02): pressing **Validate** showed
   "Validation completed successfully. Please print the entire application and sign and date the
   last page. This page contains bar codes that facilitates data entry of your application..."
   (quoted as reported; the rest of the message was not reported).
@@ -64,59 +64,58 @@ Applicant files are not kept in the repo; only their hash and the observed resul
   `validateForm.validateCompletedForm()` returns true; otherwise it hides the barcodes. So the
   form's own completeness check passed on this file. The check pack had expected messages about
   missing answers; there were none.
-- Not reported yet: the bar under the toolbar (changed-document / extended-features message),
-  the 10 field values, whether fields can still be typed into, whether barcodes are visible on
-  page 5, Adobe Reader version, OS, screenshot, which file.
+- Changed-document bar: not shown in Adobe Acrobat Reader V2026.003.22110 on macOS (reported with the IMM 5645 result below).
+- Not reported yet: the 10-field table, whether fields can still be typed into, whether
+  barcodes are visible on page 5, a screenshot.
 - IMM 5645: not checked.
 
 ### Check 4, partial, continued (2026-12-02): IMM 5645 and the changed-document bar
 
-- Viewer: **Adobe Acrobat V2026.003.22110 on macOS** (as reported; whether this is Acrobat Reader
-  or a paid Acrobat is not stated). The IMM 5257 Validate result above was reported as
-  "Adobe Reader" without a version; not yet confirmed to be the same app.
+- Viewer: **Adobe Acrobat Reader V2026.003.22110 on macOS**, the free Acrobat Reader, not Acrobat Pro or Standard (confirmed by the
+  user, 2026-12-02). The IMM 5257 Validate result above was run in the same Reader and version.
 - File (confirmed by the user, 2026-12-02: the applicant row showed "Atlantis" and "Lighthouse
   keeper"): `out/adobe-check/imm5645-fictional-filled.pdf`, the check-pack file generated on the
   computer, 1,496,790 bytes, SHA-256
   `053fdfd8ac39a3bc3b3c80d00010afb91a25ed445baa8a5c61913d3e99ead0c6`. Answers:
   `fixtures/imm5645/synthetic_values.json`; not filled through the app, and no answers copied
   from IMM 5257.
-- Observed in Adobe Acrobat: the page showed the applicant, spouse and mother rows with the
+- Observed in Adobe Acrobat Reader: the page showed the applicant, spouse and mother rows with the
   fictional values (names, dates of birth, addresses, occupations, marital status, the
   "Will accompany you to Canada?" checkboxes) and the date 2026-12-01; the father row blank
   (expected: neither fill has father answers); the Save / Reset Form / Print Form buttons.
-- Changed-document bar: **not shown** in Adobe Acrobat V2026.003.22110 on macOS, for either the
-  IMM 5257 or the IMM 5645 file.
+- Changed-document bar: **not shown** in Adobe Acrobat Reader V2026.003.22110 on macOS, for either the IMM 5257 or the IMM 5645 file.
 - Same IMM 5645 file in a non-Acrobat viewer on the same Mac (looks like macOS Preview): every
   field empty and the "Type of application" checkbox unchecked; the buttons still drawn. This is
   the static-XFA behaviour of K8.6: other viewers read the form's AcroForm copy of the fields,
   which the writer does not change.
 - Not reported yet: the 10-field tables (field by field), typing into another field, the
-  IMM 5645 Section B/C rows and "Type of application" in Acrobat, page-5 barcodes on IMM 5257,
-  which files, a screenshot.
+  IMM 5645 Section B/C rows and "Type of application" in Reader, page-5 barcodes on IMM 5257,
+  a screenshot.
 
 <!-- outcomes:start -->
 ### Wording allowed now (after check 4, partial, both forms)
 
-Until the rest of check 4 is reported, these are the only Adobe claims. Say "Adobe Acrobat"
-(not "Acrobat Reader") and "on macOS" wherever the version is given.
+Until the rest of check 4 is reported, these are the only Adobe claims. Name the viewer as
+"Adobe Acrobat Reader V2026.003.22110 on macOS" (or "Adobe Acrobat Reader on a Mac" in speech).
 
 - IMM 5257, page 1 (checks 2 and 3): "IMM 5257 page 1, filled on a phone, passed Adobe Reader's Validate with no page-1 message."
-- IMM 5257, all pages (check 4): "On a fictional IMM 5257 filled by PLEASE WAIT… (all pages, generated on a computer), the form's own Validate button reported 'Validation completed successfully.' Adobe Acrobat V2026.003.22110 on macOS showed no 'document has been changed' message for the file."
-- IMM 5645 (check 4): "Opened in Adobe Acrobat V2026.003.22110 on macOS, a fictional IMM 5645 filled by PLEASE WAIT… showed the applicant, spouse and mother answers, with no 'document has been changed' message. In macOS Preview the same file shows every field empty: IMM 5645 is a static XFA form, and viewers other than Adobe's read a second copy of its fields that the app does not fill."
-- Video, spoken: "This is the official IMM 5257, filled with made-up answers. Adobe's own Validate button says 'Validation completed successfully'." / "Here is IMM 5645 in Adobe Acrobat on a Mac: the answers are there. In Preview the same file looks empty, which is why the app tells you to use Adobe."
+- IMM 5257, all pages (check 4): "On a fictional IMM 5257 filled by PLEASE WAIT… (all pages, generated on a computer), the form's own Validate button in Adobe Acrobat Reader V2026.003.22110 on macOS reported 'Validation completed successfully.', and Reader showed no message that the document had been changed."
+- IMM 5645 (check 4): "Opened in Adobe Acrobat Reader V2026.003.22110 on macOS, a fictional IMM 5645 filled by PLEASE WAIT… showed the applicant, spouse and mother answers, with no message that the document had been changed. In macOS Preview the same file shows every field empty: IMM 5645 is a static XFA form, and viewers other than Adobe's read a second copy of its fields that the app does not fill."
+- Video, spoken: "This is the official IMM 5257, filled with made-up answers. In Adobe Acrobat Reader, the form's own Validate button says 'Validation completed successfully'." / "Here is IMM 5645 in Adobe Acrobat Reader on a Mac: the answers are there. In Preview the same file looks empty, which is why the app tells you to use Adobe."
 
-What the app and README tell applicants about IMM 5645:
+What the app and README tell applicants about IMM 5645 (in `apps/imm5645/src/main.ts`, `aboutFile`):
 "Open the downloaded PDF in Adobe Acrobat Reader on a computer. Other PDF viewers, such as macOS
 Preview, show this form's fields empty even though your answers are in the file. If the fields
 look empty, you are not in Adobe; do not fill the form again."
 
 Not yet:
-- that every answer shows (only the rows listed above were reported; the 10-field tables are not checked), or anything about IMM 5257 values in Adobe;
-- that fields can still be edited in Adobe after the fill;
+- that every answer shows (only the IMM 5645 rows listed above were reported; the 10-field tables are not reported yet), or anything about IMM 5257 values in Reader;
+- that answers copied from IMM 5257 show in Reader (the IMM 5645 file checked had no copied answers);
+- that fields can still be edited in Reader after the fill (not reported yet);
 - that page-5 barcodes appear, are correct or can be scanned;
-- Acrobat Reader specifically (the version reported is "Adobe Acrobat"), Windows, other versions, or phones;
-- that the usage rights are accepted beyond "no changed-document message was shown" (a paid Acrobat does not need usage rights, so the missing bar alone does not prove it);
-- that IMM 5645 works in any viewer other than Adobe Acrobat;
+- that a fill made through the app or on a phone validates beyond page 1 (the all-pages file was generated on a computer);
+- other Reader versions, Windows, or phones; "usage rights valid" beyond "no changed-document message was shown";
+- that IMM 5645 works in any viewer other than Adobe Acrobat Reader;
 - in any state: ready to submit, accepted by IRCC, or "works in Adobe".
 
 ### Wording for each outcome

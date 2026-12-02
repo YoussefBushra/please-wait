@@ -25,9 +25,12 @@ PLEASE WAIT… revives the form instead of replacing it.
    passport expiry in the future, a date of birth that exists).
 3. A review screen lists every answer and every check from the original form that the app does
    **not** run, with its source.
-4. The answers are written into IRCC's own PDF as an incremental update that keeps Adobe's
-   usage-rights signature valid. The applicant opens it in Adobe Reader and presses Validate. In
-   our phone test, Validate reported nothing on page 1.
+4. The answers are written into IRCC's own PDF as an incremental update that leaves the bytes
+   covered by Adobe's usage-rights signature untouched. The applicant opens it in Adobe Acrobat
+   Reader and presses Validate. In our phone test, Validate reported nothing on page 1. On a
+   fictional fill of all pages generated on a computer, the form's own Validate in Adobe Acrobat Reader V2026.003.22110 on macOS
+   reported "Validation completed successfully.", and Reader showed no message that the document
+   had been changed.
 
 Nothing leaves the phone: no account, no upload, no analytics, no AI at fill time.
 

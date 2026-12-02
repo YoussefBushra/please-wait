@@ -21,7 +21,7 @@ startRevival({
     eyebrow: "IRCC IMM 5645 · Family information",
     title: "Fill the official form on your phone",
     deadMessage: WARNING,
-    intro: "Answer the form here, one section at a time: you, your spouse, your parents, your children and your siblings. Your answers are written into IRCC's own PDF, which you then open in Adobe Acrobat Reader on a computer to check and validate.",
+    intro: "Answer the form here, one section at a time: you, your spouse, your parents, your children and your siblings. Your answers are written into IRCC's own PDF, which you then open in Adobe Acrobat Reader on a computer to check.",
     needs: [
       "The official English IMM 5645 PDF (version 01-01-2021)",
       "About 15 minutes",
@@ -35,7 +35,7 @@ startRevival({
     fileNoun: "PDF",
     nextStep: "Next: open it on a computer in Adobe Acrobat Reader, check it, then sign it.",
     acknowledgement: "I understand Adobe Reader runs the form's own checks in the PDF itself, and I am responsible for my answers.",
-    aboutFile: "The PDF is IRCC's original form with your answers written into its form data. Adobe Reader shows them; other PDF viewers show this form's backup fields, which stay empty.",
+    aboutFile: "Open the downloaded PDF in Adobe Acrobat Reader on a computer. Other PDF viewers, such as macOS Preview, show this form's fields empty even though your answers are in the file. If the fields look empty, you are not in Adobe; do not fill the form again.",
     footer: "Independent open-source project. Not affiliated with IRCC. Not legal advice. You are responsible for your answers.",
     notTranslated: "The official form checks this; this app does not. Adobe Reader runs it in the PDF itself.",
     notReviewed: "Translated from the official form, but not yet reviewed by a person, so it is not run here.",

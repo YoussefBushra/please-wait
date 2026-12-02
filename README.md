@@ -8,10 +8,12 @@ The kit has one technology-agnostic core and one plugin per dead technology. Two
 
 | Plugin | Technology | Proof |
 |---|---|---|
-| `plugins/xfa` | **XFA** (Adobe LiveCycle), removed from PDF 2.0 | IRCC **IMM 5257** visitor-visa form, all pages, official file (SHA-256 pinned). Page 1 filled on a phone passed Adobe Reader's Validate (`docs/adobe-check.md`). |
+| `plugins/xfa` | **XFA** (Adobe LiveCycle), removed from PDF 2.0 | IRCC **IMM 5257** visitor-visa form, all pages, and **IMM 5645** family information, official files (SHA-256 pinned). IMM 5257 page 1 filled on a phone passed Adobe Reader's Validate; a fictional all-pages fill generated on a computer got "Validation completed successfully." from the form's own Validate in Adobe Acrobat Reader V2026.003.22110 on macOS (`docs/adobe-check.md`). |
 | `plugins/xfdl` | **XFDL** (PureEdge / IBM Lotus Forms); the IBM Forms Viewer is discontinued | A **synthetic** form written from the W3C *XFDL 4.0* Note. Not tested on a real XFDL form. |
 
-Both apps (`apps/ircc-visa`, `apps/xfdl-demo`) are configuration files of under 30 lines around the same `core/ui`.
+The three apps (`apps/ircc-visa`, `apps/imm5645`, `apps/xfdl-demo`) are configuration files of under 50 lines around the same `core/ui`.
+
+**IMM 5645 is a static XFA form.** Open the downloaded PDF in Adobe Acrobat Reader on a computer. Other PDF viewers, such as macOS Preview, show this form's fields empty even though your answers are in the file. If the fields look empty, you are not in Adobe; do not fill the form again. In Adobe Acrobat Reader V2026.003.22110 on macOS, a fictional IMM 5645 fill showed the applicant, spouse and mother answers with no message that the document had been changed (check 4, partial).
 
 Kiroween 2026, Resurrection category. Independent open-source project. Not affiliated with IRCC, IBM or any government. Not legal or immigration advice.
 
@@ -34,13 +36,13 @@ Kiroween 2026, Resurrection category. Independent open-source project. Not affil
 
 | Form | Fields | Rules run | Waiting for review | Unsupported (shown, not run) |
 |---|---|---|---|---|
-| IMM 5257 page 1 (Adobe Validate clean, check 3) | 77 | 115 | 1 | 59 |
-| IMM 5257 page 2 (not yet checked in Adobe) | 91 | 43 | 52 | 115 |
-| IMM 5257 page 3 (not yet checked in Adobe) | 74 | 47 | 48 | 87 |
+| IMM 5257 page 1 (Validate clean on a phone fill, checks 2–3) | 77 | 115 | 1 | 59 |
+| IMM 5257 page 2 (Validate completed on a computer-generated fill, check 4) | 91 | 43 | 52 | 115 |
+| IMM 5257 page 3 (Validate completed on a computer-generated fill, check 4) | 74 | 47 | 48 | 87 |
 | IMM 5257 pages 4–5 (no applicant fields; page 5 is barcodes Adobe creates) | 6 | 0 | 0 | 6 |
 | XFDL synthetic form | 13 | 12 | 0 | 4 |
 
-Every page of IMM 5257 is in the app; translations for pages 2–3 wait for human review, and only page 1 has passed Adobe's Validate. On pages 2–3, province/postal-code, phone-number and education/employment year-month scripts are not translated. The same plugin, unchanged, maps 5 of 10 official IRCC forms tried and stops with a stated reason on the other 5 (see [docs/form-survey.md](docs/form-survey.md)); only IMM 5257 has been filled and checked in Adobe. Differential tests run the form's original `util` JavaScript in a sandbox and compare it with the engine on about 1,900 generated inputs.
+Every page of IMM 5257 is in the app; translations for pages 2–3 wait for human review. Page 1 filled on a phone passed Adobe Reader's Validate with no page-1 message (checks 2–3). A fictional fill of all pages, generated on a computer with the same writer, got "Validation completed successfully." from the form's own Validate in Adobe Acrobat Reader V2026.003.22110 on macOS, and Reader showed no message that the document had been changed (check 4, partial: field values and editing not yet reported; a fill made through the app on a phone has not been validated beyond page 1). On pages 2–3, province/postal-code, phone-number and education/employment year-month scripts are not translated. The same plugin, unchanged, maps 5 of 10 official IRCC forms tried and stops with a stated reason on the other 5 (see [docs/form-survey.md](docs/form-survey.md)); only IMM 5257 and IMM 5645 have been filled and opened in Adobe Acrobat Reader. Differential tests run the form's original `util` JavaScript in a sandbox and compare it with the engine on about 1,900 generated inputs.
 
 ## Phone demo (IMM 5257)
 
