@@ -80,6 +80,11 @@ to revive old tech."
    published a newer version) and a way to try again.
 3. Field errors SHALL be announced: `aria-invalid` and `aria-describedby` on the control; radio
    groups SHALL be a `fieldset` with a `legend`.
+   (Extended 2026-12-02, when the missing test was written.) On every screen of the three apps,
+   at phone size, in the Kiroween theme and the plain theme: every control SHALL have an
+   accessible name; Tab SHALL reach every visible focusable element in DOM order; text SHALL meet
+   WCAG 2.2 AA contrast (4.5:1, large text 3:1); every tap target SHALL be at least 44×44 CSS px
+   (links inside a sentence exempt). Checked in headless Chrome by `tests/ui-a11y.test.ts`.
 4. The review screen SHALL summarize skipped checks in plain words and keep SOM paths and hashes
    behind a "Technical details" disclosure.
 5. A GitHub Pages workflow SHALL build both hosted apps without downloading the official form.

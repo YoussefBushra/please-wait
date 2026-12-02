@@ -40,8 +40,9 @@ Trailers: `Kiro-Task: necropolis-kit#<id>`, `Kiro-Mode: spec`.
   - _Requirements: K6.1, K6.5_
 - [x] **K.12** Welcome screen + hash-mismatch message + design pass on `core/ui` (form-field
   styling, section banner, fieldset radios, aria attributes, technical details behind a toggle)
-  - Test first: `tests/ui-a11y.test.ts` (static checks of rendered markup via a minimal DOM is
-    not available in node:test, so the renderer's attributes are checked through a pure helper)
+  - Test: `tests/ui-a11y.test.ts`, headless Chrome on the built apps (K6.3). Spec error found
+    2026-12-01: this task was marked done although the test did not exist; the test was written
+    2026-12-02 and found real failures (see docs/kiro-log.md), fixed in the same commit.
   - _Requirements: K6.2–K6.4_
 - [x] **K.13** Pin IMM 5645; validation pictures (role `validate`); exclusive-checkbox translator;
   `forms/imm5645/steps.json`; `apps/imm5645` (configuration only); timed in the log
