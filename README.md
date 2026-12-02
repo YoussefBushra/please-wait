@@ -111,4 +111,6 @@ licensed either (see [NOTICE](NOTICE)). The project uses no Canada wordmark, Arm
 
 ## How Kiro was used
 
-See [`docs/KIRO_WRITEUP.md`](docs/KIRO_WRITEUP.md): specs (`.kiro/specs/`), steering, hooks, the Necropolis MCP server, and the dated log of every decision and mistake (`docs/kiro-log.md`).
+See [`docs/KIRO_WRITEUP.md`](docs/KIRO_WRITEUP.md): specs (`.kiro/specs/`), steering, hooks, the Necropolis MCP server, the `necropolis-translator` custom agent, and the dated log of every decision and mistake (`docs/kiro-log.md`).
+
+The first five commits (2026-11-21, `b6fd5d5` to `8f0f7bf`) carry a `Co-Authored-By: Claude Opus 5.5` trailer: they were committed from the Claude thread that wrote the spike, and `docs/kiro-log.md` records what each contains. Every commit after them (`11b0eeb` on) was made in Kiro sessions, and none carries a co-author trailer.

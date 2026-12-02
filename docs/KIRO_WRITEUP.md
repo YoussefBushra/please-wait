@@ -159,6 +159,7 @@ Not used.
 
 ## Where Kiro was not the author
 
+- The first five commits (2026-11-21, `b6fd5d5` to `8f0f7bf`) carry a `Co-Authored-By: Claude Opus 5.5` trailer: they were committed from the Claude thread that wrote the spike, and `docs/kiro-log.md` records what each contains. Every commit after them (`11b0eeb` on) was made in Kiro sessions, and none carries a co-author trailer.
 - The Python spike and its TypeScript port: Claude in T3 Code, before Kiro (log 2026-11-19,
   2026-11-21).
 - First drafts of `xfa-revival-core` design and tasks, the two original hooks and

@@ -1,5 +1,7 @@
 # Demo video script (target 2:50)
 
+> Superseded by [`docs/DEMO_SCRIPT.md`](../DEMO_SCRIPT.md) (2026-12-02), which has the proof for each claim. Kept for history.
+
 Record the phone with a screen recorder, the desktop with a screen capture. Fictional answers
 only (use `fixtures/imm5257/synthetic_page1.json` / `synthetic_page2.json`). No music unless it
 is licensed for this use. Thumbnail: the PLEASE WAIT… title card or the headstone entrance;

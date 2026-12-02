@@ -196,10 +196,15 @@ Nothing leaves the phone: no account, no upload, no storage, no analytics, no AI
 (family information). The IMM 5645 app can read the applicant's own filled IMM 5257 in the
 browser and copy the answers both forms ask the same way: date of birth, country of birth,
 marital status and occupation. Which answers may be copied is decided by a reviewed pairs file,
-never by matching field names: our custom Kiro agent proposed 4 pairs and listed 10 fields it
-would not map, each with a reason (one name field against family and given names, "Married"
-against two narrower options). Copying stays off until a person signs that file; it was tested
-end to end with a temporary signature.
+never by matching field names.
+
+**necropolis-translator**, a Kiro custom agent that reads dead forms, proposed that file at
+developer time: it read both forms' interaction models and proposed 4 pairs (date of birth,
+country of birth, marital status, occupation) and 10 IMM 5645 fields it would not map, each with
+a reason, and flagged occupation for a person to judge. Its own `propose_shared` tool was not
+loaded in that session, and it refused to write the file any other way; the proposal was written
+through the same tool's checks from Node. The file is still unsigned (`"reviewed": null`), so the
+hosted site copies nothing yet; copying was tested end to end with a temporary signature.
 
 ## The never-guess principle
 
