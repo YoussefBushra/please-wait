@@ -84,6 +84,14 @@ to revive old tech."
    behind a "Technical details" disclosure.
 5. A GitHub Pages workflow SHALL build both hosted apps without downloading the official form.
 
+6. (added 2026-12-02) The GitHub Pages site SHALL be built by one script
+   (`tools/build-pages.ts`, `npm run build:site`) used by both the workflow and local checks. It
+   SHALL contain the three apps (IMM 5257, IMM 5645, XFDL demo) under `imm5257/`, `imm5645/`,
+   `xfdl/`, and a landing page linking them that tells visitors which blank form each XFA app
+   needs and where canada.ca publishes it. Asset paths SHALL be relative, so the site works under
+   any base path (`https://<user>.github.io/<repo>/`). No page needs a login, and the site build
+   SHALL NOT need the official PDFs.
+
 ### K7: Kiroween entrance and theme (added 2026-12-01, user request)
 
 1. Each app SHALL open, by default, on an entrance: the dead format as a headstone (name, what it
