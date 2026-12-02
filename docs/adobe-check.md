@@ -74,11 +74,12 @@ Applicant files are not kept in the repo; only their hash and the observed resul
 - Viewer: **Adobe Acrobat V2026.003.22110 on macOS** (as reported; whether this is Acrobat Reader
   or a paid Acrobat is not stated). The IMM 5257 Validate result above was reported as
   "Adobe Reader" without a version; not yet confirmed to be the same app.
-- File: "my filled fictional IMM 5645 PDF". Not yet confirmed which. Candidates:
-  `out/adobe-check/imm5645-fictional-filled.pdf`, SHA-256 `053fdfd8ac39a3bc3b3c80d00010afb91a25ed445baa8a5c61913d3e99ead0c6`
-  (applicant born 1990-04-12 in "Atlantis", occupation "Lighthouse keeper"), or
-  `out/e2e/imm5645-filled-2026-12-02.pdf`, SHA-256 `fd86f6e58ee9cef835e1cf663b65b9395a1df144d6bc1a25c3ba7c5d5d7052e0`
-  (applicant answers copied from IMM 5257: born 1990-10-31 in "Albania", "ENGINEER").
+- File (confirmed by the user, 2026-12-02: the applicant row showed "Atlantis" and "Lighthouse
+  keeper"): `out/adobe-check/imm5645-fictional-filled.pdf`, the check-pack file generated on the
+  computer, 1,496,790 bytes, SHA-256
+  `053fdfd8ac39a3bc3b3c80d00010afb91a25ed445baa8a5c61913d3e99ead0c6`. Answers:
+  `fixtures/imm5645/synthetic_values.json`; not filled through the app, and no answers copied
+  from IMM 5257.
 - Observed in Adobe Acrobat: the page showed the applicant, spouse and mother rows with the
   fictional values (names, dates of birth, addresses, occupations, marital status, the
   "Will accompany you to Canada?" checkboxes) and the date 2026-12-01; the father row blank
