@@ -2,6 +2,10 @@
 
 > "Please wait… If this message is not eventually replaced by the proper contents of the document, your PDF viewer may not be able to display this type of document."
 
+Fills official IRCC PDF forms on a phone and refuses to guess an answer. Built with Kiro.
+
+**Live demo:** https://youssefbushra.github.io/please-wait/ (no login; bring the blank form from canada.ca) · **Code:** https://github.com/youssefbushra/please-wait
+
 Forms built on dead form technologies still run governments and companies, but they only open in software that no longer ships. **PLEASE WAIT…** is a small kit for reviving them: it reads the original file, turns the form's own validation logic into cited, tested rules, gives people a mobile step-by-step form in the browser, and writes their answers back into **the original file**, changing nothing else.
 
 The kit has one technology-agnostic core and one plugin per dead technology. Two plugins exist today:
@@ -66,7 +70,7 @@ npm run build:site     # builds site/: landing page + imm5257/, imm5645/, xfdl/ 
 ```
 
 `.github/workflows/pages.yml` runs the same script on every push to `main` and publishes `site/` to
-`https://<user>.github.io/<repo>/`. Asset paths are relative, so any repository name works. No
+https://youssefbushra.github.io/please-wait/ (for a fork: `https://<user>.github.io/<repo>/`). Asset paths are relative, so any repository name works. No
 login is needed. The IRCC apps ask for the blank official form, which visitors download from
 canada.ca: IMM 5257 (English, 01-11-2026) and IMM 5645 (English, 01-01-2021). The XFDL demo has
 its synthetic form built in. To enable it once: repository Settings → Pages → Source: GitHub

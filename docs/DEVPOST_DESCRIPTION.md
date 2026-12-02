@@ -4,7 +4,9 @@
 
 **Tagline:** Fill dead government forms on your phone and get the original official file back.
 
-**Try it:** [hosted URL, after the GitHub Pages deploy] · no login, no account, nothing to pay.
+**Try it:** https://youssefbushra.github.io/please-wait/ · no login, no account, nothing to pay.
+
+**Code:** https://github.com/youssefbushra/please-wait (MIT; the official forms are not in it, see `forms/SOURCES.md`).
 
 ## Testing instructions (for judges)
 
@@ -12,17 +14,21 @@ No login, no account. The hosted site never contains or serves an IRCC form: for
 apps you download the blank form yourself from canada.ca and choose it in the app, which checks
 it is the exact version it was built for. Use only made-up answers; a fictional set is below.
 
-1. **XFDL demo: needs no file.** Open the site, tap **XFDL demo**, then **Revive it** (or
+1. **XFDL demo: needs no file.** Open https://youssefbushra.github.io/please-wait/, tap **XFDL demo**, then **Revive it** (or
    **Skip**) and **Start**. Answer a few questions, open the review, tick the box and download.
 2. **IMM 5257 (visitor visa): needs the blank form.** Download it from
-   https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5257.html
-   (English, version 01-11-2026). In the IMM 5257 app tap **Choose the file** and pick it. Type
+   canada.ca: direct file https://www.canada.ca/content/dam/ircc/documents/pdf/english/kits/forms/imm5257/01-11-2026/imm5257e.pdf
+   (English, version 01-11-2026; form page:
+   https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5257.html).
+   Open https://youssefbushra.github.io/please-wait/imm5257/, tap **Revive it** (or **Skip**), then **Choose the file** and pick it. Type
    the answers below; try `R2D2` as a family name first to see one of the form's own checks, and
    open "Technical details" to see where a rule comes from. On the review screen, tick the box
-   and download. On a computer, open the PDF in Adobe Acrobat Reader and press **Validate**.
+   and download. On a computer, open the filled PDF in Adobe Acrobat Reader and press **Validate**.
 3. **IMM 5645 (family information): needs the blank form.** Download it from
-   https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5645.html
-   (English, version 01-01-2021) and choose it in the IMM 5645 app. Open the downloaded PDF in
+   canada.ca: direct file https://www.canada.ca/content/dam/ircc/documents/pdf/english/kits/forms/imm5645/01-01-2021/imm5645e.pdf
+   (English, version 01-01-2021; form page:
+   https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5645.html).
+   Open https://youssefbushra.github.io/please-wait/imm5645/ and choose it there. Fill, review and download, then open the filled PDF in
    Adobe Acrobat Reader; macOS Preview and other viewers show its fields empty (see "A finding:
    static XFA").
 4. **If an app says the file is not the version it was built for,** IRCC has published a newer

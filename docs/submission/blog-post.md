@@ -49,4 +49,4 @@ button, and Reader showed no message that the document had been changed; a ficti
 showed the applicant, spouse and mother answers. Checking every value one by one, and editing
 after the fill, is still to do. Everything else is on the table.
 
-Repository: <add GitHub URL> · Demo: <add Pages URL> · #KiroweenHackathon26
+Repository: https://github.com/youssefbushra/please-wait · Demo: https://youssefbushra.github.io/please-wait/ · #KiroweenHackathon26
