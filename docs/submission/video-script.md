@@ -15,7 +15,7 @@ is licensed for this use.
 | 1:40–2:00 | Desktop: Adobe Acrobat Reader (macOS) opens `out/adobe-check/imm5257-fictional-filled.pdf` (the check-4 file; caption on screen: "fictional answers, file generated on a computer"), press Validate, the "Validation completed successfully" message | "This is the official IMM 5257, filled with made-up answers. In Adobe Acrobat Reader, the form's own Validate button says 'Validation completed successfully'." |
 | 2:00–2:15 | XFDL demo app on the phone, fill two fields, download | "It's a kit. The same core revives XFDL, IBM's Lotus Forms format, here on a synthetic form." |
 | 2:15–2:45 | Kiro: the spec task list; a live `propose_rule` call being rejected for a wrong citation, then accepted; the reviewed file with `reviewed: null`; the summon-plugin scaffold | "Kiro read 816 scripts with us. Our MCP server refuses any translation that isn't cited word for word and tested, and nothing runs until a person signs it off." |
-| 2:45–2:50 | README coverage table and the survey table | "Two pages, one form, honestly. Ten forms surveyed. Many more waiting." |
+| 2:45–2:50 | README plugin table and the survey table | "One core, one plugin per dead technology: two official IRCC forms and an XFDL demo. Ten forms surveyed: five map today, five stop with a stated reason." |
 
 Before recording: run `npm test` (green), use the hosted build or `npm run demo -w apps/ircc-visa`,
 check the footer shows the model and the checks count, and clear old downloads so the file

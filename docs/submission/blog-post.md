@@ -42,7 +42,11 @@ IRCC forms: it maps five and stops with a clear reason on the rest.
 
 Specs first, then code; steering written as testable non-negotiables; a log where the agent
 records its own mistakes; an MCP server that turns "the AI translated it" into "the AI proposed
-it, a machine checked it, a person approved it". The result is honest about its scope: two pages
-of one form, proven in Adobe Reader, with everything else on the table.
+it, a machine checked it, a person approved it". The result is honest about its scope. In Adobe
+Acrobat Reader V2026.003.22110 on macOS, a fictional IMM 5257 filled by PLEASE WAIT… (all pages,
+generated on a computer) got "Validation completed successfully." from the form's own Validate
+button, and Reader showed no message that the document had been changed; a fictional IMM 5645
+showed the applicant, spouse and mother answers. Checking every value one by one, and editing
+after the fill, is still to do. Everything else is on the table.
 
 Repository: <add GitHub URL> · Demo: <add Pages URL> · #KiroweenHackathon26
