@@ -63,7 +63,7 @@ Trailers: `Kiro-Task: necropolis-kit#<id>`, `Kiro-Mode: spec`.
     `plugins/xfa/reviewed/**` and `plugins/xfa/shared/**`; propose_shared refuses an invalid file
     and never overwrites
   - _Requirements: K10_
-- [ ] **K.16** `tools/build-pages.ts` + landing page (`tools/pages/`); workflow calls it
+- [x] **K.16** `tools/build-pages.ts` + landing page (`tools/pages/`); workflow calls it
   - Test first: the site has the landing page and three apps, every asset referenced from an
     index.html exists relative to it, no JS bundle contains a PDF, and the build works with the
     official PDFs absent

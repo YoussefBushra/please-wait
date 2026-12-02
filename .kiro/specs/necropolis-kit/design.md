@@ -127,5 +127,6 @@ pdf-rules steering files. `propose_shared` is the MCP tool for K9 proposals.
 | K4 | §5 | K.8 | `tests/app-build.test.ts` |
 | K5 | xfa-revival-core M5 | K.9, K.10 | `tests/steps.test.ts`, `tests/reviewed.test.ts` |
 | K8 | §5 | K.13 | `tests/imm5645.test.ts`, `tests/app-build.test.ts` |
+| K6.6 | §5 | K.16 | `tests/site.test.ts` |
 | K9 | §5a | K.14 | `tests/prefill.test.ts` |
 | K10 | §5b | K.15 | `tests/agent.test.ts`, `tests/mcp-server.test.ts` |

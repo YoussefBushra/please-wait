@@ -57,6 +57,19 @@ npm run dev -w apps/ircc-visa       # prints a https://<your-LAN-address>:5173 U
 
 XFDL demo: `npm run dev -w apps/xfdl-demo` (port 5174).
 
+## Hosted site (GitHub Pages)
+
+```sh
+npm run build:site     # builds site/: landing page + imm5257/, imm5645/, xfdl/ (no official PDF inside)
+```
+
+`.github/workflows/pages.yml` runs the same script on every push to `main` and publishes `site/` to
+`https://<user>.github.io/<repo>/`. Asset paths are relative, so any repository name works. No
+login is needed. The IRCC apps ask for the blank official form, which visitors download from
+canada.ca: IMM 5257 (English, 01-11-2026) and IMM 5645 (English, 01-01-2021). The XFDL demo has
+its synthetic form built in. To enable it once: repository Settings → Pages → Source: GitHub
+Actions.
+
 ## Developer commands
 
 Requires Node.js 24+ (TypeScript runs directly, no build step).

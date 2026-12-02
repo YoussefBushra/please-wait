@@ -1,0 +1,21 @@
+/* Landing page of the hosted site; same night-and-paper look as the apps (core/ui/style.css). */
+:root { --ink: #18212c; --muted: #5a6573; --accent: #1e4fbf; --lantern: #f0a43a; --night: #12141c; --sheet: #fff;
+  --label: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink);
+  background: radial-gradient(120% 70% at 50% 0%, #232838 0%, var(--night) 60%) fixed; }
+main { max-width: 40rem; margin: 0 auto; background: var(--sheet); padding: 1.5rem 1rem 1rem; border-bottom: 2px solid var(--lantern); }
+h1, h2, .eyebrow { font-family: var(--label); }
+.eyebrow { margin: 0; color: var(--accent); font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+h1 { font-size: 2.4rem; line-height: 1; margin: .25rem 0 .75rem; }
+blockquote { margin: 0 0 1rem; padding: .6rem .8rem; border-left: 3px solid var(--lantern); background: #f4f1e8; font-style: italic; }
+.lede { font-size: 1.05rem; }
+.apps { list-style: none; padding: 0; margin: 1.25rem 0; }
+.apps li { border: 1px solid #cbd3dc; border-radius: 6px; padding: .9rem 1rem; margin-bottom: .9rem; }
+.apps h2 { font-size: 1.25rem; margin: 0; }
+.apps p { margin: .35rem 0 0; }
+.tech { color: var(--muted); font-size: .9rem; }
+h2.small { font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: .25rem; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+footer { max-width: 40rem; margin: 0 auto; padding: 1rem; color: #a7acb9; font-size: .85rem; }

@@ -7,3 +7,4 @@ __pycache__/
 .DS_Store
 apps/*/dist/
 apps/*/dist-pages/
+site/

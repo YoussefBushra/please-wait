@@ -1,6 +1,8 @@
-# Builds the hosted apps for GitHub Pages. The IMM 5257 and IMM 5645 builds do not contain the official PDF
-# (EMBED_ORIGINAL=0): visitors choose their own copy from canada.ca, and the app checks its
-# SHA-256. The XFDL demo embeds its synthetic form. No official form is downloaded here.
+# Builds the GitHub Pages site with tools/build-pages.ts: a landing page and the three apps
+# (imm5257/, imm5645/, xfdl/). The IRCC builds do not contain the official PDFs
+# (EMBED_ORIGINAL=0): visitors download their own copy from canada.ca, and the app checks its
+# SHA-256. The XFDL demo embeds its synthetic form. No official form is downloaded here, and no
+# page needs a login.
 name: pages
 on:
   push:
@@ -22,21 +24,7 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --ignore-scripts
-      - run: npm run build:pages -w apps/ircc-visa
-      - run: npm run build:pages -w apps/imm5645
-      - run: npm run build:pages -w apps/xfdl-demo
-      - run: |
-          mkdir -p site
-          cp -r apps/ircc-visa/dist-pages site/imm5257
-          cp -r apps/imm5645/dist-pages site/imm5645
-          cp -r apps/xfdl-demo/dist-pages site/xfdl
-          cat > site/index.html <<'HTML'
-          <!doctype html><meta charset="utf-8"><title>PLEASE WAIT… revival kit</title>
-          <h1>PLEASE WAIT…</h1>
-          <ul><li><a href="imm5257/">IRCC IMM 5257 (XFA), bring your own official PDF</a></li>
-          <li><a href="imm5645/">IRCC IMM 5645 (XFA), bring your own official PDF</a></li>
-          <li><a href="xfdl/">XFDL (IBM Lotus Forms), synthetic demo form</a></li></ul>
-          HTML
+      - run: npm run build:site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
