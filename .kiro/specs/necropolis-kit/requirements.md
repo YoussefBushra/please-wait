@@ -108,7 +108,7 @@ to revive old tech."
 
 ### K8: Onboard a second XFA form (IMM 5645), timed (added 2026-12-01)
 
-1. The IMM 5645 official PDF SHALL be SHA-256 pinned in `tools/fetch-fixtures.ts` and never
+1. The IMM 5645 official PDF SHALL be SHA-256 pinned in `scripts/fetch-forms.mjs` (formerly `tools/fetch-fixtures.ts`) and never
    committed; its model SHALL be produced by the same `map` with only form data added
    (`plugins/xfa/forms/imm5645/steps.json`, reviewed files if any).
 2. XFA validation pictures (`<validate><picture>`) SHALL be translated: XFA's formatTest checks
@@ -166,3 +166,25 @@ copyable from a filled IMM 5257 into the IMM 5645 app, without storage or networ
 4. The agent SHALL only be claimed in the write-up for work it actually did, recorded in
    `docs/kiro-log.md`. If the agent cannot be run in this environment, the log SHALL say so and
    the write-up SHALL NOT claim it was used.
+
+### K11: IRCC reuse terms (added 2026-12-02, requested by the user)
+
+The official forms are Government of Canada works, reproducible for non-commercial purposes under
+https://www.canada.ca/en/transparency/terms.html if the reproduction is accurate, names the
+complete title and author, and says it is a copy of the version at its URL. The Canada wordmark,
+Arms and flag may not be reproduced.
+
+1. Blank official PDFs SHALL NOT be committed. `scripts/fetch-forms.mjs` SHALL download each
+   pinned canada.ca URL into `forms/` (gitignored PDFs), verify its SHA-256 and refuse on a
+   mismatch (exit 1, "IRCC may have published a newer version"); a download failure SHALL exit 2.
+   `npm test`, the README setup and the Pages workflow SHALL run it. The hosted apps still do
+   not contain the PDFs (K6.1); in the workflow the script is a gate on the pinned versions.
+2. `forms/SOURCES.md` SHALL give, per form: complete title, author (IRCC), source URL, version
+   folder and printed edition, SHA-256, and the statements that a local copy is a copy of an
+   official work published by the Government of Canada, not produced in affiliation with or
+   endorsed by it, reproduced under the terms above.
+3. The README and NOTICE SHALL carve `forms/` out of the MIT license.
+4. No Canada wordmark, Arms or flag in any logo, favicon, banner or thumbnail; no paid tier or
+   donation link; the apps' own wording (welcome, entrance, labels) SHALL be ours, not copied
+   from IRCC guides. Field captions, option labels and the form's own messages stay verbatim by
+   design (never guess, always cite) and are attributed to the form.

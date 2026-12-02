@@ -18,7 +18,7 @@ The offline analysis phase (inspect → map) may use LLMs to translate scripts i
 
 ## Synthetic Data Only in Fixtures and Tests
 
-Test fixtures like `fixtures/imm5257/synthetic_values.json` contain only fictional data. Official blank forms are downloaded (SHA-256 pinned in `tools/fetch-fixtures.ts`) and never committed to the repo. No real applicant information appears in code, tests, or documentation.
+Test fixtures like `fixtures/imm5257/synthetic_values.json` contain only fictional data. Official blank forms are downloaded (SHA-256 pinned in `scripts/fetch-forms.mjs`) and never committed to the repo. No real applicant information appears in code, tests, or documentation.
 
 ## No Claims of "First", "Any XFA Form", or "Ready to Submit"
 
@@ -30,4 +30,4 @@ PLEASE WAIT… is an independent open-source project. It is not affiliated with,
 
 ## Official Forms Are Downloaded, Never Committed
 
-The `tools/fetch-fixtures.ts` script fetches official PDFs from their published URLs and verifies them against pinned SHA-256 hashes. The PDFs themselves are `.gitignore`d. This keeps the repo license-clean and ensures every test run uses the authentic, unmodified official form.
+The `scripts/fetch-forms.mjs` script fetches official PDFs from their published URLs and verifies them against pinned SHA-256 hashes. The PDFs themselves are `.gitignore`d. This keeps the repo license-clean and ensures every test run uses the authentic, unmodified official form.

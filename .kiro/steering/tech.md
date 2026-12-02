@@ -105,5 +105,7 @@ please-wait/
 │   └── ircc-visa/          # Browser app (Vite, mobile-first)
 ├── tests/                  # node:test test files
 ├── fixtures/               # Downloaded forms (gitignored), synthetic test data
-└── tools/                  # fetch-fixtures.ts, etc
+├── tools/                  # build, survey and check tools
+├── scripts/fetch-forms.mjs # downloads + SHA-256 pins the official forms into forms/
+└── forms/SOURCES.md        # attribution of the official forms (PDFs gitignored)
 ```

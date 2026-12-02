@@ -76,3 +76,10 @@ Trailers: `Kiro-Task: necropolis-kit#<id>`, `Kiro-Mode: spec`.
   `/e2e` (manual steering file: Kiro IDE cannot create manual-trigger hooks)
   - Check: the run itself (out/e2e/report.md); it found 44 px failures on hosted-only screens
   - _Requirements: K6.3, K6.6, K9_
+- [ ] **K.18** IRCC reuse terms: `scripts/fetch-forms.mjs` (replaces `tools/fetch-fixtures.ts`),
+  `forms/SOURCES.md`, license carve-out in README and NOTICE, workflow gate, own wording on the
+  IMM 5645 entrance, judges' steps in the Devpost text
+  - Test first: no PDF is tracked by git; the script's pins equal both models' `form.sha256`;
+    offline mode refuses a tampered copy with exit 1; SOURCES.md carries each title, URL, hash and
+    the terms URL; README and NOTICE name `forms/` as not MIT
+  - _Requirements: K11_

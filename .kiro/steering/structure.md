@@ -67,7 +67,7 @@ please-wait/
 │       └── interaction_model.json  # Pre-translated rules (TO ADD)
 │
 ├── tools/
-│   └── fetch-fixtures.ts       # Downloads + SHA-256 pins official forms
+│   └── survey-forms.ts         # Developer survey of other IRCC forms (out/, not committed)
 │
 ├── .kiro/                      # Kiro IDE configuration
 │   ├── steering/               # Always-included context for agents
@@ -104,7 +104,7 @@ please-wait/
 ## Naming Conventions
 
 ### Files
-- Kebab-case: `rule-engine.ts`, `render-check.ts`, `fetch-fixtures.ts`
+- Kebab-case: `rule-engine.ts`, `render-check.ts`, `fetch-forms.mjs`
 - Test files: `*.test.ts` (matched by `node --test "tests/**/*.test.ts"`)
 
 ### Functions and Variables
