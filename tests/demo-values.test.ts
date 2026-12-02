@@ -79,21 +79,19 @@ test("every demo value with a util format rule passes it (the form's own JavaScr
   assert.deepEqual(failures, []);
 });
 
-test("the contact block is filled and checked: telephone, alternate telephone, Canadian postal code, email", () => {
+test("the contact block is filled and checked: international telephone, different alternate, email", () => {
   const C = "form1.Page2.ContactInformation.contact.";
-  const by = (s: string) => checked.find((c) => c.field === C + s);
-  for (const [s, t] of [["PhoneNumbers.Phone.NANumber.AreaCode", "AreaCode"], ["PhoneNumbers.Phone.NANumber.FirstThree", "AreaCode"], ["PhoneNumbers.Phone.NANumber.LastFive", "PhoneNAN"],
-    ["PhoneNumbers.AltPhone.NANumber.AreaCode", "AreaCode"], ["PhoneNumbers.AltPhone.NANumber.LastFive", "PhoneNAN"], ["PhoneNumbers.Phone.NumberCountry", "CountryCode"],
-    ["AddressRow2.PostalCode.PostalCode", "PostalCode"], ["FaxEmail.Email", "Email"]] as const) {
-    assert.ok(by(s)?.types.includes(t), `${s} should be checked by ${t}`);
+  const by = (x: string) => checked.find((c) => c.field === C + x);
+  for (const [x, t] of [["PhoneNumbers.Phone.NumberCountry", "CountryCode"], ["PhoneNumbers.AltPhone.NumberCountry", "CountryCode"], ["FaxEmail.Email", "Email"]] as const) {
+    assert.ok(by(x)?.types.includes(t), `${x} should be checked by ${t}`);
   }
-  const phone = ["AreaCode", "FirstThree", "LastFive"].map((p) => VALUES[`${C}PhoneNumbers.Phone.NANumber.${p}`]).join("-");
-  const alt = ["AreaCode", "FirstThree", "LastFive"].map((p) => VALUES[`${C}PhoneNumbers.AltPhone.NANumber.${p}`]).join("-");
-  assert.notEqual(phone, alt, "the alternate telephone differs");
-  assert.match(VALUES[`${C}PhoneNumbers.Phone.NANumber.AreaCode`], /^[2-9]\d{2}$/);
-  assert.equal(VALUES[`${C}AddressRow2.Country.Country`], "511", "address country is Canada");
-  // Canada: the form's validatePostalCodeBasedOnCountry also requires util.isCanadianPostalCode.
-  assert.equal((ctx as { isCanadianPostalCode(v: string): boolean }).isCanadianPostalCode(VALUES[`${C}AddressRow2.PostalCode.PostalCode`]), true);
+  for (const x of ["PhoneNumbers.Phone.IntlNumber.IntlNumber", "PhoneNumbers.AltPhone.IntlNumber.IntlNumber"]) assert.match(VALUES[C + x], /^\d{10,}$/, x);
+  assert.notEqual(VALUES[C + "PhoneNumbers.Phone.IntlNumber.IntlNumber"], VALUES[C + "PhoneNumbers.AltPhone.IntlNumber.IntlNumber"], "the alternate telephone differs");
+  // The Canada/US path needs a presence change only a click makes, which a datasets-only export
+  // cannot carry (tests/xfa-validate.test.ts): the demo uses the form's "Other" path.
+  assert.equal(VALUES[C + "PhoneNumbers.Phone.Other"], "1");
+  assert.equal(VALUES[C + "PhoneNumbers.Phone.CanadaUS"], undefined);
+  assert.notEqual(VALUES[C + "AddressRow2.Country.Country"], "511", "a Canada/US address depends on Reader's initialize order");
 });
 
 test("nothing word-shaped in a numeric field: country and choice codes are digits", () => {
