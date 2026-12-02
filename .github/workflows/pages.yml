@@ -1,8 +1,7 @@
 # Builds the GitHub Pages site with tools/build-pages.ts: a landing page and the three apps
 # (imm5257/, imm5645/, xfdl/). The IRCC builds do not contain the official PDFs
 # (EMBED_ORIGINAL=0): visitors download their own copy from canada.ca, and the app checks its
-# SHA-256. The XFDL demo embeds its synthetic form. No official form is downloaded here, and no
-# page needs a login.
+# SHA-256. The XFDL demo embeds its synthetic form. No page needs a login.
 name: pages
 on:
   push:
@@ -24,6 +23,9 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --ignore-scripts
+      # Gate: refuse to deploy if canada.ca no longer serves the pinned versions (exit 1) or the
+      # download fails (exit 2). The PDFs are not put into the site.
+      - run: node scripts/fetch-forms.mjs
       - run: npm run build:site
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -48,7 +48,7 @@ Every page of IMM 5257 is in the app; translations for pages 2–3 wait for huma
 
 ```sh
 npm install
-npm run fixtures                    # downloads the official blank form, checks its pinned SHA-256
+node scripts/fetch-forms.mjs        # downloads the blank official forms from canada.ca into forms/, refuses any other SHA-256
 npm run dev -w apps/ircc-visa       # prints a https://<your-LAN-address>:5173 URL
 ```
 
@@ -85,7 +85,19 @@ npm run inspect:xfdl -- fixtures/xfdl/equipment-loan.xfdl
 node tools/summon-plugin.ts <name>   # scaffold a new plugin (how plugins/xfdl started)
 ```
 
-Official forms are downloaded, never committed. All test data is fictional. See [NOTICE](NOTICE) for what the MIT license does not cover.
+Official forms are downloaded, never committed. All test data is fictional.
+
+## License and the official forms
+
+The code is MIT licensed (see [LICENSE](LICENSE)). **`forms/` is not covered by the MIT license.**
+The blank IRCC forms are Government of Canada works; `node scripts/fetch-forms.mjs` downloads
+them from canada.ca into `forms/` (gitignored) and refuses a file whose SHA-256 is not the pinned
+one. Each local copy is a copy of an official work that is published by the Government of
+Canada, has not been produced in affiliation with, or with the endorsement of, the Government of
+Canada, and is reproduced under the [canada.ca terms and conditions](https://www.canada.ca/en/transparency/terms.html).
+Titles, author, source URLs, versions and hashes are in [forms/SOURCES.md](forms/SOURCES.md).
+Verbatim quotations of the forms in the interaction models and reviewed files are not MIT
+licensed either (see [NOTICE](NOTICE)). The project uses no Canada wordmark, Arms or flag.
 
 ## Adding a technology
 

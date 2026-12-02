@@ -1,4 +1,5 @@
-# Official forms are downloaded by tools/fetch_fixture.mjs, never committed.
+# Official forms are downloaded by scripts/fetch-forms.mjs, never committed (forms/SOURCES.md).
+forms/**/*.pdf
 fixtures/**/*.pdf
 out/
 node_modules/

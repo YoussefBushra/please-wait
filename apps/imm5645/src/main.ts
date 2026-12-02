@@ -6,9 +6,9 @@ import "../../../core/ui/style.css";
 import modelJson from "../../../fixtures/imm5645/interaction_model.json" with { type: "json" };
 import { xfaRuntime } from "../../../plugins/xfa/src/runtime.ts";
 
-// IMM 5645 is a static XFA form, so other viewers show its pages (no "Please wait…"), but its
-// scripts and checks only run in Adobe Reader. The warning quoted is canada.ca's own.
-const WARNING = "Use your computer. The form may not open on tablets or mobile phones.";
+// IMM 5645 is a static XFA form: other viewers show its pages (no "Please wait…") but not the
+// answers in its XFA data. Our own wording, not canada.ca's (necropolis-kit K11.4).
+const WARNING = "Other viewers draw this form's pages, then show every answer empty. Only Adobe reads what is really in it.";
 
 startRevival({
   root: document.getElementById("app")!,

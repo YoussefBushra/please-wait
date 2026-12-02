@@ -4,9 +4,36 @@
 
 **Tagline:** Fill dead government forms on your phone and get the original official file back.
 
-**Try it:** [hosted URL, after the GitHub Pages deploy] · no login. Bring the blank official form
-from canada.ca: IMM 5257 (English, 01-11-2026) or IMM 5645 (English, 01-01-2021). The XFDL demo
-needs nothing.
+**Try it:** [hosted URL, after the GitHub Pages deploy] · no login, no account, nothing to pay.
+
+## Testing instructions (for judges)
+
+The hosted site does not contain IRCC's forms: you download the blank form yourself from
+canada.ca, as an applicant would, and the app checks it is the exact version it was built for.
+
+1. **XFDL demo, nothing to download.** Open the site, tap **XFDL demo**, then **Revive it** (or
+   **Skip**) and **Start**. Answer a few questions, open the review, tick the box and download.
+2. **IMM 5257 (visitor visa).** Download the blank English form from the
+   [IMM 5257 page on canada.ca](https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5257.html)
+   (version 01-11-2026; direct file:
+   https://www.canada.ca/content/dam/ircc/documents/pdf/english/kits/forms/imm5257/01-11-2026/imm5257e.pdf).
+   On the site, tap the IMM 5257 app, then **Choose the file** and pick it. Use made-up answers
+   only. Type `R2D2` as a family name to see a check from the form's own scripts; open
+   "Technical details" to see where a rule comes from. On the review screen, tick the box and
+   download. On a computer, open the PDF in **Adobe Acrobat Reader** and press **Validate**.
+3. **IMM 5645 (family information).** Same steps with the
+   [IMM 5645 page on canada.ca](https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5645.html)
+   (version 01-01-2021). Open the downloaded PDF in Adobe Acrobat Reader; macOS Preview and other
+   viewers show its fields empty (see "A finding: static XFA").
+4. **If the app says the file is not the version it was built for,** IRCC has published a newer
+   form. The app refuses it on purpose rather than guess; the XFDL demo still works.
+5. **Shared answers** (copying from a filled IMM 5257 into IMM 5645) are not offered on the hosted
+   site until a person signs the pairs file; they were tested end to end with a temporary
+   signature (`npm run e2e`).
+
+To run it locally instead: `npm install`, `node scripts/fetch-forms.mjs` (downloads both blank
+forms from canada.ca into `forms/` and refuses any other SHA-256), `npm test`, then
+`npm run dev -w apps/ircc-visa`.
 
 ## Inspiration
 
@@ -120,4 +147,6 @@ TypeScript, Node.js, Vite, pdf.js, Web Crypto, XFA, XFDL, MCP, Kiro, GitHub Page
 PLEASE WAIT… is an independent open-source project. It is not affiliated with, endorsed by, or
 sponsored by Immigration, Refugees and Citizenship Canada (IRCC), IBM, Adobe or any government
 agency. It is not legal or immigration advice; applicants remain responsible for their answers.
-The filled files are not claimed to be ready to submit.
+The filled files are not claimed to be ready to submit. The blank forms are Government of Canada
+works, downloaded from canada.ca by each user; the project does not host them and uses no Canada
+wordmark (sources and terms: `forms/SOURCES.md`).

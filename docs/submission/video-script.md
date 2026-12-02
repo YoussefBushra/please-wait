@@ -2,11 +2,12 @@
 
 Record the phone with a screen recorder, the desktop with a screen capture. Fictional answers
 only (use `fixtures/imm5257/synthetic_page1.json` / `synthetic_page2.json`). No music unless it
-is licensed for this use.
+is licensed for this use. Thumbnail: the PLEASE WAIT… title card or the headstone entrance;
+never the Canada wordmark, the Arms of Canada or a flag (canada.ca terms, `forms/SOURCES.md`).
 
 | Time | Picture | Voice-over (approximate) |
 |---|---|---|
-| 0:00–0:15 | Phone: canada.ca, tap IMM 5257, Chrome shows "Please wait…" | "This is Canada's visitor visa form on a phone. It never loads. It's XFA, a format removed from PDF 2.0." |
+| 0:00–0:15 | Phone: Chrome shows the downloaded IMM 5257 with "Please wait…" (crop or skip the canada.ca page header: it carries the Government of Canada signature and Canada wordmark, which may not be reproduced) | "This is Canada's visitor visa form on a phone. It never loads. It's XFA, a format removed from PDF 2.0." |
 | 0:15–0:25 | Title card: PLEASE WAIT… | "So we brought it back." |
 | 0:25–0:40 | App welcome screen (same "Please wait…" quote at the top), tap Choose the file, pick the PDF | "You bring IRCC's own file. The app checks it's the exact version it was built for." |
 | 0:40–1:15 | Two or three sections; type R2D2 as a name, see the error; answer No to "other name" and watch the alias fields disappear | "The checks are the form's own scripts, translated and reviewed. Say you've never used another name, and the form's own rule hides those fields." |

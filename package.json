@@ -9,8 +9,8 @@
     "node": ">=24"
   },
   "scripts": {
-    "fixtures": "node tools/fetch-fixtures.ts",
-    "pretest": "node tools/fetch-fixtures.ts",
+    "fixtures": "node scripts/fetch-forms.mjs",
+    "pretest": "node scripts/fetch-forms.mjs",
     "test": "node --test \"tests/**/*.test.ts\"",
     "typecheck": "tsc",
     "build:site": "node tools/build-pages.ts",

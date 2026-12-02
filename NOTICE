@@ -1,13 +1,17 @@
 PLEASE WAIT… is released under the MIT License (see LICENSE), with these exceptions:
 
-1. Excerpts of IRCC form scripts. The interaction models (fixtures/imm5257/interaction_model.json)
-   and reviewed translation files (plugins/xfa/reviewed/) quote short verbatim excerpts (at most
-   400 characters each) of the JavaScript embedded in the official IRCC IMM 5257 form, together
-   with their SHA-256 hashes, as citations for the translated rules. Those excerpts remain the
-   property of their owner and are not licensed under the MIT License.
+1. Quotations from IRCC forms. The interaction models (fixtures/*/interaction_model.json), the
+   reviewed translation files (plugins/xfa/reviewed/) and the shared-answers file
+   (plugins/xfa/shared/) quote the official IMM 5257 and IMM 5645 forms verbatim as citations:
+   field captions, option labels, messages and short excerpts (at most 400 characters each) of
+   their embedded JavaScript, with SHA-256 hashes. Those quotations remain the property of the
+   Government of Canada and are not licensed under the MIT License.
 
-2. Official forms. The official IMM 5257 PDF is not included in this repository. It is
-   downloaded from canada.ca by tools/fetch-fixtures.ts and checked against a pinned SHA-256.
+2. Official forms. The official IMM 5257 and IMM 5645 PDFs are not included in this
+   repository. scripts/fetch-forms.mjs downloads them from canada.ca into forms/ and checks a
+   pinned SHA-256. forms/ is not covered by the MIT License: local copies there are Government
+   of Canada works reproduced under https://www.canada.ca/en/transparency/terms.html, with the
+   title, author and source of each in forms/SOURCES.md.
 
 3. The XFDL test form (fixtures/xfdl/equipment-loan.xfdl) is synthetic and written for this
    project from the public W3C Note "XFDL Version 4.0 Specification"; it is MIT licensed.
