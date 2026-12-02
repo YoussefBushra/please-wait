@@ -45,17 +45,45 @@ Applicant files are not kept in the repo; only their hash and the observed resul
   after download were added to tell exports apart.
 - Not recorded: Adobe Reader version and OS version, screenshot.
 
-## Check 4: pending (prepared 2026-12-02)
+## Check 4: partial, IMM 5257 Validate only (2026-12-02)
 
-- Files: built by `node tools/adobe-check.ts` into `out/adobe-check/` (not committed; they contain
-  the official forms): IMM 5257 with the fictional answers for pages 1–3 (pages 4–5 have no
-  applicant fields), and IMM 5645 with its fictional answers. Steps, the 10 fields to look at per
-  form and the results table are in `out/adobe-check/README.md`.
-- Difference from checks 1–3: generated on the computer, not filled on a phone; covers pages 2–3
-  of IMM 5257 and IMM 5645 for the first time.
-- Result: not done yet.
+- Prepared by `node tools/adobe-check.ts` (`out/adobe-check/`, not committed): IMM 5257 with the
+  fictional answers for pages 1–3 (59 answers; pages 4–5 have no applicant fields), written on
+  the computer by `prepareXfa`, `verifyFill` all ok. Also an IMM 5645 fill, not yet checked.
+- File: reported as "the filled fictional imm5257 PDF". Not yet confirmed which one. Candidates:
+  `out/adobe-check/imm5257-fictional-filled.pdf`, SHA-256 `0f0287e6044275d9f3ab7d961285e94aa989faf4e5d8f7c273e34bfb8f8dee02`
+  (the check pack), or `out/e2e/imm5257-filled-2026-12-02.pdf`, SHA-256
+  `56587969f656638501419bc4f6405dfdbc09fdcb5e6e8f66d6fe2b972b19a37c` (filled through the app in
+  emulated mobile Chrome). Both carry the same 59 answers. Each fill has a new random AES IV, so
+  hashes differ between runs.
+- Observed (user, Adobe Acrobat Reader on a computer): pressing **Validate** showed
+  "Validation completed successfully. Please print the entire application and sign and date the
+  last page. This page contains bar codes that facilitates data entry of your application..."
+  (quoted as reported; the rest of the message was not reported).
+- What that message means in the form's own code: `form1.Page1.ButtonsHeader.ValidateButton`
+  (click) shows its completion message and calls `BC.showBarcodes()` only when
+  `validateForm.validateCompletedForm()` returns true; otherwise it hides the barcodes. So the
+  form's own completeness check passed on this file. The check pack had expected messages about
+  missing answers; there were none.
+- Not reported yet: the bar under the toolbar (changed-document / extended-features message),
+  the 10 field values, whether fields can still be typed into, whether barcodes are visible on
+  page 5, Adobe Reader version, OS, screenshot, which file.
+- IMM 5645: not checked.
 
 <!-- outcomes:start -->
+### Wording allowed now (after check 4, partial)
+
+Until the rest of check 4 is reported, these are the only Adobe claims:
+
+- Existing (checks 2 and 3): "IMM 5257 page 1, filled on a phone, passed Adobe Reader's Validate with no page-1 message."
+- New (check 4, partial): "In Adobe Acrobat Reader, pressing Validate on a fictional IMM 5257 filled by PLEASE WAIT… (all pages, generated on a computer) showed the form's own message 'Validation completed successfully.' (check 4, partial, 2026-12-02)."
+- Video, spoken: "This is the official IMM 5257, filled with made-up answers. In Adobe Reader, the form's own Validate button says 'Validation completed successfully'."
+
+Not yet: that the answers show in Reader, that Reader shows no changed-document or usage-rights
+warning, that the barcodes appear, are correct or can be scanned, anything about IMM 5645 in
+Reader, any Reader version or OS, that a fill made on a real phone validates beyond page 1, and
+in any state: ready to submit, accepted by IRCC, or "works in Adobe".
+
 ### Wording for each outcome
 
 Pick one line per form and fill in the brackets from the results table. Use the same words in
