@@ -184,6 +184,20 @@ in general; that IMM 5645 works on any page or viewer not checked; or anything a
 Reader versions, operating systems or phones that were not used in a recorded check.
 <!-- outcomes:end -->
 
+## Note: a placeholder file that Adobe Reader rejected (2026-12-02, reported by the owner)
+
+Adobe Reader rejected a file that was **not** the judge-demo export. An automation had made it by
+typing placeholder values into fields it did not recognise: the word SAMPLE in the telephone
+fields, "Canada" in the telephone Country Code field, a postal code that was not Canadian while
+the address country was not Canada, and an alternate telephone number identical to the main one.
+This is not a rejection of the demo set, and it does not contradict check 4: Validate's
+"Validation completed successfully" there was on the earlier 59-answer set. The file is not kept
+and its hash is not recorded.
+
+The 74-answer judge-path file (`out/judge-path/imm5257-filled-2026-12-02.pdf`, SHA-256
+`2c92bda1b78b88be4bfc99d22f3dac3830058e9ea8969c3afb1e3ac42327b5dc`, made through the hosted
+build's judge shortcut, `verifyFill` 77/77) **has not been through Adobe Reader's Validate yet**.
+
 ## The judge-demo answer set against the form's own rules (2026-12-02)
 
 `tests/demo-values.test.ts` runs every value in `fixtures/imm5257/synthetic_page{1,2,3}.json`
