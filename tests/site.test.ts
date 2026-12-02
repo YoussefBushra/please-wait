@@ -21,6 +21,20 @@ test("site has the landing page and the three apps", () => {
   assert.match(landing, /version 01-01-2021/);
 });
 
+test("landing page: project links, video placeholder, fastest-path sentence, app-only preview with alt text", () => {
+  const html = readFileSync(join(SITE, "index.html"), "utf8");
+  assert.ok(html.includes('href="https://github.com/youssefbushra/please-wait"'));
+  assert.ok(html.includes('href="https://github.com/youssefbushra/please-wait/blob/main/docs/KIRO_WRITEUP.md"'));
+  assert.match(html, /data-placeholder="video-url"/);
+  assert.match(html, /XFDL demo needs nothing to download/);
+  const imgs = [...html.matchAll(/<img [^>]*>/g)].map((m) => m[0]);
+  assert.equal(imgs.length, 3);
+  for (const i of imgs) {
+    assert.match(i, /src="\.\/preview-[1-3]-[a-z]+\.png"/, i);
+    assert.match(i, /alt="[^"]{40,}"/, i);
+  }
+});
+
 test("every local asset is referenced by a relative path and exists", () => {
   for (const p of pages) {
     const html = readFileSync(join(SITE, p), "utf8");

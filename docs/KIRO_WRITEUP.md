@@ -167,4 +167,4 @@ Not used.
   them (log 2026-11-21).
 - Independent read-only reviews on 2026-12-01: Claude (claude-opus-5-5), delegated; findings
   became spec K6.
-- Phone fills, the Adobe Reader checks and every sign-off (`reviewed.by`): the user.
+- Phone fills, the Adobe Reader checks and every sign-off (`reviewed.by`): the user. Every Adobe check used a filled copy of the edition the app accepts today (IMM 5257 `0dc03b24…`, IMM 5645 `d6ba4cab…`); the files and their hashes are in [`adobe-check.md`](adobe-check.md).

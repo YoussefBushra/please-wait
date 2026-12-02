@@ -3,6 +3,27 @@
 Manual checks of PDFs exported by the phone app and opened in desktop Adobe Acrobat Reader.
 Applicant files are not kept in the repo; only their hash and the observed result are recorded.
 
+## Which edition and which file each check used
+
+Every check below was made on a **filled** copy of the blank edition the app accepts today. A
+filled file has its own SHA-256 (the answers are an appended update), so the app refuses it as a
+blank form, on purpose: the hashes in the "file checked" column are not older editions.
+
+| Check | Form | Blank edition the file was filled into | File checked (SHA-256) | How the file was made |
+|---|---|---|---|---|
+| 1 (2026-11-30) | IMM 5257 | 01-11-2026, `0dc03b24e7914a178ad29e2cfae811045835a1d36d7a3c35f040251d0aca562e` | `24728c31…` | phone fill, page 1 |
+| 2 (2026-11-30) | IMM 5257 | same | `e859a864…` | phone fill, page 1 |
+| 3 (2026-11-30) | IMM 5257 | same | `5cfe57e5…` | phone fill, page 1 |
+| 4 (2026-12-02) | IMM 5257 | same | `0f0287e6044275d9f3ab7d961285e94aa989faf4e5d8f7c273e34bfb8f8dee02` | generated on a computer, pages 1–3 |
+| 4 (2026-12-02) | IMM 5645 | 01-01-2021, `d6ba4cab0363c22135d4a28e6f8d7bc08814827f3bfb3fdb25a4d944ffac7096` | `053fdfd8ac39a3bc3b3c80d00010afb91a25ed445baa8a5c61913d3e99ead0c6` (see the note under check 4) | generated on a computer |
+
+How the edition is known: checks 1–3 were filled in the app, which starts only when the chosen
+blank's SHA-256 equals the model's `form.sha256`; for IMM 5257 that has been `0dc03b24…` since the
+model was first committed (`5bc848b`, 2026-11-30) and the pinned download since `b6fd5d5`
+(2026-11-21). The check-4 IMM 5257 file was re-verified on 2026-12-02: the blank edition's
+1,365,471 bytes are an untouched prefix of it, followed by an 87,829-byte update. The IMM 5645
+file passed `verifyFill` against `d6ba4cab…` when it was generated (`out/adobe-check/README.md`).
+
 ## Check 1: 2026-11-30, app before the cross-field rules
 
 - Flow: filled page 1 on an Android phone (Chrome, dev server over LAN HTTPS) → downloaded →
@@ -91,6 +112,15 @@ Applicant files are not kept in the repo; only their hash and the observed resul
 - Not reported yet: the 10-field tables (field by field), typing into another field, the
   IMM 5645 Section B/C rows and "Type of application" in Reader, page-5 barcodes on IMM 5257,
   a screenshot.
+- File state (found 2026-12-02, 16:40): the copy of the IMM 5645 file in `out/adobe-check/` is no
+  longer the one generated at 13:44. It was rewritten in full at 14:27:45 by another app on this
+  Mac (its macOS quarantine attribute names Preview): now SHA-256
+  `9be2ca9f…`, 1,621,069 bytes, a single revision, and the blank's bytes are no longer an
+  untouched prefix (the answers still read back: 37 of 38 `verifyFill` checks pass, the prefix
+  check fails). The record does not say whether Adobe Acrobat Reader showed the file before or
+  after that rewrite. The IMM 5645 Reader result stands as observed, but which bytes it was
+  observed on is unconfirmed; re-checking a fresh fill (`node tools/adobe-check.ts`, opened in
+  Reader only) would settle it.
 
 <!-- outcomes:start -->
 ### Wording allowed now (after check 4, partial, both forms)

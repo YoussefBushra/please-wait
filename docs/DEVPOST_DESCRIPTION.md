@@ -38,8 +38,10 @@ Adobe Acrobat Reader is in "Adobe checks so far" below.
    Open https://youssefbushra.github.io/please-wait/imm5645/ and choose it there. Fill, review and download, then open the filled PDF in
    Adobe Acrobat Reader; macOS Preview and other viewers show its fields empty (see "A finding:
    static XFA").
-4. **If an app says the file is not the version it was built for,** IRCC has published a newer
-   form; the app refuses it on purpose rather than guess. The XFDL demo still works.
+4. **If an app says the file is not the version it was built for,** the file is not the current
+   unmodified blank: an older downloaded copy, a newer edition, or a file already filled or saved
+   by another app. The app refuses it on purpose rather than guess; download the current blank
+   form again from the canada.ca link in step 2 or 3. The XFDL demo still works.
 5. **Shared answers** (copying from a filled IMM 5257 into IMM 5645) are not offered on the hosted
    site until a person signs the pairs file; they were tested end to end with a temporary
    signature (`npm run e2e`).
@@ -236,6 +238,10 @@ Adobe; do not fill the form again." Of ten IRCC forms surveyed, three are static
   form's own Validate button in Adobe Acrobat Reader V2026.003.22110 on macOS reported
   "Validation completed successfully.", and Reader showed no message that the document had been
   changed.
+
+Every check used a filled copy of the edition the app accepts today: IMM 5257 01-11-2026
+(blank SHA-256 `0dc03b24…`) and IMM 5645 01-01-2021 (`d6ba4cab…`). Each checked file's own hash is
+in `docs/adobe-check.md`.
 
 Not checked yet: every field value one by one, editing after the fill, the barcodes, answers
 copied from IMM 5257 in Reader, Windows and other Reader versions.
