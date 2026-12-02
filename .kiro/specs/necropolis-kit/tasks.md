@@ -83,3 +83,10 @@ Trailers: `Kiro-Task: necropolis-kit#<id>`, `Kiro-Mode: spec`.
     offline mode refuses a tampered copy with exit 1; SOURCES.md carries each title, URL, hash and
     the terms URL; README and NOTICE name `forms/` as not MIT
   - _Requirements: K11_
+- [ ] **K.19** K11 corrections: fetch script local only (out of the Pages workflow);
+  `tests/site.test.ts` fails on a PDF in the site or the fetch in the workflow; `form.attribution`
+  from `source.json` in both models; SOURCES.md and NOTICE per-form and per-excerpt attribution
+  with the no-redistribution / no-symbols statement; judges' fictional answers in the Devpost text
+  - Test first: site PDF and workflow checks; parseModel rejects a model without attribution
+    fields when present but empty; committed models carry the attribution of their source.json
+  - _Requirements: K11.1, K11.5–K11.7_

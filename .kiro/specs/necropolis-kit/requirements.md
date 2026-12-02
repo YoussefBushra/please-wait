@@ -177,8 +177,11 @@ Arms and flag may not be reproduced.
 1. Blank official PDFs SHALL NOT be committed. `scripts/fetch-forms.mjs` SHALL download each
    pinned canada.ca URL into `forms/` (gitignored PDFs), verify its SHA-256 and refuse on a
    mismatch (exit 1, "IRCC may have published a newer version"); a download failure SHALL exit 2.
-   `npm test`, the README setup and the Pages workflow SHALL run it. The hosted apps still do
-   not contain the PDFs (K6.1); in the workflow the script is a gate on the pinned versions.
+   It is for local development and tests only: `npm test` and the README setup run it; the
+   Pages workflow and any deployed build SHALL NOT run it (corrected 2026-12-02 by the user).
+   The deployed site SHALL never bundle or serve an IRCC PDF; it only asks the visitor to bring
+   the file. `tests/site.test.ts` SHALL fail if a PDF (by name or by content) is in the built
+   site, or if the workflow runs the fetch script.
 2. `forms/SOURCES.md` SHALL give, per form: complete title, author (IRCC), source URL, version
    folder and printed edition, SHA-256, and the statements that a local copy is a copy of an
    official work published by the Government of Canada, not produced in affiliation with or
@@ -188,3 +191,15 @@ Arms and flag may not be reproduced.
    donation link; the apps' own wording (welcome, entrance, labels) SHALL be ours, not copied
    from IRCC guides. Field captions, option labels and the form's own messages stay verbatim by
    design (never guess, always cite) and are attributed to the form.
+5. (added 2026-12-02) No filled sample PDF SHALL be hosted publicly. The README and the Devpost
+   text SHALL carry no screenshot or banner of a form's header or of the canada.ca page header;
+   images, if any, are of the app's UI only.
+6. (added 2026-12-02) Every interaction model SHALL carry `form.attribution` (complete title,
+   author, and "a copy of the version available at <URL>"), read from
+   `plugins/<tech>/forms/<form>/source.json`, so the script excerpts it reproduces are
+   attributed wherever the file goes. `forms/SOURCES.md` and `NOTICE` SHALL give the same per
+   form and per set of excerpts, and SHALL state that this project does not redistribute IRCC
+   forms and uses no Government of Canada symbols.
+7. (added 2026-12-02) The Devpost testing instructions SHALL say the XFDL demo needs no file,
+   that IMM 5257 and IMM 5645 need the judge to download the blank form from the two canada.ca
+   links and choose it in the app, and SHALL list fictional answers to type.
