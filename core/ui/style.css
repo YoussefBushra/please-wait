@@ -4,6 +4,8 @@
    face where the device has one. */
 :root {
   --paper: #eef1f0;
+  /* Light tint for boxes on the white sheet; unlike --paper it stays light in the Kiroween theme. */
+  --tint: #eef1f0;
   --sheet: #ffffff;
   --ink: #18212c;
   --muted: #5a6573;
@@ -57,7 +59,7 @@ input[type=text]:focus, input[type=date]:focus, select:focus { background: #dfe7
 
 /* Checks not run, and their citations */
 details { margin-top: .5rem; }
-details > summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
+details > summary { cursor: pointer; color: var(--muted); font-size: .9rem; min-height: 2.75rem; padding: .65rem 0; }
 .skips ul, .skipped ul { list-style: none; padding: 0; margin: .4rem 0 0; }
 .skips li, .skipped li { padding: .5rem 0; border-top: 1px solid var(--rule); font-size: .92rem; }
 .skips li p { margin: 0; }
@@ -65,7 +67,7 @@ details > summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
 .tech dl { display: grid; grid-template-columns: max-content 1fr; gap: .15rem .75rem; margin: .4rem 0; font-size: .8rem; }
 .tech dt { color: var(--muted); }
 .tech dd { margin: 0; font-family: var(--mono); overflow-wrap: anywhere; }
-.excerpt { font: .74rem/1.4 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); padding: .5rem; border-left: 3px solid var(--field-line); max-height: 10rem; overflow: auto; }
+.excerpt { font: .74rem/1.4 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--tint); padding: .5rem; border-left: 3px solid var(--field-line); max-height: 10rem; overflow: auto; }
 .derived { margin: .5rem 0 1rem; }
 
 /* Bottom bar */
@@ -74,12 +76,12 @@ button, .button { min-height: 3rem; padding: 0 1.2rem; font: 600 1rem var(--body
 .primary { background: var(--accent); color: #fff; flex: 1; }
 .secondary { background: var(--sheet); color: var(--accent); }
 .wide { width: 100%; }
-button.link { min-height: 2.2rem; padding: 0; border: 0; background: none; color: var(--accent); text-decoration: underline; font-weight: 600; text-align: left; }
+button.link { min-height: 2.75rem; min-width: 2.75rem; padding: 0; border: 0; background: none; color: var(--accent); text-decoration: underline; font-weight: 600; text-align: left; }
 button:disabled { opacity: .45; cursor: not-allowed; }
 
 /* Review */
 .tally { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; padding: 0; margin: 0 0 1.25rem; }
-.tally li { background: var(--paper); padding: .6rem; font-size: .85rem; color: var(--muted); }
+.tally li { background: var(--tint); padding: .6rem; font-size: .85rem; color: var(--muted); }
 .tally strong { display: block; font: 700 1.6rem/1 var(--label); color: var(--ink); }
 .tally .bad strong { color: var(--stamp); }
 .block { margin: 0 0 1.25rem; padding-top: .75rem; border-top: 2px solid var(--ink); }
@@ -92,7 +94,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .problems .error button { color: var(--stamp); }
 .skipped > summary { color: var(--ink); }
 .gate { display: grid; gap: .9rem; padding-top: 1rem; border-top: 2px solid var(--ink); }
-.gate .choice { background: var(--paper); border-bottom-color: var(--rule); align-items: flex-start; padding: .8rem; }
+.gate .choice { background: var(--tint); border-bottom-color: var(--rule); align-items: flex-start; padding: .8rem; }
 .status { min-height: 1.4rem; margin: 0; }
 
 /* Welcome */
@@ -134,7 +136,7 @@ footer .version { margin-top: .4rem; font: .72rem var(--mono); }
 [data-theme=kiroween] .welcome { animation: rise .7s ease-out both; }
 [data-theme=kiroween] .sheet { animation: rise .45s ease-out both; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-footer .theme-toggle { min-height: 2rem; font-weight: 500; font-size: .8rem; margin-top: .4rem; }
+footer .theme-toggle { min-height: 2.75rem; font-weight: 500; font-size: .8rem; margin-top: .4rem; }
 
 /* Entrance: the dead format as a headstone. */
 .entrance { position: relative; min-height: calc(100vh - 6rem); padding: 2.5rem var(--gap) 2rem; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 1rem; color: var(--ink-night, #e9e3d2); overflow: hidden; }
@@ -143,18 +145,18 @@ footer .theme-toggle { min-height: 2rem; font-weight: 500; font-size: .8rem; mar
 .moon::after { content: ""; position: absolute; inset: -4px -14px 4px 14px; border-radius: 50%; background: #1c2030; }
 .stone {
   position: relative; z-index: 1; width: min(19rem, 86%); margin: 3rem 0 0; padding: 2.2rem 1.4rem 1.6rem; text-align: center;
-  background: linear-gradient(160deg, #8a8e9c 0%, var(--stone, #6f7382) 45%, var(--stone-dark, #3e4250) 100%);
-  border-radius: 9rem 9rem .5rem .5rem; color: #1c1f29; box-shadow: inset 0 -6px 0 rgba(0,0,0,.18), 0 18px 40px rgba(0,0,0,.55);
+  background: linear-gradient(160deg, #b4b7c2 0%, #9a9eab 45%, #858998 100%);
+  border-radius: 9rem 9rem .5rem .5rem; color: #15171f; box-shadow: inset 0 -6px 0 rgba(0,0,0,.18), 0 18px 40px rgba(0,0,0,.55);
   transform-origin: 50% 100%;
 }
-.rip { margin: 0; font: 700 .9rem var(--label); letter-spacing: .35em; opacity: .7; }
+.rip { margin: 0; font: 700 .9rem var(--label); letter-spacing: .35em; }
 .stone-name { margin: .2rem 0 .1rem; font: 700 3.4rem/1 var(--label); letter-spacing: .04em; text-shadow: 0 1px 0 rgba(255,255,255,.25); }
 .stone-epitaph { margin: 0 0 .9rem; font-size: .82rem; font-weight: 600; }
-.stone-inscription { margin: 0; padding-top: .8rem; border-top: 1px solid rgba(0,0,0,.25); font: italic .82rem/1.45 Georgia, "Times New Roman", serif; color: #262a35; }
+.stone-inscription { margin: 0; padding-top: .8rem; border-top: 1px solid rgba(0,0,0,.25); font: italic .82rem/1.45 Georgia, "Times New Roman", serif; color: #15171f; }
 .ground { position: absolute; left: -10%; right: -10%; bottom: 0; height: 33%; background: radial-gradient(60% 100% at 50% 0%, #2a3a2c 0%, #151a17 70%); border-radius: 50% 50% 0 0 / 22% 22% 0 0; z-index: 0; }
 .entrance-line { position: relative; z-index: 1; margin: .5rem 0 0; font: 600 1.15rem var(--label); letter-spacing: .03em; text-align: center; }
 .entrance .revive { position: relative; z-index: 1; flex: none; max-width: 22rem; min-height: 3.25rem; background: var(--lantern, #f0a43a); border-color: var(--lantern, #f0a43a); color: #1a1408; font-size: 1.05rem; }
-.entrance .skip { position: relative; z-index: 1; color: #a7acb9; }
+.entrance .skip { position: relative; z-index: 1; color: #a7acb9; padding: 0 .75rem; }
 .entrance.rising .stone { animation: quake .45s ease-in-out 2, sink .7s ease-in .9s forwards; }
 .entrance.rising .stone-inscription { animation: fade .5s ease-out .4s forwards; }
 .entrance.rising::after { content: ""; position: absolute; left: 50%; bottom: 30%; width: 22rem; height: 22rem; transform: translate(-50%, 50%) scale(.2); border-radius: 50%; background: radial-gradient(circle, rgba(155,231,184,.55), transparent 65%); animation: bloom 1.2s ease-out forwards; z-index: 0; }
