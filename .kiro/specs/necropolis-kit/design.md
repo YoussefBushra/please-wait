@@ -90,6 +90,33 @@ written.
 `startRevival({ root, model, original, plugin, labels })` from `core/ui/app.ts`.
 The XFDL demo embeds its synthetic form through the same virtual-module pattern.
 
+## 5a. Shared answers (K9)
+
+```
+plugins/xfa/shared/imm5257-to-imm5645.json   reviewed pairs file (source of truth, never bundled)
+core/prefill.ts      checkShared(file, sourceModel, targetModel) → errors[]
+                     compileShared(file, sourceModel, targetModel) → Prefill   (signed pairs only)
+                     applyPrefill(prefill, read, targetModel) → { values, copied, notCopied }
+plugins/xfa/src/read-answers.ts   readAnswers(pdf, prefill) → Record<dataPath, string>
+                                  (template hash must equal prefill.sourceTemplateSha256)
+```
+
+`map --shared <file>` loads the source model named in the file, runs `checkShared` (any error stops
+`map`) and, when `reviewed.by` is set, writes `model.prefill = [compileShared(...)]`. The runtime
+`Prefill` holds only `{ id, target, from: dataPath[], transform }` per pair (no captions or
+reasons; `optionLabel` is compiled to a `values` table), so the bundle carries no review data.
+`RuntimePlugin` gains optional `readAnswers`. The welcome screen shows a second, optional file
+picker when the model has a prefill and the plugin can read answers.
+
+## 5b. Custom agent (K10)
+
+`.kiro/agents/necropolis-translator.md` (Markdown with front matter, Kiro IDE 1.0 / CLI V3 format,
+https://kiro.dev/docs/custom-agents/configuration-reference): `tools: ["read", "write",
+"@necropolis"]`, `mcpServers.necropolis` = `node tools/mcp-server/index.ts`,
+`permissions.rules`: allow `fs_write` on `plugins/xfa/reviewed/**` and `plugins/xfa/shared/**`,
+deny `fs_write` on everything else, allow `mcp` on `necropolis/*`. Resources: the principles and
+pdf-rules steering files. `propose_shared` is the MCP tool for K9 proposals.
+
 ## 6. Traceability
 
 | Req | Design | Tasks | Test |
@@ -100,3 +127,5 @@ The XFDL demo embeds its synthetic form through the same virtual-module pattern.
 | K4 | §5 | K.8 | `tests/app-build.test.ts` |
 | K5 | xfa-revival-core M5 | K.9, K.10 | `tests/steps.test.ts`, `tests/reviewed.test.ts` |
 | K8 | §5 | K.13 | `tests/imm5645.test.ts`, `tests/app-build.test.ts` |
+| K9 | §5a | K.14 | `tests/prefill.test.ts` |
+| K10 | §5b | K.15 | `tests/agent.test.ts`, `tests/mcp-server.test.ts` |

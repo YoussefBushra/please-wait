@@ -114,3 +114,42 @@ to revive old tech."
    show the "Please wait…" message for it, SHALL quote canada.ca's own warning instead, and SHALL
    tell the applicant that other viewers show the form's fields empty. pdf.js cannot be the
    independent render check for a static form; the Adobe Reader check is the only one.
+
+### K9: Shared answers between forms (added 2026-12-01)
+
+A visitor-visa applicant fills IMM 5257 and IMM 5645. Answers both forms ask for SHALL be
+copyable from a filled IMM 5257 into the IMM 5645 app, without storage or network.
+
+1. The carrier SHALL be the applicant's own filled IMM 5257 PDF, chosen in the IMM 5645 app. The
+   app reads its XFA datasets in the browser; nothing is stored. The file SHALL be accepted only
+   if its template packet hash equals the pinned IMM 5257 template hash; otherwise nothing is
+   copied and the applicant is told why.
+2. Which answers are copied SHALL come from a reviewed pairs file
+   (`plugins/xfa/shared/<source>-to-<target>.json`), proposed by the agent and signed off by a
+   person (`reviewed.by`). Pairs SHALL NOT be inferred from field names at runtime. Until signed
+   off, `map` puts no pairs in the model and the app offers no copying.
+3. Each pair SHALL cite both fields by SOM path and verbatim caption, and choice values by
+   verbatim option label; a check SHALL fail when any of these no longer match either model.
+4. Transforms SHALL be limited to: `copy` (same text), `values` (explicit table of source value
+   to target value), `optionLabel` (the source option's label as text), `dateParts` (YYYY, MM, DD
+   to YYYY-MM-DD, digits only). A source value with no table entry, or date parts that are not
+   all digits of the right length, SHALL NOT be copied.
+5. Target fields the forms ask differently (one name field against two, one address line against
+   parts, married against married-present/married-not-present) SHALL be listed as not mapped,
+   with the reason, instead of being joined or chosen by a guess.
+6. Copied answers SHALL go through the same rule engine, SHALL be marked "Copied from your
+   IMM 5257" in the form and on the review screen, and the welcome screen SHALL say how many
+   were copied and how many were not, and why.
+
+### K10: A custom Kiro agent for form mapping (added 2026-12-01)
+
+1. `.kiro/agents/necropolis-translator.md` SHALL define an agent whose tools are file reading and
+   the Necropolis MCP tools only. It SHALL have no shell tool, and its writes SHALL be limited to
+   `plugins/xfa/reviewed/**` and `plugins/xfa/shared/**` (anything else denied).
+2. Its prompt SHALL carry the non-negotiables: blank forms only, cite verbatim, never guess, write
+   proposals with `reviewed: null`, never sign off.
+3. The MCP server SHALL gain `propose_shared`, which runs the K9.3 checks and writes a new pairs
+   file only when they pass (never overwrites).
+4. The agent SHALL only be claimed in the write-up for work it actually did, recorded in
+   `docs/kiro-log.md`. If the agent cannot be run in this environment, the log SHALL say so and
+   the write-up SHALL NOT claim it was used.

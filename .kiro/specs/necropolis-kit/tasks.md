@@ -50,3 +50,16 @@ Trailers: `Kiro-Task: necropolis-kit#<id>`, `Kiro-Mode: spec`.
   - Also: unnamed wrapper subforms seen through by the binding resolver (K8.5); app copy for a
     static XFA form (K8.6); fictional values fixture; app in the build test and Pages workflow
   - _Requirements: K8_
+- [ ] **K.14** Shared answers IMM 5257 → IMM 5645: `core/prefill.ts`, `readAnswers` in the XFA
+  runtime, `map --shared`, welcome-screen picker, "Copied from" marks; pairs file proposed with
+  `reviewed: null` (user signs off)
+  - Test first: checkShared rejects a changed caption, an unknown option label, a non-input
+    target; compileShared returns nothing while unsigned; applyPrefill skips unmapped values and
+    bad date parts; readAnswers reads a filled IMM 5257 and rejects IMM 5645 itself
+  - _Requirements: K9_
+- [ ] **K.15** `.kiro/agents/necropolis-translator.md`; MCP `propose_shared`; the pairs file of
+  K.14 proposed by the agent if it can be run here, otherwise logged as not run
+  - Test first: the agent file's front matter has no shell tool and denies writes outside
+    `plugins/xfa/reviewed/**` and `plugins/xfa/shared/**`; propose_shared refuses an invalid file
+    and never overwrites
+  - _Requirements: K10_
