@@ -69,3 +69,10 @@ Trailers: `Kiro-Task: necropolis-kit#<id>`, `Kiro-Mode: spec`.
     index.html exists relative to it, no JS bundle contains a PDF, and the build works with the
     official PDFs absent
   - _Requirements: K6.6_
+- [x] **K.17** Mobile end-to-end run (`npm run e2e`, `tools/e2e.ts`): Pages build with a temporary
+  signature on the pairs file (committed state restored and checked), IMM 5257 filled by touch at
+  390×844, shared answers copied into IMM 5645, both downloaded and read back; per-screen tap
+  targets and overflow; console errors; no cross-origin or post-start requests. On demand through
+  `/e2e` (manual steering file: Kiro IDE cannot create manual-trigger hooks)
+  - Check: the run itself (out/e2e/report.md); it found 44 px failures on hosted-only screens
+  - _Requirements: K6.3, K6.6, K9_
