@@ -203,3 +203,25 @@ Arms and flag may not be reproduced.
 7. (added 2026-12-02) The Devpost testing instructions SHALL say the XFDL demo needs no file,
    that IMM 5257 and IMM 5645 need the judge to download the blank form from the two canada.ca
    links and choose it in the app, and SHALL list fictional answers to type.
+
+### K12: Judge demo shortcut (added 2026-12-02, approved by the user)
+
+IMM 5257 has 20 sections and the review gate refuses a download until every required question
+is answered, so a judge with five minutes never sees the filled PDF.
+
+1. The file gate (welcome screen) of an app configured with demo answers SHALL show a button
+   "Fill with fictional answers (for judges)" and say that the answers are fictional and that the
+   shortcut exists so a judge can see the review and the download in under a minute.
+2. The demo answers SHALL be the committed fictional fixtures (IMM 5257:
+   `synthetic_page{1,2,3}.json`; IMM 5645: `synthetic_values.json`), passed in by the app's
+   configuration; `core/ui` holds no form data.
+3. Pressing it SHALL still require the original file (bundled, or chosen and hash-checked) and
+   SHALL then open the review screen with those answers. The review gate (no errors,
+   acknowledgement), the export path and the list of checks not run SHALL be unchanged.
+4. If answers already exist when it is pressed (for example copied from another form), the app
+   SHALL ask before replacing them; "keep my answers" leaves them as they were.
+5. Every form and review screen reached this way SHALL show a banner that the answers are
+   fictional and not the user's, including next to the download button.
+6. It is in every build, hosted included: a build flag would not make the hosted demo safer,
+   since the hosted site is the only deployment and is what both judges and applicants reach;
+   the safety comes from 3–5.
