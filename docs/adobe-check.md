@@ -121,7 +121,7 @@ Not yet:
 ### Wording for each outcome
 
 Pick one line per form and fill in the brackets from the results table. Use the same words in
-the README, `docs/kiro-writeup.md`, `docs/submission/` and the video. Until check 4 is recorded,
+the README, `docs/KIRO_WRITEUP.md`, `docs/DEVPOST_DESCRIPTION.md`, `docs/submission/` and the video. Until check 4 is recorded,
 the only Adobe claim is the existing one: IMM 5257 page 1, filled on a phone, passed Validate
 with no page-1 message (checks 2 and 3).
 

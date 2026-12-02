@@ -95,4 +95,4 @@ Official forms are downloaded, never committed. All test data is fictional. See 
 
 ## How Kiro was used
 
-See [`docs/kiro-writeup.md`](docs/kiro-writeup.md): specs (`.kiro/specs/`), steering, hooks, the Necropolis MCP server, and the dated log of every decision and mistake (`docs/kiro-log.md`).
+See [`docs/KIRO_WRITEUP.md`](docs/KIRO_WRITEUP.md): specs (`.kiro/specs/`), steering, hooks, the Necropolis MCP server, and the dated log of every decision and mistake (`docs/kiro-log.md`).
