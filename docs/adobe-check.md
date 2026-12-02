@@ -50,12 +50,11 @@ Applicant files are not kept in the repo; only their hash and the observed resul
 - Prepared by `node tools/adobe-check.ts` (`out/adobe-check/`, not committed): IMM 5257 with the
   fictional answers for pages 1–3 (59 answers; pages 4–5 have no applicant fields), written on
   the computer by `prepareXfa`, `verifyFill` all ok. Also an IMM 5645 fill, not yet checked.
-- File: reported as "the filled fictional imm5257 PDF". Not yet confirmed which one. Candidates:
-  `out/adobe-check/imm5257-fictional-filled.pdf`, SHA-256 `0f0287e6044275d9f3ab7d961285e94aa989faf4e5d8f7c273e34bfb8f8dee02`
-  (the check pack), or `out/e2e/imm5257-filled-2026-12-02.pdf`, SHA-256
-  `56587969f656638501419bc4f6405dfdbc09fdcb5e6e8f66d6fe2b972b19a37c` (filled through the app in
-  emulated mobile Chrome). Both carry the same 59 answers. Each fill has a new random AES IV, so
-  hashes differ between runs.
+- File (confirmed by the user, 2026-12-02): `out/adobe-check/imm5257-fictional-filled.pdf`, the
+  check-pack file generated on the computer, 1,453,300 bytes, SHA-256
+  `0f0287e6044275d9f3ab7d961285e94aa989faf4e5d8f7c273e34bfb8f8dee02` (unchanged since it was
+  written at 13:44, before the pack was handed over). The answers are the fictional
+  `fixtures/imm5257/synthetic_page{1,2,3}.json`; it was not filled through the app or on a phone.
 - Observed (user, Adobe Acrobat Reader on a computer): pressing **Validate** showed
   "Validation completed successfully. Please print the entire application and sign and date the
   last page. This page contains bar codes that facilitates data entry of your application..."
