@@ -1,4 +1,4 @@
-// Headless Chrome over the DevTools protocol, for tests that need a real rendering engine
+// Headless Chrome over the DevTools protocol, for tests and tools/e2e.ts that need a real rendering engine
 // (accessibility tree, computed styles, layout, real key presses). No dependency: Node's own
 // WebSocket and fetch. Chrome is found via CHROME_PATH or the usual install paths.
 import { spawn, type ChildProcess } from "node:child_process";
@@ -39,6 +39,8 @@ export interface Page {
   send(method: string, params?: object): Promise<any>;
   eval<T = unknown>(expression: string): Promise<T>;
   errors: string[];
+  /** Called with every protocol event ({ method, params }). */
+  on(listener: (event: { method: string; params: any }) => void): void;
   close(): void;
 }
 
@@ -59,8 +61,10 @@ export async function openPage(width = 390, height = 844): Promise<Page> {
   let id = 0;
   const pending = new Map<number, (m: any) => void>();
   const errors: string[] = [];
+  const listeners: ((event: { method: string; params: any }) => void)[] = [];
   ws.addEventListener("message", (e) => {
     const m = JSON.parse(String(e.data));
+    if (m.method) for (const l of listeners) l(m);
     if (m.id && pending.has(m.id)) { pending.get(m.id)!(m); pending.delete(m.id); }
     if (m.method === "Runtime.exceptionThrown") errors.push(m.params.exceptionDetails.exception?.description ?? "exception");
   });
@@ -75,6 +79,7 @@ export async function openPage(width = 390, height = 844): Promise<Page> {
   return {
     send,
     errors,
+    on: (l) => { listeners.push(l); },
     async eval<T>(expression: string): Promise<T> {
       const r = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
       if (r.result?.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description ?? expression);

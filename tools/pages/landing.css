@@ -13,6 +13,7 @@ blockquote { margin: 0 0 1rem; padding: .6rem .8rem; border-left: 3px solid var(
 .apps { list-style: none; padding: 0; margin: 1.25rem 0; }
 .apps li { border: 1px solid #cbd3dc; border-radius: 6px; padding: .9rem 1rem; margin-bottom: .9rem; }
 .apps h2 { font-size: 1.25rem; margin: 0; }
+.apps h2 a { display: block; padding: .55rem 0; } /* 44 px tap target */
 .apps p { margin: .35rem 0 0; }
 .tech { color: var(--muted); font-size: .9rem; }
 h2.small { font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: .25rem; }

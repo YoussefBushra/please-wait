@@ -22,7 +22,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
-import { CHROME, openPage, serve, type Page } from "./helpers/chrome.ts";
+import { CHROME, openPage, serve, type Page } from "../tools/chrome.ts";
 
 const skip = CHROME ? false : "no Chrome found: set CHROME_PATH to run the accessibility checks";
 const APPS = [

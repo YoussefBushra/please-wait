@@ -177,3 +177,5 @@ footer .theme-toggle { min-height: 2.75rem; font-weight: 500; font-size: .8rem; 
 .copied::before { content: "↺ "; }
 /* Secondary buttons on the paper-white sheet keep the paper colours in the Kiroween theme too. */
 [data-theme=kiroween] .welcome .secondary { background: var(--sheet); color: var(--accent); border-color: var(--accent); }
+/* "Download … from canada.ca" on the hosted welcome screen: a 44 px tap target. */
+.pick a { display: inline-flex; align-items: center; min-height: 2.75rem; }

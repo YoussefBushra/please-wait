@@ -14,6 +14,7 @@
     "test": "node --test \"tests/**/*.test.ts\"",
     "typecheck": "tsc",
     "build:site": "node tools/build-pages.ts",
+    "e2e": "node tools/e2e.ts",
     "inspect": "node plugins/xfa/cli/inspect.ts",
     "fill": "node plugins/xfa/cli/fill.ts",
     "verify": "node plugins/xfa/cli/verify.ts",
