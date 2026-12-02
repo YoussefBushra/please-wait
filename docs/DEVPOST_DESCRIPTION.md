@@ -51,8 +51,8 @@ Adobe Acrobat Reader is in "Adobe checks so far" below.
 The persona from `fixtures/imm5257/synthetic_values.json`: family name **SPIKETEST**, given name
 **AMUNET**, born **1990-10-31** (YYYY 1990, MM 10, DD 31) in **LUXOR**. The review screen allows the
 download only when every required question is answered, so here is the full fictional set
-(`fixtures/imm5257/synthetic_page{1,2,3}.json`), by app section, with the captions the app shows
-(some are the form's own repeated captions). Anything not listed: leave empty.
+(`fixtures/imm5257/synthetic_page{1,2,3}.json`, 74 answers), by app section, with the captions the app shows
+(some are the form's own repeated captions; "Yes" on a checkbox means tick it). Anything not listed: leave empty.
 **Application details**
 - I want service in: French
 - Visa requested: Visitor Visa
@@ -111,8 +111,25 @@ download only when every required question is answered, so here is the full fict
 **Mailing and residential address**
 - Street name: FICTIONAL STREET
 - City/Town: SPRINGFIELD
-- Country or Territory: Albania
+- Country or Territory: Canada
+- Province/State: ON
+- Postal code: A1A 1A1
 - Question 2 Is your residential address the same as your mailing address?: Yes
+
+**Telephone, fax and email**
+- Type (telephone): Residence
+- Canada/US (telephone): Yes
+- Country Code (telephone): 1
+- No. (telephone): 613
+- Question 3 3 digit Exchange Number (telephone): 555
+- Question 3 4 digit Subscriber Number (telephone): 0123
+- Type (alternate telephone): Cellular
+- Canada/US (alternate telephone): Yes
+- Country Code (alternate telephone): 1
+- No. (alternate telephone): 613
+- Question 4 3 digit Exchange Number (alternate telephone): 555
+- Question 4 3 digit Subscriber Number (alternate telephone): 0187
+- E-mail address: amunet.spiketest@example.com
 
 **Details of visit**
 - a) Purpose of my visit: Business

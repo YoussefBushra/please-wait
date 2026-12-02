@@ -69,7 +69,7 @@ file passed `verifyFill` against `d6ba4cab…` when it was generated (`out/adobe
 ## Check 4: partial, IMM 5257 Validate only (2026-12-02)
 
 - Prepared by `node tools/adobe-check.ts` (`out/adobe-check/`, not committed): IMM 5257 with the
-  fictional answers for pages 1–3 (59 answers; pages 4–5 have no applicant fields), written on
+  fictional answers for pages 1–3 (59 answers then; the set now has 74, see the end of this file; pages 4–5 have no applicant fields), written on
   the computer by `prepareXfa`, `verifyFill` all ok. Also an IMM 5645 fill, not yet checked.
 - File (confirmed by the user, 2026-12-02): `out/adobe-check/imm5257-fictional-filled.pdf`, the
   check-pack file generated on the computer, 1,453,300 bytes, SHA-256
@@ -183,3 +183,63 @@ Never say: that a filled file is ready to submit, accepted by IRCC, valid, or "w
 in general; that IMM 5645 works on any page or viewer not checked; or anything about Adobe
 Reader versions, operating systems or phones that were not used in a recorded check.
 <!-- outcomes:end -->
+
+## The judge-demo answer set against the form's own rules (2026-12-02)
+
+`tests/demo-values.test.ts` runs every value in `fixtures/imm5257/synthetic_page{1,2,3}.json`
+(74 answers, the set the judge shortcut loads) through the form's own `util.validateFormat` rule
+for its field, in the same `node:vm` harness as `tests/differential.test.ts`. The rule is found
+by reading the field's `validate` and exit scripts in the template (comments removed) and
+following their `val.*`, `util.*` and `utilDates.*` calls. 34 values reach a util format rule and
+pass it, including the contact block added on 2026-12-02 (telephone and alternate telephone in
+Canada/US format, Canadian postal code with the address country set to Canada, email). Adobe
+Reader's Validate has **not** been re-run since this change; check 4 was made before it, on the
+earlier 59-answer set.
+
+### Demo answers without a util format rule
+
+These 40 demo values reach no `util.validateFormat` rule, so the test cannot check their format
+against the form's own JavaScript. Most are choices, which the form checks only for being
+answered; that, and their option codes, are checked by the rule engine and by the test that every
+choice value is one of its field's options.
+
+- `form1.Page1.PersonalDetails.ServiceIn.ServiceIn` (Application details: I want service in): choice list; val.validateDropDown checks only that it is answered
+- `form1.Page1.PersonalDetails.VisaType.VisaType` (Application details: Visa requested): choice list; no format script
+- `form1.Page1.PersonalDetails.AliasName.AliasNameIndicator.AliasNameIndicator` (Name and other names: Question 2 A Have you ever used any other name such as a nic): yes/no choice; the form checks only that it is answered
+- `form1.Page1.PersonalDetails.Sex.Sex` (Sex, date and place of birth: Sex): choice list; val.validateDropDown checks only that it is answered
+- `form1.Page1.PersonalDetails.PlaceBirthCountry` (Sex, date and place of birth: Country or Territory): choice list; val.validateDropDown checks only that it is answered
+- `form1.Page1.PersonalDetails.Citizenship.Citizenship` (Citizenship and current residence: Citizenship): choice list; val.validateDropDown checks only that it is answered
+- `form1.Page1.PersonalDetails.CurrentCOR.Row2.Country` (Citizenship and current residence): choice list; val.validateDropDown checks only that it is answered
+- `form1.Page1.PersonalDetails.CurrentCOR.Row2.Status` (Citizenship and current residence): choice list; no format script
+- `form1.Page1.PersonalDetails.PCRIndicator` (Previous residence: Question 8 A. During the past 5 years have you lived in any ): yes/no choice; the form checks only that it is answered
+- `form1.Page1.PersonalDetails.SameAsCORIndicator` (Country where applying: Question 9 A. Is the country from where you are applying the): yes/no choice; the form checks only that it is answered
+- `form1.Page1.MaritalStatus.SectionA.MaritalStatus` (Marital status: a) Your current marital status): choice list; val.validateDropDown checks only that it is answered
+- `form1.Page2.MaritalStatus.SectionA.PrevMarriedIndicator` (Previous marriage or common-law relationship: Question 11 A. Have you previously been married or in a comm): yes/no choice; the form checks only that it is answered
+- `form1.Page2.MaritalStatus.SectionA.Passport.CountryofIssue.CountryofIssue` (Passport: Country or territory of issue): choice list; val.validateDropDown checks only that it is answered
+- `form1.Page2.MaritalStatus.SectionA.Passport.TaiwanPIN` (Passport: Question 1d. Have you taken a test form a designated testing): yes/no choice; the form checks only that it is answered
+- `form1.Page2.MaritalStatus.SectionA.Passport.IsraelPassportIndicator` (Passport: Question 1d. Have you taken a test form a designated testing): yes/no choice; the form checks only that it is answered
+- `form1.Page2.MaritalStatus.SectionA.Languages.languages.nativeLang.nativeLang` (Languages: a) Native language/Mother Tongue): choice list; val.validateDropDown checks only that it is answered
+- `form1.Page2.MaritalStatus.SectionA.Languages.languages.ableToCommunicate.ableToCommunicate` (Languages: b) Are you able to communicate in English and/or French?): choice list; val.validateDropDown checks only that it is answered
+- `form1.Page2.MaritalStatus.SectionA.Languages.LanguageTest` (Languages: 1d. Have you taken a test form a designated testing agency t): yes/no choice; the form checks only that it is answered
+- `form1.Page2.natID.q1.natIDIndicator` (National identity document: National Identity Document Section Question 1. Do you have a): yes/no choice; the form checks only that it is answered
+- `form1.Page2.USCard.q1.usCardIndicator` (US PR card: National Identity Document Section Question 1. Do you have a): yes/no choice; the form checks only that it is answered
+- `form1.Page2.ContactInformation.contact.AddressRow2.Country.Country` (Mailing and residential address: Country or Territory): choice list; val.validateDropDown checks only that it is answered
+- `form1.Page2.ContactInformation.contact.SameAsMailingIndicator` (Mailing and residential address: Question 2 Is your residential address the same as your mail): yes/no choice; the form checks only that it is answered
+- `form1.Page2.ContactInformation.contact.AddressRow2.ProvinceState.ProvinceState` (Mailing and residential address: Province/State): choice list; val.validateDropDown checks only that it is answered
+- `form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.Type` (Telephone, fax and email: Type): choice list; val.validateDropDown checks only that it is answered
+- `form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.CanadaUS` (Telephone, fax and email: Canada/US): checkbox; no format script
+- `form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.Type` (Telephone, fax and email: Type): choice list; val.validateDropDown checks only that it is answered
+- `form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.CanadaUS` (Telephone, fax and email: Canada/US): checkbox; no format script
+- `form1.Page3.DetailsOfVisit.PurposeRow1.PurposeOfVisit.PurposeOfVisit` (Details of visit: a) Purpose of my visit): choice list; val.validateDropDown checks only that it is answered
+- `form1.Page3.Education.EducationIndicator` (Education: Education Section Question 1. Have you had any post secondar): yes/no choice; the form checks only that it is answered
+- `form1.Page3.Occupation.OccupationRow1.Country.Country` (Employment: Country or Territory): choice list; val.validateDropDown checks only that it is answered
+- `form1.Page3.BackgroundInfo.Choice` (Background information: Background Information Section Question 1 A. Within the past): yes/no choice; the form checks only that it is answered
+- `form1.Page3.BackgroundInfo.Choice[1]` (Background information: Question 1 B Do you have any physical or mental disorder tha): yes/no choice; the form checks only that it is answered
+- `form1.Page3.BackgroundInfo2.VisaChoice1` (Background information: Question 2 A. Have you ever remained beyond the validity of ): yes/no choice; the form checks only that it is answered
+- `form1.Page3.BackgroundInfo2.VisaChoice2` (Background information: Question 2 B. Have you ever been refused any kind of visa, a): yes/no choice; the form checks only that it is answered
+- `form1.Page3.BackgroundInfo2.Details.VisaChoice3` (Background information: Question 2 B. Have you ever been refused any kind of visa, a): yes/no choice; the form checks only that it is answered
+- `form1.Page3.PageWrapper.BackgroundInfo3.Choice` (Background information: Question 3 A. Have you ever committed, been arrested for, be): yes/no choice; the form checks only that it is answered
+- `form1.Page3.PageWrapper.Military.Choice` (Background information: Question 4 A. Did you serve in any military, militia, or civ): yes/no choice; the form checks only that it is answered
+- `form1.Page3.PageWrapper.Occupation.Choice` (Background information: Question 5. Are you, or have you ever been a member or assoc): yes/no choice; the form checks only that it is answered
+- `form1.Page3.PageWrapper.GovPosition.Choice` (Background information: Question 6. Have you ever witnessed or participated in the i): yes/no choice; the form checks only that it is answered
+- `form1.Page3.Consent1.Signature.Consent0.Choice` (Consent and declaration: Question 6. Have you ever witnessed or participated in the i): yes/no choice; the form checks only that it is answered

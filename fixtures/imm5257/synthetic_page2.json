@@ -13,6 +13,21 @@
   "form1.Page2.USCard.q1.usCardIndicator": "N",
   "form1.Page2.ContactInformation.contact.AddressRow1.Streetname.Streetname": "FICTIONAL STREET",
   "form1.Page2.ContactInformation.contact.AddressRow2.CityTow.CityTown": "SPRINGFIELD",
-  "form1.Page2.ContactInformation.contact.AddressRow2.Country.Country": "081",
-  "form1.Page2.ContactInformation.contact.SameAsMailingIndicator": "Y"
+  "form1.Page2.ContactInformation.contact.AddressRow2.Country.Country": "511",
+  "form1.Page2.ContactInformation.contact.SameAsMailingIndicator": "Y",
+  "form1.Page2.ContactInformation.contact.AddressRow2.ProvinceState.ProvinceState": "06",
+  "form1.Page2.ContactInformation.contact.AddressRow2.PostalCode.PostalCode": "A1A 1A1",
+  "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.Type": "01",
+  "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.CanadaUS": "1",
+  "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.NumberCountry": "1",
+  "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.NANumber.AreaCode": "613",
+  "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.NANumber.FirstThree": "555",
+  "form1.Page2.ContactInformation.contact.PhoneNumbers.Phone.NANumber.LastFive": "0123",
+  "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.Type": "02",
+  "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.CanadaUS": "1",
+  "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.NumberCountry": "1",
+  "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.NANumber.AreaCode": "613",
+  "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.NANumber.FirstThree": "555",
+  "form1.Page2.ContactInformation.contact.PhoneNumbers.AltPhone.NANumber.LastFive": "0187",
+  "form1.Page2.ContactInformation.contact.FaxEmail.Email": "amunet.spiketest@example.com"
 }

@@ -52,7 +52,7 @@ Proof: the sentence is the form's own fallback text (quoted in `apps/ircc-visa/s
 |---|---|---|
 | 0:20 | Phone: IMM 5257 app, headstone, tap **Revive it**, **Choose the file**, pick the blank form. | "We revive it instead. You bring IRCC's own file; the app checks it's the exact version it was built for." |
 | 0:30 | Type `R2D2` as family name: the error appears. Answer "No" to other names: the alias fields disappear. | "The checks are the form's own scripts, translated and reviewed by a person. Say you've never used another name, and the form's own rule hides those fields." |
-| 0:45 | Reload, **Skip**, tap **Fill with fictional answers (for judges)**, choose the blank form: the review opens with 59 answers, 0 to fix, and the fictional-answers banner. Tick, **Download PDF**. | "For the rest we load a fictional set. Same review, same checks, and the answers go into the original PDF. Nothing is uploaded." |
+| 0:45 | Reload, **Skip**, tap **Fill with fictional answers (for judges)**, choose the blank form: the review opens with 74 answers, 0 to fix, and the fictional-answers banner. Tick, **Download PDF**. | "For the rest we load a fictional set. Same review, same checks, and the answers go into the original PDF. Nothing is uploaded." |
 | 0:58 | IMM 5645 app: **Choose my filled IMM 5257**, pick the download: "Copied 4 answers". Choose the blank IMM 5645, open **You**: four fields marked "Copied from your IMM 5257". Caption if option (b): "pairs file signed for this recording only". | "The family form asks some of the same questions. It reads your filled visa form, in the phone, and copies four answers a person approved. Then the same download." |
 
 Proof: hash check (`core/ui/app.ts`, `tests/app-build.test.ts`); R2D2 and alias rules
