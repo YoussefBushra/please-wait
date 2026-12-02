@@ -1,15 +1,29 @@
 PLEASE WAIT… is released under the MIT License (see LICENSE), with these exceptions:
 
+This project does not redistribute IRCC forms and uses no Government of Canada symbols (no Canada
+wordmark, Arms of Canada or flag symbol). The hosted site never bundles or serves an IRCC PDF.
+
 1. Quotations from IRCC forms. The interaction models (fixtures/*/interaction_model.json), the
    reviewed translation files (plugins/xfa/reviewed/) and the shared-answers file
    (plugins/xfa/shared/) quote the official IMM 5257 and IMM 5645 forms verbatim as citations:
    field captions, option labels, messages and short excerpts (at most 400 characters each) of
    their embedded JavaScript, with SHA-256 hashes. Those quotations remain the property of the
    Government of Canada and are not licensed under the MIT License.
+   - IMM 5257: "Application for visitor visa (temporary resident visa) (IMM 5257)", author
+     Immigration, Refugees and Citizenship Canada; a copy of the version available at https://www.canada.ca/content/dam/ircc/documents/pdf/english/kits/forms/imm5257/01-11-2026/imm5257e.pdf
+     (573 script excerpts in fixtures/imm5257/interaction_model.json, 110 citations in
+     plugins/xfa/reviewed/imm5257/).
+   - IMM 5645: "Family Information Form – Visitors, Students and Workers (IMM 5645)", author
+     Immigration, Refugees and Citizenship Canada; a copy of the version available at https://www.canada.ca/content/dam/ircc/documents/pdf/english/kits/forms/imm5645/01-01-2021/imm5645e.pdf
+     (104 excerpts in fixtures/imm5645/interaction_model.json; captions and labels in
+     plugins/xfa/shared/imm5257-to-imm5645.json).
+   Each interaction model also carries this attribution in form.attribution. They are official
+   works published by the Government of Canada, quoted without affiliation with or endorsement by
+   it, under https://www.canada.ca/en/transparency/terms.html.
 
 2. Official forms. The official IMM 5257 and IMM 5645 PDFs are not included in this
-   repository. scripts/fetch-forms.mjs downloads them from canada.ca into forms/ and checks a
-   pinned SHA-256. forms/ is not covered by the MIT License: local copies there are Government
+   repository and are not served by the hosted site. For local development and tests only,
+   scripts/fetch-forms.mjs downloads them from canada.ca into forms/ and checks a pinned SHA-256. forms/ is not covered by the MIT License: local copies there are Government
    of Canada works reproduced under https://www.canada.ca/en/transparency/terms.html, with the
    title, author and source of each in forms/SOURCES.md.
 

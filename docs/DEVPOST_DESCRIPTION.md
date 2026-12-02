@@ -8,32 +8,150 @@
 
 ## Testing instructions (for judges)
 
-The hosted site does not contain IRCC's forms: you download the blank form yourself from
-canada.ca, as an applicant would, and the app checks it is the exact version it was built for.
+No login, no account. The hosted site never contains or serves an IRCC form: for the two IRCC
+apps you download the blank form yourself from canada.ca and choose it in the app, which checks
+it is the exact version it was built for. Use only made-up answers; a fictional set is below.
 
-1. **XFDL demo, nothing to download.** Open the site, tap **XFDL demo**, then **Revive it** (or
+1. **XFDL demo: needs no file.** Open the site, tap **XFDL demo**, then **Revive it** (or
    **Skip**) and **Start**. Answer a few questions, open the review, tick the box and download.
-2. **IMM 5257 (visitor visa).** Download the blank English form from the
-   [IMM 5257 page on canada.ca](https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5257.html)
-   (version 01-11-2026; direct file:
-   https://www.canada.ca/content/dam/ircc/documents/pdf/english/kits/forms/imm5257/01-11-2026/imm5257e.pdf).
-   On the site, tap the IMM 5257 app, then **Choose the file** and pick it. Use made-up answers
-   only. Type `R2D2` as a family name to see a check from the form's own scripts; open
-   "Technical details" to see where a rule comes from. On the review screen, tick the box and
-   download. On a computer, open the PDF in **Adobe Acrobat Reader** and press **Validate**.
-3. **IMM 5645 (family information).** Same steps with the
-   [IMM 5645 page on canada.ca](https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5645.html)
-   (version 01-01-2021). Open the downloaded PDF in Adobe Acrobat Reader; macOS Preview and other
-   viewers show its fields empty (see "A finding: static XFA").
-4. **If the app says the file is not the version it was built for,** IRCC has published a newer
-   form. The app refuses it on purpose rather than guess; the XFDL demo still works.
+2. **IMM 5257 (visitor visa): needs the blank form.** Download it from
+   https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5257.html
+   (English, version 01-11-2026). In the IMM 5257 app tap **Choose the file** and pick it. Type
+   the answers below; try `R2D2` as a family name first to see one of the form's own checks, and
+   open "Technical details" to see where a rule comes from. On the review screen, tick the box
+   and download. On a computer, open the PDF in Adobe Acrobat Reader and press **Validate**.
+3. **IMM 5645 (family information): needs the blank form.** Download it from
+   https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5645.html
+   (English, version 01-01-2021) and choose it in the IMM 5645 app. Open the downloaded PDF in
+   Adobe Acrobat Reader; macOS Preview and other viewers show its fields empty (see "A finding:
+   static XFA").
+4. **If an app says the file is not the version it was built for,** IRCC has published a newer
+   form; the app refuses it on purpose rather than guess. The XFDL demo still works.
 5. **Shared answers** (copying from a filled IMM 5257 into IMM 5645) are not offered on the hosted
    site until a person signs the pairs file; they were tested end to end with a temporary
    signature (`npm run e2e`).
 
-To run it locally instead: `npm install`, `node scripts/fetch-forms.mjs` (downloads both blank
-forms from canada.ca into `forms/` and refuses any other SHA-256), `npm test`, then
-`npm run dev -w apps/ircc-visa`.
+### Fictional answers for IMM 5257
+
+The persona from `fixtures/imm5257/synthetic_values.json`: family name **SPIKETEST**, given name
+**AMUNET**, born **1990-10-31** (YYYY 1990, MM 10, DD 31) in **LUXOR**. The review screen allows the
+download only when every required question is answered, so here is the full fictional set
+(`fixtures/imm5257/synthetic_page{1,2,3}.json`), by app section, with the captions the app shows
+(some are the form's own repeated captions). Anything not listed: leave empty.
+**Application details**
+- I want service in: French
+- Visa requested: Visitor Visa
+
+**Name and other names**
+- Family name (as shown on your passport or travel document): SPIKETEST
+- Given name(s) (as shown on your passport or travel document): AMUNET
+- Question 2 A Have you ever used any other name such as a nickname, maiden…: No
+
+**Sex, date and place of birth**
+- Sex: U Unknown
+- YYYY: 1990
+- MM: 10
+- DD: 31
+- City/Town: LUXOR
+- Country or Territory: Albania
+
+**Citizenship and current residence**
+- Citizenship: Algeria
+- Current country or territory of residence: Algeria
+- Status in that country: Visitor
+- Question 7 D The start date of your immigration status in your current…: 2024-01-15
+- Question 7 E The end date of your immigration status in your current country…: 2030-01-14
+
+**Previous residence**
+- Question 8 A. During the past 5 years have you lived in any country other…: No
+
+**Country where applying**
+- Question 9 A. Is the country from where you are applying the same as your…: Yes
+
+**Marital status**
+- a) Your current marital status: Single
+
+**Previous marriage or common-law relationship**
+- Question 11 A. Have you previously been married or in a common law relationship?: No
+
+**Languages**
+- a) Native language/Mother Tongue: Ada
+- b) Are you able to communicate in English and/or French?: English
+- 1d. Have you taken a test form a designated testing agency to assess your…: No
+
+**Passport**
+- Passport number: FX1234567
+- Country or territory of issue: ALB (Albania)
+- Issue date: 2020-05-01
+- Expiry date: 2030-04-30
+- Question 1d. Have you taken a test form a designated testing agency to…: No
+- Question 1d. Have you taken a test form a designated testing agency to…: No
+
+**National identity document**
+- National Identity Document Section Question 1. Do you have a national…: No
+
+**US PR card**
+- National Identity Document Section Question 1. Do you have a national…: No
+
+**Mailing and residential address**
+- Street name: FICTIONAL STREET
+- City/Town: SPRINGFIELD
+- Country or Territory: Albania
+- Question 2 Is your residential address the same as your mailing address?: Yes
+
+**Details of visit**
+- a) Purpose of my visit: Business
+- From: 2027-06-01
+- To: 2027-06-20
+- Funds available for my stay (CAD): 5000
+- Name: FICTIONAL HOST
+- Relationship to me: FRIEND
+- Address in Canada: 1 FICTIONAL ST, OTTAWA
+
+**Education**
+- Education Section Question 1. Have you had any post secondary education…: No
+
+**Employment**
+- YYYY: 2019
+- MM: 09
+- Current Activity/Occupation: ENGINEER
+- Company/Employer/Facility name: FICTIONAL LTD
+- City/Town: SPRINGFIELD
+- Country or Territory: Albania
+
+**Background information**
+- Background Information Section Question 1 A. Within the past two years, have…: No
+- Question 1 B Do you have any physical or mental disorder that would require…: No
+- Question 2 A. Have you ever remained beyond the validity of your status,…: No
+- Question 2 B. Have you ever been refused any kind of visa, admission, or…: No
+- Question 2 B. Have you ever been refused any kind of visa, admission, or…: No
+- Question 3 A. Have you ever committed, been arrested for, been charged with…: No
+- Question 4 A. Did you serve in any military, militia, or civil defence unit…: No
+- Question 5. Are you, or have you ever been a member or associated with any…: No
+- Question 6. Have you ever witnessed or participated in the ill treatment of…: No
+
+**Consent and declaration**
+- The consent question: Yes. The form gives this field the same caption as Question 6 (ill
+  treatment of prisoners), so the app shows that caption here; the question on the form is "Do you
+  consent to be contacted by CIC, or an organization at CIC's request, in the future?", and the
+  fictional answer is Yes. Question 6 itself, in the section above, is No.
+
+### Fictional answers for IMM 5645
+
+None are required; for example (`fixtures/imm5645/synthetic_values.json`): Type of application:
+Visitor. You: name **Fictional Aster Quill**, date of birth **1990-04-12**, country of birth
+**Atlantis**, present address **12 Lantern Row, Hollowmere**, occupation **Lighthouse keeper**,
+marital status **Married-physically present**. Spouse: **Fictional Brin Quill**, 1991-09-30,
+Atlantis, Cartographer, will accompany you: No. Section A date: **2026-12-01**.
+
+To run it locally instead: `npm install`, `node scripts/fetch-forms.mjs` (for local use only:
+downloads both blank forms from canada.ca into `forms/` and refuses any other SHA-256),
+`npm test`, then `npm run dev -w apps/ircc-visa`.
+
+**Images for the Devpost gallery:** screenshots of the app's UI only (for example
+`npm run e2e` writes them to `out/e2e/shots/`). No picture of a form's pages or header, of the
+canada.ca page header, or of a filled PDF: the forms carry the Canada wordmark, flag and FIP
+signatures, which may not be reproduced, and no filled sample is published.
 
 ## Inspiration
 

@@ -54,6 +54,7 @@ export async function buildModel(pdf: Uint8Array, opts: MapOptions): Promise<Int
       templateSha256: await sha256Hex(template),
       scope: opts.scope,
       schemaVersion: SCHEMA_VERSION,
+      ...(opts.attribution ? { attribution: opts.attribution } : {}),
     },
     fields,
     rules,

@@ -34,10 +34,21 @@ test("every local asset is referenced by a relative path and exists", () => {
   }
 });
 
-test("no bundle on the site contains a PDF, and every page has a CSP with connect-src 'none'", () => {
+test("the site never contains a PDF: no .pdf file, no PDF bytes, no base64 PDF (K11.1)", () => {
   for (const f of files(SITE)) {
-    if (f.endsWith(".js")) assert.doesNotMatch(readFileSync(f, "utf8"), /JVBERi0/, f);
-    assert.ok(!f.endsWith(".pdf"), f);
+    assert.ok(!/\.pdf$/i.test(f), `${f} is a PDF`);
+    const bytes = readFileSync(f);
+    assert.equal(bytes.indexOf(Buffer.from("%PDF-")), -1, `${f} contains PDF bytes`);
+    assert.doesNotMatch(bytes.toString("latin1"), /JVBERi0/, `${f} contains a base64 PDF`);
   }
+});
+
+test("the Pages workflow never downloads an official form (fetch-forms is local only)", () => {
+  const wf = readFileSync(".github/workflows/pages.yml", "utf8").split("\n").filter((l) => !l.trim().startsWith("#")).join("\n");
+  assert.doesNotMatch(wf, /fetch-forms|fetch-fixtures|canada\.ca|\.pdf|npm test|pretest/);
+  assert.match(wf, /npm ci --ignore-scripts/); // no lifecycle scripts, so no pretest download either
+});
+
+test("every page has a CSP with connect-src 'none'", () => {
   for (const p of pages) assert.match(readFileSync(join(SITE, p), "utf8"), /connect-src 'none'/, p);
 });

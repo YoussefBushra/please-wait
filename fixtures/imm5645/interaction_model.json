@@ -2506,6 +2506,12 @@
     }
   ],
   "form": {
+    "attribution": {
+      "author": "Immigration, Refugees and Citizenship Canada",
+      "statement": "Excerpts are a copy of the version available at https://www.canada.ca/content/dam/ircc/documents/pdf/english/kits/forms/imm5645/01-01-2021/imm5645e.pdf, an official work published by the Government of Canada; this project has not been produced in affiliation with, or with the endorsement of, the Government of Canada. Reproduced under https://www.canada.ca/en/transparency/terms.html.",
+      "title": "Family Information Form – Visitors, Students and Workers (IMM 5645), English",
+      "url": "https://www.canada.ca/content/dam/ircc/documents/pdf/english/kits/forms/imm5645/01-01-2021/imm5645e.pdf"
+    },
     "formName": "IMM 5645 E",
     "inspectedAt": "2026-12-01T00:00:00.000Z",
     "mappedAt": "2026-12-01T00:00:00.000Z",

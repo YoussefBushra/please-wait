@@ -1,5 +1,5 @@
 // Usage: node plugins/xfa/cli/map.ts <form.pdf> <out.json> --form-name <name> --version <v>
-//          [--scope form1.Page1[,more]] [--now <ISO date>] [--reviewed <dir>] [--steps <file>] [--shared <pairs file>]...
+//          [--scope form1.Page1[,more]] [--now <ISO date>] [--reviewed <dir>] [--steps <file>] [--source <file>] [--shared <pairs file>]...
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
@@ -18,6 +18,7 @@ const { values, positionals } = parseArgs({
     reviewed: { type: "string", default: "plugins/xfa/reviewed/imm5257" },
     steps: { type: "string", default: "plugins/xfa/forms/imm5257/steps.json" },
     shared: { type: "string", multiple: true, default: [] },
+    source: { type: "string" },
   },
 });
 const [pdf, out] = positionals;
@@ -33,6 +34,11 @@ const reviewed = existsSync(reviewedDir)
       return { file, data: JSON.parse(readFileSync(file, "utf8")) };
     })
   : [];
+// Attribution of the official form (necropolis-kit K11.6): --source, or source.json next to the steps file.
+const sourceFile = values.source ?? join(dirname(values.steps!), "source.json");
+const attribution = existsSync(sourceFile)
+  ? (({ title, author, url, statement }) => ({ title, author, url, statement }))(JSON.parse(readFileSync(sourceFile, "utf8")))
+  : undefined;
 const built = await buildModel(new Uint8Array(readFileSync(pdf)), {
   scope: values.scope!.split(",").map((s) => s.trim()).filter(Boolean),
   formName: values["form-name"],
@@ -40,6 +46,7 @@ const built = await buildModel(new Uint8Array(readFileSync(pdf)), {
   now: values.now ?? new Date().toISOString(),
   reviewed,
   ...(existsSync(values.steps!) ? { steps: JSON.parse(readFileSync(values.steps!, "utf8")).steps } : {}),
+  ...(attribution ? { attribution } : {}),
 });
 // Shared answers (necropolis-kit K9): every citation is checked; only signed pairs reach the model.
 const prefill = [];

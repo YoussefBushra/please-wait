@@ -2,7 +2,7 @@
 // core/ never imports a plugin; apps wire one in.
 import type { Prefill } from "./prefill.ts";
 import type { ValueMap } from "./rule-engine.ts";
-import type { Check, InteractionModel } from "./schema.ts";
+import type { Attribution, Check, InteractionModel } from "./schema.ts";
 
 export interface StepSpec {
   id: string;
@@ -23,6 +23,8 @@ export interface MapOptions {
   now: string;
   /** Presentation data: how fields are grouped into steps. */
   steps?: StepSpec[];
+  /** Who owns the original (copied into form.attribution, necropolis-kit K11.6). */
+  attribution?: Attribution;
   /** Reviewed translation files (plugin-specific shape) with their repo paths. */
   reviewed?: { file: string; data: unknown }[];
 }

@@ -33,7 +33,12 @@ export interface FormMetadata {
   templateSha256: string;
   scope: string[];
   schemaVersion: typeof SCHEMA_VERSION;
+  /** Who owns the form the model quotes (necropolis-kit K11.6). */
+  attribution?: Attribution;
 }
+
+/** Title, author and source of the original a model quotes (captions, labels, script excerpts). */
+export interface Attribution { title: string; author: string; url: string; statement: string }
 
 export interface Option { value: string; label: string }
 
@@ -230,6 +235,12 @@ export function parseModel(model: InteractionModel): InteractionModel {
       fail(`${p}: supported rule must have an implementation`);
     }
     if (r.implementation !== null) validateImpl(r.implementation, `${p}.implementation`);
+  }
+
+  const a = model.form.attribution;
+  if (a !== undefined) {
+    for (const k of ["title", "author", "url", "statement"] as const) if (typeof a[k] !== "string" || !a[k].trim()) fail(`form.attribution.${k} is empty`);
+    if (!/^https:\/\//.test(a.url) || !a.statement.includes(a.url)) fail("form.attribution: statement must name the https URL of the copied version");
   }
 
   const inputs = new Set(model.fields.filter((f) => f.role === "input" && f.dataPath).map((f) => f.somPath));

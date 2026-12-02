@@ -50,9 +50,35 @@ test("README and NOTICE carve forms/ out of the MIT license", () => {
   for (const p of ["README.md", "NOTICE"]) assert.match(readFileSync(p, "utf8"), /`?forms\/`? is not (covered by|licensed under) the MIT/i, p);
 });
 
-test("the setup, tests and Pages workflow run the fetch script", () => {
+test("the local setup and tests run the fetch script (the Pages workflow must not: tests/site.test.ts)", () => {
   const pkg = JSON.parse(readFileSync("package.json", "utf8")).scripts;
   assert.equal(pkg.pretest, "node scripts/fetch-forms.mjs");
-  assert.match(readFileSync(".github/workflows/pages.yml", "utf8"), /node scripts\/fetch-forms\.mjs/);
   assert.match(readFileSync("README.md", "utf8"), /node scripts\/fetch-forms\.mjs/);
+});
+
+test("every committed IRCC model carries the attribution of its source.json", () => {
+  for (const f of ["imm5257", "imm5645"]) {
+    const a = JSON.parse(readFileSync(`fixtures/${f}/interaction_model.json`, "utf8")).form.attribution;
+    const src = JSON.parse(readFileSync(`plugins/xfa/forms/${f}/source.json`, "utf8"));
+    assert.deepEqual(a, { title: src.title, author: src.author, url: src.url, statement: src.statement }, f);
+    assert.equal(a.author, "Immigration, Refugees and Citizenship Canada");
+    assert.ok(a.statement.includes(`a copy of the version available at ${a.url}`), f);
+    assert.equal(pins.find((p) => p.form === f.toUpperCase().replace("IMM", "IMM "))!.url, a.url, f);
+  }
+});
+
+test("parseModel rejects an attribution with an empty field or a statement without the URL", async () => {
+  const { parseModel } = await import("../core/schema.ts");
+  const m = JSON.parse(readFileSync("fixtures/imm5645/interaction_model.json", "utf8"));
+  assert.throws(() => parseModel({ ...m, form: { ...m.form, attribution: { ...m.form.attribution, author: " " } } }), /attribution\.author/);
+  assert.throws(() => parseModel({ ...m, form: { ...m.form, attribution: { ...m.form.attribution, statement: "a copy" } } }), /statement must name/);
+});
+
+test("SOURCES.md and NOTICE: no redistribution, no Government of Canada symbols, per-form copy statement", () => {
+  for (const p of ["forms/SOURCES.md", "NOTICE"]) {
+    const t = readFileSync(p, "utf8").replace(/\s+/g, " ");
+    assert.match(t, /does not redistribute IRCC forms/, p);
+    assert.match(t, /uses no Government of Canada symbols/, p);
+    for (const f of pins) assert.ok(t.includes(`a copy of the version available at ${f.url}`), `${p}: ${f.form}`);
+  }
 });

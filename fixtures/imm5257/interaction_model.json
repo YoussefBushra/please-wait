@@ -19981,6 +19981,12 @@
     }
   ],
   "form": {
+    "attribution": {
+      "author": "Immigration, Refugees and Citizenship Canada",
+      "statement": "Excerpts are a copy of the version available at https://www.canada.ca/content/dam/ircc/documents/pdf/english/kits/forms/imm5257/01-11-2026/imm5257e.pdf, an official work published by the Government of Canada; this project has not been produced in affiliation with, or with the endorsement of, the Government of Canada. Reproduced under https://www.canada.ca/en/transparency/terms.html.",
+      "title": "Application for visitor visa (temporary resident visa) (IMM 5257), English",
+      "url": "https://www.canada.ca/content/dam/ircc/documents/pdf/english/kits/forms/imm5257/01-11-2026/imm5257e.pdf"
+    },
     "formName": "IMM 5257 E",
     "inspectedAt": "2026-11-30T00:00:00.000Z",
     "mappedAt": "2026-11-30T00:00:00.000Z",
