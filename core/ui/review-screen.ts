@@ -4,7 +4,7 @@ import { evaluate, type ValueMap } from "../rule-engine.ts";
 import type { InteractionModel } from "../schema.ts";
 import { h } from "./dom.ts";
 import { downloadFilled } from "./export.ts";
-import { footer, plainReason, technical } from "./form-renderer.ts";
+import { footer, plainReason, technical, type CopiedFrom } from "./form-renderer.ts";
 import { labels } from "./labels.ts";
 import { buildReview, type SkippedRow } from "./review.ts";
 import type { Step } from "./steps.ts";
@@ -16,6 +16,7 @@ export interface ReviewContext {
   original: Uint8Array;
   plugin: RuntimePlugin;
   acknowledged: boolean;
+  copied: CopiedFrom;
   edit(stepIndex: number): void;
   setAcknowledged(v: boolean): void;
 }
@@ -67,7 +68,7 @@ export function renderReview(root: HTMLElement, ctx: ReviewContext): void {
       ...groups.map((g) => h("section", { class: "block" },
         h("div", { class: "block-head" }, h("h2", {}, g.step.title),
           h("button", { type: "button", class: "link", onclick: () => ctx.edit(stepIndex(g.step.id)) }, "Edit")),
-        h("dl", { class: "answers" }, ...g.answers.flatMap((a) => [h("dt", {}, a.caption || a.somPath.split(".").pop()!), h("dd", {}, a.display)])),
+        h("dl", { class: "answers" }, ...g.answers.flatMap((a) => [h("dt", {}, a.caption || a.somPath.split(".").pop()!), h("dd", {}, a.display, ctx.copied.paths.has(a.somPath) ? h("span", { class: "copied" }, ` Copied from your ${ctx.copied.form}`) : "")])),
       )),
       skippedSection("Checks not run on your answers", r.skippedFilled, true),
       skippedSection("Other checks not run on these sections", r.skippedOther, false),

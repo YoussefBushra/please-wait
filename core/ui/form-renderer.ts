@@ -13,10 +13,14 @@ export interface FormContext {
   values: ValueMap;
   stepIndex: number;
   touched: Set<string>;
+  /** Answers copied from another form (K9.6); an edited answer is no longer marked. */
+  copied: CopiedFrom;
   goto(stepIndex: number): void;
   review(): void;
   changed(): void;
 }
+
+export interface CopiedFrom { form: string; paths: Set<string> }
 
 const DEBOUNCE_MS = 150;
 
@@ -30,6 +34,7 @@ interface Live {
   controls: HTMLElement[];
   block: HTMLElement;
   note: HTMLElement;
+  copied: HTMLElement;
 }
 
 export function renderForm(root: HTMLElement, ctx: FormContext): void {
@@ -57,6 +62,7 @@ export function renderForm(root: HTMLElement, ctx: FormContext): void {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const onInput = (somPath: string, value: string) => {
     ctx.values[somPath] = value;
+    if (ctx.copied.paths.delete(somPath)) live.get(somPath)?.copied.remove();
     ctx.touched.add(somPath);
     ctx.changed();
     clearTimeout(timer);
@@ -171,8 +177,10 @@ function fieldBlock(
   }
   const skipped = skipNote(ctx.model.rules.filter((r) => r.somPath === f.somPath && r.status !== "supported"));
   if (skipped) body.append(skipped);
+  const copied = h("p", { class: "copied" }, `Copied from your ${ctx.copied.form}`);
+  if (ctx.copied.paths.has(f.somPath)) body.insertBefore(copied, issue.parentNode === body ? issue : null);
   const note = h("p", { class: "note off", hidden: true }, `${caption}: not asked with your current answers.`);
-  return { issue, star, controls, block: body, note };
+  return { issue, star, controls, block: body, note, copied };
 }
 
 /** Plain explanation of why a check does not run. */

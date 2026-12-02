@@ -1,5 +1,6 @@
 // The contract every revival plugin implements (necropolis-kit design §2).
 // core/ never imports a plugin; apps wire one in.
+import type { Prefill } from "./prefill.ts";
 import type { ValueMap } from "./rule-engine.ts";
 import type { Check, InteractionModel } from "./schema.ts";
 
@@ -45,8 +46,12 @@ export interface RevivalPlugin<Inspection = unknown> {
   prepare(original: Uint8Array, model: InteractionModel, values: ValueMap, opts: { now: Date }): Promise<Prepared>;
 }
 
-/** What an app needs at runtime: only the browser-side verb. */
-export type RuntimePlugin = Pick<RevivalPlugin, "id" | "technology" | "file" | "prepare">;
+/** What an app needs at runtime: the browser-side verb, and optionally a reader of another
+ *  form's filled file for shared answers (necropolis-kit K9). `readAnswers` returns the value at
+ *  each data path it finds, and throws when the file is not the prefill's source form. */
+export type RuntimePlugin = Pick<RevivalPlugin, "id" | "technology" | "file" | "prepare"> & {
+  readAnswers?(file: Uint8Array, prefill: Prefill): Promise<Record<string, string>>;
+};
 
 /** Apply step specs to fields, in field order within each step; uncovered fields go to "other". */
 export function assignSteps(

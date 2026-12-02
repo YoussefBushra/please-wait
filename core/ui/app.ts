@@ -2,6 +2,7 @@
 // (bundled, or chosen by the user and checked against its pinned hash), then the step form and
 // review gate.
 import type { RuntimePlugin } from "../plugin.ts";
+import { applyPrefill, type NotCopiedWhy, type PrefillResult } from "../prefill.ts";
 import { sha256Hex } from "../provenance.ts";
 import { parseModel, type InteractionModel } from "../schema.ts";
 import { h } from "./dom.ts";
@@ -96,9 +97,19 @@ function entrance(c: RevivalConfig, e: Entrance, next: () => void): void {
   revive.focus();
 }
 
+/** Answers copied from another form's filled file (K9), held in memory until the form starts. */
+interface Copied { from: string; values: Record<string, string>; paths: Set<string> }
+
+const NOT_COPIED: Record<NotCopiedWhy, string> = {
+  "no-match": "your answer has no matching choice on this form",
+  "bad-date": "the date there is not complete",
+  "too-long": "it is too long for this form",
+};
+
 function welcome(c: RevivalConfig, model: InteractionModel, bundled: Uint8Array | null, problem?: string): void {
   const w = c.welcome;
-  const go = (bytes: Uint8Array) => run(c, model, bytes);
+  let copied: Copied | null = null;
+  const go = (bytes: Uint8Array) => run(c, model, bytes, copied);
   const status = h("p", { class: "issue", role: "alert" }, problem ?? "");
   const picker = h("input", {
     id: "original", type: "file", accept: c.accept, class: "sr-only",
@@ -128,6 +139,7 @@ function welcome(c: RevivalConfig, model: InteractionModel, bundled: Uint8Array 
       h("h2", {}, "You need"),
       h("ul", { class: "needs" }, ...w.needs.map((n) => h("li", {}, n))),
       h("p", { class: "privacy" }, w.privacy),
+      prefillPicker(c, model, (r) => { copied = r; }),
       action,
       status,
     ),
@@ -135,15 +147,61 @@ function welcome(c: RevivalConfig, model: InteractionModel, bundled: Uint8Array 
   );
 }
 
-async function run(c: RevivalConfig, model: InteractionModel, original: Uint8Array): Promise<void> {
+/** Optional: copy answers from the applicant's own filled file of another form (K9.1, K9.6).
+ *  Only signed pairs reach the model; nothing is stored or sent. */
+function prefillPicker(c: RevivalConfig, model: InteractionModel, set: (r: Copied | null) => void): HTMLElement | string {
+  const prefills = model.prefill ?? [];
+  const read = c.plugin.readAnswers;
+  if (!prefills.length || !read) return "";
+  const forms = prefills.map((p) => p.sourceForm).join(" or ");
+  const result = h("div", { class: "copied-result", role: "status" });
+  const caption = (somPath: string) => model.fields.find((f) => f.somPath === somPath)?.caption || somPath.split(".").pop()!;
+  const input = h("input", {
+    id: "prefill", type: "file", accept: c.accept, class: "sr-only",
+    onchange: async () => {
+      const file = input.files?.[0];
+      input.value = "";
+      if (!file) return;
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      for (const p of prefills) {
+        let r: PrefillResult;
+        try {
+          r = applyPrefill(p, await read(bytes, p), model);
+        } catch {
+          continue;
+        }
+        set({ from: p.sourceForm, values: r.values, paths: new Set(r.copied) });
+        result.replaceChildren(
+          h("p", {}, `Copied ${r.copied.length} answer${r.copied.length === 1 ? "" : "s"} from your ${p.sourceForm}. You can change them in the form.`),
+          r.notCopied.length ? h("p", { class: "note" }, "Not copied:") : "",
+          r.notCopied.length ? h("ul", { class: "note" }, ...r.notCopied.map((n) => h("li", {}, `${caption(n.target)}: ${NOT_COPIED[n.why]}`))) : "",
+        );
+        return;
+      }
+      set(null);
+      result.replaceChildren(h("p", { class: "issue" }, `That file is not a filled ${forms} of the version these answers are mapped from, so nothing was copied.`));
+    },
+  });
+  return h("section", { class: "prefill" },
+    h("h2", {}, `Already filled your ${forms}?`),
+    h("p", { class: "note" }, `Optional. Choose the PDF you filled and some of your answers are copied here. The file is read in this tab and not kept.`),
+    input,
+    h("label", { class: "button secondary wide", for: "prefill" }, `Choose my filled ${forms}`),
+    result,
+  );
+}
+
+async function run(c: RevivalConfig, model: InteractionModel, original: Uint8Array, copied: Copied | null = null): Promise<void> {
   const supported = model.rules.filter((r) => r.status === "supported").length;
   setVersion(`${c.plugin.technology} · model ${(await sha256Hex(JSON.stringify(model))).slice(0, 8)} · ${supported} checks run · loaded ${new Date().toLocaleTimeString()}`);
   const steps = buildSteps(model);
-  const state = { values: {} as Record<string, string>, stepIndex: 0, touched: new Set<string>(), acknowledged: false };
+  // Copied answers go through the same rules as typed ones; they count as touched so problems show.
+  const state = { values: { ...copied?.values } as Record<string, string>, stepIndex: 0, touched: new Set<string>(copied?.paths), acknowledged: false };
+  const copiedFrom = { form: copied?.from ?? "", paths: copied?.paths ?? new Set<string>() };
   const top = () => window.scrollTo(0, 0);
   const showForm = () => {
     const ctx: FormContext = {
-      model, steps, values: state.values, stepIndex: state.stepIndex, touched: state.touched,
+      model, steps, values: state.values, stepIndex: state.stepIndex, touched: state.touched, copied: copiedFrom,
       goto: (i) => { state.stepIndex = i; showForm(); top(); },
       review: () => { showReview(); top(); },
       changed: () => { state.acknowledged = false; },
@@ -151,7 +209,7 @@ async function run(c: RevivalConfig, model: InteractionModel, original: Uint8Arr
     renderForm(c.root, ctx);
   };
   const showReview = () => renderReview(c.root, {
-    model, steps, values: state.values, original, plugin: c.plugin, acknowledged: state.acknowledged,
+    model, steps, values: state.values, original, plugin: c.plugin, acknowledged: state.acknowledged, copied: copiedFrom,
     edit: (i) => { state.stepIndex = Math.max(0, i); showForm(); top(); },
     setAcknowledged: (v) => { state.acknowledged = v; showReview(); },
   });

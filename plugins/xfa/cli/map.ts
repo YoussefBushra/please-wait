@@ -1,8 +1,9 @@
 // Usage: node plugins/xfa/cli/map.ts <form.pdf> <out.json> --form-name <name> --version <v>
-//          [--scope form1.Page1[,more]] [--now <ISO date>] [--reviewed <dir>]
+//          [--scope form1.Page1[,more]] [--now <ISO date>] [--reviewed <dir>] [--steps <file>] [--shared <pairs file>]...
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
+import { checkShared, compileShared, type SharedFile } from "../../../core/prefill.ts";
 import { parseModel } from "../../../core/schema.ts";
 import { buildModel, stableStringify } from "../src/map/model.ts";
 
@@ -16,6 +17,7 @@ const { values, positionals } = parseArgs({
     version: { type: "string" },
     reviewed: { type: "string", default: "plugins/xfa/reviewed/imm5257" },
     steps: { type: "string", default: "plugins/xfa/forms/imm5257/steps.json" },
+    shared: { type: "string", multiple: true, default: [] },
   },
 });
 const [pdf, out] = positionals;
@@ -31,14 +33,29 @@ const reviewed = existsSync(reviewedDir)
       return { file, data: JSON.parse(readFileSync(file, "utf8")) };
     })
   : [];
-const model = parseModel(await buildModel(new Uint8Array(readFileSync(pdf)), {
+const built = await buildModel(new Uint8Array(readFileSync(pdf)), {
   scope: values.scope!.split(",").map((s) => s.trim()).filter(Boolean),
   formName: values["form-name"],
   version: values.version,
   now: values.now ?? new Date().toISOString(),
   reviewed,
   ...(existsSync(values.steps!) ? { steps: JSON.parse(readFileSync(values.steps!, "utf8")).steps } : {}),
-}));
+});
+// Shared answers (necropolis-kit K9): every citation is checked; only signed pairs reach the model.
+const prefill = [];
+for (const file of values.shared!) {
+  const shared = JSON.parse(readFileSync(file, "utf8")) as SharedFile;
+  const source = parseModel(JSON.parse(readFileSync(shared.source.model, "utf8")));
+  const errors = checkShared(shared, source, built);
+  if (errors.length) {
+    console.error(`${file}:\n  ${errors.join("\n  ")}`);
+    process.exit(1);
+  }
+  const compiled = compileShared(shared, file, source);
+  if (compiled) prefill.push(compiled);
+  else console.log(`${file}: not reviewed yet, no answers will be copied`);
+}
+const model = parseModel(prefill.length ? { ...built, prefill } : built);
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, stableStringify(model));
 

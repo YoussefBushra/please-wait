@@ -59,3 +59,13 @@ export function setDatasetValues(xml: string, values: Record<string, string>): s
 export function getDatasetValue(xml: string, path: string): string {
   return findLeaf(parseXml(xml), path).textContent ?? "";
 }
+
+/** Values at the given paths; a path absent from this datasets packet is left out. */
+export function getDatasetValues(xml: string, paths: string[]): Record<string, string> {
+  const doc = parseXml(xml);
+  const out: Record<string, string> = {};
+  for (const p of paths) {
+    try { out[p] = findLeaf(doc, p).textContent ?? ""; } catch (e) { if ((e as PdfError).code !== "path") throw e; }
+  }
+  return out;
+}

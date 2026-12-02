@@ -166,3 +166,12 @@ footer .theme-toggle { min-height: 2rem; font-weight: 500; font-size: .8rem; mar
   [data-theme=kiroween] .welcome, [data-theme=kiroween] .sheet { animation: none; }
   .entrance.rising .stone, .entrance.rising .stone-inscription, .entrance.rising::after { animation: none; }
 }
+
+/* Shared answers (K9.6) */
+.prefill { border-top: 1px solid var(--line, #ddd); margin: 0 0 1.25rem; padding-top: 1rem; }
+.prefill h2 { margin-top: 0; }
+.copied-result { margin-top: .75rem; }
+.copied { display: block; font-size: .85rem; color: var(--muted); margin: .25rem 0 0; }
+.copied::before { content: "↺ "; }
+/* Secondary buttons on the paper-white sheet keep the paper colours in the Kiroween theme too. */
+[data-theme=kiroween] .welcome .secondary { background: var(--sheet); color: var(--accent); border-color: var(--accent); }

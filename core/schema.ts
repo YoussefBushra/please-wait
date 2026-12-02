@@ -2,6 +2,8 @@
 // Erasable syntax only: no enums, no parameter properties.
 // Design §3.
 
+import { validatePrefill, type Prefill } from "./prefill.ts";
+
 export const SCHEMA_VERSION = 1;
 
 export type UiType =
@@ -137,6 +139,8 @@ export interface InteractionModel {
   sections: { id: string; title: string; fields: string[] }[];
   overrides: Override[];
   containers: string[];
+  /** Answers that may be copied from another form's filled file (necropolis-kit K9). */
+  prefill?: Prefill[];
 }
 
 // ── Runtime validator ─────────────────────────────────────────────────────────
@@ -226,6 +230,12 @@ export function parseModel(model: InteractionModel): InteractionModel {
       fail(`${p}: supported rule must have an implementation`);
     }
     if (r.implementation !== null) validateImpl(r.implementation, `${p}.implementation`);
+  }
+
+  const inputs = new Set(model.fields.filter((f) => f.role === "input" && f.dataPath).map((f) => f.somPath));
+  for (const [i, pf] of (model.prefill ?? []).entries()) {
+    const bad = validatePrefill(pf, inputs, `prefill[${i}]`);
+    if (bad) fail(bad);
   }
 
   return model;
