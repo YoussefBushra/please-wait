@@ -2,9 +2,9 @@
 // (EMBED_ORIGINAL=0 for the IRCC apps: no official PDF in the bundle) plus the landing page.
 // Usage: node tools/build-pages.ts [outDir]   (default: site)
 // All asset paths are relative (vite base "./"), so the site works under any base path.
-import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { buildApp } from "./build-app.ts";
 
 export const SITE_APPS = [
   { workspace: "apps/ircc-visa", slug: "imm5257" },
@@ -16,7 +16,7 @@ const out = process.argv[2] ?? "site";
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 for (const app of SITE_APPS) {
-  execFileSync("npm", ["run", "build:pages", "-w", app.workspace], { stdio: "inherit" });
+  buildApp(app.workspace, { script: "build:pages", inherit: true });
   cpSync(join(app.workspace, "dist-pages"), join(out, app.slug), { recursive: true });
 }
 cpSync("tools/pages", out, { recursive: true });

@@ -1,10 +1,10 @@
 // Tasks 1.12 / K.8: every revival app builds with the shared core UI, carries a strict CSP,
 // ships no reviewed data, and stays configuration-sized.
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
+import { buildApp } from "../tools/build-app.ts";
 
 function files(dir: string): string[] {
   return readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? files(join(dir, n)) : [join(dir, n)]));
@@ -12,7 +12,7 @@ function files(dir: string): string[] {
 
 for (const app of ["ircc-visa", "imm5645", "xfdl-demo"]) {
   const DIST = `apps/${app}/dist`;
-  execFileSync("npm", ["run", "build", "-w", `apps/${app}`], { stdio: "pipe" });
+  buildApp(`apps/${app}`);
 
   test(`${app}: vite build produces index.html and a script`, () => {
     assert.ok(existsSync(join(DIST, "index.html")));
@@ -42,7 +42,7 @@ for (const app of ["ircc-visa", "imm5645", "xfdl-demo"]) {
 
 for (const app of ["ircc-visa", "imm5645"]) {
   test(`hosted ${app} build (EMBED_ORIGINAL=0) does not contain the official PDF`, () => {
-    execFileSync("npm", ["run", "build:pages", "-w", `apps/${app}`], { stdio: "pipe" });
+    buildApp(`apps/${app}`, { script: "build:pages" });
     const js = files(`apps/${app}/dist-pages`).filter((f) => f.endsWith(".js"));
     assert.ok(js.length > 0);
     for (const f of js) {

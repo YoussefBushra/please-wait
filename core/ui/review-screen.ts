@@ -4,7 +4,7 @@ import { evaluate, type ValueMap } from "../rule-engine.ts";
 import type { InteractionModel } from "../schema.ts";
 import { h } from "./dom.ts";
 import { downloadFilled } from "./export.ts";
-import { footer, plainReason, technical, type CopiedFrom } from "./form-renderer.ts";
+import { demoBanner, footer, plainReason, technical, type CopiedFrom } from "./form-renderer.ts";
 import { labels } from "./labels.ts";
 import { buildReview, type SkippedRow } from "./review.ts";
 import type { Step } from "./steps.ts";
@@ -17,6 +17,7 @@ export interface ReviewContext {
   plugin: RuntimePlugin;
   acknowledged: boolean;
   copied: CopiedFrom;
+  demo?: boolean;
   edit(stepIndex: number): void;
   setAcknowledged(v: boolean): void;
 }
@@ -53,6 +54,7 @@ export function renderReview(root: HTMLElement, ctx: ReviewContext): void {
       h("h1", {}, "Review your answers"),
     ),
     h("main", { class: "sheet" },
+      ctx.demo ? demoBanner() : "",
       h("ul", { class: "tally" },
         h("li", {}, h("strong", {}, String(r.answers.length)), " answered"),
         h("li", { class: r.errors.length ? "bad" : "" }, h("strong", {}, String(r.errors.length)), " to fix"),
@@ -74,6 +76,7 @@ export function renderReview(root: HTMLElement, ctx: ReviewContext): void {
       skippedSection("Other checks not run on these sections", r.skippedOther, false),
       h("section", { class: "gate" },
         h("label", { class: "choice", for: "ack" }, ack, h("span", {}, labels().acknowledgement)),
+        ctx.demo ? demoBanner() : "",
         download,
         status,
         h("p", { class: "note" }, labels().aboutFile),

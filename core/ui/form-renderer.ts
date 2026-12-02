@@ -15,6 +15,8 @@ export interface FormContext {
   touched: Set<string>;
   /** Answers copied from another form (K9.6); an edited answer is no longer marked. */
   copied: CopiedFrom;
+  /** Started from the judge demo's fictional answers (K12): a banner says so on every screen. */
+  demo?: boolean;
   goto(stepIndex: number): void;
   review(): void;
   changed(): void;
@@ -98,7 +100,7 @@ export function renderForm(root: HTMLElement, ctx: FormContext): void {
       h("div", { class: "ruler", role: "progressbar", "aria-valuemin": 1, "aria-valuemax": ctx.steps.length, "aria-valuenow": ctx.stepIndex + 1, "aria-label": "Progress" },
         fill),
     ),
-    h("main", { class: "sheet" }, ...blocks, derivedList(derived) ?? ""),
+    h("main", { class: "sheet" }, ctx.demo ? demoBanner() : "", ...blocks, derivedList(derived) ?? ""),
     h("nav", { class: "bottom" },
       h("button", { type: "button", class: "secondary", disabled: ctx.stepIndex === 0, onclick: () => ctx.goto(ctx.stepIndex - 1) }, "Back"),
       h("button", { type: "button", class: "primary", onclick: () => (last ? ctx.review() : ctx.goto(ctx.stepIndex + 1)) }, last ? "Review answers" : "Next section"),
@@ -182,6 +184,11 @@ function fieldBlock(
   const note = h("p", { class: "note off", hidden: true }, `${caption}: not asked with your current answers.`);
   return { issue, star, controls, block: body, note, copied };
 }
+
+export function demoBanner(): HTMLElement {
+  return h("p", { class: "demo-banner", role: "note" }, DEMO_BANNER_TEXT);
+}
+const DEMO_BANNER_TEXT = "Fictional answers (judge demo). These are not your answers, and the downloaded file will contain these fictional answers. Reload the page to start again with your own.";
 
 /** Plain explanation of why a check does not run. */
 export function plainReason(r: Rule): string {

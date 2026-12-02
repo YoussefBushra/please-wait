@@ -49,7 +49,12 @@ export interface RevivalConfig {
   welcome: Welcome;
   /** For the file picker, e.g. "application/pdf,.pdf". */
   accept: string;
+  /** Judge demo shortcut (necropolis-kit K12): the committed fictional answers, keyed by path. */
+  demo?: { values: Record<string, string> };
 }
+
+export const DEMO_BUTTON = "Fill with fictional answers (for judges)";
+export const DEMO_NOTE = "The answers are made up, not yours. This shortcut exists so a judge can see the review and the download in under a minute; the review, its checks and the download work exactly as for typed answers.";
 
 export async function startRevival(c: RevivalConfig): Promise<void> {
   setLabels(c.labels);
@@ -109,7 +114,8 @@ const NOT_COPIED: Record<NotCopiedWhy, string> = {
 function welcome(c: RevivalConfig, model: InteractionModel, bundled: Uint8Array | null, problem?: string): void {
   const w = c.welcome;
   let copied: Copied | null = null;
-  const go = (bytes: Uint8Array) => run(c, model, bytes, copied);
+  let demo = false;
+  const go = (bytes: Uint8Array) => run(c, model, bytes, demo ? null : copied, demo ? c.demo!.values : null);
   const status = h("p", { class: "issue", role: "alert" }, problem ?? "");
   const picker = h("input", {
     id: "original", type: "file", accept: c.accept, class: "sr-only",
@@ -121,6 +127,36 @@ function welcome(c: RevivalConfig, model: InteractionModel, bundled: Uint8Array 
       else { status.textContent = w.wrongFile; picker.value = ""; }
     },
   });
+  // Judge demo shortcut (K12): still needs the original (bundled, or chosen and hash-checked),
+  // then opens the review with the committed fictional answers. Asks before replacing answers.
+  const demoNote = h("p", { class: "note", role: "status" });
+  const start = () => {
+    demo = true;
+    if (bundled) { void go(bundled); return; }
+    demoNote.textContent = "Now choose the blank official form. After its check, the review opens with the fictional answers.";
+    picker.click();
+  };
+  const cancelDemo = () => { if (demo) { demo = false; demoNote.textContent = "Judge demo cancelled: your copied answers are kept."; } };
+  const ask = () => {
+    const n = copied?.paths.size ?? 0;
+    if (!n) { start(); return; }
+    // Keeping the applicant's answers is the default: it is the primary button and gets focus.
+    const keep = h("button", { type: "button", class: "primary wide" }, "Keep my answers");
+    const replace = h("button", { type: "button", class: "secondary wide" }, "Replace them with fictional answers");
+    const confirm = h("div", { class: "demo-confirm", role: "alertdialog", "aria-label": "Replace your answers?" },
+      h("p", {}, `You already have ${n} answer${n === 1 ? "" : "s"} copied from your ${copied!.from}. The judge demo replaces them with fictional answers.`),
+      keep, replace);
+    keep.addEventListener("click", () => { confirm.remove(); demoNote.textContent = "Your answers are kept."; });
+    replace.addEventListener("click", () => { confirm.remove(); copied = null; start(); });
+    if (typeof demoBox !== "string") demoBox.append(confirm);
+    keep.focus();
+  };
+  const demoBox: HTMLElement | string = c.demo
+    ? h("section", { class: "demo" },
+        h("button", { type: "button", class: "secondary wide", onclick: ask }, DEMO_BUTTON),
+        h("p", { class: "note" }, DEMO_NOTE),
+        demoNote)
+    : "";
   const action = bundled
     ? h("button", { type: "button", class: "primary wide", onclick: () => go(bundled) }, "Start")
     : h("div", { class: "pick" },
@@ -139,9 +175,10 @@ function welcome(c: RevivalConfig, model: InteractionModel, bundled: Uint8Array 
       h("h2", {}, "You need"),
       h("ul", { class: "needs" }, ...w.needs.map((n) => h("li", {}, n))),
       h("p", { class: "privacy" }, w.privacy),
-      prefillPicker(c, model, (r) => { copied = r; }),
+      prefillPicker(c, model, (r) => { copied = r; if (r) cancelDemo(); }),
       action,
       status,
+      demoBox,
     ),
     footer(),
   );
@@ -191,17 +228,19 @@ function prefillPicker(c: RevivalConfig, model: InteractionModel, set: (r: Copie
   );
 }
 
-async function run(c: RevivalConfig, model: InteractionModel, original: Uint8Array, copied: Copied | null = null): Promise<void> {
+async function run(c: RevivalConfig, model: InteractionModel, original: Uint8Array, copied: Copied | null = null, demo: Record<string, string> | null = null): Promise<void> {
   const supported = model.rules.filter((r) => r.status === "supported").length;
   setVersion(`${c.plugin.technology} · model ${(await sha256Hex(JSON.stringify(model))).slice(0, 8)} · ${supported} checks run · loaded ${new Date().toLocaleTimeString()}`);
   const steps = buildSteps(model);
   // Copied answers go through the same rules as typed ones; they count as touched so problems show.
-  const state = { values: { ...copied?.values } as Record<string, string>, stepIndex: 0, touched: new Set<string>(copied?.paths), acknowledged: false };
+  // Demo answers (K12) are treated like typed ones: same rules, same gate, same export.
+  const start = demo ?? copied?.values ?? {};
+  const state = { values: { ...start } as Record<string, string>, stepIndex: 0, touched: new Set<string>(Object.keys(start)), acknowledged: false };
   const copiedFrom = { form: copied?.from ?? "", paths: copied?.paths ?? new Set<string>() };
   const top = () => window.scrollTo(0, 0);
   const showForm = () => {
     const ctx: FormContext = {
-      model, steps, values: state.values, stepIndex: state.stepIndex, touched: state.touched, copied: copiedFrom,
+      model, steps, values: state.values, stepIndex: state.stepIndex, touched: state.touched, copied: copiedFrom, demo: !!demo,
       goto: (i) => { state.stepIndex = i; showForm(); top(); },
       review: () => { showReview(); top(); },
       changed: () => { state.acknowledged = false; },
@@ -209,11 +248,12 @@ async function run(c: RevivalConfig, model: InteractionModel, original: Uint8Arr
     renderForm(c.root, ctx);
   };
   const showReview = () => renderReview(c.root, {
-    model, steps, values: state.values, original, plugin: c.plugin, acknowledged: state.acknowledged, copied: copiedFrom,
+    model, steps, values: state.values, original, plugin: c.plugin, acknowledged: state.acknowledged, copied: copiedFrom, demo: !!demo,
     edit: (i) => { state.stepIndex = Math.max(0, i); showForm(); top(); },
     setAcknowledged: (v) => { state.acknowledged = v; showReview(); },
   });
-  showForm();
+  if (demo) showReview();
+  else showForm();
 }
 
 export function decodeBase64(b64: string): Uint8Array | null {

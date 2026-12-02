@@ -245,6 +245,15 @@ try {
     copied = expect.values;
     step("IMM 5645 copy from IMM 5257", msg.startsWith(`Copied ${expect.copied.length} answer`), `${msg.replace(/\s+/g, " ").slice(0, 140)} (expected ${expect.copied.length} from the pairs file)`, shot);
   }
+  if (hasPicker && Object.keys(copied).length) {
+    // Judge demo shortcut (K12.4): with copied answers present it must ask, and "keep" keeps them.
+    await tapText("Fill with fictional answers (for judges)"); await sleep(300);
+    const asked = await evalJs<string>(`document.querySelector(".demo-confirm")?.innerText ?? ""`);
+    const askShot = await screen("imm5645-demo-asks");
+    await tapText("Keep my answers"); await sleep(200);
+    const kept = await evalJs<string>(`document.querySelector(".demo .note[role=status]")?.textContent ?? ""`);
+    step("judge demo asks before replacing copied answers", /already have \d+ answers? copied/.test(asked) && kept === "Your answers are kept.", `asked: ${asked.replace(/\s+/g, " ").slice(0, 110)}; after "Keep my answers": ${kept}`, askShot);
+  }
   await setFile("#original", "fixtures/imm5645/imm5645e.pdf");
   appStarted = true;
   await tapText("Next section"); await sleep(250); // to "You", where the copied answers are

@@ -5,6 +5,8 @@ import { decodeBase64, startRevival } from "../../../core/ui/app.ts";
 import "../../../core/ui/style.css";
 import modelJson from "../../../fixtures/imm5645/interaction_model.json" with { type: "json" };
 import { xfaRuntime } from "../../../plugins/xfa/src/runtime.ts";
+// Judge demo shortcut (necropolis-kit K12): the committed fictional answers, nothing else.
+import demoValues from "../../../fixtures/imm5645/synthetic_values.json" with { type: "json" };
 
 // IMM 5645 is a static XFA form: other viewers show its pages (no "Please wait…") but not the
 // answers in its XFA data. Our own wording, not canada.ca's (necropolis-kit K11.4).
@@ -16,6 +18,7 @@ startRevival({
   original: decodeBase64(originalBase64), // empty in the hosted build: the user picks their own copy
   plugin: xfaRuntime,
   accept: "application/pdf,.pdf",
+  demo: { values: demoValues },
   welcome: {
     entrance: { name: "XFA", epitaph: "Adobe LiveCycle forms · deprecated in PDF 2.0 (2017)", inscription: WARNING },
     eyebrow: "IRCC IMM 5645 · Family information",

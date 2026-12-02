@@ -179,3 +179,10 @@ footer .theme-toggle { min-height: 2.75rem; font-weight: 500; font-size: .8rem; 
 [data-theme=kiroween] .welcome .secondary { background: var(--sheet); color: var(--accent); border-color: var(--accent); }
 /* "Download … from canada.ca" on the hosted welcome screen: a 44 px tap target. */
 .pick a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+/* Judge demo shortcut (K12) */
+.demo { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px dashed var(--rule); }
+.demo .note { margin: .5rem 0 0; }
+.demo-confirm { margin-top: .9rem; padding: .8rem; background: var(--tint); border-left: 3px solid var(--stamp); display: grid; gap: .6rem; }
+.demo-confirm p { margin: 0; }
+.demo-banner { margin: 0 0 1rem; padding: .7rem .8rem; background: #fff4d6; border-left: 4px solid #8a5a00; color: #3d2a00; font-weight: 600; font-size: .92rem; }

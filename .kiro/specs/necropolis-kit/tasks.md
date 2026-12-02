@@ -90,7 +90,7 @@ Trailers: `Kiro-Task: necropolis-kit#<id>`, `Kiro-Mode: spec`.
   - Test first: site PDF and workflow checks; parseModel rejects a model without attribution
     fields when present but empty; committed models carry the attribution of their source.json
   - _Requirements: K11.1, K11.5–K11.7_
-- [ ] **K.20** Judge demo shortcut (K12): `demo` in the app config, button and note on the
+- [x] **K.20** Judge demo shortcut (K12): `demo` in the app config, button and note on the
   welcome screen, confirm before replacing existing answers, banner on form and review screens,
   review opened directly; Devpost line
   - Test first: headless Chrome on the bundled IMM 5257: button → review with 59 answers, 0 to

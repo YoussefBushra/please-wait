@@ -17,12 +17,12 @@
 //            exempt, as in WCAG 2.5.8
 // Not checked here: non-text contrast (borders, focus ring), screen-reader speech output, zoom.
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
 import { CHROME, openPage, serve, type Page } from "../tools/chrome.ts";
+import { buildApp } from "../tools/build-app.ts";
 
 const skip = CHROME ? false : "no Chrome found: set CHROME_PATH to run the accessibility checks";
 const APPS = [
@@ -238,7 +238,7 @@ before(async () => {
   const dirs: Record<string, string> = {};
   for (const app of APPS) {
     const out = join(root, app.slug);
-    execFileSync("npm", ["run", "build", "-w", app.ws, "--", "--outDir", out, "--emptyOutDir"], { stdio: "pipe" });
+    buildApp(app.ws, { args: ["--outDir", out, "--emptyOutDir"] });
     dirs[`/${app.slug}/`] = out;
   }
   const { origin, server } = await serve(dirs);

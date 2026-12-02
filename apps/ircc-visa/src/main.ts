@@ -4,6 +4,10 @@ import { decodeBase64, startRevival } from "../../../core/ui/app.ts";
 import "../../../core/ui/style.css";
 import modelJson from "../../../fixtures/imm5257/interaction_model.json" with { type: "json" };
 import { xfaRuntime } from "../../../plugins/xfa/src/runtime.ts";
+// Judge demo shortcut (necropolis-kit K12): the committed fictional answers, nothing else.
+import demo1 from "../../../fixtures/imm5257/synthetic_page1.json" with { type: "json" };
+import demo2 from "../../../fixtures/imm5257/synthetic_page2.json" with { type: "json" };
+import demo3 from "../../../fixtures/imm5257/synthetic_page3.json" with { type: "json" };
 
 startRevival({
   root: document.getElementById("app")!,
@@ -11,6 +15,7 @@ startRevival({
   original: decodeBase64(originalBase64), // empty in the hosted build: the user picks their own copy
   plugin: xfaRuntime,
   accept: "application/pdf,.pdf",
+  demo: { values: { ...demo1, ...demo2, ...demo3 } },
   welcome: {
     entrance: {
       name: "XFA",

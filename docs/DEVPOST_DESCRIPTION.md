@@ -14,6 +14,13 @@ No login, no account. The hosted site never contains or serves an IRCC form: for
 apps you download the blank form yourself from canada.ca and choose it in the app, which checks
 it is the exact version it was built for. Use only made-up answers; a fictional set is below.
 
+**Fastest look (about a minute):** in either IRCC app, tap **Fill with fictional answers (for
+judges)** on the welcome screen and choose the blank form you downloaded; the app fills in the
+committed fictional answers (listed below) and opens the review screen. The answers are made up,
+the review gate and its list of checks not run are the normal ones, and the download is the
+normal export, so the PDF contains those fictional answers. What has and has not been checked in
+Adobe Acrobat Reader is in "Adobe checks so far" below.
+
 1. **XFDL demo: needs no file.** Open https://youssefbushra.github.io/please-wait/, tap **XFDL demo**, then **Revive it** (or
    **Skip**) and **Start**. Answer a few questions, open the review, tick the box and download.
 2. **IMM 5257 (visitor visa): needs the blank form.** Download it from
