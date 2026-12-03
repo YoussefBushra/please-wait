@@ -1,13 +1,13 @@
-# Builds the GitHub Pages site with tools/build-pages.ts: a landing page and the three apps
-# (imm5257/, imm5645/, xfdl/), plus the review desk at preview/. The IRCC builds do not contain the official PDFs
-# (EMBED_ORIGINAL=0): visitors download their own copy from canada.ca, and the app checks its
-# SHA-256. The XFDL demo embeds its synthetic form. No page needs a login. The official forms are
+# Builds the GitHub Pages site with tools/build-pages.ts: the product (apps/review-desk) at the
+# root, the kit's landing page at kit/, the XFDL demo at xfdl/, and redirects from imm5257/ and
+# imm5645/ to the root. No build contains an official PDF: visitors download their own copy from
+# canada.ca, and the app checks its SHA-256. The XFDL demo embeds its synthetic form. No page needs a login. The official forms are
 # never downloaded, bundled or served here: scripts/fetch-forms.mjs is for local development
 # and tests only (necropolis-kit K11.1, checked by tests/site.test.ts).
 name: pages
 on:
   push:
-    branches: [main, review-desk]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
