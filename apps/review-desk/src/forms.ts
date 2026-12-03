@@ -1,0 +1,88 @@
+// The forms the review desk can load. Configuration only: models, plugins, the fictional demo
+// answers and the wording each app already uses (copied verbatim; tests/review-desk.test.ts
+// checks it still matches apps/*/src/main.ts).
+import type { RuntimePlugin } from "../../../core/plugin.ts";
+import type { InteractionModel } from "../../../core/schema.ts";
+import type { Labels } from "../../../core/ui/labels.ts";
+import xfdlBase64 from "virtual:original-form";
+import { decodeBase64 } from "../../../core/ui/app.ts";
+import m5257 from "../../../fixtures/imm5257/interaction_model.json" with { type: "json" };
+import d1 from "../../../fixtures/imm5257/synthetic_page1.json" with { type: "json" };
+import d2 from "../../../fixtures/imm5257/synthetic_page2.json" with { type: "json" };
+import d3 from "../../../fixtures/imm5257/synthetic_page3.json" with { type: "json" };
+import m5645 from "../../../fixtures/imm5645/interaction_model.json" with { type: "json" };
+import d5645 from "../../../fixtures/imm5645/synthetic_values.json" with { type: "json" };
+import mXfdl from "../../../fixtures/xfdl/interaction_model.json" with { type: "json" };
+import { xfaRuntime } from "../../../plugins/xfa/src/runtime.ts";
+import { xfdlRuntime } from "../../../plugins/xfdl/src/plugin.ts";
+
+export interface DeskForm {
+  key: string;
+  title: string;
+  technology: string;
+  model: InteractionModel;
+  plugin: RuntimePlugin;
+  /** Bundled original (the synthetic XFDL form only; IRCC forms are never bundled). */
+  bundled: Uint8Array | null;
+  getOriginal?: { text: string; url: string };
+  demo: Record<string, string>;
+  labels: Labels;
+  render: "xfa" | "sheet";
+  /** Static pages: where the template draws Government of Canada symbols, to cover them. */
+  cover?: import("./render.ts").CoverRect[];
+}
+
+export const FORMS: DeskForm[] = [
+  {
+    key: "imm5257", title: "IRCC IMM 5257 · Application for visitor visa", technology: "XFA (Adobe LiveCycle) PDF",
+    model: m5257 as unknown as InteractionModel, plugin: xfaRuntime, bundled: null, render: "xfa",
+    getOriginal: { text: "Download the blank IMM 5257 from canada.ca", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5257.html" },
+    demo: { ...d1, ...d2, ...d3 },
+    labels: {
+      fileNoun: "PDF",
+      nextStep: "Next: open it on a computer in Adobe Acrobat Reader and press Validate.",
+      acknowledgement: "I understand some checks were not run here. Adobe Reader runs the form's own checks when I press Validate, and I am responsible for my answers.",
+      aboutFile: "The PDF is IRCC's original form with your answers written in. Adobe Reader creates the barcodes when you press Validate.",
+      footer: "Independent open-source project. Not affiliated with IRCC. Not legal advice. You are responsible for your answers.",
+      notTranslated: "The official form checks this; this app does not. Adobe Reader runs it when you press Validate.",
+      notReviewed: "Translated from the official form, but not yet reviewed by a person, so it is not run here.",
+      skippedIntro: "These come from the official form's own scripts. Adobe Reader runs them when you press Validate.",
+    },
+  },
+  {
+    key: "imm5645", title: "IRCC IMM 5645 · Family information", technology: "XFA (Adobe LiveCycle, static) PDF",
+    model: m5645 as unknown as InteractionModel, plugin: xfaRuntime, bundled: null, render: "xfa",
+    getOriginal: { text: "Download the blank IMM 5645 from canada.ca", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5645.html" },
+    demo: d5645,
+    // From the template: pageArea frontPage, draws IRCCFIP and CanadaFip (signature and wordmark).
+    cover: [
+      { page: 1, x: 7.62, y: 7.62, w: 78.74, h: 7.62, why: "IRCC signature and flag, not reproduced" },
+      { page: 1, x: 178.308, y: 263.271, w: 30, h: 7.155, why: "Canada wordmark, not reproduced" },
+    ],
+    labels: {
+      fileNoun: "PDF",
+      nextStep: "Next: open it on a computer in Adobe Acrobat Reader, check it, then sign it.",
+      acknowledgement: "I understand Adobe Reader runs the form's own checks in the PDF itself, and I am responsible for my answers.",
+      aboutFile: "Open the downloaded PDF in Adobe Acrobat Reader on a computer. Other PDF viewers, such as macOS Preview, show this form's fields empty even though your answers are in the file. If the fields look empty, you are not in Adobe; do not fill the form again.",
+      footer: "Independent open-source project. Not affiliated with IRCC. Not legal advice. You are responsible for your answers.",
+      notTranslated: "The official form checks this; this app does not. Adobe Reader runs it in the PDF itself.",
+      notReviewed: "Translated from the official form, but not yet reviewed by a person, so it is not run here.",
+      skippedIntro: "These come from the official form's own scripts. Adobe Reader runs them in the PDF itself.",
+    },
+  },
+  {
+    key: "xfdl", title: "XFDL demo · Equipment loan request (synthetic)", technology: "XFDL (PureEdge / IBM Lotus Forms)",
+    model: mXfdl as unknown as InteractionModel, plugin: xfdlRuntime, bundled: decodeBase64(xfdlBase64), render: "sheet",
+    demo: {},
+    labels: {
+      fileNoun: "XFDL file",
+      nextStep: "It is the original XFDL form with your answers in its <value> elements.",
+      acknowledgement: "I understand some checks were not run (computed values, dates, signatures) and that this is a synthetic demo form.",
+      aboutFile: "Only the <value> elements of the items you answered change; every other byte of the form is kept.",
+      footer: "Synthetic demo form written from the W3C XFDL 4.0 Note. Not a real form. Independent open-source project.",
+      notTranslated: "The original form defines this check; this app does not run it.",
+      notReviewed: "Translated, but not yet reviewed by a person, so it is not run.",
+      skippedIntro: "These come from the form's own format and compute options.",
+    },
+  },
+];

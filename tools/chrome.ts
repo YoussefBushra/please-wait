@@ -17,7 +17,7 @@ const CANDIDATES = [
 ];
 export const CHROME = CANDIDATES.find((p): p is string => !!p && existsSync(p));
 
-const TYPES: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml" };
+const TYPES: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml" };
 
 /** Serves `dirs` (url prefix → folder) on a free port. */
 export async function serve(dirs: Record<string, string>): Promise<{ origin: string; server: Server }> {
