@@ -100,7 +100,7 @@ body.desk-body { min-height: 100vh; }
 .pw-formpane { grid-area: form; min-width: 0; display: flex; flex-direction: column; background: #d9dfe6; border-radius: 10px; overflow: hidden; }
 .pw-sections { grid-area: list; min-width: 0; }
 @media (min-width: 700px) {
-  .pw-review { grid-template-areas: "form head" "form list"; grid-template-columns: minmax(0, 1.35fr) minmax(20rem, 30rem); grid-template-rows: auto 1fr; align-items: start; gap: 0 1.5rem; padding-top: 1.25rem; }
+  .pw-review { grid-template-areas: "form head" "form list"; grid-template-columns: minmax(0, 1.5fr) minmax(20rem, 27rem); grid-template-rows: auto 1fr; align-items: start; gap: 0 1.5rem; padding-top: 1.25rem; }
   .pw-formpane { position: sticky; top: 4.25rem; height: calc(100vh - 5.5rem); }
 }
 
@@ -129,11 +129,26 @@ body.desk-body { min-height: 100vh; }
 .desk-checklist .bad { color: #ff9a9a; }
 
 /* The form, on a lightbox */
-.pw-formnote { margin: 0; padding: .55rem .9rem; font-size: .82rem; color: #3d4652; background: #cdd5de; }
+.pw-formnote { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; padding: .45rem .9rem; font-size: .82rem; color: #2f3742; background: #cdd5de; }
+.pw-formnote p { flex: 1 1 18rem; margin: 0; }
+.pw-zoom { display: inline-flex; border: 1px solid #8e9aab; border-radius: 6px; overflow: hidden; }
+.pw .pw-zoom button { min-height: 2.75rem; padding: 0 .75rem; border: 0; border-radius: 0; background: transparent; color: #2f3742; font: 600 .8rem var(--body); }
+.pw .pw-zoom button + button { border-left: 1px solid #8e9aab; }
+.pw .pw-zoom button[aria-pressed=true] { background: var(--ink); color: #fff; }
 .pw-formnote .link { min-height: 2.75rem; color: #1e4fbf; font-size: .82rem; }
-.desk-form-scroll { flex: 1; overflow: auto; padding: 12px; max-height: 60vh; overscroll-behavior: contain; }
+.desk-form-scroll { flex: 1; overflow: auto; padding: 12px; max-height: 80svh; overscroll-behavior: contain; }
 @media (min-width: 700px) { .desk-form-scroll { max-height: none; } }
-.desk-form { display: grid; justify-items: center; gap: 12px; color: var(--ink); }
+.desk-form { display: grid; justify-items: safe center; gap: 6px; color: var(--ink); }
+.desk-pagelabel { justify-self: stretch; margin: 6px 0 0; font: 700 .72rem var(--label); letter-spacing: .12em; text-transform: uppercase; color: #3d4652; }
+.desk-pagelabel:first-child { margin-top: 0; }
+.desk-pagelabel-note { font: 600 .74rem var(--body); letter-spacing: 0; text-transform: none; color: #2f3742; }
+/* See-through, so the form's own print under a blank answer stays readable. */
+.desk-blank.quiet { border-style: dotted; background: repeating-linear-gradient(135deg, rgba(90, 101, 115, .10) 0 4px, transparent 4px 9px); }
+/* The answers, in the form's own field boxes and type size: dark blue and semibold, so what was
+   written stands out from what IRCC printed. */
+.desk-form .xfaLayer input:not([type=radio]):not([type=checkbox]), .desk-form .xfaLayer select, .desk-form .xfaLayer textarea { font-weight: 600; color: #0b2a6b !important; }
+/* Page furniture left blank, with the reason written where it would be. */
+.desk-blank { position: absolute; z-index: 3; display: grid; place-items: center; padding: 2px 4px; overflow: hidden; text-align: center; font: 600 7.5px/1.2 var(--body); color: #3d4652; background: repeating-linear-gradient(135deg, #f3f5f8 0 6px, #e9edf2 6px 12px); border: 1px dashed #8e9aab; }
 .pw-drawing { margin: 3rem auto; color: #3d4652; font-size: .95rem; }
 .desk-page { position: relative; background: #fff; box-shadow: 0 1px 0 #b8c1cd, 0 10px 24px rgba(22, 26, 36, .2); }
 .desk-static canvas { display: block; }

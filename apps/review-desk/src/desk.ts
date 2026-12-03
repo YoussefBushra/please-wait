@@ -19,7 +19,7 @@ import { buildReport, type Report, type ReportLine } from "./report.ts";
 
 type View = "start" | "fill" | "review";
 
-interface Written { url: string; filename: string; size: number; hash: string; checks: { name: string; ok: boolean }[] }
+interface Written { url: string; bytes: Uint8Array; filename: string; size: number; hash: string; checks: { name: string; ok: boolean }[] }
 
 interface Session {
   form: DeskForm;
@@ -53,6 +53,10 @@ const RULE_KIND: Record<string, string> = {
   range: "Allowed range",
   calculate: "Filled in by the form",
 };
+
+type ZoomMode = "read" | "fit";
+/** Readable size draws the page at 1.15× its natural scale, where the form's 8 pt values are about 12 px. */
+let zoomMode: ZoomMode = typeof matchMedia === "function" && matchMedia("(max-width: 699px)").matches ? "read" : "fit";
 
 const plural = (n: number, one: string, many = one + "s") => `${n} ${n === 1 ? one : many}`;
 const captionOf = (s: Session, som: string) =>
@@ -257,17 +261,22 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
     ses.keys = new Map();
     for (const g of ses.report.groups) for (const l of g.lines) if (l.outcome === "fail" && !ses.keys.has(l.somPath)) ses.keys.set(l.somPath, ses.keys.size + 1);
     const values = ev.values as Record<string, string>;
+    const note = formNote(ses);
 
     root.replaceChildren(
       topBar(ses),
       h("main", { class: "pw-review" },
         head(ses),
-        h("section", { class: "pw-formpane", "aria-label": "The form" }, formNote(ses), ses.formScroll),
+        h("section", { class: "pw-formpane", "aria-label": "The form" }, note, ses.formScroll),
         sections(ses),
       ),
       foot(),
     );
-    void drawForm(ses).then(() => { if (s === ses && view === "review") mark(ses, values); });
+    void drawForm(ses).then(() => {
+      if (s !== ses || view !== "review") return;
+      note.replaceWith(formNote(ses));
+      mark(ses, values);
+    });
   }
 
   function head(ses: Session): HTMLElement {
@@ -351,7 +360,7 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
       const out = await ses.form.plugin.prepare(ses.original!, ses.form.model, ses.values, { now: new Date() });
       const url = URL.createObjectURL(new Blob([out.bytes.slice()], { type: ses.form.plugin.file.mime }));
       ses.written = {
-        url, filename: out.filename, size: out.bytes.length, hash: await sha256Hex(out.bytes.slice()),
+        url, bytes: out.bytes.slice(), filename: out.filename, size: out.bytes.length, hash: await sha256Hex(out.bytes.slice()),
         checks: out.checks.filter((c) => !c.name.startsWith("datasets ")).map((c) => ({ name: c.name, ok: c.ok })),
       };
       paint();
@@ -365,21 +374,38 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
 
   function formNote(ses: Session): HTMLElement {
     const f = ses.form;
-    if (f.render === "sheet") return h("p", { class: "pw-formnote" }, "XFDL has no page renderer here, so the form's fields are listed in its own order.");
+    if (f.render === "sheet") return h("div", { class: "pw-formnote" }, h("p", {}, "XFDL has no page renderer here, so the form's fields are listed in its own order."));
     if (!ses.original) {
-      return h("p", { class: "pw-formnote" }, `Your answers in the form's own sections and order. Add the blank ${f.short} PDF to see them on IRCC's pages. `,
-        h("button", { type: "button", class: "link", onclick: choose }, "Add it now"));
+      return h("div", { class: "pw-formnote" }, h("p", {}, `Your answers in the form's own sections and order. Add the blank ${f.short} PDF to see them on IRCC's pages. `,
+        h("button", { type: "button", class: "link", onclick: choose }, "Add it now")));
     }
-    return h("p", { class: "pw-formnote" }, "IRCC's original pages, drawn in this tab. The form's own scripts do not run in this view, and Government of Canada symbols are not shown.");
+    const b = ses.rendered?.blanks;
+    const text = (ses.written
+      ? `The file you downloaded, drawn in this tab from its own data: every value here was read back from the written ${f.labels.fileNoun}.`
+      : "IRCC's original pages with your answers in place, drawn in this tab.")
+      + " Left blank, and labelled on the page: the form's buttons and Government of Canada symbols"
+      + (b?.misplaced ? `, and ${plural(b.misplaced, "answer box", "answer boxes")} this view cannot place exactly` : "")
+      + ". Not drawn: boxes the form fills in itself.";
+    const sizes: [ZoomMode, string][] = [["read", "Readable size"], ["fit", "Whole width"]];
+    return h("div", { class: "pw-formnote" }, h("p", {}, text),
+      h("div", { class: "pw-zoom", role: "group", "aria-label": "Page size" }, ...sizes.map(([mode, label]) =>
+        h("button", { type: "button", "aria-pressed": String(zoomMode === mode), onclick: (e: Event) => {
+          zoomMode = mode;
+          for (const b of Array.from((e.currentTarget as HTMLElement).parentElement!.children)) b.setAttribute("aria-pressed", String(b === e.currentTarget));
+          fit(ses.formScroll);
+        } }, label))));
   }
 
   async function drawForm(ses: Session): Promise<void> {
-    if (ses.renderedFrom === ses.original) return;
-    ses.renderedFrom = ses.original;
-    if (ses.form.render === "xfa" && ses.original) {
+    // After the write-back the pages are drawn from the written file itself, so the values
+    // shown are read back from the PDF's own data, not from this page's memory.
+    const source = ses.written?.bytes ?? ses.original;
+    if (ses.renderedFrom === source) return;
+    ses.renderedFrom = source;
+    if (ses.form.render === "xfa" && source) {
       ses.formHost.replaceChildren(h("p", { class: "pw-drawing" }, `Drawing the ${ses.form.short} pages…`));
       try {
-        ses.rendered = await renderPdf(ses.formHost, ses.original, { cover: ses.form.cover });
+        ses.rendered = await renderPdf(ses.formHost, source, { cover: ses.form.cover, model: ses.form.model });
         fit(ses.formScroll);
         return;
       } catch (e) {
@@ -395,6 +421,7 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
   function mark(ses: Session, values: Record<string, string>): void {
     const r = ses.rendered;
     if (!r) return;
+    if (ses.written && r.kind !== "sheet") return; // drawn from the written file: nothing to add
     r.setValues(values, ses.form.model);
     for (const els of r.fields.values()) for (const el of els) {
       el.classList.remove("desk-fail", "desk-warn");
@@ -412,7 +439,7 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
     // Bring the first mark into the form's own scroller (never the page) the first time.
     const first = [...ses.keys.keys()][0];
     const el = first ? r.fields.get(first)?.[0] : undefined;
-    if (el && !ses.scrolled) {
+    if (el && !ses.scrolled && r.kind === "sheet") {
       ses.scrolled = true;
       const box = ses.formScroll;
       box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top - 48;
@@ -498,7 +525,9 @@ function fit(scroller: HTMLElement): void {
   const width = parseFloat(pages[0].style.width);
   const room = scroller.clientWidth - 24;
   if (!width || room <= 0) return;
-  const z = Math.min(1, room / width);
+  // Whole width fits the page to the column; readable size never draws it smaller than its
+  // natural scale, and the page then pans inside its own column.
+  const z = zoomMode === "fit" ? Math.min(1.15, room / width) : 1.15;
   scroller.style.setProperty("--z", String(z));
   // Keys stay readable on a scaled-down page without covering it: grow them back only part way.
   scroller.style.setProperty("--zk", String(Math.max(1, 0.6 / z)));

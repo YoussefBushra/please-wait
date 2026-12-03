@@ -167,13 +167,23 @@ before(async () => {
   await until(`document.querySelectorAll(".desk-page").length === 5 && !!document.getElementById("desk-ack")`);
   seen.withPdf = await page.eval(`({ primaryDisabled: document.querySelector("#primary").disabled,
     symbolsHidden: ["wordmark", "flag"].every((n) => [...document.querySelectorAll('.desk-form [xfaname="' + n + '"]')].every((e) => e.style.visibility === "hidden")),
-    symbolsPresent: ["wordmark", "flag"].every((n) => document.querySelectorAll('.desk-form [xfaname="' + n + '"]').length > 0) })`);
+    symbolsPresent: ["wordmark", "flag"].every((n) => document.querySelectorAll('.desk-form [xfaname="' + n + '"]').length > 0),
+    buttons: document.querySelectorAll(".desk-form .xfaLayer button").length,
+    buttonsDrawn: [...document.querySelectorAll(".desk-form .xfaLayer button")].filter((b) => b.checkVisibility({ visibilityProperty: true })).length,
+    buttonNotes: [...document.querySelectorAll(".desk-blank")].filter((n) => /button: Adobe Reader only\. Not drawn here\./.test(n.textContent)).length,
+    hatched: document.querySelectorAll(".desk-blank.quiet").length,
+    hatchedSaid: [...document.querySelectorAll(".desk-pagelabel")].reduce((n, l) => n + Number((l.textContent.match(/· ([0-9]+) hatched answer box/) ?? [0, 0])[1]), 0),
+    labels: [...document.querySelectorAll(".desk-pagelabel")].map((l) => l.textContent.slice(0, 11)),
+    fullPages: [...document.querySelectorAll(".desk-page")].every((p) => p.scrollHeight <= p.clientHeight + 1) })`);
   await page.eval(`(() => { const a = document.getElementById("desk-ack"); a.checked = true; a.dispatchEvent(new Event("change")); })()`);
   await click("#primary");
   await until(`!!document.querySelector(".pw-headline.done")`);
   let file: string | undefined;
   for (let i = 0; i < 60 && !file; i++) { await sleep(250); file = readdirSync(dl).find((f) => f.endsWith(".pdf")); }
   seen.download = file ? new Uint8Array(readFileSync(join(dl, file))) : null;
+  await until(`[...document.querySelectorAll(".desk-form .xfaLayer input, .desk-form .xfaLayer textarea")].some((i) => i.value === "SPIKETEST")`);
+  seen.donePages = await page.eval(`(() => { const i = [...document.querySelectorAll(".desk-form .xfaLayer input, .desk-form .xfaLayer textarea")].find((x) => x.value === "SPIKETEST");
+    return { visible: i.checkVisibility({ visibilityProperty: true }), px: i.getBoundingClientRect().height, fits: i.scrollWidth <= i.clientWidth + 1 }; })()`);
   seen.done = await page.eval(`({ primary: document.querySelector("#primary").textContent, checks: [...document.querySelectorAll(".desk-checklist li")].map((l) => l.textContent), stage: document.querySelector(".pw-stages .now").textContent })`);
 
   // A blank official form chosen on the start screen: the fill step, then its review.
@@ -238,6 +248,21 @@ test("desk: fixed answers pass; with no original yet the one action is to add it
   assert.equal(seen.clean.openSections, 0);
   assert.equal(seen.clean.primary, "Add the blank IMM 5257 PDF");
   assert.equal(seen.withPdf.primaryDisabled, true, "write needs the acknowledgement");
+});
+
+test("desk: page furniture is left blank and said so; misplaced answers are hatched and counted; pages are whole", { skip }, () => {
+  assert.ok(seen.withPdf.buttons >= 5, "the form's buttons exist in pdf.js's render");
+  assert.equal(seen.withPdf.buttonsDrawn, 0, "no button is drawn");
+  assert.ok(seen.withPdf.buttonNotes >= 5, "each blank button says why on the page");
+  assert.equal(seen.withPdf.hatchedSaid, seen.withPdf.hatched, "every hatched box is counted on its page's label");
+  assert.deepEqual(seen.withPdf.labels, [1, 2, 3, 4, 5].map((n) => `Page ${n} of 5`));
+  assert.equal(seen.withPdf.fullPages, true, "no page is cut off");
+});
+
+test("desk: after the write-back the pages are drawn from the written file, with its values readable", { skip }, () => {
+  assert.equal(seen.donePages.visible, true);
+  assert.ok(seen.donePages.px >= 12, `value box ${seen.donePages.px}px high`);
+  assert.equal(seen.donePages.fits, true, "the value is not clipped");
 });
 
 test("desk: Government of Canada symbols in the render are hidden", { skip }, () => {
