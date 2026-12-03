@@ -146,7 +146,7 @@ body.desk-body { min-height: 100vh; }
 .desk-sheet { width: 100%; max-width: 46rem; background: #fff; padding: 0 1.1rem 1rem; box-shadow: 0 10px 24px rgba(22, 26, 36, .2); }
 .desk-sheet-head { margin: 1rem -1.1rem .2rem; padding: .45rem 1.1rem; background: var(--ink); color: #fff; font: 700 .82rem var(--label); letter-spacing: .08em; text-transform: uppercase; }
 .desk-sheet-head:first-child { margin-top: 0; }
-.desk-sheet-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .75rem; padding: .5rem .3rem .5rem 2.1rem; border-bottom: 1px solid #e3e8ee; }
+.desk-sheet-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .75rem; padding: .5rem .3rem .5rem 2.9rem; border-bottom: 1px solid #e3e8ee; }
 .desk-sheet-label { color: #5a6573; font-size: .84rem; }
 .desk-sheet-value { font: .88rem var(--mono); overflow-wrap: anywhere; color: var(--ink); }
 @media (max-width: 420px) { .desk-sheet-row { grid-template-columns: 1fr; gap: .1rem; } }
@@ -156,12 +156,14 @@ body.desk-body { min-height: 100vh; }
 .desk-form .desk-fail, .desk-form .desk-warn { outline: 2.5px solid var(--pw-stamp); outline-offset: 1px; border-radius: 2px; background-color: rgba(179, 35, 46, .08); }
 .desk-form .desk-warn { outline-color: #c98a1c; background-color: rgba(201, 138, 28, .12); }
 .desk-form [data-desk-key]:not([data-desk-key=""])::after {
-  content: attr(data-desk-key); position: absolute; top: -.6rem; left: -.6rem; z-index: 5;
+  /* Top-right corner, half outside the box: captions and values start at the left. */
+  content: attr(data-desk-key); position: absolute; top: -.6rem; right: -.6rem; z-index: 5;
   min-width: 1.2rem; height: 1.2rem; padding: 0 .25rem; border-radius: 999px; display: grid; place-items: center;
   font: 700 .7rem/1 var(--label); color: #fff; background: var(--pw-stamp); box-shadow: 0 0 0 2px #fff;
-  transform: rotate(-6deg) scale(var(--zk, 1)); transform-origin: top left;
+  transform: rotate(-6deg) scale(var(--zk, 1)); transform-origin: top right;
 }
-.desk-sheet [data-desk-key]:not([data-desk-key=""])::after { transform: rotate(-6deg); top: .5rem; left: .3rem; min-width: 1.4rem; height: 1.4rem; font-size: .8rem; }
+/* On the sheet the key sits in its own gutter, left of the caption. */
+.desk-sheet [data-desk-key]:not([data-desk-key=""])::after { transform: rotate(-6deg); top: .5rem; left: .45rem; right: auto; min-width: 1.4rem; height: 1.4rem; font-size: .8rem; }
 .desk-form .desk-warn[data-desk-key]::after { background: var(--pw-warn); }
 .desk-form .desk-flash { animation: pw-flash 1.4s ease-out; }
 @keyframes pw-flash { 0%, 35% { outline-width: 7px; outline-color: var(--pw-hot); } 100% { outline-width: 2.5px; } }
