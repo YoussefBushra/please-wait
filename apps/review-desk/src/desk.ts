@@ -5,7 +5,8 @@
 // here decides pass or fail. No network, no storage: answers live in this object until the tab
 // closes.
 import { evaluate } from "../../../core/rule-engine.ts";
-import type { Rule } from "../../../core/schema.ts";
+import type { Field, Rule } from "../../../core/schema.ts";
+import { controlFor } from "../../../core/ui/controls.ts";
 import { sha256Hex } from "../../../core/provenance.ts";
 import { DEMO_BUTTON } from "../../../core/ui/app.ts";
 import { h } from "../../../core/ui/dom.ts";
@@ -14,7 +15,6 @@ import { setLabels } from "../../../core/ui/labels.ts";
 import { buildSteps, type Step } from "../../../core/ui/steps.ts";
 import type { DeskForm } from "./forms.ts";
 import { identify, readValues } from "./intake.ts";
-import { renderPdf, renderSheet, type RenderedForm } from "./render.ts";
 import { buildReport, type Report, type ReportLine } from "./report.ts";
 
 type View = "start" | "fill" | "review";
@@ -34,16 +34,11 @@ interface Session {
   report: Report;
   /** Proofreader's keys: the n-th failing field in report order, in the answers and in the list. */
   keys: Map<string, number>;
-  /** The form drawn once and moved between renders of the review. */
-  formHost: HTMLElement;
-  formScroll: HTMLElement;
-  rendered: RenderedForm | null;
-  renderedFrom: Uint8Array | null | undefined;
   written: Written | null;
+  /** The section shown as the review's hero: the last one fixed, else the first that needs you. */
+  heroStep?: number;
   /** After the write-back: the answers read from the written PDF's own data. */
   readBack?: Record<string, string>;
-  /** The form's scroller was brought to the first mark once. */
-  scrolled?: boolean;
 }
 
 /** Plain names for the kinds of rule the map verb produces. */
@@ -56,11 +51,13 @@ const RULE_KIND: Record<string, string> = {
   calculate: "Filled in by the form",
 };
 
-type ZoomMode = "read" | "fit";
-/** Readable size draws the page at 1.15× its natural scale, where the form's 8 pt values are about 12 px. */
-let zoomMode: ZoomMode = typeof matchMedia === "function" && matchMedia("(max-width: 699px)").matches ? "read" : "fit";
-
 const plural = (n: number, one: string, many = one + "s") => `${n} ${n === 1 ? one : many}`;
+/** An answer as the person chose it: an option's label, not its stored code. */
+function shownValue(f: Field, v: string): string {
+  if (f.uiType === "checkButton") return v === f.options?.[0]?.value ? "Ticked" : "Not ticked";
+  return f.options?.find((o) => o.value === v)?.label ?? v;
+}
+
 const captionOf = (s: Session, som: string) =>
   s.form.model.fields.find((f) => f.somPath === som)?.caption?.replace(/\s+/g, " ").trim() || som.split(".").pop()!;
 
@@ -80,18 +77,10 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
   // ── Sessions ────────────────────────────────────────────────────────────────────────────
   function open(form: DeskForm, original: Uint8Array | null, values: Record<string, string>, fictional: boolean): Session {
     setLabels(form.labels);
-    const formScroll = h("div", { class: "desk-form-scroll" });
-    const formHost = h("div", { class: "desk-form", "aria-label": "Your answers, with the ones that need you marked" });
-    formScroll.append(formHost);
-    formHost.addEventListener("click", (e) => {
-      const hit = (e.target as HTMLElement).closest<HTMLElement>("[data-desk-som]");
-      if (hit && s) fix(hit.dataset.deskSom!);
-    });
-    new ResizeObserver(() => fit(formScroll)).observe(formScroll);
     const next: Session = {
       form, original, values: { ...values }, fictional, steps: buildSteps(form.model), stepIndex: 0,
       touched: new Set(Object.keys(values)), acknowledged: false, report: buildReport(form.model, evaluate(form.model, values, { now: new Date() })),
-      keys: new Map(), formHost, formScroll, rendered: null, renderedFrom: undefined, written: null,
+      keys: new Map(), written: null,
     };
     s = next;
     notice = "";
@@ -157,6 +146,7 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
     const i = s.steps.findIndex((st) => st.fields.some((f) => f.somPath === som));
     if (i < 0) return;
     s.stepIndex = i;
+    s.heroStep = i;
     for (const f of s.steps[i].fields) s.touched.add(f.somPath);
     go("fill");
     const el = document.getElementById(fieldId(som)) ?? document.getElementById(`${fieldId(som)}-0`);
@@ -265,85 +255,156 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
   }
 
   // ── Review ──────────────────────────────────────────────────────────────────────────────
+  // One loud number (fields with an error: exactly what blocks the download), the rules that ran
+  // as proof, the rules that did not run, dimmed. The current section of the form as the hero,
+  // with its failing fields outlined and numbered like the list. Everything from the engine.
   function paintReview(ses: Session): void {
     const ev = evaluate(ses.form.model, ses.values, { now: new Date() });
     ses.report = buildReport(ses.form.model, ev);
-    ses.keys = new Map();
-    for (const g of ses.report.groups) for (const l of g.lines) if (l.outcome === "fail" && !ses.keys.has(l.somPath)) ses.keys.set(l.somPath, ses.keys.size + 1);
-    const values = ev.values as Record<string, string>;
-    const note = formNote(ses);
+    const errorField = (som: string) => ses.report.failedFields.get(som)!.some((l) => l.severity === "error");
+    const order = [...new Set(ses.report.groups.flatMap((g) => g.lines.filter((l) => l.outcome === "fail").map((l) => l.somPath)))];
+    ses.keys = new Map([...order.filter(errorField), ...order.filter((p) => !errorField(p))].map((p, i) => [p, i + 1]));
+    const need = order.filter(errorField).length;
+    const values = ses.readBack ?? (ev.values as Record<string, string>);
+    const first = [...ses.keys.keys()][0];
+    const stepOf = (som: string) => ses.steps.findIndex((st) => st.fields.some((f) => f.somPath === som));
+    const heroStep = ses.heroStep ?? (first ? Math.max(0, stepOf(first)) : 0);
 
+    const counts = countBlock(ses, need);
+    const pill = h("p", { class: "pw-pill", "aria-hidden": "true", hidden: need === 0 }, h("span", {}, h("strong", {}, String(need)), " need you"));
     root.replaceChildren(
       topBar(ses),
       h("main", { class: "pw-review" },
-        head(ses),
-        h("section", { class: "pw-formpane", "aria-label": ses.form.render === "sheet" ? "Your answers" : "The form" }, note, ses.formScroll),
-        sections(ses),
+        pill,
+        counts,
+        heroSheet(ses, heroStep, values),
+        h("section", { class: "pw-panel pw-listpanel", "aria-label": "What needs you" }, needList(ses, need), download(ses, need), allRules(ses)),
       ),
       foot(),
     );
-    void drawForm(ses).then(() => {
-      if (s !== ses || view !== "review") return;
-      note.replaceWith(formNote(ses));
-      mark(ses, values);
-    });
+    // The pill only shows once the big count has scrolled away (phone layout).
+    if (typeof IntersectionObserver === "function" && need) {
+      const io = new IntersectionObserver(([e]) => pill.classList.toggle("on", !e.isIntersecting), { rootMargin: "-56px 0px 0px 0px" });
+      io.observe(counts.querySelector(".pw-count")!);
+    }
   }
 
-  function head(ses: Session): HTMLElement {
+  function countBlock(ses: Session, need: number): HTMLElement {
     const r = ses.report;
-    const n = r.failedFields.size;
-    const written = ses.written;
-    const headline = written
-      ? h("div", { class: "pw-headline done" }, h("span", { class: "pw-count", "aria-hidden": "true" }, "✓"), h("h1", {}, `Your answers are in the original ${ses.form.labels.fileNoun}`))
-      : n
-        ? h("div", { class: "pw-headline bad" }, h("span", { class: "pw-count" }, String(n)), h("h1", {}, `field${n === 1 ? "" : "s"} need${n === 1 ? "s" : ""} you`))
-        : h("div", { class: "pw-headline good" }, h("span", { class: "pw-count", "aria-hidden": "true" }, "✓"), h("h1", {}, "Nothing needs you"));
-    const sub = written ? ses.form.labels.nextStep
-      : n ? `Each one is numbered in your answers and in the list below. Tap either to go to it.${r.errors === 0 ? " None of them blocks the download." : ""}`
-      : `Every check that runs here passes. ${plural(r.notRun, "check")} from the form ${r.notRun === 1 ? "is" : "are"} not run here; each section lists them.`;
-    return h("header", { class: "pw-head" },
+    const rules = ses.form.model.rules;
+    const untranslated = rules.filter((x) => x.status === "unsupported").length;
+    const unreviewed = rules.filter((x) => x.status === "needs-review").length;
+    return h("section", { class: "pw-panel pw-counts", "aria-label": "Before you download" },
       ses.fictional ? demoBanner() : "",
       ses.fictional && ses.form.judge ? h("p", { class: "pw-judgenote" }, `These fictional answers started with ${plural(ses.form.judge.mistakes, "deliberate mistake")}.`) : "",
-      headline,
-      h("p", { class: "pw-sub" }, sub),
-      h("p", { class: "desk-summary-line" },
-        h("strong", {}, String(r.total)), " rules taken from the form itself · ",
-        h("strong", {}, String(r.run)), " run · ",
-        h("strong", {}, String(r.notRun)), " not run · ",
-        h("strong", { class: r.failing ? "bad" : "good" }, String(r.failing)), " failing"),
-      action(ses),
+      h("p", { class: "pw-eyebrow" }, "Before you download"),
+      h("h1", { class: "pw-title" }, "Review your answers"),
+      h("p", { class: `pw-need${need ? "" : " zero"}` }, h("span", { class: "pw-count" }, String(need)), h("span", { class: "pw-need-label" }, " need you")),
+      h("p", { class: "pw-needsub" }, ses.written ? ses.form.labels.nextStep
+        : need ? `${need === 1 ? "This answer is" : "These answers are"} numbered in the list below and on the form. Go to each one to fix it.`
+        : "Every check that runs here passes."),
+      h("div", { class: "pw-ran" },
+        h("p", {}, h("strong", { class: "pw-ran-n" }, String(r.run)), " ran"),
+        h("p", { class: "pw-qual" }, `of the ${r.total} rules taken from the form`)),
+      h("div", { class: "pw-notrun" },
+        h("p", {}, h("strong", {}, String(r.notRun)), " not run"),
+        h("details", { class: "pw-why" },
+          h("summary", {}, "Why they are not run"),
+          h("ul", {},
+            untranslated ? h("li", {}, h("strong", {}, String(untranslated)), ` · ${ses.form.labels.notTranslated}`) : "",
+            unreviewed ? h("li", {}, h("strong", {}, String(unreviewed)), ` · ${ses.form.labels.notReviewed}`) : ""))),
     );
   }
 
-  /** One primary action for each state of the review. */
-  function action(ses: Session): HTMLElement {
-    const r = ses.report;
-    const box = h("div", { class: "pw-action" });
+  /** The current section of the form, drawn as a sheet from the form's own captions and order. */
+  function heroSheet(ses: Session, step: number, values: Record<string, string>): HTMLElement {
+    const st = ses.steps[step];
+    const bar = h("span", {});
+    bar.style.width = `${((step + 1) / ses.steps.length) * 100}%`;
+    const shown = st.fields.filter((f) => controlFor(f).kind !== "derived");
+    const here = shown.filter((f) => ses.keys.has(f.somPath)).length;
+    const elsewhere = ses.keys.size - here;
+    return h("section", { class: "pw-hero", "aria-label": `Section ${step + 1} of ${ses.steps.length}: ${st.title}` },
+      h("div", { class: "pw-sheet desk-sheet" },
+        h("header", { class: "pw-sheet-head" },
+          h("p", {}, `Section ${step + 1} of ${ses.steps.length}`),
+          h("h2", {}, st.title),
+          h("div", { class: "pw-progress", "aria-hidden": "true" }, bar)),
+        ...shown.map((f) => fieldCard(ses, f, values)),
+      ),
+      h("p", { class: "pw-herofoot" }, ses.written && ses.readBack
+        ? `This section as read back from the ${ses.form.labels.fileNoun} you downloaded.`
+        : `This section as you answered it, not editable here.${here ? " Tap a numbered answer to fix it." : ""}${elsewhere ? ` ${elsewhere === 1 ? "The other answer that needs you is" : `The other ${elsewhere} are`} in the list.` : ""}`),
+    );
+  }
+
+  function fieldCard(ses: Session, f: Field, values: Record<string, string>): HTMLElement {
+    const key = ses.keys.get(f.somPath);
+    const lines = ses.report.failedFields.get(f.somPath) ?? [];
+    const v = values[f.somPath] ?? "";
+    const body = [
+      h("span", { class: "desk-sheet-label" }, captionOf(ses, f.somPath)),
+      h("span", { class: `desk-sheet-value${v ? "" : " empty"}` }, v ? shownValue(f, v) : "Not answered"),
+      ...lines.map((l) => h("span", { class: "pw-cardmsg" }, l.message)),
+    ];
+    if (!key) return h("div", { class: "desk-sheet-row" }, ...body);
+    return h("button", { type: "button", class: "desk-sheet-row need", "data-desk-key": String(key), "data-desk-som": f.somPath, onclick: () => fix(f.somPath),
+      "aria-label": `${key}. ${captionOf(ses, f.somPath)}: ${lines.map((l) => l.message).join(". ")}. Go to field.` },
+      h("span", { class: "desk-key", "aria-hidden": "true" }, String(key)), ...body);
+  }
+
+  function needList(ses: Session, need: number): HTMLElement {
+    const lines = [...ses.keys.keys()].map((som) => ses.report.failedFields.get(som)!);
+    const item = (ls: ReportLine[]) => {
+      const som = ls[0].somPath;
+      const key = ses.keys.get(som)!;
+      const warn = ls.every((l) => l.severity === "warning");
+      return h("li", { class: `desk-line fail${warn ? " warn" : ""}` },
+        h("span", { class: "desk-key", "aria-hidden": "true" }, String(key)),
+        h("div", { class: "pw-needbody" },
+          h("p", { class: "pw-needwhere" }, ses.steps.find((st) => st.fields.some((f) => f.somPath === som))?.title ?? ""),
+          h("p", { class: "pw-needname" }, captionOf(ses, som)),
+          ...ls.map((l) => h("p", { class: "pw-needmsg" }, l.message)),
+          h("div", { class: "pw-needfoot" },
+            h("button", { type: "button", class: "pw-go", onclick: () => fix(som), "aria-label": `Go to field ${key}: ${captionOf(ses, som)}` }, "Go to field"),
+            ...ls.map((l) => cite(l.rule)))));
+    };
+    const errs = lines.filter((ls) => ls.some((l) => l.severity === "error"));
+    const warns = lines.filter((ls) => ls.every((l) => l.severity === "warning"));
+    if (!lines.length) return h("div", { class: "pw-needs" }, h("h2", { class: "pw-eyebrow" }, "What needs you"), h("p", { class: "pw-none" }, "Nothing. Every answer passes the checks that run here."));
+    return h("div", { class: "pw-needs" },
+      need ? h("h2", { class: "pw-eyebrow" }, "What needs you") : "",
+      need ? h("ol", { class: "pw-needlist" }, ...errs.map(item)) : "",
+      warns.length ? h("h2", { class: "pw-eyebrow" }, "Worth a look (does not block the download)") : "",
+      warns.length ? h("ol", { class: "pw-needlist" }, ...warns.map(item)) : "");
+  }
+
+  /** The download, disabled with its reason until nothing needs the person. */
+  function download(ses: Session, need: number): HTMLElement {
+    const box = h("div", { class: "pw-download" });
     if (ses.written) {
       const w = ses.written;
       const failed = w.checks.filter((c) => !c.ok);
       box.append(
-        h("a", { class: "button primary wide", id: "primary", href: w.url, download: w.filename }, `Download ${w.filename}`),
+        h("a", { class: "pw-dl", id: "primary", href: w.url, download: w.filename }, `Download ${w.filename}`),
         h("p", { class: "pw-fine" }, `${w.size.toLocaleString("en")} bytes · SHA-256 ${w.hash.slice(0, 12)}… · ${ses.form.labels.aboutFile}`),
         h("details", { class: "pw-checks", open: failed.length > 0 },
           h("summary", {}, failed.length ? `${plural(failed.length, "check")} on the written file failed` : `${plural(w.checks.length, "check")} on the written file passed`),
           h("ul", { class: "desk-checklist" }, ...w.checks.map((c) => h("li", { class: c.ok ? "ok" : "bad" }, `${c.ok ? "✓" : "✗"} ${c.name}`)))),
-        h("button", { type: "button", class: "secondary wide", onclick: () => { ses.stepIndex = 0; go("fill"); } }, "Change answers"),
+        h("button", { type: "button", class: "pw-quiet", onclick: () => { ses.stepIndex = 0; go("fill"); } }, "Change answers"),
       );
       return box;
     }
-    if (r.errors > 0) {
-      const first = [...ses.keys.keys()].find((som) => r.failedFields.get(som)?.some((l) => l.severity === "error"))!;
-      box.append(
-        h("button", { type: "button", id: "primary", class: "primary wide", onclick: () => fix(first) }, "Fix the first one"),
-        h("p", { class: "pw-fine" }, `${ses.keys.get(first)}. ${captionOf(ses, first)}. The ${ses.form.labels.fileNoun} is written once nothing blocks it.`),
-      );
+    if (need > 0) {
+      box.append(h("div", { class: "pw-dlrow" },
+        h("button", { type: "button", id: "primary", class: "pw-dl", disabled: true, "aria-describedby": "dl-why" }, `Write into the ${ses.form.labels.fileNoun} and download`),
+        h("p", { class: "pw-dlwhy", id: "dl-why" }, `Fix ${plural(need, "answer")} to enable the download`)));
       return box;
     }
     if (!ses.original) {
       const get = ses.form.getOriginal;
       box.append(
-        h("button", { type: "button", id: "primary", class: "primary wide", onclick: choose }, `Add the blank ${ses.form.short} PDF`),
+        h("button", { type: "button", id: "primary", class: "pw-dl", onclick: choose }, `Add the blank ${ses.form.short} PDF`),
         h("p", { class: "pw-fine" }, "Your answers are written into IRCC's own file, and this site does not host it. Download the blank form once, then choose it here; it never leaves this tab."),
         get ? h("a", { class: "pw-get", href: get.url, target: "_blank", rel: "noopener noreferrer" }, get.text) : "",
         notice ? h("p", { class: "pw-notice", role: "status" }, notice) : "",
@@ -351,14 +412,14 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
       return box;
     }
     const status = h("p", { class: "pw-notice", role: "status" });
-    const ack = h("input", { type: "checkbox", id: "desk-ack", checked: ses.acknowledged, onchange: () => { ses.acknowledged = ack.checked; button.disabled = !ack.checked; hint.hidden = ack.checked; } });
-    const hint = h("p", { class: "pw-fine", hidden: ses.acknowledged }, "Tick the box to write the file.");
-    const button = h("button", { type: "button", id: "primary", class: "primary wide", disabled: !ses.acknowledged, onclick: () => void write(ses, button, status) },
+    const ack = h("input", { type: "checkbox", id: "desk-ack", class: "pw-check", checked: ses.acknowledged, onchange: () => { ses.acknowledged = ack.checked; button.disabled = !ack.checked; hint.hidden = ack.checked; } });
+    const hint = h("p", { class: "pw-dlwhy", hidden: ses.acknowledged }, "Tick the box to write the file.");
+    const button = h("button", { type: "button", id: "primary", class: "pw-dl", disabled: !ses.acknowledged, onclick: () => void write(ses, button, status) },
       `Write into the ${ses.form.labels.fileNoun} and download`);
     box.append(
       h("p", { class: "pw-fine" }, ses.form.labels.aboutFile),
       h("label", { class: "pw-ack", for: "desk-ack" }, ack, h("span", {}, ses.form.labels.acknowledgement)),
-      button, hint, status,
+      h("div", { class: "pw-dlrow" }, button, hint), status,
     );
     return box;
   }
@@ -369,7 +430,7 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
     try {
       const out = await ses.form.plugin.prepare(ses.original!, ses.form.model, ses.values, { now: new Date() });
       const url = URL.createObjectURL(new Blob([out.bytes.slice()], { type: ses.form.plugin.file.mime }));
-      // The list after the write-back shows what the written file holds, read from its own data.
+      // The hero after the write-back shows what the written file holds, read from its own data.
       ses.readBack = ses.form.plugin.file.mime === "application/pdf" ? await readValues(out.bytes.slice(), ses.form.model) : undefined;
       ses.written = {
         url, bytes: out.bytes.slice(), filename: out.filename, size: out.bytes.length, hash: await sha256Hex(out.bytes.slice()),
@@ -384,127 +445,21 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
     }
   }
 
-  function formNote(ses: Session): HTMLElement {
-    const f = ses.form;
-    if (f.render === "sheet") {
-      const pdf = f.plugin.file.mime === "application/pdf";
-      return h("div", { class: "pw-formnote" }, h("p", {}, ses.written
-        ? pdf
-          ? `Your answers as read back from the ${f.labels.fileNoun} you downloaded, in the form's own sections and order.`
-          : `Your answers as written into the ${f.labels.fileNoun} you downloaded, in the form's own sections and order.`
-        : "Your answers, in the form's own sections and order."));
-    }
-    const b = ses.rendered?.blanks;
-    const text = (ses.written
-      ? `The file you downloaded, drawn in this tab from its own data: every value here was read back from the written ${f.labels.fileNoun}.`
-      : "IRCC's original pages with your answers in place, drawn in this tab.")
-      + " Left blank, and labelled on the page: the form's buttons and Government of Canada symbols"
-      + (b?.misplaced ? `, and ${plural(b.misplaced, "answer box", "answer boxes")} this view cannot place exactly` : "")
-      + ". Not drawn: boxes the form fills in itself.";
-    const sizes: [ZoomMode, string][] = [["read", "Readable size"], ["fit", "Whole width"]];
-    return h("div", { class: "pw-formnote" }, h("p", {}, text),
-      h("div", { class: "pw-zoom", role: "group", "aria-label": "Page size" }, ...sizes.map(([mode, label]) =>
-        h("button", { type: "button", "aria-pressed": String(zoomMode === mode), onclick: (e: Event) => {
-          zoomMode = mode;
-          for (const b of Array.from((e.currentTarget as HTMLElement).parentElement!.children)) b.setAttribute("aria-pressed", String(b === e.currentTarget));
-          fit(ses.formScroll);
-        } }, label))));
-  }
-
-  async function drawForm(ses: Session): Promise<void> {
-    // After the write-back the pages are drawn from the written file itself, so the values
-    // shown are read back from the PDF's own data, not from this page's memory.
-    const source = ses.written?.bytes ?? ses.original;
-    if (ses.renderedFrom === source) return;
-    ses.renderedFrom = source;
-    if (ses.form.render === "xfa" && source) {
-      ses.formHost.replaceChildren(h("p", { class: "pw-drawing" }, `Drawing the ${ses.form.short} pages…`));
-      try {
-        ses.rendered = await renderPdf(ses.formHost, source, { cover: ses.form.cover, model: ses.form.model });
-        fit(ses.formScroll);
-        return;
-      } catch (e) {
-        const holder = h("div", {});
-        ses.formHost.replaceChildren(h("p", { class: "pw-notice" }, `The pages could not be drawn here (${(e as Error).message}), so your answers are listed instead.`), holder);
-        ses.rendered = renderSheet(holder, ses.form.model);
-        return;
-      }
-    }
-    ses.rendered = renderSheet(ses.formHost, ses.form.model);
-  }
-
-  function mark(ses: Session, values: Record<string, string>): void {
-    const r = ses.rendered;
-    if (!r) return;
-    if (ses.written && r.kind !== "sheet") return; // drawn from the written file: nothing to add
-    r.setValues(ses.readBack ?? values, ses.form.model);
-    for (const els of r.fields.values()) for (const el of els) {
-      el.classList.remove("desk-fail", "desk-warn");
-      el.removeAttribute("data-desk-key"); el.removeAttribute("data-desk-som"); el.removeAttribute("title");
-    }
-    for (const [som, lines] of ses.report.failedFields) {
-      const err = lines.some((l) => l.severity === "error");
-      for (const el of r.fields.get(som) ?? []) {
-        el.classList.add(err ? "desk-fail" : "desk-warn");
-        el.dataset.deskKey = String(ses.keys.get(som) ?? "");
-        el.dataset.deskSom = som;
-        el.title = `${lines.map((l) => l.explanation).join("\n")}\nTap to fix.`;
-      }
-    }
-    // Bring the first mark into the form's own scroller (never the page) the first time.
-    const first = [...ses.keys.keys()][0];
-    const el = first ? r.fields.get(first)?.[0] : undefined;
-    if (el && !ses.scrolled && r.kind === "sheet") {
-      ses.scrolled = true;
-      const box = ses.formScroll;
-      box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top - 48;
-    }
-  }
-
-  function show(ses: Session, som: string): void {
-    const el = ses.rendered?.fields.get(som)?.[0];
-    if (!el) return fix(som);
-    el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    el.classList.remove("desk-flash");
-    void el.offsetWidth;
-    el.classList.add("desk-flash");
-  }
-
-  function sections(ses: Session): HTMLElement {
-    return h("section", { class: "pw-sections", "aria-label": "Checks by section" },
-      h("h2", { class: "pw-eyebrow" }, "By section"),
-      ...ses.report.groups.map((g) => {
-        const fails = g.lines.filter((l) => l.outcome === "fail");
+  /** Every rule, by section, behind one tap: what passed and what did not run, with citations. */
+  function allRules(ses: Session): HTMLElement {
+    const r = ses.report;
+    return h("details", { class: "pw-allrules" },
+      h("summary", {}, `Every rule, by section (${r.total})`),
+      ...r.groups.map((g) => {
+        const fails = new Set(g.lines.filter((l) => l.outcome === "fail").map((l) => l.somPath)).size;
         const rest = g.lines.filter((l) => l.outcome !== "fail");
         const pass = rest.filter((l) => l.outcome === "pass").length;
         const notRun = rest.length - pass;
-        const fieldsFailing = new Set(fails.map((l) => l.somPath)).size;
-        const tally = [pass ? `${pass} pass` : "", notRun ? `${notRun} not run` : ""].filter(Boolean).join(" · ");
-        return h("details", { class: `pw-section${fails.length ? " has-fail" : ""}`, open: fails.length > 0 },
-          h("summary", {},
-            h("span", { class: "pw-section-title" }, g.title),
-            h("span", { class: fails.length ? "pw-chip bad" : "pw-chip" }, fails.length ? `${fieldsFailing} need${fieldsFailing === 1 ? "s" : ""} you` : tally)),
-          fails.length ? h("ul", { class: "pw-fails" }, ...fails.map((l) => failLine(ses, l))) : "",
-          rest.length ? h("details", { class: "pw-more" },
-            h("summary", {}, fails.length ? `The other ${plural(rest.length, "rule")}: ${tally}` : `${plural(rest.length, "rule")}`),
-            h("ul", { class: "pw-rules" }, ...rest.map((l) => ruleLine(ses, l)))) : "",
-        );
-      }),
-    );
-  }
-
-  function failLine(ses: Session, l: ReportLine): HTMLElement {
-    const key = ses.keys.get(l.somPath);
-    return h("li", { class: `desk-line fail${l.severity === "warning" ? " warn" : ""}` },
-      h("button", { type: "button", class: "pw-failbtn", onclick: () => show(ses, l.somPath), "aria-label": `Mark ${key}: ${l.explanation}. Show it in your answers.` },
-        h("span", { class: "desk-key", "aria-hidden": "true" }, String(key ?? "")),
-        h("span", { class: "pw-failtext" },
-          h("span", { class: "pw-failkind" }, `${l.severity === "warning" ? "Warning" : "Needs fixing"} · ${RULE_KIND[l.rule.ruleType] ?? l.rule.ruleType}`),
-          h("span", {}, l.explanation))),
-      h("div", { class: "pw-failfoot" },
-        h("button", { type: "button", class: "link", onclick: () => fix(l.somPath) }, "Fix it"),
-        cite(l.rule)),
-    );
+        const tally = [fails ? `${fails} in the list` : "", pass ? `${pass} pass` : "", notRun ? `${notRun} not run` : ""].filter(Boolean).join(" · ");
+        return h("details", { class: `pw-section${fails ? " has-fail" : ""}` },
+          h("summary", {}, h("span", { class: "pw-section-title" }, g.title), h("span", { class: "pw-chip" }, tally)),
+          rest.length ? h("ul", { class: "pw-rules" }, ...rest.map((l) => ruleLine(ses, l))) : "");
+      }));
   }
 
   function ruleLine(ses: Session, l: ReportLine): HTMLElement {
@@ -531,20 +486,4 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
   }
 
   paint();
-}
-
-/** Scales drawn pages to the width of their scroller (they are drawn once, at a fixed size). */
-function fit(scroller: HTMLElement): void {
-  const pages = scroller.querySelectorAll<HTMLElement>(".desk-page");
-  if (!pages.length) return;
-  const width = parseFloat(pages[0].style.width);
-  const room = scroller.clientWidth - 24;
-  if (!width || room <= 0) return;
-  // Whole width fits the page to the column; readable size never draws it smaller than its
-  // natural scale, and the page then pans inside its own column.
-  const z = zoomMode === "fit" ? Math.min(1.15, room / width) : 1.15;
-  scroller.style.setProperty("--z", String(z));
-  // Keys stay readable on a scaled-down page without covering it: grow them back only part way.
-  scroller.style.setProperty("--zk", String(Math.max(1, 0.6 / z)));
-  for (const p of Array.from(pages)) p.style.zoom = String(z);
 }

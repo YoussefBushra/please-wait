@@ -16,6 +16,9 @@ import mXfdl from "../../../fixtures/xfdl/interaction_model.json" with { type: "
 import { xfaRuntime } from "../../../plugins/xfa/src/runtime.ts";
 import { xfdlRuntime } from "../../../plugins/xfdl/src/plugin.ts";
 
+/** A rectangle in millimetres from the page's top-left corner, as the XFA template places drawings. */
+export interface CoverRect { page: number; x: number; y: number; w: number; h: number; why: string }
+
 const DEMO_5257: Record<string, string> = { ...d1, ...d2, ...d3 };
 
 export interface DeskForm {
@@ -38,7 +41,7 @@ export interface DeskForm {
   labels: Labels;
   render: "xfa" | "sheet";
   /** Static pages: where the template draws Government of Canada symbols, to cover them. */
-  cover?: import("./render.ts").CoverRect[];
+  cover?: CoverRect[];
 }
 
 export const FORMS: DeskForm[] = [
