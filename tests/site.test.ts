@@ -72,13 +72,13 @@ test("the Pages workflow never downloads an official form (fetch-forms is local 
   assert.match(wf, /npm ci --ignore-scripts/); // no lifecycle scripts, so no pretest download either
 });
 
-test("the product at the root finds its pdf.js worker and links the kit, the repo and the write-up", () => {
+test("the product at the root finds its pdf.js worker and links the kit, the repo, the write-up and the video", () => {
   const assets = readdirSync(join(SITE, "assets"));
   const worker = assets.find((n) => /^pdf\.worker.*\.mjs$/.test(n));
   assert.ok(worker, "pdf.js worker missing");
   const js = assets.filter((n) => n.endsWith(".js")).map((n) => readFileSync(join(SITE, "assets", n), "utf8")).join("\n");
   assert.ok(js.includes(worker), "the bundle does not reference the worker by its relative name");
-  for (const url of ["./kit/", "https://github.com/youssefbushra/please-wait", "https://github.com/youssefbushra/please-wait/blob/main/docs/KIRO_WRITEUP.md"]) assert.ok(['"', "'", "`"].some((q) => js.includes(`${q}${url}${q}`)), url);
+  for (const url of ["./kit/", "https://github.com/youssefbushra/please-wait", "https://github.com/youssefbushra/please-wait/blob/main/docs/KIRO_WRITEUP.md", "https://youtu.be/89ziIIwVW50"]) assert.ok(['"', "'", "`"].some((q) => js.includes(`${q}${url}${q}`)), url);
 });
 
 test("every page has a CSP with connect-src 'none'", () => {
