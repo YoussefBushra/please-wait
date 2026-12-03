@@ -6,6 +6,8 @@ import * as pdfjs from "pdfjs-dist";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import "pdfjs-dist/web/pdf_viewer.css";
 import type { InteractionModel } from "../../../core/schema.ts";
+import { controlFor } from "../../../core/ui/controls.ts";
+import { buildSteps } from "../../../core/ui/steps.ts";
 import { xfaFieldIds, type XfaNode } from "./xfa-ids.ts";
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
@@ -13,7 +15,7 @@ pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 export interface RenderedForm {
   /** Elements that show each field, by SOM path. */
   fields: Map<string, HTMLElement[]>;
-  kind: "xfa" | "static";
+  kind: "xfa" | "static" | "sheet";
   pages: number;
   setValues(values: Record<string, string>, model: InteractionModel): void;
 }
@@ -58,7 +60,7 @@ export async function renderPdf(container: HTMLElement, bytes: Uint8Array, opts:
     for (const el of Array.from(container.querySelectorAll<HTMLElement>("[xfaname]"))) {
       if (HIDDEN_DRAWS.has(el.getAttribute("xfaname") ?? "")) el.style.visibility = "hidden";
     }
-    // The large render is a view; answers are edited in the mobile form beside it.
+    // The render is a view; answers are edited in the step-by-step form.
     container.querySelectorAll<HTMLElement>("input, select, textarea, button").forEach((e) => { e.tabIndex = -1; e.setAttribute("aria-hidden", "true"); });
     return { fields, kind: "xfa", pages: doc.numPages, setValues: (v, m) => setXfaValues(fields, v, m) };
   }
@@ -129,27 +131,38 @@ function setStaticValues(fields: Map<string, HTMLElement[]>, values: Record<stri
   for (const [som, els] of fields) for (const el of els) el.textContent = values[som] ? display(model, som, values[som]) : "";
 }
 
-/** Forms without a page renderer here (XFDL): one row per field, in form order. */
+/**
+ * The answers laid out in the form's own sections and order, on a paper sheet: used for XFDL
+ * (no page renderer here) and for an IRCC form whose original PDF has not been added yet.
+ */
 export function renderSheet(container: HTMLElement, model: InteractionModel): RenderedForm {
   container.replaceChildren();
   const sheet = document.createElement("div");
   sheet.className = "desk-sheet";
   const fields = new Map<string, HTMLElement[]>();
-  for (const f of model.fields) {
-    const row = document.createElement("div");
-    row.className = "desk-sheet-row";
-    const label = document.createElement("span");
-    label.className = "desk-sheet-label";
-    label.textContent = f.caption || f.somPath;
-    const value = document.createElement("span");
-    value.className = "desk-sheet-value";
-    row.append(label, value);
-    sheet.append(row);
-    fields.set(f.somPath, [row]);
+  for (const step of buildSteps(model)) {
+    const shown = step.fields.filter((f) => controlFor(f).kind !== "derived");
+    if (!shown.length) continue;
+    const head = document.createElement("h3");
+    head.className = "desk-sheet-head";
+    head.textContent = step.title;
+    sheet.append(head);
+    for (const f of shown) {
+      const row = document.createElement("div");
+      row.className = "desk-sheet-row";
+      const label = document.createElement("span");
+      label.className = "desk-sheet-label";
+      label.textContent = f.caption?.replace(/\s+/g, " ").trim() || f.somPath.split(".").pop()!;
+      const value = document.createElement("span");
+      value.className = "desk-sheet-value";
+      row.append(label, value);
+      sheet.append(row);
+      fields.set(f.somPath, [row]);
+    }
   }
   container.append(sheet);
   return {
-    fields, kind: "static", pages: 1,
+    fields, kind: "sheet", pages: 1,
     setValues: (v, m) => { for (const [som, [row]] of fields) row.querySelector(".desk-sheet-value")!.textContent = v[som] ? display(m, som, v[som]) : "—"; },
   };
 }

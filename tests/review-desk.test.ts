@@ -1,7 +1,8 @@
 // The review desk (apps/review-desk, branch review-desk): report counts from the real models,
-// intake of blank and filled files, wording copied verbatim from the three apps, and the built
-// desk in headless Chrome (marks on the form match the report, Government of Canada symbols are
-// hidden, the write-back keeps the original bytes and the answers read back).
+// intake of blank and filled files, wording copied verbatim from the three apps, the judge
+// sample, and the built product in headless Chrome: start → fill → review → write-back, with
+// failures marked on the form and keyed to the list, only failures open, Government of Canada
+// symbols hidden, and the written file keeping the original bytes.
 import assert from "node:assert/strict";
 import { mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -13,6 +14,7 @@ import { prepareXfa } from "../plugins/xfa/src/prepare.ts";
 import { verifyFill } from "../plugins/xfa/src/verify.ts";
 import { identify } from "../apps/review-desk/src/intake.ts";
 import { buildReport } from "../apps/review-desk/src/report.ts";
+import { DEMO_BUTTON } from "../core/ui/app.ts";
 import { buildApp } from "../tools/build-app.ts";
 import { CHROME, openPage, serve, type Page } from "../tools/chrome.ts";
 import { VALUES } from "./helpers/imm-values.ts";
@@ -81,7 +83,17 @@ test("the desk's wording is copied verbatim from the three apps", () => {
   }
 });
 
-// ── The built desk in headless Chrome ─────────────────────────────────────────────────────
+test("judge sample: the fictional answers with two deliberate mistakes fail exactly those two fields", () => {
+  const src = readFileSync("apps/review-desk/src/forms.ts", "utf8");
+  assert.match(src, /"form1\.Page1\.PersonalDetails\.Name\.FamilyName": "R2D2"/);
+  assert.match(src, /"form1\.Page1\.PersonalDetails\.DOBMonth": "02"/);
+  const judge = { ...VALUES, "form1.Page1.PersonalDetails.Name.FamilyName": "R2D2", "form1.Page1.PersonalDetails.DOBMonth": "02" };
+  const r = buildReport(M5257, evaluate(M5257, judge, { now }));
+  assert.deepEqual([...r.failedFields.keys()].sort(), ["form1.Page1.PersonalDetails.DOBDay", "form1.Page1.PersonalDetails.Name.FamilyName"]);
+  assert.equal(r.errors, 2);
+});
+
+// ── The built product in headless Chrome ──────────────────────────────────────────────────
 const skip = CHROME ? false : "no Chrome found: set CHROME_PATH to run the desk checks";
 let page: Page;
 let origin = "";
@@ -94,6 +106,15 @@ const choose = async (file: string) => {
   await page.send("DOM.setFileInputFiles", { nodeId: n.result.nodeId, files: [resolve(file)] });
 };
 const until = async (js: string, ms = 30_000) => { for (let t = 0; t < ms; t += 250) { if (await page.eval<boolean>(js)) return; await sleep(250); } throw new Error(`timed out: ${js}`); };
+const click = (sel: string) => page.eval(`document.querySelector(${JSON.stringify(sel)}).click()`);
+const typeInFocused = (v: string) => page.eval(`(() => { const el = document.activeElement; el.value = ${JSON.stringify(v)}; el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); return el.id; })()`);
+const reviewState = `({ count: document.querySelector(".pw-count")?.textContent, summary: document.querySelector(".desk-summary-line")?.textContent,
+  fails: document.querySelectorAll(".desk-line.fail").length,
+  visibleLines: [...document.querySelectorAll(".desk-line")].filter((e) => e.checkVisibility()).length,
+  openSections: document.querySelectorAll(".pw-section[open]").length, failSections: document.querySelectorAll(".pw-section.has-fail").length,
+  openCites: [...document.querySelectorAll(".pw-cite")].filter((d) => d.open).length,
+  keyed: new Set([...document.querySelectorAll(".desk-form [data-desk-key]")].map((e) => e.dataset.deskKey)).size,
+  primary: document.querySelector("#primary")?.textContent, view: document.getElementById("desk").dataset.view })`;
 
 before(async () => {
   if (skip) return;
@@ -101,42 +122,76 @@ before(async () => {
   buildApp("apps/review-desk", { args: ["--outDir", out, "--emptyOutDir"] });
   seen.html = readFileSync(join(out, "index.html"), "utf8");
   seen.bundlesPdf = readdirSync(join(out, "assets")).some((f) => /JVBERi0/.test(readFileSync(join(out, "assets", f), "latin1")));
-  const s = await serve({ "/desk/": out });
+  const s = await serve({ "/please-wait/preview/": out });
   origin = s.origin;
-  page = await openPage(1600, 1000);
+  page = await openPage(1440, 900);
   close = () => { page.close(); s.server.close(); };
   const requests: string[] = [];
   page.on(({ method, params }) => { if (method === "Network.requestWillBeSent" && !/^(data|blob):/.test(params.request.url)) requests.push(params.request.url); });
   await page.send("Network.enable");
   const dl = mkdtempSync(join(tmpdir(), "desk-dl-"));
   await page.send("Browser.setDownloadBehavior", { behavior: "allow", downloadPath: dl });
-  await page.send("Page.navigate", { url: `${origin}/desk/` });
-  await until(`!!document.querySelector("#desk-file")`);
-  seen.landing = await page.eval(`document.querySelector(".desk-top h1")?.textContent`);
+  const home = `${origin}/please-wait/preview/`;
+
+  // Start: the filling product, not a workspace.
+  await page.send("Page.navigate", { url: home });
+  await until(`!!document.querySelector("#judge")`);
+  seen.start = await page.eval(`({ view: document.getElementById("desk").dataset.view, h1: document.querySelector("h1").textContent,
+    primary: document.querySelectorAll("button.primary").length, start: document.querySelector("#start-fill").textContent, judge: document.querySelector("#judge").textContent,
+    report: !!document.querySelector(".desk-summary-line"), form: !!document.querySelector(".desk-form") })`);
+
+  // Judge path: one button, straight into the review.
+  await click("#judge");
+  await until(`!!document.querySelector(".pw-headline") && document.querySelectorAll(".desk-form [data-desk-key]").length > 0`);
+  seen.judge = await page.eval(reviewState);
+  seen.judge.banner = await page.eval(`!!document.querySelector(".pw-head .demo-banner")`);
+  await page.eval(`document.querySelector(".pw-failbtn").click()`);
+  await sleep(300);
+  seen.shown = await page.eval(`!!document.querySelector(".desk-form .desk-flash[data-desk-key='1']")`);
+  // Tapping the mark on the form opens the field to fix.
+  await page.eval(`document.querySelector(".desk-form [data-desk-key='1']").click()`);
+  await until(`document.getElementById("desk").dataset.view === "fill" && !!document.activeElement?.id`);
+  seen.fix1 = await page.eval(`({ id: document.activeElement.id, issue: document.getElementById(document.activeElement.id + "-issue")?.textContent })`);
+  await typeInFocused("SPIKETEST");
+  await sleep(300);
+  await click("#to-review");
+  await until(`document.querySelector(".pw-count")?.textContent === "1"`);
+  await click("#primary");
+  await until(`document.getElementById("desk").dataset.view === "fill"`);
+  seen.fix2 = await typeInFocused("28");
+  await sleep(300);
+  await click("#to-review");
+  await until(`!!document.querySelector(".pw-headline.good")`);
+  seen.clean = await page.eval(reviewState);
   await choose("fixtures/imm5257/imm5257e.pdf");
-  await until(`document.querySelectorAll(".desk-page").length === 5 && !!document.querySelector(".desk-summary-line")`);
-  await sleep(500);
-  seen.blank = await page.eval(`({ summary: document.querySelector(".desk-summary-line").textContent,
-    fails: document.querySelectorAll(".desk-line.fail").length,
-    marked: document.querySelectorAll(".desk-form .desk-fail, .desk-form .desk-warn").length,
-    keyed: new Set([...document.querySelectorAll(".desk-form [data-desk-key]")].map((e) => e.dataset.deskKey)).size,
+  await until(`document.querySelectorAll(".desk-page").length === 5 && !!document.getElementById("desk-ack")`);
+  seen.withPdf = await page.eval(`({ primaryDisabled: document.querySelector("#primary").disabled,
     symbolsHidden: ["wordmark", "flag"].every((n) => [...document.querySelectorAll('.desk-form [xfaname="' + n + '"]')].every((e) => e.style.visibility === "hidden")),
-    symbolsPresent: ["wordmark", "flag"].every((n) => document.querySelectorAll('.desk-form [xfaname="' + n + '"]').length > 0),
-    phone: document.querySelector(".desk-phone-screen h1")?.textContent,
-    writeDisabled: [...document.querySelectorAll(".desk-action button")].pop().disabled })`);
-  await page.eval(`[...document.querySelectorAll("button")].find((b) => b.textContent.startsWith("Fill with fictional answers")).click()`);
-  await sleep(800);
-  seen.demo = await page.eval(`({ summary: document.querySelector(".desk-summary-line").textContent, marked: document.querySelectorAll(".desk-form .desk-fail").length, banner: !!document.querySelector(".desk-phone-screen .demo-banner") })`);
+    symbolsPresent: ["wordmark", "flag"].every((n) => document.querySelectorAll('.desk-form [xfaname="' + n + '"]').length > 0) })`);
   await page.eval(`(() => { const a = document.getElementById("desk-ack"); a.checked = true; a.dispatchEvent(new Event("change")); })()`);
-  await sleep(200);
-  await page.eval(`[...document.querySelectorAll(".desk-action button")].pop().click()`);
+  await click("#primary");
+  await until(`!!document.querySelector(".pw-headline.done")`);
   let file: string | undefined;
   for (let i = 0; i < 60 && !file; i++) { await sleep(250); file = readdirSync(dl).find((f) => f.endsWith(".pdf")); }
   seen.download = file ? new Uint8Array(readFileSync(join(dl, file))) : null;
-  seen.checks = await page.eval(`[...document.querySelectorAll(".desk-checklist li")].map((l) => l.textContent)`);
-  await page.send("Page.navigate", { url: `${origin}/desk/` });
-  await until(`!!document.querySelector(".desk-picks button")`);
-  await page.eval(`[...document.querySelectorAll(".desk-picks button")].find((b) => b.textContent === "Open").click()`);
+  seen.done = await page.eval(`({ primary: document.querySelector("#primary").textContent, checks: [...document.querySelectorAll(".desk-checklist li")].map((l) => l.textContent), stage: document.querySelector(".pw-stages .now").textContent })`);
+
+  // A blank official form chosen on the start screen: the fill step, then its review.
+  await page.send("Page.navigate", { url: home });
+  await until(`!!document.querySelector("#judge")`);
+  await choose("fixtures/imm5257/imm5257e.pdf");
+  await until(`!!document.querySelector(".pw-fill .banner")`);
+  seen.blankFill = await page.eval(`document.querySelector(".pw-fill .banner h1").textContent`);
+  await click("#to-review");
+  await until(`document.querySelectorAll(".desk-page").length === 5 && document.querySelectorAll(".desk-form [data-desk-key]").length > 0`);
+  seen.blank = await page.eval(reviewState);
+
+  // The XFDL demo from "Other revived forms": its file is built in.
+  await page.send("Page.navigate", { url: home });
+  await until(`!!document.querySelector(".pw-other")`);
+  await page.eval(`[...document.querySelectorAll(".pw-other")].find((b) => b.textContent.startsWith("XFDL")).click()`);
+  await until(`!!document.querySelector(".pw-fill .banner")`);
+  await click("#to-review");
   await until(`!!document.querySelector(".desk-sheet") && !!document.querySelector(".desk-summary-line")`);
   seen.xfdl = await page.eval(`document.querySelector(".desk-summary-line").textContent`);
   seen.requests = requests;
@@ -144,40 +199,71 @@ before(async () => {
 }, { timeout: 300_000 });
 after(() => close());
 
-test("desk: workspace is the landing surface; strict CSP; no IRCC PDF bundled", { skip }, () => {
-  assert.equal(seen.landing, "Review desk");
+test("desk: the filling product is the front door; strict CSP; no IRCC PDF bundled", { skip }, () => {
+  assert.equal(seen.start.view, "start");
+  assert.equal(seen.start.h1, "Fill the official form on your phone");
+  assert.equal(seen.start.primary, 1, "one primary action");
+  assert.equal(seen.start.judge, DEMO_BUTTON);
+  assert.equal(seen.start.report, false, "no report before a form is loaded");
+  assert.equal(seen.start.form, false);
   assert.match(seen.html, /connect-src 'none'/);
   assert.match(seen.html, /script-src 'self'/);
   assert.equal(seen.bundlesPdf, false);
 });
 
-test("desk: blank IMM 5257 rendered with every failing field marked on the form and keyed to the report", { skip }, () => {
-  assert.match(seen.blank.summary, /^573 rules taken from the form itself · 205 run · 368 not run · \d+ failing$/);
-  assert.ok(seen.blank.fails > 0);
-  assert.equal(seen.blank.keyed, seen.blank.fails, "one key per failing field");
-  assert.ok(seen.blank.marked >= seen.blank.fails);
-  assert.equal(seen.blank.phone, "Application details", "the mobile form is shown beside it");
-  assert.equal(seen.blank.writeDisabled, true, "no write-back while rules fail");
+test("desk: the judge button lands in the review with the two mistakes marked, and only they are open", { skip }, () => {
+  assert.equal(seen.judge.view, "review");
+  assert.equal(seen.judge.count, "2");
+  assert.match(seen.judge.summary, /^573 rules taken from the form itself · 205 run · 368 not run · 2 failing$/);
+  assert.equal(seen.judge.fails, 2);
+  assert.equal(seen.judge.keyed, 2, "both fields carry their key on the form");
+  assert.equal(seen.judge.visibleLines, 2, "of 573 rules, only the failures are visible");
+  assert.equal(seen.judge.openSections, seen.judge.failSections);
+  assert.equal(seen.judge.openCites, 0, "citations stay closed");
+  assert.equal(seen.judge.primary, "Fix the first one");
+  assert.equal(seen.judge.banner, true, "flagged as fictional");
+});
+
+test("desk: a failure goes to its field on the form; its mark opens the field to fix", { skip }, () => {
+  assert.equal(seen.shown, true);
+  assert.equal(seen.fix1.id, "f-form1-Page1-PersonalDetails-Name-FamilyName");
+  assert.match(seen.fix1.issue, /letters, spaces, hyphens and apostrophes/);
+  assert.equal(seen.fix2, "f-form1-Page1-PersonalDetails-DOBDay", "February 31 is reported on the day");
+});
+
+test("desk: fixed answers pass; with no original yet the one action is to add it", { skip }, () => {
+  assert.equal(seen.clean.fails, 0);
+  assert.match(seen.clean.summary, /· 0 failing$/);
+  assert.equal(seen.clean.visibleLines, 0, "nothing open when nothing failed");
+  assert.equal(seen.clean.openSections, 0);
+  assert.equal(seen.clean.primary, "Add the blank IMM 5257 PDF");
+  assert.equal(seen.withPdf.primaryDisabled, true, "write needs the acknowledgement");
 });
 
 test("desk: Government of Canada symbols in the render are hidden", { skip }, () => {
-  assert.equal(seen.blank.symbolsPresent, true, "the drawings exist in pdf.js's render");
-  assert.equal(seen.blank.symbolsHidden, true);
-});
-
-test("desk: fictional answers clear the failures and are flagged as fictional", { skip }, () => {
-  assert.match(seen.demo.summary, /· 0 failing$/);
-  assert.equal(seen.demo.marked, 0);
-  assert.equal(seen.demo.banner, true);
+  assert.equal(seen.withPdf.symbolsPresent, true, "the drawings exist in pdf.js's render");
+  assert.equal(seen.withPdf.symbolsHidden, true);
 });
 
 test("desk: write-back keeps the original bytes and its signature range; the answers read back", { skip }, async () => {
   assert.ok(seen.download, "a file was downloaded after the click");
   const want: Record<string, string> = {};
-  for (const [k, v] of Object.entries(VALUES)) want[M5257.fields.find((f) => f.somPath === k)!.dataPath] = v;
+  // The judge's answers after both fixes: family name retyped, day changed to 28 February.
+  const fixed = { ...VALUES, "form1.Page1.PersonalDetails.DOBMonth": "02", "form1.Page1.PersonalDetails.DOBDay": "28" };
+  for (const [k, v] of Object.entries(fixed)) want[M5257.fields.find((f) => f.somPath === k)!.dataPath] = v;
   const checks = await verifyFill(BLANK, seen.download, want);
   assert.deepEqual(checks.filter((c) => !c.ok), []);
-  assert.ok(seen.checks.some((c: string) => /UR3 usage-rights signature covers only original bytes/.test(c)), seen.checks.join("\n"));
+  assert.ok(seen.done.checks.some((c: string) => /UR3 usage-rights signature covers only original bytes/.test(c)), seen.done.checks.join("\n"));
+  assert.match(seen.done.primary, /^Download imm5257-filled-.*\.pdf$/);
+  assert.equal(seen.done.stage, "Download");
+});
+
+test("desk: a blank form opens the fill step; its review keys every failing field on the pages", { skip }, () => {
+  assert.equal(seen.blankFill, "Application details");
+  assert.match(seen.blank.summary, /^573 rules taken from the form itself · 205 run · 368 not run · \d+ failing$/);
+  assert.equal(Number(seen.blank.count), seen.blank.keyed, "the headline counts the keyed fields");
+  assert.equal(seen.blank.visibleLines, seen.blank.fails);
+  assert.equal(seen.blank.openCites, 0);
 });
 
 test("desk: the XFDL demo opens with no file; no request leaves the origin; no page errors", { skip }, () => {

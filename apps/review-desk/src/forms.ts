@@ -16,6 +16,8 @@ import mXfdl from "../../../fixtures/xfdl/interaction_model.json" with { type: "
 import { xfaRuntime } from "../../../plugins/xfa/src/runtime.ts";
 import { xfdlRuntime } from "../../../plugins/xfdl/src/plugin.ts";
 
+const DEMO_5257: Record<string, string> = { ...d1, ...d2, ...d3 };
+
 export interface DeskForm {
   key: string;
   title: string;
@@ -26,6 +28,13 @@ export interface DeskForm {
   bundled: Uint8Array | null;
   getOriginal?: { text: string; url: string };
   demo: Record<string, string>;
+  /**
+   * Judge path: the fictional demo answers with deliberate mistakes, so the review opens with
+   * something to fix. The engine decides that they fail; tests/review-desk.test.ts checks it.
+   */
+  judge?: { values: Record<string, string>; mistakes: number };
+  /** Short name for buttons and headings. */
+  short: string;
   labels: Labels;
   render: "xfa" | "sheet";
   /** Static pages: where the template draws Government of Canada symbols, to cover them. */
@@ -37,7 +46,12 @@ export const FORMS: DeskForm[] = [
     key: "imm5257", title: "IRCC IMM 5257 · Application for visitor visa", technology: "XFA (Adobe LiveCycle) PDF",
     model: m5257 as unknown as InteractionModel, plugin: xfaRuntime, bundled: null, render: "xfa",
     getOriginal: { text: "Download the blank IMM 5257 from canada.ca", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5257.html" },
-    demo: { ...d1, ...d2, ...d3 },
+    demo: DEMO_5257, short: "IMM 5257",
+    judge: {
+      // Two typing slips in fictional answers: a digit in the family name, and February 31.
+      values: { ...DEMO_5257, "form1.Page1.PersonalDetails.Name.FamilyName": "R2D2", "form1.Page1.PersonalDetails.DOBMonth": "02" },
+      mistakes: 2,
+    },
     labels: {
       fileNoun: "PDF",
       nextStep: "Next: open it on a computer in Adobe Acrobat Reader and press Validate.",
@@ -53,7 +67,7 @@ export const FORMS: DeskForm[] = [
     key: "imm5645", title: "IRCC IMM 5645 · Family information", technology: "XFA (Adobe LiveCycle, static) PDF",
     model: m5645 as unknown as InteractionModel, plugin: xfaRuntime, bundled: null, render: "xfa",
     getOriginal: { text: "Download the blank IMM 5645 from canada.ca", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5645.html" },
-    demo: d5645,
+    demo: d5645, short: "IMM 5645",
     // From the template: pageArea frontPage, draws IRCCFIP and CanadaFip (signature and wordmark).
     cover: [
       { page: 1, x: 7.62, y: 7.62, w: 78.74, h: 7.62, why: "IRCC signature and flag, not reproduced" },
@@ -73,7 +87,7 @@ export const FORMS: DeskForm[] = [
   {
     key: "xfdl", title: "XFDL demo · Equipment loan request (synthetic)", technology: "XFDL (PureEdge / IBM Lotus Forms)",
     model: mXfdl as unknown as InteractionModel, plugin: xfdlRuntime, bundled: decodeBase64(xfdlBase64), render: "sheet",
-    demo: {},
+    demo: {}, short: "XFDL demo",
     labels: {
       fileNoun: "XFDL file",
       nextStep: "It is the original XFDL form with your answers in its <value> elements.",
