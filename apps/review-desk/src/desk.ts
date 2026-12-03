@@ -1,4 +1,4 @@
-// PLEASE WAIT… as one product: start → fill (the existing mobile form, core/ui renderForm) →
+// plz wait (PLEASE WAIT…) as one product: start → fill (the existing mobile form, core/ui renderForm) →
 // review (this desk: one number, then sections, then rules, then citations, with failures marked
 // in the answers) → write back into the original and download. It wraps the existing engine
 // (core/rule-engine.ts evaluate), the report (report.ts) and the plugin's own prepare; nothing
@@ -175,7 +175,7 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
     const stage = view === "fill" ? 0 : view === "review" ? (ses?.written ? 2 : 1) : -1;
     const stages = ["Fill", "Review", "Download"];
     return h("header", { class: "pw-top" },
-      h("button", { type: "button", class: "pw-brand", onclick: startOver, "aria-label": "PLEASE WAIT…, start over" }, "PLEASE WAIT…"),
+      h("button", { type: "button", class: "pw-brand", onclick: startOver, "aria-label": "plz wait, start over" }, "plz wait"),
       ses ? h("ol", { class: "pw-stages", "aria-label": "Where you are" }, ...stages.map((name, i) =>
         h("li", { class: i < stage ? "done" : i === stage ? "now" : "", "aria-current": i === stage ? "step" : undefined }, name))) : "",
       ses ? h("p", { class: "pw-formname" }, ses.form.short) : "",
