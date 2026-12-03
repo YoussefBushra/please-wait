@@ -44,7 +44,9 @@ export interface DeskForm {
 export const FORMS: DeskForm[] = [
   {
     key: "imm5257", title: "IRCC IMM 5257 · Application for visitor visa", technology: "XFA (Adobe LiveCycle) PDF",
-    model: m5257 as unknown as InteractionModel, plugin: xfaRuntime, bundled: null, render: "xfa",
+    // Shown as a list of answers in the form's own sections, never as IRCC's pages: pdf.js
+    // cannot lay out this dynamic form exactly (owner's decision, 2026-12-03).
+    model: m5257 as unknown as InteractionModel, plugin: xfaRuntime, bundled: null, render: "sheet",
     getOriginal: { text: "Download the blank IMM 5257 from canada.ca", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5257.html" },
     demo: DEMO_5257, short: "IMM 5257",
     judge: {

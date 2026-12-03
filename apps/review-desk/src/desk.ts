@@ -1,6 +1,6 @@
 // PLEASE WAIT… as one product: start → fill (the existing mobile form, core/ui renderForm) →
 // review (this desk: one number, then sections, then rules, then citations, with failures marked
-// on the form) → write back into the original and download. It wraps the existing engine
+// in the answers) → write back into the original and download. It wraps the existing engine
 // (core/rule-engine.ts evaluate), the report (report.ts) and the plugin's own prepare; nothing
 // here decides pass or fail. No network, no storage: answers live in this object until the tab
 // closes.
@@ -13,7 +13,7 @@ import { demoBanner, fieldId, plainReason, renderForm, technical, type FormConte
 import { setLabels } from "../../../core/ui/labels.ts";
 import { buildSteps, type Step } from "../../../core/ui/steps.ts";
 import type { DeskForm } from "./forms.ts";
-import { identify } from "./intake.ts";
+import { identify, readValues } from "./intake.ts";
 import { renderPdf, renderSheet, type RenderedForm } from "./render.ts";
 import { buildReport, type Report, type ReportLine } from "./report.ts";
 
@@ -32,7 +32,7 @@ interface Session {
   touched: Set<string>;
   acknowledged: boolean;
   report: Report;
-  /** Proofreader's keys: the n-th failing field in report order, on the form and in the list. */
+  /** Proofreader's keys: the n-th failing field in report order, in the answers and in the list. */
   keys: Map<string, number>;
   /** The form drawn once and moved between renders of the review. */
   formHost: HTMLElement;
@@ -40,6 +40,8 @@ interface Session {
   rendered: RenderedForm | null;
   renderedFrom: Uint8Array | null | undefined;
   written: Written | null;
+  /** After the write-back: the answers read from the written PDF's own data. */
+  readBack?: Record<string, string>;
   /** The form's scroller was brought to the first mark once. */
   scrolled?: boolean;
 }
@@ -79,7 +81,7 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
   function open(form: DeskForm, original: Uint8Array | null, values: Record<string, string>, fictional: boolean): Session {
     setLabels(form.labels);
     const formScroll = h("div", { class: "desk-form-scroll" });
-    const formHost = h("div", { class: "desk-form", "aria-label": "The form, with the fields that need you marked" });
+    const formHost = h("div", { class: "desk-form", "aria-label": "Your answers, with the ones that need you marked" });
     formScroll.append(formHost);
     formHost.addEventListener("click", (e) => {
       const hit = (e.target as HTMLElement).closest<HTMLElement>("[data-desk-som]");
@@ -123,6 +125,7 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
     if (s && s.form === form && !hit.filled && view !== "start") {
       s.original = hit.original;
       s.written = null;
+      s.readBack = undefined;
       notice = "";
       paint();
       return;
@@ -194,7 +197,7 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
         h("p", { class: "pw-hint" }, "You add the blank PDF from canada.ca at the end, when your answers are written into it."),
         h("section", { class: "pw-judge", "aria-labelledby": "judge-h" },
           h("h2", { id: "judge-h" }, "Judging this project?"),
-          h("p", {}, `Opens the review with made-up answers that contain ${hero.judge?.mistakes ?? 0} deliberate mistakes: see them marked on the form, fix them, and watch the checks pass. Nothing to download first; only writing the PDF at the end needs the blank form from canada.ca.`),
+          h("p", {}, `Opens the review with made-up answers that contain ${hero.judge?.mistakes ?? 0} deliberate mistakes: see them marked in your answers, fix them, and watch the checks pass. Nothing to download first; only writing the PDF at the end needs the blank form from canada.ca.`),
           h("button", { type: "button", id: "judge", class: "secondary wide", onclick: () => judge(hero) }, DEMO_BUTTON)),
         h("section", { class: "pw-have" },
           h("h2", {}, "Already have the PDF?"),
@@ -239,7 +242,7 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
       review: () => go("review"),
       changed: () => {
         ses.acknowledged = false;
-        if (ses.written) { URL.revokeObjectURL(ses.written.url); ses.written = null; }
+        if (ses.written) { URL.revokeObjectURL(ses.written.url); ses.written = null; ses.readBack = undefined; }
         clearTimeout(timer);
         timer = setTimeout(updateLeft, 250);
       },
@@ -267,7 +270,7 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
       topBar(ses),
       h("main", { class: "pw-review" },
         head(ses),
-        h("section", { class: "pw-formpane", "aria-label": "The form" }, note, ses.formScroll),
+        h("section", { class: "pw-formpane", "aria-label": ses.form.render === "sheet" ? "Your answers" : "The form" }, note, ses.formScroll),
         sections(ses),
       ),
       foot(),
@@ -289,7 +292,7 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
         ? h("div", { class: "pw-headline bad" }, h("span", { class: "pw-count" }, String(n)), h("h1", {}, `field${n === 1 ? "" : "s"} need${n === 1 ? "s" : ""} you`))
         : h("div", { class: "pw-headline good" }, h("span", { class: "pw-count", "aria-hidden": "true" }, "✓"), h("h1", {}, "Nothing needs you"));
     const sub = written ? ses.form.labels.nextStep
-      : n ? `Each one is marked on the form with its number. Tap a mark or a line below to go to it.${r.errors === 0 ? " None of them blocks the download." : ""}`
+      : n ? `Each one is numbered in your answers and in the list below. Tap either to go to it.${r.errors === 0 ? " None of them blocks the download." : ""}`
       : `Every check that runs here passes. ${plural(r.notRun, "check")} from the form ${r.notRun === 1 ? "is" : "are"} not run here; each section lists them.`;
     return h("header", { class: "pw-head" },
       ses.fictional ? demoBanner() : "",
@@ -359,6 +362,8 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
     try {
       const out = await ses.form.plugin.prepare(ses.original!, ses.form.model, ses.values, { now: new Date() });
       const url = URL.createObjectURL(new Blob([out.bytes.slice()], { type: ses.form.plugin.file.mime }));
+      // The list after the write-back shows what the written file holds, read from its own data.
+      ses.readBack = ses.form.plugin.file.mime === "application/pdf" ? await readValues(out.bytes.slice(), ses.form.model) : undefined;
       ses.written = {
         url, bytes: out.bytes.slice(), filename: out.filename, size: out.bytes.length, hash: await sha256Hex(out.bytes.slice()),
         checks: out.checks.filter((c) => !c.name.startsWith("datasets ")).map((c) => ({ name: c.name, ok: c.ok })),
@@ -374,10 +379,13 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
 
   function formNote(ses: Session): HTMLElement {
     const f = ses.form;
-    if (f.render === "sheet") return h("div", { class: "pw-formnote" }, h("p", {}, "XFDL has no page renderer here, so the form's fields are listed in its own order."));
-    if (!ses.original) {
-      return h("div", { class: "pw-formnote" }, h("p", {}, `Your answers in the form's own sections and order. Add the blank ${f.short} PDF to see them on IRCC's pages. `,
-        h("button", { type: "button", class: "link", onclick: choose }, "Add it now")));
+    if (f.render === "sheet") {
+      const pdf = f.plugin.file.mime === "application/pdf";
+      return h("div", { class: "pw-formnote" }, h("p", {}, ses.written
+        ? pdf
+          ? `Your answers as read back from the ${f.labels.fileNoun} you downloaded, in the form's own sections and order.`
+          : `Your answers as written into the ${f.labels.fileNoun} you downloaded, in the form's own sections and order.`
+        : "Your answers, in the form's own sections and order."));
     }
     const b = ses.rendered?.blanks;
     const text = (ses.written
@@ -422,7 +430,7 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
     const r = ses.rendered;
     if (!r) return;
     if (ses.written && r.kind !== "sheet") return; // drawn from the written file: nothing to add
-    r.setValues(values, ses.form.model);
+    r.setValues(ses.readBack ?? values, ses.form.model);
     for (const els of r.fields.values()) for (const el of els) {
       el.classList.remove("desk-fail", "desk-warn");
       el.removeAttribute("data-desk-key"); el.removeAttribute("data-desk-som"); el.removeAttribute("title");
@@ -481,7 +489,7 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
   function failLine(ses: Session, l: ReportLine): HTMLElement {
     const key = ses.keys.get(l.somPath);
     return h("li", { class: `desk-line fail${l.severity === "warning" ? " warn" : ""}` },
-      h("button", { type: "button", class: "pw-failbtn", onclick: () => show(ses, l.somPath), "aria-label": `Mark ${key}: ${l.explanation}. Show it on the form.` },
+      h("button", { type: "button", class: "pw-failbtn", onclick: () => show(ses, l.somPath), "aria-label": `Mark ${key}: ${l.explanation}. Show it in your answers.` },
         h("span", { class: "desk-key", "aria-hidden": "true" }, String(key ?? "")),
         h("span", { class: "pw-failtext" },
           h("span", { class: "pw-failkind" }, `${l.severity === "warning" ? "Warning" : "Needs fixing"} · ${RULE_KIND[l.rule.ruleType] ?? l.rule.ruleType}`),

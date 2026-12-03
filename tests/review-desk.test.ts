@@ -1,8 +1,8 @@
 // The review desk (apps/review-desk, branch review-desk): report counts from the real models,
 // intake of blank and filled files, wording copied verbatim from the three apps, the judge
 // sample, and the built product in headless Chrome: start → fill → review → write-back, with
-// failures marked on the form and keyed to the list, only failures open, Government of Canada
-// symbols hidden, and the written file keeping the original bytes.
+// failures marked in the answers and keyed to the list, only failures open, IMM 5257 never drawn
+// as IRCC's pages, and the written file keeping the original bytes.
 import assert from "node:assert/strict";
 import { mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -164,26 +164,19 @@ before(async () => {
   await until(`!!document.querySelector(".pw-headline.good")`);
   seen.clean = await page.eval(reviewState);
   await choose("fixtures/imm5257/imm5257e.pdf");
-  await until(`document.querySelectorAll(".desk-page").length === 5 && !!document.getElementById("desk-ack")`);
+  await until(`!!document.getElementById("desk-ack")`);
   seen.withPdf = await page.eval(`({ primaryDisabled: document.querySelector("#primary").disabled,
-    symbolsHidden: ["wordmark", "flag"].every((n) => [...document.querySelectorAll('.desk-form [xfaname="' + n + '"]')].every((e) => e.style.visibility === "hidden")),
-    symbolsPresent: ["wordmark", "flag"].every((n) => document.querySelectorAll('.desk-form [xfaname="' + n + '"]').length > 0),
-    buttons: document.querySelectorAll(".desk-form .xfaLayer button").length,
-    buttonsDrawn: [...document.querySelectorAll(".desk-form .xfaLayer button")].filter((b) => b.checkVisibility({ visibilityProperty: true })).length,
-    buttonNotes: [...document.querySelectorAll(".desk-blank")].filter((n) => /button: Adobe Reader only\. Not drawn here\./.test(n.textContent)).length,
-    hatched: document.querySelectorAll(".desk-blank.quiet").length,
-    hatchedSaid: [...document.querySelectorAll(".desk-pagelabel")].reduce((n, l) => n + Number((l.textContent.match(/· ([0-9]+) hatched answer box/) ?? [0, 0])[1]), 0),
-    labels: [...document.querySelectorAll(".desk-pagelabel")].map((l) => l.textContent.slice(0, 11)),
-    fullPages: [...document.querySelectorAll(".desk-page")].every((p) => p.scrollHeight <= p.clientHeight + 1) })`);
+    pages: document.querySelectorAll(".desk-page, .xfaLayer").length, sheet: !!document.querySelector(".desk-sheet"),
+    pageCopy: /IRCC's pages|original pages|drawn in this tab/.test(document.body.textContent) })`);
   await page.eval(`(() => { const a = document.getElementById("desk-ack"); a.checked = true; a.dispatchEvent(new Event("change")); })()`);
   await click("#primary");
   await until(`!!document.querySelector(".pw-headline.done")`);
   let file: string | undefined;
   for (let i = 0; i < 60 && !file; i++) { await sleep(250); file = readdirSync(dl).find((f) => f.endsWith(".pdf")); }
   seen.download = file ? new Uint8Array(readFileSync(join(dl, file))) : null;
-  await until(`[...document.querySelectorAll(".desk-form .xfaLayer input, .desk-form .xfaLayer textarea")].some((i) => i.value === "SPIKETEST")`);
-  seen.donePages = await page.eval(`(() => { const i = [...document.querySelectorAll(".desk-form .xfaLayer input, .desk-form .xfaLayer textarea")].find((x) => x.value === "SPIKETEST");
-    return { visible: i.checkVisibility({ visibilityProperty: true }), px: i.getBoundingClientRect().height, fits: i.scrollWidth <= i.clientWidth + 1 }; })()`);
+  const famRow = `[...document.querySelectorAll(".desk-sheet-row")].find((r) => r.querySelector(".desk-sheet-label").textContent.startsWith("Family name (as shown"))`;
+  await until(`${famRow}?.querySelector(".desk-sheet-value").textContent === "SPIKETEST"`);
+  seen.doneList = await page.eval(`({ value: ${famRow}.querySelector(".desk-sheet-value").textContent, note: document.querySelector(".pw-formnote").textContent, pages: document.querySelectorAll(".desk-page, .xfaLayer").length })`);
   seen.done = await page.eval(`({ primary: document.querySelector("#primary").textContent, checks: [...document.querySelectorAll(".desk-checklist li")].map((l) => l.textContent), stage: document.querySelector(".pw-stages .now").textContent })`);
 
   // A blank official form chosen on the start screen: the fill step, then its review.
@@ -193,8 +186,9 @@ before(async () => {
   await until(`!!document.querySelector(".pw-fill .banner")`);
   seen.blankFill = await page.eval(`document.querySelector(".pw-fill .banner h1").textContent`);
   await click("#to-review");
-  await until(`document.querySelectorAll(".desk-page").length === 5 && document.querySelectorAll(".desk-form [data-desk-key]").length > 0`);
+  await until(`document.querySelectorAll(".desk-form [data-desk-key]").length > 0`);
   seen.blank = await page.eval(reviewState);
+  seen.blank.pages = await page.eval(`document.querySelectorAll(".desk-page, .xfaLayer").length`);
 
   // The XFDL demo from "Other revived forms": its file is built in.
   await page.send("Page.navigate", { url: home });
@@ -250,24 +244,17 @@ test("desk: fixed answers pass; with no original yet the one action is to add it
   assert.equal(seen.withPdf.primaryDisabled, true, "write needs the acknowledgement");
 });
 
-test("desk: page furniture is left blank and said so; misplaced answers are hatched and counted; pages are whole", { skip }, () => {
-  assert.ok(seen.withPdf.buttons >= 5, "the form's buttons exist in pdf.js's render");
-  assert.equal(seen.withPdf.buttonsDrawn, 0, "no button is drawn");
-  assert.ok(seen.withPdf.buttonNotes >= 5, "each blank button says why on the page");
-  assert.equal(seen.withPdf.hatchedSaid, seen.withPdf.hatched, "every hatched box is counted on its page's label");
-  assert.deepEqual(seen.withPdf.labels, [1, 2, 3, 4, 5].map((n) => `Page ${n} of 5`));
-  assert.equal(seen.withPdf.fullPages, true, "no page is cut off");
+test("desk: IMM 5257 is never drawn as IRCC's pages, even with the original added, and no copy promises it", { skip }, () => {
+  assert.equal(seen.withPdf.pages, 0);
+  assert.equal(seen.withPdf.sheet, true, "the answers in the form's own sections");
+  assert.equal(seen.withPdf.pageCopy, false);
+  assert.equal(seen.blank.pages, 0);
 });
 
-test("desk: after the write-back the pages are drawn from the written file, with its values readable", { skip }, () => {
-  assert.equal(seen.donePages.visible, true);
-  assert.ok(seen.donePages.px >= 12, `value box ${seen.donePages.px}px high`);
-  assert.equal(seen.donePages.fits, true, "the value is not clipped");
-});
-
-test("desk: Government of Canada symbols in the render are hidden", { skip }, () => {
-  assert.equal(seen.withPdf.symbolsPresent, true, "the drawings exist in pdf.js's render");
-  assert.equal(seen.withPdf.symbolsHidden, true);
+test("desk: after the write-back the list shows the answers read back from the written file", { skip }, () => {
+  assert.equal(seen.doneList.value, "SPIKETEST");
+  assert.match(seen.doneList.note, /read back from the PDF you downloaded/);
+  assert.equal(seen.doneList.pages, 0);
 });
 
 test("desk: write-back keeps the original bytes and its signature range; the answers read back", { skip }, async () => {
@@ -283,7 +270,7 @@ test("desk: write-back keeps the original bytes and its signature range; the ans
   assert.equal(seen.done.stage, "Download");
 });
 
-test("desk: a blank form opens the fill step; its review keys every failing field on the pages", { skip }, () => {
+test("desk: a blank form opens the fill step; its review keys every failing field in the answers", { skip }, () => {
   assert.equal(seen.blankFill, "Application details");
   assert.match(seen.blank.summary, /^573 rules taken from the form itself · 205 run · 368 not run · \d+ failing$/);
   assert.equal(Number(seen.blank.count), seen.blank.keyed, "the headline counts the keyed fields");
