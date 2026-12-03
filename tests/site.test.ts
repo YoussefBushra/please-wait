@@ -34,7 +34,7 @@ test("landing page: project links, video placeholder, fastest-path sentence, app
   const html = readFileSync(join(SITE, "kit/index.html"), "utf8");
   assert.ok(html.includes('href="https://github.com/youssefbushra/please-wait"'));
   assert.ok(html.includes('href="https://github.com/youssefbushra/please-wait/blob/main/docs/KIRO_WRITEUP.md"'));
-  assert.match(html, /data-placeholder="video-url"/);
+  assert.ok(html.includes('<a href="https://youtu.be/89ziIIwVW50" rel="noopener noreferrer">Demo video</a>'));
   assert.match(html, /XFDL demo needs nothing to download/);
   const imgs = [...html.matchAll(/<img [^>]*>/g)].map((m) => m[0]);
   assert.equal(imgs.length, 3);
