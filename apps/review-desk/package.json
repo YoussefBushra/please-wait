@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
+    "build:pages": "vite build --outDir dist-pages",
     "preview": "vite preview --host"
   },
   "devDependencies": {

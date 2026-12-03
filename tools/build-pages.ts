@@ -10,6 +10,9 @@ export const SITE_APPS = [
   { workspace: "apps/ircc-visa", slug: "imm5257" },
   { workspace: "apps/imm5645", slug: "imm5645" },
   { workspace: "apps/xfdl-demo", slug: "xfdl" },
+  // The review desk (branch review-desk). Not linked from the landing page. No official PDF is
+  // bundled: visitors drop a copy they downloaded from canada.ca, or pick the synthetic XFDL form.
+  { workspace: "apps/review-desk", slug: "preview" },
 ];
 
 const out = process.argv[2] ?? "site";

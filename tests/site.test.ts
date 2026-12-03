@@ -11,7 +11,7 @@ import { test } from "node:test";
 const SITE = join(mkdtempSync(join(tmpdir(), "site-")), "site");
 execFileSync("node", ["tools/build-pages.ts", SITE], { stdio: "pipe" });
 const files = (d: string): string[] => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? files(join(d, n)) : [join(d, n)]));
-const pages = ["index.html", "imm5257/index.html", "imm5645/index.html", "xfdl/index.html"];
+const pages = ["index.html", "imm5257/index.html", "imm5645/index.html", "xfdl/index.html", "preview/index.html"];
 
 test("site has the landing page and the three apps", () => {
   for (const p of pages) assert.ok(existsSync(join(SITE, p)), p);
@@ -61,6 +61,15 @@ test("the Pages workflow never downloads an official form (fetch-forms is local 
   const wf = readFileSync(".github/workflows/pages.yml", "utf8").split("\n").filter((l) => !l.trim().startsWith("#")).join("\n");
   assert.doesNotMatch(wf, /fetch-forms|fetch-fixtures|canada\.ca|\.pdf|npm test|pretest/);
   assert.match(wf, /npm ci --ignore-scripts/); // no lifecycle scripts, so no pretest download either
+});
+
+test("the review desk at preview/ is not linked from the landing page and finds its pdf.js worker", () => {
+  assert.ok(!readFileSync(join(SITE, "index.html"), "utf8").includes("preview/"));
+  const assets = readdirSync(join(SITE, "preview/assets"));
+  const worker = assets.find((n) => /^pdf\.worker.*\.mjs$/.test(n));
+  assert.ok(worker, "pdf.js worker missing");
+  const js = assets.filter((n) => n.endsWith(".js")).map((n) => readFileSync(join(SITE, "preview/assets", n), "utf8")).join("\n");
+  assert.ok(js.includes(worker), "the bundle does not reference the worker by its relative name");
 });
 
 test("every page has a CSP with connect-src 'none'", () => {
