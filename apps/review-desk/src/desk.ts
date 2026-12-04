@@ -308,7 +308,7 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
         h("p", { class: "pw-qual" }, `of the ${r.total} rules taken from the form`)),
       h("div", { class: "pw-notrun" },
         h("p", {}, h("strong", {}, String(r.notRun)), " not run"),
-        h("details", { class: "pw-why" },
+        r.notRun === 0 ? "" : h("details", { class: "pw-why" },
           h("summary", {}, "Why they are not run"),
           h("ul", {},
             untranslated ? h("li", {}, h("strong", {}, String(untranslated)), ` · ${ses.form.labels.notTranslated}`) : "",

@@ -208,6 +208,16 @@ before(async () => {
   await until(`!!document.querySelector(".pw-hero [data-desk-key]")`);
   seen.blank = await page.eval(reviewState);
 
+  // IMM 5645: the same review, its current section as the paper sheet; no pages drawn.
+  await page.send("Page.navigate", { url: home });
+  await until(`!!document.querySelector("#judge")`);
+  await choose("fixtures/imm5645/imm5645e.pdf");
+  await until(`!!document.querySelector(".pw-fill .banner")`);
+  await click("#to-review");
+  await until(`!!document.querySelector(".pw-sheet") && !!document.querySelector(".pw-qual")`);
+  seen.p5645 = await page.eval(reviewState);
+  seen.p5645.pages = await page.eval(`document.querySelectorAll(".desk-page, .xfaLayer, canvas").length`);
+
   // The XFDL demo from "Other revived forms": its file is built in.
   await page.send("Page.navigate", { url: home });
   await until(`!!document.querySelector(".pw-other")`);
@@ -339,6 +349,19 @@ test("desk: a blank form opens the fill step; its review numbers every failing f
   assert.equal(b.visibleLines, b.fails);
   assert.equal(b.openCites, 0);
   assert.equal(b.dlWhy, `Fix ${report.failedFields.size} answers to enable the download`);
+});
+
+test("desk: IMM 5645 gets the same review: the paper-sheet section from its own captions, no pdf.js pages", { skip }, () => {
+  const m = seen.p5645;
+  const report = buildReport(M5645, evaluate(M5645, {}, { now: new Date() }));
+  assert.equal(m.pages, 0, "no pages drawn in the review");
+  assert.equal(m.paper, "rgb(251, 249, 244)");
+  assert.equal(m.heroTitle, M5645.sections[0].title);
+  assert.equal(m.count, String(report.failedFields.size), "the live count (a blank IMM 5645 fails none of its rules)");
+  assert.equal(m.ran, String(report.run));
+  assert.equal(m.qual, `of the ${report.total} rules taken from the form`);
+  assert.equal(m.notRun, "0");
+  assert.deepEqual(m.why, [], "no reasons line when nothing is not run");
 });
 
 test("desk: the XFDL demo opens with no file; no request leaves the origin; no page errors", { skip }, () => {
