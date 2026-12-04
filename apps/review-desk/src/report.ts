@@ -11,6 +11,8 @@ export interface ReportLine {
   outcome: Outcome;
   /** For a failure: the field's caption and the engine's message (the form's own wording). */
   explanation: string;
+  /** For a failure: the engine's message alone, without the caption. */
+  message?: string;
   severity?: "error" | "warning";
   /** Field the line is about (the rule's owner, or the field the failure names). */
   somPath: string;
@@ -57,7 +59,7 @@ export function buildReport(model: InteractionModel, ev: Evaluation): Report {
     failing++;
     for (const i of issues) {
       const text = i.message.includes(i.caption) ? i.message : `${caption(i.somPath)}: ${i.message}`;
-      const line: ReportLine = { rule, outcome: "fail", explanation: text, severity: i.severity, somPath: i.somPath };
+      const line: ReportLine = { rule, outcome: "fail", explanation: text, message: i.message, severity: i.severity, somPath: i.somPath };
       if (i.severity === "error") errors++; else warnings++;
       groups.get(sectionFor(i.somPath).id)!.lines.push(line);
       failedFields.set(i.somPath, [...(failedFields.get(i.somPath) ?? []), line]);
