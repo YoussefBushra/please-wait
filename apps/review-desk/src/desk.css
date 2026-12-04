@@ -172,15 +172,64 @@ body:has(.pw[data-view=review]) { background: #12141c; }
 .pw-sheet-head h2 { margin: .2rem 0 .75rem; font: 700 1.7rem/1.05 var(--label); text-transform: uppercase; letter-spacing: .01em; color: var(--rv-ink); }
 .pw-progress { height: 3px; background: #e6e1d6; border-radius: 3px; overflow: hidden; }
 .pw-progress span { display: block; height: 100%; background: var(--rv-amber); }
-.pw .desk-sheet-row { position: relative; display: grid; justify-content: stretch; justify-items: start; align-items: start; gap: .3rem; width: 100%; margin: 0 0 .7rem; padding: .75rem .9rem; text-align: left; background: #fff; border: 1px solid #e6e1d6; border-radius: 8px; font: 400 1rem/1.35 var(--body); color: var(--rv-ink); min-height: 0; }
-.desk-sheet-label { font: 600 .92rem/1.3 var(--label); letter-spacing: .01em; color: var(--rv-ink-soft); }
-.desk-sheet-value { font: 500 1.02rem/1.35 var(--body); color: var(--rv-ink); overflow-wrap: anywhere; }
-.desk-sheet-value.empty { color: #9aa1ab; font-style: italic; font-weight: 400; }
-.pw .desk-sheet-row.need { border: 2px solid var(--rv-amber); background: var(--rv-amber-wash); padding-left: 3rem; cursor: pointer; }
-.pw .desk-sheet-row.need:hover { box-shadow: 0 0 0 3px rgba(240, 164, 58, .3); }
-.desk-sheet-row.need .desk-key { position: absolute; left: .75rem; top: .75rem; }
+.pw-sheet .desk-sheet-row { position: relative; display: grid; justify-content: stretch; justify-items: start; align-items: start; gap: .3rem; width: 100%; margin: 0 0 .7rem; padding: .75rem .9rem; text-align: left; background: #fff; border: 1px solid #e6e1d6; border-radius: 8px; font: 400 1rem/1.35 var(--body); color: var(--rv-ink); min-height: 0; }
+.pw-sheet .desk-sheet-label { font: 600 .92rem/1.3 var(--label); letter-spacing: .01em; color: var(--rv-ink-soft); }
+.pw-sheet .desk-sheet-value { font: 500 1.02rem/1.35 var(--body); color: var(--rv-ink); overflow-wrap: anywhere; }
+.pw-sheet .desk-sheet-value.empty { color: #9aa1ab; font-style: italic; font-weight: 400; }
+.pw-sheet .desk-sheet-row.need { border: 2px solid var(--rv-amber); background: var(--rv-amber-wash); padding-left: 3rem; cursor: pointer; }
+.pw-sheet .desk-sheet-row.need:hover { box-shadow: 0 0 0 3px rgba(240, 164, 58, .3); }
+.pw-sheet .desk-sheet-row.need .desk-key { position: absolute; left: .75rem; top: .75rem; }
 .pw-cardmsg { font: 600 .9rem/1.35 var(--body); color: var(--rv-amber-text); }
 .pw-herofoot { margin: .75rem auto 0; max-width: 52rem; font-size: .84rem; color: var(--rv-dim); text-align: center; }
+
+/* IMM 5645 and XFDL keep their page view from main: pdf.js pages (or the field list) in a
+   scroller of their own, marked with the same numerals as the list, now in the amber. */
+.pw-pages { display: flex; flex-direction: column; background: var(--rv-panel); border-radius: 12px; overflow: hidden; }
+@media (min-width: 760px) { .pw-hero.pw-pages { height: calc(100vh - 6rem); overflow: hidden; } }
+.pw-formnote { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; padding: .55rem .9rem; font-size: .82rem; color: var(--rv-dim); border-bottom: 1px solid var(--rv-line); }
+.pw-formnote p { flex: 1 1 18rem; margin: 0; }
+.pw-zoom { display: inline-flex; border: 1px solid var(--rv-line); border-radius: 6px; overflow: hidden; }
+.pw .pw-zoom button { min-height: 2.75rem; padding: 0 .75rem; border: 0; border-radius: 0; background: transparent; color: var(--rv-cream); font: 600 .8rem var(--body); }
+.pw .pw-zoom button + button { border-left: 1px solid var(--rv-line); }
+.pw .pw-zoom button[aria-pressed=true] { background: var(--rv-amber); color: var(--rv-ground); }
+.desk-form-scroll { flex: 1; overflow: auto; padding: 12px; max-height: 80svh; overscroll-behavior: contain; }
+@media (min-width: 760px) { .desk-form-scroll { max-height: none; } }
+.desk-form { display: grid; justify-items: safe center; gap: 6px; color: var(--ink); }
+.desk-pagelabel { justify-self: stretch; margin: 6px 0 0; font: 700 .72rem var(--label); letter-spacing: .12em; text-transform: uppercase; color: var(--rv-dim); }
+.desk-pagelabel:first-child { margin-top: 0; }
+.desk-pagelabel-note { font: 600 .74rem var(--body); letter-spacing: 0; text-transform: none; color: var(--rv-dim); }
+.desk-form .xfaLayer input:not([type=radio]):not([type=checkbox]), .desk-form .xfaLayer select, .desk-form .xfaLayer textarea { font-weight: 600; color: #0b2a6b !important; }
+.desk-blank { position: absolute; z-index: 3; display: grid; place-items: center; padding: 2px 4px; overflow: hidden; text-align: center; font: 600 7.5px/1.2 var(--body); color: #3d4652; background: repeating-linear-gradient(135deg, #f3f5f8 0 6px, #e9edf2 6px 12px); border: 1px dashed #8e9aab; }
+/* See-through, so the form's own print under a blank answer stays readable. */
+.desk-blank.quiet { border-style: dotted; background: repeating-linear-gradient(135deg, rgba(90, 101, 115, .10) 0 4px, transparent 4px 9px); }
+.pw-drawing { margin: 3rem auto; color: var(--rv-dim); font-size: .95rem; }
+.desk-page { position: relative; background: #fff; box-shadow: 0 10px 24px rgba(0, 0, 0, .35); }
+.desk-static canvas { display: block; }
+.desk-widget { position: absolute; font: 11px/1.2 var(--mono); color: #0b2a6b; overflow: hidden; padding: 1px 2px; white-space: nowrap; }
+.desk-cover { position: absolute; background: #fff; }
+.desk-form .xfaLayer input, .desk-form .xfaLayer select, .desk-form .xfaLayer textarea { pointer-events: none; }
+/* pdf.js outlines every required field in red; here only a failed rule is marked. */
+.desk-form .xfaLayer *:required { outline: none; }
+.desk-form .desk-sheet { width: 100%; max-width: 46rem; background: var(--rv-paper); padding: 0 1.1rem 1rem; }
+.desk-form .desk-sheet-head { margin: 1rem -1.1rem .2rem; padding: .45rem 1.1rem; background: var(--rv-ink); color: #fff; font: 700 .82rem var(--label); letter-spacing: .08em; text-transform: uppercase; }
+.desk-form .desk-sheet-head:first-child { margin-top: 0; }
+.desk-form .desk-sheet-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .75rem; padding: .5rem .3rem .5rem 2.9rem; border-bottom: 1px solid #e6e1d6; }
+.desk-form .desk-sheet-label { color: var(--rv-ink-soft); font-size: .84rem; }
+.desk-form .desk-sheet-value { font: .88rem var(--mono); overflow-wrap: anywhere; color: var(--rv-ink); }
+@media (max-width: 420px) { .desk-form .desk-sheet-row { grid-template-columns: 1fr; gap: .1rem; } }
+.desk-form [data-desk-som] { cursor: pointer; }
+.desk-form .desk-fail, .desk-form .desk-warn { outline: 2.5px solid var(--rv-amber); outline-offset: 1px; border-radius: 2px; background-color: rgba(240, 164, 58, .14); }
+.desk-form .desk-warn { outline-color: var(--rv-dim); background-color: rgba(168, 163, 150, .14); }
+.desk-form [data-desk-key]:not([data-desk-key=""])::after {
+  /* Top-right corner, half outside the box: captions and values start at the left. */
+  content: attr(data-desk-key); position: absolute; top: -.6rem; right: -.6rem; z-index: 5;
+  min-width: 1.2rem; height: 1.2rem; padding: 0 .25rem; border-radius: 999px; display: grid; place-items: center;
+  font: 700 .7rem/1 var(--label); color: var(--rv-ground); background: var(--rv-amber); box-shadow: 0 0 0 2px #fff;
+  transform: scale(var(--zk, 1)); transform-origin: top right;
+}
+/* On the field list the key sits in its own gutter, left of the caption. */
+.desk-form .desk-sheet [data-desk-key]:not([data-desk-key=""])::after { transform: none; top: .5rem; left: .45rem; right: auto; min-width: 1.4rem; height: 1.4rem; font-size: .8rem; }
+.desk-form .desk-warn[data-desk-key]::after { background: var(--rv-dim); }
 
 /* The numerals, the same on the sheet and in the list */
 .pw .desk-key { flex: none; display: inline-grid; place-items: center; min-width: 1.75rem; height: 1.75rem; padding: 0 .4rem; border-radius: 999px; background: var(--rv-amber); color: var(--rv-ground); font: 700 .95rem/1 var(--label); transform: none; }

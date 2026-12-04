@@ -15,6 +15,7 @@ import { setLabels } from "../../../core/ui/labels.ts";
 import { buildSteps, type Step } from "../../../core/ui/steps.ts";
 import type { DeskForm } from "./forms.ts";
 import { identify, readValues } from "./intake.ts";
+import { renderPdf, renderSheet, type RenderedForm } from "./render.ts";
 import { buildReport, type Report, type ReportLine } from "./report.ts";
 
 type View = "start" | "fill" | "review";
@@ -37,6 +38,13 @@ interface Session {
   written: Written | null;
   /** The section shown as the review's hero: the last one fixed, else the first that needs you. */
   heroStep?: number;
+  /** Other forms keep their page view (IMM 5645: pdf.js pages; XFDL: its fields in order), drawn once. */
+  formHost: HTMLElement;
+  formScroll: HTMLElement;
+  rendered: RenderedForm | null;
+  renderedFrom: Uint8Array | null | undefined;
+  /** The form's scroller was brought to the first mark once. */
+  scrolled?: boolean;
   /** After the write-back: the answers read from the written PDF's own data. */
   readBack?: Record<string, string>;
 }
@@ -50,6 +58,10 @@ const RULE_KIND: Record<string, string> = {
   range: "Allowed range",
   calculate: "Filled in by the form",
 };
+
+type ZoomMode = "read" | "fit";
+/** Readable size draws the page at 1.15× its natural scale, where the form's 8 pt values are about 12 px. */
+let zoomMode: ZoomMode = typeof matchMedia === "function" && matchMedia("(max-width: 699px)").matches ? "read" : "fit";
 
 const plural = (n: number, one: string, many = one + "s") => `${n} ${n === 1 ? one : many}`;
 /** An answer as the person chose it: an option's label, not its stored code. */
@@ -77,10 +89,18 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
   // ── Sessions ────────────────────────────────────────────────────────────────────────────
   function open(form: DeskForm, original: Uint8Array | null, values: Record<string, string>, fictional: boolean): Session {
     setLabels(form.labels);
+    const formScroll = h("div", { class: "desk-form-scroll" });
+    const formHost = h("div", { class: "desk-form", "aria-label": "The form, with the answers that need you marked" });
+    formScroll.append(formHost);
+    formHost.addEventListener("click", (e) => {
+      const hit = (e.target as HTMLElement).closest<HTMLElement>("[data-desk-som]");
+      if (hit && s) fix(hit.dataset.deskSom!);
+    });
+    new ResizeObserver(() => fit(formScroll)).observe(formScroll);
     const next: Session = {
       form, original, values: { ...values }, fictional, steps: buildSteps(form.model), stepIndex: 0,
       touched: new Set(Object.keys(values)), acknowledged: false, report: buildReport(form.model, evaluate(form.model, values, { now: new Date() })),
-      keys: new Map(), written: null,
+      keys: new Map(), written: null, formHost, formScroll, rendered: null, renderedFrom: undefined,
     };
     s = next;
     notice = "";
@@ -271,17 +291,28 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
     const heroStep = ses.heroStep ?? (first ? Math.max(0, stepOf(first)) : 0);
 
     const counts = countBlock(ses, need);
+    // IMM 5257 (the judge path) shows its current section as a paper sheet; every other form keeps
+    // the page view it has on main: pdf.js pages for IMM 5645, the field list for XFDL.
+    const sectionHero = ses.form.key === "imm5257";
+    const note = sectionHero ? null : formNote(ses);
+    const heroEl = sectionHero ? heroSheet(ses, heroStep, values)
+      : h("section", { class: "pw-hero pw-pages", "aria-label": ses.form.render === "sheet" ? "Your answers" : "The form" }, note!, ses.formScroll);
     const pill = h("p", { class: "pw-pill", "aria-hidden": "true", hidden: need === 0 }, h("span", {}, h("strong", {}, String(need)), " need you"));
     root.replaceChildren(
       topBar(ses),
       h("main", { class: "pw-review" },
         pill,
         counts,
-        heroSheet(ses, heroStep, values),
+        heroEl,
         h("section", { class: "pw-panel pw-listpanel", "aria-label": "What needs you" }, needList(ses, need), download(ses, need), allRules(ses)),
       ),
       foot(),
     );
+    if (note) void drawForm(ses).then(() => {
+      if (s !== ses || view !== "review") return;
+      note.replaceWith(formNote(ses));
+      mark(ses, values);
+    });
     // The pill only shows once the big count has scrolled away (phone layout).
     if (typeof IntersectionObserver === "function" && need) {
       const io = new IntersectionObserver(([e]) => pill.classList.toggle("on", !e.isIntersecting), { rootMargin: "-56px 0px 0px 0px" });
@@ -308,7 +339,7 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
         h("p", { class: "pw-qual" }, `of the ${r.total} rules taken from the form`)),
       h("div", { class: "pw-notrun" },
         h("p", {}, h("strong", {}, String(r.notRun)), " not run"),
-        h("details", { class: "pw-why" },
+        r.notRun === 0 ? "" : h("details", { class: "pw-why" },
           h("summary", {}, "Why they are not run"),
           h("ul", {},
             untranslated ? h("li", {}, h("strong", {}, String(untranslated)), ` · ${ses.form.labels.notTranslated}`) : "",
@@ -325,7 +356,7 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
     const here = shown.filter((f) => ses.keys.has(f.somPath)).length;
     const elsewhere = ses.keys.size - here;
     return h("section", { class: "pw-hero", "aria-label": `Section ${step + 1} of ${ses.steps.length}: ${st.title}` },
-      h("div", { class: "pw-sheet desk-sheet" },
+      h("div", { class: "pw-sheet" },
         h("header", { class: "pw-sheet-head" },
           h("p", {}, `Section ${step + 1} of ${ses.steps.length}`),
           h("h2", {}, st.title),
@@ -445,6 +476,84 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
     }
   }
 
+  // ── The page view for other forms, as on main ───────────────────────────────────────────
+  function formNote(ses: Session): HTMLElement {
+    const f = ses.form;
+    if (f.render === "sheet") {
+      const pdf = f.plugin.file.mime === "application/pdf";
+      return h("div", { class: "pw-formnote" }, h("p", {}, ses.written
+        ? pdf
+          ? `Your answers as read back from the ${f.labels.fileNoun} you downloaded, in the form's own sections and order.`
+          : `Your answers as written into the ${f.labels.fileNoun} you downloaded, in the form's own sections and order.`
+        : "Your answers, in the form's own sections and order."));
+    }
+    const b = ses.rendered?.blanks;
+    const text = (ses.written
+      ? `The file you downloaded, drawn in this tab from its own data: every value here was read back from the written ${f.labels.fileNoun}.`
+      : "IRCC's original pages with your answers in place, drawn in this tab.")
+      + " Left blank, and labelled on the page: the form's buttons and Government of Canada symbols"
+      + (b?.misplaced ? `, and ${plural(b.misplaced, "answer box", "answer boxes")} this view cannot place exactly` : "")
+      + ". Not drawn: boxes the form fills in itself.";
+    const sizes: [ZoomMode, string][] = [["read", "Readable size"], ["fit", "Whole width"]];
+    return h("div", { class: "pw-formnote" }, h("p", {}, text),
+      h("div", { class: "pw-zoom", role: "group", "aria-label": "Page size" }, ...sizes.map(([mode, label]) =>
+        h("button", { type: "button", "aria-pressed": String(zoomMode === mode), onclick: (e: Event) => {
+          zoomMode = mode;
+          for (const b of Array.from((e.currentTarget as HTMLElement).parentElement!.children)) b.setAttribute("aria-pressed", String(b === e.currentTarget));
+          fit(ses.formScroll);
+        } }, label))));
+  }
+
+  async function drawForm(ses: Session): Promise<void> {
+    // After the write-back the pages are drawn from the written file itself, so the values
+    // shown are read back from the PDF's own data, not from this page's memory.
+    const source = ses.written?.bytes ?? ses.original;
+    if (ses.renderedFrom === source) return;
+    ses.renderedFrom = source;
+    if (ses.form.render === "xfa" && source) {
+      ses.formHost.replaceChildren(h("p", { class: "pw-drawing" }, `Drawing the ${ses.form.short} pages…`));
+      try {
+        ses.rendered = await renderPdf(ses.formHost, source, { cover: ses.form.cover, model: ses.form.model });
+        fit(ses.formScroll);
+        return;
+      } catch (e) {
+        const holder = h("div", {});
+        ses.formHost.replaceChildren(h("p", { class: "pw-notice" }, `The pages could not be drawn here (${(e as Error).message}), so your answers are listed instead.`), holder);
+        ses.rendered = renderSheet(holder, ses.form.model);
+        return;
+      }
+    }
+    ses.rendered = renderSheet(ses.formHost, ses.form.model);
+  }
+
+  function mark(ses: Session, values: Record<string, string>): void {
+    const r = ses.rendered;
+    if (!r) return;
+    if (ses.written && r.kind !== "sheet") return; // drawn from the written file: nothing to add
+    r.setValues(ses.readBack ?? values, ses.form.model);
+    for (const els of r.fields.values()) for (const el of els) {
+      el.classList.remove("desk-fail", "desk-warn");
+      el.removeAttribute("data-desk-key"); el.removeAttribute("data-desk-som"); el.removeAttribute("title");
+    }
+    for (const [som, lines] of ses.report.failedFields) {
+      const err = lines.some((l) => l.severity === "error");
+      for (const el of r.fields.get(som) ?? []) {
+        el.classList.add(err ? "desk-fail" : "desk-warn");
+        el.dataset.deskKey = String(ses.keys.get(som) ?? "");
+        el.dataset.deskSom = som;
+        el.title = `${lines.map((l) => l.explanation).join("\n")}\nTap to fix.`;
+      }
+    }
+    // Bring the first mark into the form's own scroller (never the page) the first time.
+    const first = [...ses.keys.keys()][0];
+    const el = first ? r.fields.get(first)?.[0] : undefined;
+    if (el && !ses.scrolled && r.kind === "sheet") {
+      ses.scrolled = true;
+      const box = ses.formScroll;
+      box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top - 48;
+    }
+  }
+
   /** Every rule, by section, behind one tap: what passed and what did not run, with citations. */
   function allRules(ses: Session): HTMLElement {
     const r = ses.report;
@@ -486,4 +595,20 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
   }
 
   paint();
+}
+
+/** Scales drawn pages to the width of their scroller (they are drawn once, at a fixed size). */
+function fit(scroller: HTMLElement): void {
+  const pages = scroller.querySelectorAll<HTMLElement>(".desk-page");
+  if (!pages.length) return;
+  const width = parseFloat(pages[0].style.width);
+  const room = scroller.clientWidth - 24;
+  if (!width || room <= 0) return;
+  // Whole width fits the page to the column; readable size never draws it smaller than its
+  // natural scale, and the page then pans inside its own column.
+  const z = zoomMode === "fit" ? Math.min(1.15, room / width) : 1.15;
+  scroller.style.setProperty("--z", String(z));
+  // Keys stay readable on a scaled-down page without covering it: grow them back only part way.
+  scroller.style.setProperty("--zk", String(Math.max(1, 0.6 / z)));
+  for (const p of Array.from(pages)) p.style.zoom = String(z);
 }
