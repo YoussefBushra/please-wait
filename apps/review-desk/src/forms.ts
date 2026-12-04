@@ -38,6 +38,13 @@ export interface DeskForm {
   judge?: { values: Record<string, string>; mistakes: number };
   /** Short name for buttons and headings. */
   short: string;
+  /**
+   * Names for fields whose own caption is only a part of a question (YYYY, MM, DD, From, To, or
+   * none), used in the review's list and on the sheet. Each is the form's own words: the label
+   * the template prints for the group, or the field's own screen-reader text (assist/speak).
+   * tests/review-desk.test.ts checks every name against the official template.
+   */
+  fieldNames?: Record<string, string>;
   labels: Labels;
   render: "xfa" | "sheet";
   /** Static pages: where the template draws Government of Canada symbols, to cover them. */
@@ -52,6 +59,34 @@ export const FORMS: DeskForm[] = [
     model: m5257 as unknown as InteractionModel, plugin: xfaRuntime, bundled: null, render: "sheet",
     getOriginal: { text: "Download the blank IMM 5257 from canada.ca", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5257.html" },
     demo: DEMO_5257, short: "IMM 5257",
+    fieldNames: {
+      // draw DOB_text "* Date of birth"
+      "form1.Page1.PersonalDetails.DOBYear": "Date of birth",
+      "form1.Page1.PersonalDetails.DOBMonth": "Date of birth",
+      "form1.Page1.PersonalDetails.DOBDay": "Date of birth",
+      // draw DOB_text "c) Date of birth" (previous spouse or common-law partner)
+      "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBYear": "Date of birth",
+      "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBMonth": "Date of birth",
+      "form1.Page2.MaritalStatus.SectionA.PrevSpouseDOB.DOBDay": "Date of birth",
+      // assist/speak "… please give the date on which you were married or entered into the common law relationship …"
+      "form1.Page1.MaritalStatus.SectionA.DateOfMarriage": "Date on which you were married or entered into the common law relationship",
+      // the fields' assist/speak text
+      "form1.Page1.PersonalDetails.CurrentCOR.Row2.Country": "Your current country or territory of residence",
+      "form1.Page1.PersonalDetails.CurrentCOR.Row2.Status": "Your immigration status in your current country of residence",
+      "form1.Page2.MaritalStatus.SectionA.FromDate": "Start date of your previous marriage or common law relationship",
+      "form1.Page2.MaritalStatus.SectionA.ToDate.ToDate": "End date of your previous marriage or common law relationship",
+      "form1.Page3.DetailsOfVisit.PurposeRow1.HowLongStay.FromDate": "Date of your arrival in Canada",
+      "form1.Page3.DetailsOfVisit.PurposeRow1.HowLongStay.ToDate": "Date of your departure from Canada",
+      "form1.Page3.Education.Edu_Row1.FromMonth": "Month that you started your highest level of post secondary education",
+      "form1.Page3.Education.Edu_Row1.ToMonth": "Month that you completed your highest level of post secondary education",
+      "form1.Page3.Occupation.OccupationRow1.FromYear": "Record 1: Year of the start of your current employment or other activity",
+      "form1.Page3.Occupation.OccupationRow1.FromMonth": "Record 1: Month of the start of your current employment or other activity",
+      "form1.Page3.Occupation.OccupationRow1.ToMonth": "Record 1: Month that you will complete your current employment or other activity",
+      "form1.Page3.Occupation.OccupationRow2.FromMonth": "Record 2: Month of the start of your previous employment or other activity",
+      "form1.Page3.Occupation.OccupationRow2.ToMonth": "Record 2: Month that you completed your previous employment or other activity",
+      "form1.Page3.Occupation.OccupationRow3.FromMonth": "Record 3: Month of the start of your previous employment or other activity",
+      "form1.Page3.Occupation.OccupationRow3.ToMonth": "Record 3: Month that you completed your previous employment or other activity",
+    },
     judge: {
       // Two typing slips in fictional answers: a digit in the family name, and February 31.
       values: { ...DEMO_5257, "form1.Page1.PersonalDetails.Name.FamilyName": "R2D2", "form1.Page1.PersonalDetails.DOBMonth": "02" },

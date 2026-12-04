@@ -12,6 +12,8 @@ import { evaluate } from "../core/rule-engine.ts";
 import { parseModel, type InteractionModel } from "../core/schema.ts";
 import { prepareXfa } from "../plugins/xfa/src/prepare.ts";
 import { verifyFill } from "../plugins/xfa/src/verify.ts";
+import { PdfDocument } from "../plugins/xfa/src/pdf/document.ts";
+import { findPacket, packetText } from "../plugins/xfa/src/xfa.ts";
 import { identify } from "../apps/review-desk/src/intake.ts";
 import { buildReport } from "../apps/review-desk/src/report.ts";
 import { DEMO_BUTTON } from "../core/ui/app.ts";
@@ -129,6 +131,11 @@ const reviewState = `(() => {
     heroTitle: document.querySelector(".pw-sheet-head h2")?.textContent, heroStep: document.querySelector(".pw-sheet-head p")?.textContent,
     heroKeys: [...document.querySelectorAll(".pw-hero [data-desk-key]")].map((e) => e.dataset.deskKey),
     heroMsgs: [...document.querySelectorAll(".pw-hero .pw-cardmsg")].map((e) => e.textContent),
+    heroLabels: [...document.querySelectorAll(".pw-hero .desk-sheet-row.need .desk-sheet-label")].map((e) => e.textContent),
+    quiet: [...document.querySelectorAll(".pw-hero .desk-sheet-row.quiet")].map((r) => ({ label: r.querySelector(".desk-sheet-label").textContent, value: r.querySelector(".desk-sheet-value").textContent,
+      color: getComputedStyle(r.querySelector(".desk-sheet-value")).color, border: getComputedStyle(r).borderTopColor, labelPx: parseFloat(getComputedStyle(r.querySelector(".desk-sheet-label")).fontSize),
+      keyed: r.hasAttribute("data-desk-key") })),
+    filledLabelPx: parseFloat(getComputedStyle(document.querySelector(".pw-hero .desk-sheet-row:not(.quiet) .desk-sheet-label") ?? document.body).fontSize),
     heroInputs: document.querySelectorAll(".pw-hero input, .pw-hero select, .pw-hero textarea").length,
     primary: document.querySelector("#primary")?.textContent, primaryDisabled: document.querySelector("#primary")?.disabled,
     dlWhy: document.getElementById("dl-why")?.textContent,
@@ -173,6 +180,12 @@ before(async () => {
   await click("#to-review");
   await until(`document.querySelector(".pw-count")?.textContent === "1"`);
   seen.oneLeft = await page.eval(reviewState);
+  // Going to the day field and back without fixing it: the hero is now its section, badged by field name.
+  await click(".pw-needlist .pw-go");
+  await until(`document.getElementById("desk").dataset.view === "fill"`);
+  await click("#to-review");
+  await until(`!!document.querySelector(".pw-hero .desk-sheet-row.need")`);
+  seen.dobHero = await page.eval(`[...document.querySelectorAll(".pw-hero .desk-sheet-row.need .desk-sheet-label")].map((e) => e.textContent)`);
   // "Go to field" in the list opens the other one.
   await click(".pw-needlist .pw-go");
   await until(`document.getElementById("desk").dataset.view === "fill"`);
@@ -277,12 +290,44 @@ test("desk review: the hero is the current section only, on paper, with its fail
 test("desk review: the numbered list has every answer that needs you, with the form's own messages; only it is open", { skip }, () => {
   const j = seen.judge;
   assert.deepEqual(j.listKeys, ["1", "2"]);
-  assert.deepEqual(j.listNames, ["Family name (as shown on your passport or travel document)", "DD"]);
+  assert.deepEqual(j.listNames, ["Family name (as shown on your passport or travel document)", "Date of birth"], "each row names the field, not a part of it");
   assert.deepEqual(j.listMsgs, ["Use letters, spaces, hyphens and apostrophes only", "There is no such day in that month"]);
   assert.equal(j.goTo, 2);
   assert.equal(j.visibleLines, 2, "of 573 rules, only the two that need you are visible");
   assert.equal(j.openSections, 0);
   assert.equal(j.openCites, 0, "citations stay closed");
+});
+
+test("desk review: blank answers on the sheet are the form's real fields, quiet, never amber", { skip }, () => {
+  // AliasFamilyName and AliasGivenName (question 2 B): the fictional fill answers 2 A "No", and the
+  // form's own rule switches them off, so they are shown as not asked.
+  assert.deepEqual(seen.judge.quiet.map((q: any) => [q.label, q.value]), [["Family name", "Not asked with your current answers"], ["Given name(s)", "Not asked with your current answers"]]);
+  for (const q of seen.judge.quiet) {
+    assert.notEqual(q.color, "rgb(240, 164, 58)");
+    assert.notEqual(q.border, "rgb(240, 164, 58)");
+    assert.equal(q.keyed, false);
+    assert.ok(q.labelPx < seen.judge.filledLabelPx, "smaller than an answered field");
+  }
+});
+
+test("field names: every name the review gives a part-caption field is the form's own words, and none is missing", async () => {
+  const src = readFileSync("apps/review-desk/src/forms.ts", "utf8");
+  const names = Object.fromEntries([...src.slice(src.indexOf("fieldNames: {"), src.indexOf("},", src.indexOf("fieldNames: {"))).matchAll(/"([^"]+)": "([^"]+)"/g)].map((m) => [m[1], m[2]]));
+  const doc = await PdfDocument.load(BLANK);
+  const template = (await packetText(doc, await findPacket(doc, "template"))).replace(/\s+/g, " ").toLowerCase();
+  for (const [som, name] of Object.entries(names)) {
+    assert.ok(M5257.fields.some((f) => f.somPath === som), `${som} is a field`);
+    for (const piece of name.split(": ")) assert.ok(template.includes(piece.toLowerCase()), `${som}: "${piece}" is not in the template`);
+  }
+  const runs = new Set(M5257.rules.filter((r) => r.status === "supported").map((r) => r.somPath));
+  const part = (c: string | undefined) => /^(YYYY|MM|DD|From|To|Date)?$/.test((c ?? "").trim());
+  const missing = M5257.fields.filter((f) => f.role === "input" && runs.has(f.somPath) && part(f.caption) && !names[f.somPath]).map((f) => f.somPath);
+  assert.deepEqual(missing, [], "a field that can be listed must not be named by a part of its date");
+});
+
+test("desk review: the sheet's badge names the field too, with the part beside it", { skip }, () => {
+  assert.deepEqual(seen.oneLeft.heroLabels, [], "the hero stays on the section just fixed");
+  assert.deepEqual(seen.dobHero, ["Date of birth · DD"]);
 });
 
 test("desk review: the download is disabled with its reason until the count is zero", { skip }, () => {

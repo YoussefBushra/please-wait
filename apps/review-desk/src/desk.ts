@@ -4,7 +4,7 @@
 // (core/rule-engine.ts evaluate), the report (report.ts) and the plugin's own prepare; nothing
 // here decides pass or fail. No network, no storage: answers live in this object until the tab
 // closes.
-import { evaluate } from "../../../core/rule-engine.ts";
+import { evaluate, type Evaluation } from "../../../core/rule-engine.ts";
 import type { Field, Rule } from "../../../core/schema.ts";
 import { controlFor } from "../../../core/ui/controls.ts";
 import { sha256Hex } from "../../../core/provenance.ts";
@@ -57,6 +57,9 @@ function shownValue(f: Field, v: string): string {
   if (f.uiType === "checkButton") return v === f.options?.[0]?.value ? "Ticked" : "Not ticked";
   return f.options?.find((o) => o.value === v)?.label ?? v;
 }
+
+/** The field's name for the list and the badge: the form's own name for a part-caption field, else its caption. */
+const nameOf = (s: Session, som: string) => s.form.fieldNames?.[som] ?? captionOf(s, som);
 
 const captionOf = (s: Session, som: string) =>
   s.form.model.fields.find((f) => f.somPath === som)?.caption?.replace(/\s+/g, " ").trim() || som.split(".").pop()!;
@@ -277,7 +280,7 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
       h("main", { class: "pw-review" },
         pill,
         counts,
-        heroSheet(ses, heroStep, values),
+        heroSheet(ses, heroStep, values, ev.fieldState),
         h("section", { class: "pw-panel pw-listpanel", "aria-label": "What needs you" }, needList(ses, need), download(ses, need), allRules(ses)),
       ),
       foot(),
@@ -317,7 +320,7 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
   }
 
   /** The current section of the form, drawn as a sheet from the form's own captions and order. */
-  function heroSheet(ses: Session, step: number, values: Record<string, string>): HTMLElement {
+  function heroSheet(ses: Session, step: number, values: Record<string, string>, state: Evaluation["fieldState"]): HTMLElement {
     const st = ses.steps[step];
     const bar = h("span", {});
     bar.style.width = `${((step + 1) / ses.steps.length) * 100}%`;
@@ -330,7 +333,7 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
           h("p", {}, `Section ${step + 1} of ${ses.steps.length}`),
           h("h2", {}, st.title),
           h("div", { class: "pw-progress", "aria-hidden": "true" }, bar)),
-        ...shown.map((f) => fieldCard(ses, f, values)),
+        ...shown.map((f) => fieldCard(ses, f, values, state[f.somPath]?.enabled !== false)),
       ),
       h("p", { class: "pw-herofoot" }, ses.written && ses.readBack
         ? `This section as read back from the ${ses.form.labels.fileNoun} you downloaded.`
@@ -338,18 +341,29 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
     );
   }
 
-  function fieldCard(ses: Session, f: Field, values: Record<string, string>): HTMLElement {
+  function fieldCard(ses: Session, f: Field, values: Record<string, string>, asked: boolean): HTMLElement {
     const key = ses.keys.get(f.somPath);
     const lines = ses.report.failedFields.get(f.somPath) ?? [];
     const v = values[f.somPath] ?? "";
+    const name = nameOf(ses, f.somPath);
+    const caption = captionOf(ses, f.somPath);
+    // A part-caption field that needs you is labelled by its field name, with the part beside it.
+    const label = key && name !== caption
+      ? h("span", { class: "desk-sheet-label" }, name, h("span", { class: "pw-part" }, ` · ${caption}`))
+      : h("span", { class: "desk-sheet-label" }, caption);
+    if (!key && !v) {
+      // A blank answer is quiet: muted, smaller, never amber. The form's own rules say whether it was asked.
+      return h("div", { class: "desk-sheet-row quiet" }, h("span", { class: "desk-sheet-label" }, caption),
+        h("span", { class: "desk-sheet-value empty" }, asked ? "Not answered" : "Not asked with your current answers"));
+    }
     const body = [
-      h("span", { class: "desk-sheet-label" }, captionOf(ses, f.somPath)),
+      label,
       h("span", { class: `desk-sheet-value${v ? "" : " empty"}` }, v ? shownValue(f, v) : "Not answered"),
       ...lines.map((l) => h("span", { class: "pw-cardmsg" }, l.message)),
     ];
     if (!key) return h("div", { class: "desk-sheet-row" }, ...body);
     return h("button", { type: "button", class: "desk-sheet-row need", "data-desk-key": String(key), "data-desk-som": f.somPath, onclick: () => fix(f.somPath),
-      "aria-label": `${key}. ${captionOf(ses, f.somPath)}: ${lines.map((l) => l.message).join(". ")}. Go to field.` },
+      "aria-label": `${key}. ${name}: ${lines.map((l) => l.message).join(". ")}. Go to field.` },
       h("span", { class: "desk-key", "aria-hidden": "true" }, String(key)), ...body);
   }
 
@@ -363,10 +377,10 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
         h("span", { class: "desk-key", "aria-hidden": "true" }, String(key)),
         h("div", { class: "pw-needbody" },
           h("p", { class: "pw-needwhere" }, ses.steps.find((st) => st.fields.some((f) => f.somPath === som))?.title ?? ""),
-          h("p", { class: "pw-needname" }, captionOf(ses, som)),
+          h("p", { class: "pw-needname" }, nameOf(ses, som)),
           ...ls.map((l) => h("p", { class: "pw-needmsg" }, l.message)),
           h("div", { class: "pw-needfoot" },
-            h("button", { type: "button", class: "pw-go", onclick: () => fix(som), "aria-label": `Go to field ${key}: ${captionOf(ses, som)}` }, "Go to field"),
+            h("button", { type: "button", class: "pw-go", onclick: () => fix(som), "aria-label": `Go to field ${key}: ${nameOf(ses, som)}` }, "Go to field"),
             ...ls.map((l) => cite(l.rule)))));
     };
     const errs = lines.filter((ls) => ls.some((l) => l.severity === "error"));

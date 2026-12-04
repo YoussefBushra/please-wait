@@ -179,6 +179,11 @@ body:has(.pw[data-view=review]) { background: #12141c; }
 .pw .desk-sheet-row.need { border: 2px solid var(--rv-amber); background: var(--rv-amber-wash); padding-left: 3rem; cursor: pointer; }
 .pw .desk-sheet-row.need:hover { box-shadow: 0 0 0 3px rgba(240, 164, 58, .3); }
 .desk-sheet-row.need .desk-key { position: absolute; left: .75rem; top: .75rem; }
+/* Blank answers recede: smaller, muted, no card weight, never amber. */
+.pw-sheet .desk-sheet-row.quiet { gap: .1rem; padding: .4rem .9rem; margin-bottom: .45rem; background: transparent; border: 1px solid #ece7dc; }
+.pw-sheet .desk-sheet-row.quiet .desk-sheet-label { font-size: .8rem; font-weight: 500; color: #8a919b; }
+.pw-sheet .desk-sheet-row.quiet .desk-sheet-value { font-size: .82rem; font-style: normal; color: #9aa1ab; }
+.pw-part { font-weight: 500; color: var(--rv-ink-soft); opacity: .8; }
 .pw-cardmsg { font: 600 .9rem/1.35 var(--body); color: var(--rv-amber-text); }
 .pw-herofoot { margin: .75rem auto 0; max-width: 52rem; font-size: .84rem; color: var(--rv-dim); text-align: center; }
 
