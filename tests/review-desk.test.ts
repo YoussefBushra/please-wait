@@ -241,6 +241,25 @@ before(async () => {
   seen.xfdl = await page.eval(reviewState);
   seen.requests = requests;
   seen.errors = page.errors;
+
+  // Phone: the sticky count never covers a heading.
+  const phone = await openPage(390, 844);
+  const closeDesk = close;
+  close = () => { phone.close(); closeDesk(); };
+  await phone.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+  await phone.send("Page.navigate", { url: home });
+  for (let t = 0; t < 120 && !(await phone.eval<boolean>(`!!document.querySelector("#judge")`)); t++) await sleep(250);
+  await phone.eval(`document.querySelector("#judge").click()`);
+  for (let t = 0; t < 120 && !(await phone.eval<boolean>(`!!document.querySelector(".pw-sheet-head h2")`)); t++) await sleep(250);
+  const pillAt = async (headTop: number) => {
+    await phone.eval(`scrollTo(0, document.querySelector(".pw-sheet-head h2").getBoundingClientRect().top + scrollY - ${headTop})`);
+    await sleep(400);
+    return phone.eval(`(() => { const p = document.querySelector(".pw-pill"), b = p.firstElementChild.getBoundingClientRect(), h = document.querySelector(".pw-sheet-head h2").getBoundingClientRect();
+      return { on: p.classList.contains("on"), opacity: getComputedStyle(p).opacity, overlap: b.bottom > h.top && b.top < h.bottom, text: p.textContent }; })()`);
+  };
+  seen.pillOverHeading = await pillAt(62);
+  seen.pillClear = await pillAt(160);
+  seen.phoneErrors = phone.errors;
 }, { timeout: 300_000 });
 after(() => close());
 
@@ -337,6 +356,17 @@ test("desk review: the download is disabled with its reason until the count is z
   assert.equal(seen.oneLeft.dlWhy, "Fix 1 answer to enable the download");
   assert.equal(seen.oneLeft.primaryDisabled, true);
   assert.equal(seen.clean.dlWhy, undefined, "no reason once nothing needs you");
+});
+
+test("desk review, phone: the sticky count steps aside instead of covering the section title", { skip }, () => {
+  assert.equal(seen.pillOverHeading.on, true, "scrolled past the big count");
+  assert.equal(seen.pillOverHeading.overlap, true, "the heading is under the pill's band here");
+  assert.equal(seen.pillOverHeading.opacity, "0", "so the pill is not drawn over it");
+  assert.equal(seen.pillClear.on, true);
+  assert.equal(seen.pillClear.overlap, false);
+  assert.equal(seen.pillClear.opacity, "1", "with the heading clear, the pill holds its place");
+  assert.equal(seen.pillClear.text, "2 need you");
+  assert.deepEqual(seen.phoneErrors, []);
 });
 
 test("desk: the numbered answer opens its field; Go to field opens the other", { skip }, () => {

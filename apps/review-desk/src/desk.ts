@@ -64,6 +64,15 @@ const nameOf = (s: Session, som: string) => s.form.fieldNames?.[som] ?? captionO
 const captionOf = (s: Session, som: string) =>
   s.form.model.fields.find((f) => f.somPath === som)?.caption?.replace(/\s+/g, " ").trim() || som.split(".").pop()!;
 
+/** Re-checks whether the phone's sticky count would cover a heading; set by each review paint. */
+let placePill: (() => void) | null = null;
+let pillFrame = 0;
+if (typeof window !== "undefined") {
+  window.addEventListener("scroll", () => {
+    if (!pillFrame) pillFrame = requestAnimationFrame(() => { pillFrame = 0; placePill?.(); });
+  }, { passive: true });
+}
+
 export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
   let view: View = "start";
   let s: Session | null = null;
@@ -159,6 +168,7 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
   // ── Paint ───────────────────────────────────────────────────────────────────────────────
   function paint(): void {
     root.dataset.view = view;
+    placePill = null;
     if (view === "start" || !s) return paintStart();
     if (view === "fill") return paintFill(s);
     return paintReview(s);
@@ -285,6 +295,16 @@ export function startDesk(root: HTMLElement, forms: DeskForm[]): void {
       ),
       foot(),
     );
+    // The pill steps aside while a heading of the review passes under it, so it never covers one.
+    placePill = () => {
+      const band = pill.firstElementChild!.getBoundingClientRect();
+      const covered = Array.from(root.querySelectorAll(".pw-review h1, .pw-review h2, .pw-sheet-head p")).some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.height > 0 && r.bottom > band.top - 6 && r.top < band.bottom + 6;
+      });
+      pill.classList.toggle("yield", covered);
+    };
+    placePill();
     // The pill only shows once the big count has scrolled away (phone layout).
     if (typeof IntersectionObserver === "function" && need) {
       const io = new IntersectionObserver(([e]) => pill.classList.toggle("on", !e.isIntersecting), { rootMargin: "-56px 0px 0px 0px" });

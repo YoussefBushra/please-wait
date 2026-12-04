@@ -134,6 +134,8 @@ body:has(.pw[data-view=review]) { background: #12141c; }
 /* A zero-height sticky row, so the pill never pushes the layout. */
 .pw-pill { position: sticky; top: 3.75rem; z-index: 15; height: 0; margin: 0; overflow: visible; text-align: center; pointer-events: none; opacity: 0; transition: opacity .2s; }
 .pw-pill.on { opacity: 1; }
+/* While a heading passes under it, the pill steps aside rather than cover it. */
+.pw-pill.on.yield { opacity: 0; }
 .pw-pill > span { display: inline-block; white-space: nowrap; padding: .55rem 1rem; border-radius: 999px; background: var(--rv-amber); color: var(--rv-ground); font: 700 .95rem/1 var(--label); letter-spacing: .04em; box-shadow: 0 6px 18px rgba(0, 0, 0, .45); }
 .pw-pill strong { font-size: 1.05rem; }
 @media (prefers-reduced-motion: reduce) { .pw-pill { transition: none; } }
