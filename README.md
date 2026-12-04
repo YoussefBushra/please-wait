@@ -1,12 +1,14 @@
-# PLEASE WAIT…
+## Judge this in 60 seconds
 
-> "Please wait… If this message is not eventually replaced by the proper contents of the document, your PDF viewer may not be able to display this type of document."
+**What it is:** plz wait fills dead official PDF forms on a phone and refuses to guess an answer. Every rule it runs is the form's own rule, cited and tested, and anything it cannot translate is shown as not run rather than skipped.
 
-Fills official IRCC PDF forms on a phone and refuses to guess an answer. Built with Kiro.
+**See the gate, no download:** open https://youssefbushra.github.io/please-wait/ and press **Fill with fictional answers (for judges)**. The desk opens on a fill that contains two deliberate mistakes and shows the fields that need you, the rules taken from the form itself, how many ran, how many did not, and which failed. Fix the first field to watch the gate close.
 
-**Live demo:** https://youssefbushra.github.io/please-wait/ (no login; bring the blank form from canada.ca) · **Code:** https://github.com/youssefbushra/please-wait
+**Kiro usage:** `.kiro/` holds the specs, steering, hooks, MCP config and the `necropolis-translator` custom agent. `docs/KIRO_WRITEUP.md` maps each Kiroween feature to a file or commit, including the ones not used, and `docs/kiro-log.md` is the dated log of decisions and mistakes.
 
-Forms built on dead form technologies still run governments and companies, but they only open in software that no longer ships. **PLEASE WAIT…** is a small kit for reviving them: it reads the original file, turns the form's own validation logic into cited, tested rules, gives people a mobile step-by-step form in the browser, and writes their answers back into **the original file**, changing nothing else.
+# plz wait
+
+Forms built on dead form technologies still run governments and companies, but they only open in software that no longer ships. **plz wait** is a small kit for reviving them: it reads the original file, turns the form's own validation logic into cited, tested rules, gives people a mobile step-by-step form in the browser, and writes their answers back into **the original file**, changing nothing else.
 
 The kit has one technology-agnostic core and one plugin per dead technology. Two plugins exist today:
 
