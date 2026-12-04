@@ -34,7 +34,7 @@ test("landing page: project links, video placeholder, fastest-path sentence, app
   const html = readFileSync(join(SITE, "kit/index.html"), "utf8");
   assert.ok(html.includes('href="https://github.com/youssefbushra/please-wait"'));
   assert.ok(html.includes('href="https://github.com/youssefbushra/please-wait/blob/main/docs/KIRO_WRITEUP.md"'));
-  assert.ok(html.includes('<a href="https://youtu.be/89ziIIwVW50" rel="noopener noreferrer">Demo video</a>'));
+  assert.ok(html.includes('<a href="https://youtu.be/hsxK7uERMak" rel="noopener noreferrer">Demo video</a>'));
   assert.match(html, /XFDL demo needs nothing to download/);
   const imgs = [...html.matchAll(/<img [^>]*>/g)].map((m) => m[0]);
   assert.equal(imgs.length, 3);
@@ -76,7 +76,7 @@ test("the product at the root draws no PDF pages (no pdf.js worker) and links th
   const assets = readdirSync(join(SITE, "assets"));
   assert.equal(assets.find((n) => /^pdf\.worker/.test(n)), undefined, "the review shows the form's sections, not IRCC's pages");
   const js = assets.filter((n) => n.endsWith(".js")).map((n) => readFileSync(join(SITE, "assets", n), "utf8")).join("\n");
-  for (const url of ["./kit/", "https://github.com/youssefbushra/please-wait", "https://github.com/youssefbushra/please-wait/blob/main/docs/KIRO_WRITEUP.md", "https://youtu.be/89ziIIwVW50"]) assert.ok(['"', "'", "`"].some((q) => js.includes(`${q}${url}${q}`)), url);
+  for (const url of ["./kit/", "https://github.com/youssefbushra/please-wait", "https://github.com/youssefbushra/please-wait/blob/main/docs/KIRO_WRITEUP.md", "https://youtu.be/hsxK7uERMak"]) assert.ok(['"', "'", "`"].some((q) => js.includes(`${q}${url}${q}`)), url);
 });
 
 test("every page has a CSP with connect-src 'none'", () => {
