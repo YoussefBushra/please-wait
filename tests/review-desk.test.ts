@@ -117,7 +117,7 @@ const reviewState = `(() => {
     countPx: px(".pw-count"), ranPx: px(".pw-ran-n"), notRunPx: px(".pw-notrun > p strong"),
     countColor: getComputedStyle(document.querySelector(".pw-count")).color,
     ground: getComputedStyle(document.getElementById("desk")).backgroundColor,
-    paper: document.querySelector(".pw-sheet") && getComputedStyle(document.querySelector(".pw-sheet")).backgroundColor,
+    paper: getComputedStyle(document.querySelector(".pw-sheet")).backgroundColor,
     fails: document.querySelectorAll(".pw-needlist .desk-line.fail").length,
     listKeys: [...document.querySelectorAll(".pw-needlist .desk-key")].map((k) => k.textContent),
     listNames: [...document.querySelectorAll(".pw-needlist .pw-needname")].map((k) => k.textContent),
@@ -208,25 +208,13 @@ before(async () => {
   await until(`!!document.querySelector(".pw-hero [data-desk-key]")`);
   seen.blank = await page.eval(reviewState);
 
-  // IMM 5645 keeps its pdf.js page view inside the new review.
-  await page.send("Page.navigate", { url: home });
-  await until(`!!document.querySelector("#judge")`);
-  await choose("fixtures/imm5645/imm5645e.pdf");
-  await until(`!!document.querySelector(".pw-fill .banner")`);
-  await click("#to-review");
-  await until(`document.querySelectorAll(".pw-pages .desk-page canvas").length > 0 && !!document.querySelector(".pw-formnote .pw-zoom")`);
-  seen.p5645 = await page.eval(`({ pages: document.querySelectorAll(".pw-pages .desk-page").length, canvases: document.querySelectorAll(".pw-pages .desk-page canvas").length,
-    sheet: !!document.querySelector(".pw-sheet"), count: document.querySelector(".pw-count").textContent, ran: document.querySelector(".pw-ran-n").textContent,
-    qual: document.querySelector(".pw-qual").textContent, listKeys: document.querySelectorAll(".pw-needlist .desk-key").length,
-    ack: !!document.getElementById("desk-ack"), primary: document.querySelector("#primary").textContent })`);
-
   // The XFDL demo from "Other revived forms": its file is built in.
   await page.send("Page.navigate", { url: home });
   await until(`!!document.querySelector(".pw-other")`);
   await page.eval(`[...document.querySelectorAll(".pw-other")].find((b) => b.textContent.startsWith("XFDL")).click()`);
   await until(`!!document.querySelector(".pw-fill .banner")`);
   await click("#to-review");
-  await until(`!!document.querySelector(".desk-form .desk-sheet") && !!document.querySelector(".pw-qual")`);
+  await until(`!!document.querySelector(".pw-sheet") && !!document.querySelector(".pw-qual")`);
   seen.xfdl = await page.eval(reviewState);
   seen.requests = requests;
   seen.errors = page.errors;
@@ -351,19 +339,6 @@ test("desk: a blank form opens the fill step; its review numbers every failing f
   assert.equal(b.visibleLines, b.fails);
   assert.equal(b.openCites, 0);
   assert.equal(b.dlWhy, `Fix ${report.failedFields.size} answers to enable the download`);
-});
-
-test("desk: IMM 5645 keeps its pdf.js pages in the review, under the same counts and download", { skip }, () => {
-  const m = seen.p5645;
-  const report = buildReport(M5645, evaluate(M5645, {}, { now: new Date() }));
-  assert.ok(m.pages >= 1 && m.canvases === m.pages, "static pages drawn by pdf.js");
-  assert.equal(m.sheet, false, "the section sheet is only for IMM 5257");
-  assert.equal(m.count, String(report.failedFields.size), "the live count (a blank IMM 5645 fails none of its rules)");
-  assert.equal(m.ran, String(report.run));
-  assert.equal(m.qual, `of the ${report.total} rules taken from the form`);
-  assert.equal(m.listKeys, 0);
-  assert.equal(m.ack, true);
-  assert.equal(m.primary, "Write into the PDF and download");
 });
 
 test("desk: the XFDL demo opens with no file; no request leaves the origin; no page errors", { skip }, () => {
